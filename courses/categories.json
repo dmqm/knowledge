@@ -27,6 +27,17 @@
     {
       "name": "网络与协议",
       "courses": ["webrtc"]
+    },
+    {
+      "name": "情感与关系",
+      "courses": [
+        "intimate-relationships-01-foundations",
+        "intimate-relationships-02-self",
+        "intimate-relationships-03-dynamics",
+        "intimate-relationships-04-skills",
+        "intimate-relationships-05-marriage",
+        "intimate-relationships-06-long-term"
+      ]
     }
   ]
 }
