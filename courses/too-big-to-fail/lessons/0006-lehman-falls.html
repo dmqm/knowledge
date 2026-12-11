@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 雷曼倒下</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 6 讲</p>
+<!-- lc-lesson v1 -->
 <h1>雷曼倒下：一次破产如何变成一场挤兑</h1>
-<p class="lede">2008 年 9 月 15 日凌晨一点四十五分，雷曼兄弟申请破产保护。它没有把危机"了结"，而是把危机从一家公司扩散到整个短期融资市场。这一讲要拆的，是那条从破产法庭通向你我钱包的链条。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  上一讲：<a href="0005-lehman-weekend.html">← 第 5 讲 · 雷曼周末</a>
-  &nbsp;·&nbsp; <a href="0007-merrill-24-hours.html">下一讲 · 美林 24 小时 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">金融术语表</a>
-</p>
+<p class="lc-lede">2008 年 9 月 15 日凌晨一点四十五分，雷曼兄弟申请破产保护。它没有把危机"了结"，而是把危机从一家公司扩散到整个短期融资市场。这一讲要拆的，是那条从破产法庭通向你我钱包的链条。</p>
 
 <h2>凌晨一点四十五分</h2>
 
@@ -48,7 +32,7 @@
 
 <p><strong>第三种，衍生品与交易对手。</strong>雷曼是全球最大的衍生品交易对手之一，它的破产让几千份合约进入"自动终止"状态。每一家对手方都要重新对冲，每一家都要确认自己的抵押品还在不在。这种"确认"本身就是一场挤兑：你不需要真的亏钱，只要不确定自己有没有亏钱，你就会停止借钱给别人。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 424" role="img" aria-labelledby="fig-contagion-t">
     <title id="fig-contagion-t">从雷曼破产到实体经济的传染链：四道闸门依次关闭</title>
 
@@ -58,47 +42,47 @@
       </marker>
     </defs>
 
-    <rect x="10" y="10" width="296" height="52" rx="9" class="f-wash s-accent" />
-    <text x="24" y="31" font-size="12" font-weight="600" class="t-accent">① 雷曼申请 Chapter 11</text>
-    <text x="24" y="49" font-size="10" class="t-muted">6390 亿美元资产，几万份合约进入终止程序</text>
+    <rect x="10" y="10" width="296" height="52" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="24" y="31" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">① 雷曼申请 Chapter 11</text>
+    <text x="24" y="49" font-size="10" fill="currentColor" class="lc-svg-muted">6390 亿美元资产，几万份合约进入终止程序</text>
 
-    <line x1="158" y1="62" x2="158" y2="86" class="s-ink" stroke-width="1.6" marker-end="url(#f6-arrow)" />
+    <line x1="158" y1="62" x2="158" y2="86" stroke-width="1.6" marker-end="url(#f6-arrow)" stroke="currentColor" />
 
-    <rect x="10" y="88" width="296" height="52" rx="9" class="f-bg s-rule" />
-    <text x="24" y="109" font-size="12" font-weight="600">② 货币基金跌破一美元</text>
-    <text x="24" y="127" font-size="10" class="t-muted">9 月 16 日，Reserve Primary Fund 净值 0.97</text>
+    <rect x="10" y="88" width="296" height="52" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="24" y="109" font-size="12" font-weight="600" fill="currentColor">② 货币基金跌破一美元</text>
+    <text x="24" y="127" font-size="10" fill="currentColor" class="lc-svg-muted">9 月 16 日，Reserve Primary Fund 净值 0.97</text>
 
-    <line x1="158" y1="140" x2="158" y2="164" class="s-ink" stroke-width="1.6" marker-end="url(#f6-arrow)" />
+    <line x1="158" y1="140" x2="158" y2="164" stroke-width="1.6" marker-end="url(#f6-arrow)" stroke="currentColor" />
 
-    <rect x="10" y="166" width="296" height="52" rx="9" class="f-bg s-rule" />
-    <text x="24" y="187" font-size="12" font-weight="600">③ 回购与商业票据市场冻结</text>
-    <text x="24" y="205" font-size="10" class="t-muted">折价率上调，短期借据无人接盘</text>
+    <rect x="10" y="166" width="296" height="52" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="24" y="187" font-size="12" font-weight="600" fill="currentColor">③ 回购与商业票据市场冻结</text>
+    <text x="24" y="205" font-size="10" fill="currentColor" class="lc-svg-muted">折价率上调，短期借据无人接盘</text>
 
-    <line x1="158" y1="218" x2="158" y2="242" class="s-ink" stroke-width="1.6" marker-end="url(#f6-arrow)" />
+    <line x1="158" y1="218" x2="158" y2="242" stroke-width="1.6" marker-end="url(#f6-arrow)" stroke="currentColor" />
 
-    <rect x="10" y="244" width="296" height="52" rx="9" class="f-bg s-rule" />
-    <text x="24" y="265" font-size="12" font-weight="600">④ 企业滚不动短期负债</text>
-    <text x="24" y="283" font-size="10" class="t-muted">发工资、付货款、周转存货都要靠它</text>
+    <rect x="10" y="244" width="296" height="52" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="24" y="265" font-size="12" font-weight="600" fill="currentColor">④ 企业滚不动短期负债</text>
+    <text x="24" y="283" font-size="10" fill="currentColor" class="lc-svg-muted">发工资、付货款、周转存货都要靠它</text>
 
-    <line x1="158" y1="296" x2="158" y2="320" class="s-ink" stroke-width="1.6" marker-end="url(#f6-arrow)" />
+    <line x1="158" y1="296" x2="158" y2="320" stroke-width="1.6" marker-end="url(#f6-arrow)" stroke="currentColor" />
 
-    <rect x="10" y="322" width="296" height="52" rx="9" class="f-wash s-accent" />
-    <text x="24" y="343" font-size="12" font-weight="600" class="t-accent">⑤ 裁员、投资推迟、消费收缩</text>
-    <text x="24" y="361" font-size="10" class="t-muted">金融危机在这里变成失业数字</text>
+    <rect x="10" y="322" width="296" height="52" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="24" y="343" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">⑤ 裁员、投资推迟、消费收缩</text>
+    <text x="24" y="361" font-size="10" fill="currentColor" class="lc-svg-muted">金融危机在这里变成失业数字</text>
 
-    <rect x="318" y="166" width="112" height="92" rx="9" class="f-surface s-rule" />
-    <text x="330" y="186" font-size="10" font-weight="600">旁路</text>
-    <text x="330" y="204" font-size="10">AIG</text>
-    <text x="330" y="220" font-size="10">高盛</text>
-    <text x="330" y="236" font-size="10">摩根士丹利</text>
-    <line x1="306" y1="200" x2="316" y2="200" class="s-muted" stroke-dasharray="3 3" marker-end="url(#f6-arrow)" />
+    <rect x="318" y="166" width="112" height="92" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="330" y="186" font-size="10" font-weight="600" fill="currentColor">旁路</text>
+    <text x="330" y="204" font-size="10" fill="currentColor">AIG</text>
+    <text x="330" y="220" font-size="10" fill="currentColor">高盛</text>
+    <text x="330" y="236" font-size="10" fill="currentColor">摩根士丹利</text>
+    <line x1="306" y1="200" x2="316" y2="200" stroke-dasharray="3 3" marker-end="url(#f6-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-    <text x="318" y="278" font-size="9" class="t-muted">同样的挤兑，</text>
-    <text x="318" y="292" font-size="9" class="t-muted">换成保险公司</text>
-    <text x="318" y="306" font-size="9" class="t-muted">和投行的名字。</text>
+    <text x="318" y="278" font-size="9" fill="currentColor" class="lc-svg-muted">同样的挤兑，</text>
+    <text x="318" y="292" font-size="9" fill="currentColor" class="lc-svg-muted">换成保险公司</text>
+    <text x="318" y="306" font-size="9" fill="currentColor" class="lc-svg-muted">和投行的名字。</text>
 
-    <text x="10" y="398" font-size="9" class="t-muted">读法：从上到下是时间顺序，每一层都比上一层更接近普通人。</text>
-    <text x="10" y="414" font-size="9" class="t-muted">关键：② 和 ③ 之间只有两天，政策来不及跟上。</text>
+    <text x="10" y="398" font-size="9" fill="currentColor" class="lc-svg-muted">读法：从上到下是时间顺序，每一层都比上一层更接近普通人。</text>
+    <text x="10" y="414" font-size="9" fill="currentColor" class="lc-svg-muted">关键：② 和 ③ 之间只有两天，政策来不及跟上。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>从 ① 往下走。雷曼破产本身只直接伤到它的股东和债权人；真正把它变成全球事件的，是 ②——货币基金"永远 1 美元"的承诺被打破，
@@ -117,9 +101,9 @@
 
 <p>这两个解释都成立，但都不完整。事后有研究（包括美联储自己的部分经济学家）指出，美联储对雷曼抵押品缺口的估计可能偏高，而且当时可以选择"先放贷、再处置"的路径。2010 年，雷曼破产审查人瓦卢卡斯（Anton Valukas）的报告又揭出另一面：雷曼长期使用"回购 105"（Repo 105）这类会计安排，在季末把约 500 亿美元的资产暂时移出表外，让杠杆看起来比实际低。这让"雷曼只是流动性问题"的说法也站不住脚。</p>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>一个必须同时握住的两只手：</strong>一只手是"政府有法律和抵押品的约束，不能随便救"；另一只手是"雷曼自己的报表也不干净，它并不是一个纯粹的受害者"。这两件事同时为真。任何只讲一边的叙述——不管是"政府见死不救"还是"雷曼咎由自取"——都省掉了最关键的部分：<strong>在一个信息不对称的周末，没有人能确知它是"缺钱"还是"已经资不抵债"</strong>，而这个不确定性本身就是决策的对象。</p>
-</div>
+</aside>
 
 <h2>破产之后：谁拿到了资产</h2>
 
@@ -138,36 +122,32 @@
 <p><strong>第三，2008 年之后，我们真的能有序处置一家雷曼吗？</strong>第 11 讲会讲 Dodd-Frank 的"生前遗嘱"、TLAC 和处置机制。它们的设计目标，正是回答这一讲留下的问题：让一家全球性机构可以在一个周末里被"清算而不引发挤兑"。这个目标实现了多少，是整门课最后要检查的账。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 为什么雷曼破产会在两天内变成"企业界的融资危机"？</p>
+  <p>1. 为什么雷曼破产会在两天内变成"企业界的融资危机"？</p>
   <details><summary>看答案</summary>
     <p>因为货币基金持有雷曼商业票据，净值跌破 1 美元后引发全行业赎回；基金被迫抛售商业票据，而商业票据是企业周转资金的来源。于是一家投行的信用事件，变成了所有企业的短期融资问题。</p>
   </details>
 
-  <p class="prompt">2. 雷曼和 AIG 都适用 13(3)，结果为什么不同？</p>
+  <p>2. 雷曼和 AIG 都适用 13(3)，结果为什么不同？</p>
   <details><summary>看答案</summary>
     <p>官方理由是抵押品：AIG 的保险子公司资产更容易估值和质押，雷曼的资产以难定价的商业地产和结构化产品为主。另一个差别是时点：AIG 是在雷曼破产引发恐慌之后，政治与市场的容忍度已经改变。两个理由都成立，但都不足以完全解释。</p>
   </details>
 
-  <p class="prompt">3. 巴克莱和野村买走了雷曼的业务，这个事实说明了什么？</p>
+  <p>3. 巴克莱和野村买走了雷曼的业务，这个事实说明了什么？</p>
   <details><summary>看答案</summary>
     <p>说明雷曼的价值存在于业务、客户和平台里，而不是那张合并资产负债表上。问题不是"资产一文不值"，而是"负债和难估值资产无法在周末被整体处理"。这也解释了为什么破产法能切开公司，却救不了它的履约能力。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.federalreservehistory.org/essays/support-for-specific-institutions" target="_blank" rel="noopener">
   美联储历史项目："Support for Specific Institutions"</a> ——
   官方对本讲核心问题的回答：为什么美联储与财政部没有出手，以及 13(3) 的边界在哪里。
-  <br />上一讲：<a href="0005-lehman-weekend.html">第 5 讲 · 雷曼周末</a> ·
+   上一讲：<a href="0005-lehman-weekend.html">第 5 讲 · 雷曼周末</a> ·
   下一讲：<a href="0007-merrill-24-hours.html">第 7 讲 · 美林 24 小时</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>

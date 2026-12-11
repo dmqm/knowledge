@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 11 讲 · 余波与监管</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 11 讲</p>
+<!-- lc-lesson v1 -->
 <h1>余波与监管：账单、压力测试，和一件没做完的事</h1>
-<p class="lede">救助之后发生了什么？这一讲把镜头拉远：钱怎么还的，规则怎么改的，以及"大而不倒"到底是结束了，还是换了件衣服。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  <a href="0010-goldman-morgan-stanley.html">← 上一讲 · 最后两家投行</a>
-  &nbsp;·&nbsp; <a href="0012-reading-the-crisis.html">下一讲 · 把叙事变成判断 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语表</a>
-</p>
+<p class="lc-lede">救助之后发生了什么？这一讲把镜头拉远：钱怎么还的，规则怎么改的，以及"大而不倒"到底是结束了，还是换了件衣服。</p>
 
 <p>2009 年 2 月 10 日，华盛顿，财政部。新任部长盖特纳（Tim Geithner）第一次公开发言，市场等着他讲清楚"问题资产救助计划"剩下的 3500 亿美元怎么用。他讲得含糊、停顿多、没有细节。道琼斯指数在他讲话期间跌了 380 点。</p>
 
@@ -50,57 +34,57 @@
 
 <p>但它的局限同样明显：它测的是<strong>资本</strong>，不是<strong>流动性</strong>；它假设资产可以按模型估值，而模型在真正的危机里会失效；它依赖监管者愿意公开坏消息，而这一点在政治上从来不是自动的。2023 年的地区银行危机，正好撞在这三个局限上。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 408" role="img" aria-labelledby="fig-reg-t">
     <title id="fig-reg-t">危机后的监管工具箱：事前、事中、事后三层，以及 2010 年以来的四次调整</title>
-    <text x="220" y="20" text-anchor="middle" font-size="11" class="t-muted">同一个风险，三个时间点上的三种工具</text>
+    <text x="220" y="20" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">同一个风险，三个时间点上的三种工具</text>
 
-    <rect x="14" y="32" width="130" height="216" rx="10" class="f-bg s-rule" />
-    <rect x="155" y="32" width="130" height="216" rx="10" class="f-bg s-rule" />
-    <rect x="296" y="32" width="130" height="216" rx="10" class="f-bg s-rule" />
+    <rect x="14" y="32" width="130" height="216" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="155" y="32" width="130" height="216" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="296" y="32" width="130" height="216" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
 
-    <text x="79" y="56" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">事前</text>
-    <text x="79" y="76" text-anchor="middle" font-size="9.5" class="t-faint">让它不容易倒</text>
-    <text x="79" y="102" text-anchor="middle" font-size="10">更高资本</text>
-    <text x="79" y="120" text-anchor="middle" font-size="10">流动性覆盖率</text>
-    <text x="79" y="138" text-anchor="middle" font-size="10">年度压力测试</text>
-    <text x="79" y="156" text-anchor="middle" font-size="10">沃尔克规则</text>
-    <text x="79" y="174" text-anchor="middle" font-size="10">生前遗嘱</text>
-    <text x="79" y="192" text-anchor="middle" font-size="10">衍生品集中清算</text>
+    <text x="79" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">事前</text>
+    <text x="79" y="76" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.55">让它不容易倒</text>
+    <text x="79" y="102" text-anchor="middle" font-size="10" fill="currentColor">更高资本</text>
+    <text x="79" y="120" text-anchor="middle" font-size="10" fill="currentColor">流动性覆盖率</text>
+    <text x="79" y="138" text-anchor="middle" font-size="10" fill="currentColor">年度压力测试</text>
+    <text x="79" y="156" text-anchor="middle" font-size="10" fill="currentColor">沃尔克规则</text>
+    <text x="79" y="174" text-anchor="middle" font-size="10" fill="currentColor">生前遗嘱</text>
+    <text x="79" y="192" text-anchor="middle" font-size="10" fill="currentColor">衍生品集中清算</text>
 
-    <text x="220" y="56" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">事中</text>
-    <text x="220" y="76" text-anchor="middle" font-size="9.5" class="t-faint">让它倒得不乱</text>
-    <text x="220" y="102" text-anchor="middle" font-size="10">贴现窗口</text>
-    <text x="220" y="120" text-anchor="middle" font-size="10">13(3) 紧急贷款</text>
-    <text x="220" y="138" text-anchor="middle" font-size="10">有序清算机制</text>
-    <text x="220" y="156" text-anchor="middle" font-size="10">系统性风险例外</text>
-    <text x="220" y="174" text-anchor="middle" font-size="10">跨境处置协议</text>
+    <text x="220" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">事中</text>
+    <text x="220" y="76" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.55">让它倒得不乱</text>
+    <text x="220" y="102" text-anchor="middle" font-size="10" fill="currentColor">贴现窗口</text>
+    <text x="220" y="120" text-anchor="middle" font-size="10" fill="currentColor">13(3) 紧急贷款</text>
+    <text x="220" y="138" text-anchor="middle" font-size="10" fill="currentColor">有序清算机制</text>
+    <text x="220" y="156" text-anchor="middle" font-size="10" fill="currentColor">系统性风险例外</text>
+    <text x="220" y="174" text-anchor="middle" font-size="10" fill="currentColor">跨境处置协议</text>
 
-    <text x="361" y="56" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">事后</text>
-    <text x="361" y="76" text-anchor="middle" font-size="9.5" class="t-faint">让损失有人付</text>
-    <text x="361" y="102" text-anchor="middle" font-size="10">TLAC 长期债</text>
-    <text x="361" y="120" text-anchor="middle" font-size="10">G-SIB 附加资本</text>
-    <text x="361" y="138" text-anchor="middle" font-size="10">处置资金行业分摊</text>
-    <text x="361" y="156" text-anchor="middle" font-size="10">股东与债权人先担</text>
+    <text x="361" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">事后</text>
+    <text x="361" y="76" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.55">让损失有人付</text>
+    <text x="361" y="102" text-anchor="middle" font-size="10" fill="currentColor">TLAC 长期债</text>
+    <text x="361" y="120" text-anchor="middle" font-size="10" fill="currentColor">G-SIB 附加资本</text>
+    <text x="361" y="138" text-anchor="middle" font-size="10" fill="currentColor">处置资金行业分摊</text>
+    <text x="361" y="156" text-anchor="middle" font-size="10" fill="currentColor">股东与债权人先担</text>
 
-    <line x1="24" y1="272" x2="416" y2="272" class="s-rule" />
-    <circle cx="52" cy="272" r="4" class="f-accent" />
-    <circle cx="150" cy="272" r="4" class="f-accent" />
-    <circle cx="248" cy="272" r="4" class="f-accent" />
-    <circle cx="346" cy="272" r="4" class="f-accent" />
-    <text x="52" y="262" text-anchor="middle" font-size="9.5" class="t-muted">2010</text>
-    <text x="150" y="262" text-anchor="middle" font-size="9.5" class="t-muted">2015</text>
-    <text x="248" y="262" text-anchor="middle" font-size="9.5" class="t-muted">2018</text>
-    <text x="346" y="262" text-anchor="middle" font-size="9.5" class="t-muted">2023</text>
-    <text x="52" y="292" text-anchor="middle" font-size="9.5">多德-弗兰克</text>
-    <text x="150" y="292" text-anchor="middle" font-size="9.5">TLAC 标准</text>
-    <text x="248" y="292" text-anchor="middle" font-size="9.5">阈值上调</text>
-    <text x="346" y="292" text-anchor="middle" font-size="9.5">地区银行</text>
+    <line x1="24" y1="272" x2="416" y2="272" stroke="currentColor" class="lc-svg-line" />
+    <circle cx="52" cy="272" r="4" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="150" cy="272" r="4" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="248" cy="272" r="4" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="346" cy="272" r="4" fill="currentColor" class="lc-svg-accent" />
+    <text x="52" y="262" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">2010</text>
+    <text x="150" y="262" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">2015</text>
+    <text x="248" y="262" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">2018</text>
+    <text x="346" y="262" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">2023</text>
+    <text x="52" y="292" text-anchor="middle" font-size="9.5" fill="currentColor">多德-弗兰克</text>
+    <text x="150" y="292" text-anchor="middle" font-size="9.5" fill="currentColor">TLAC 标准</text>
+    <text x="248" y="292" text-anchor="middle" font-size="9.5" fill="currentColor">阈值上调</text>
+    <text x="346" y="292" text-anchor="middle" font-size="9.5" fill="currentColor">地区银行</text>
 
-    <rect x="14" y="312" width="412" height="80" rx="10" class="f-wash s-accent" />
-    <text x="220" y="334" text-anchor="middle" font-size="11">加资本 → 加流动性 → 加处置能力</text>
-    <text x="220" y="356" text-anchor="middle" font-size="10" class="t-muted">每一层都在回答同一个问题：损失由谁承担</text>
-    <text x="220" y="376" text-anchor="middle" font-size="10" class="t-muted">而每一次调整，都是对上一层漏洞的补丁</text>
+    <rect x="14" y="312" width="412" height="80" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="334" text-anchor="middle" font-size="11" fill="currentColor">加资本 → 加流动性 → 加处置能力</text>
+    <text x="220" y="356" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">每一层都在回答同一个问题：损失由谁承担</text>
+    <text x="220" y="376" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">而每一次调整，都是对上一层漏洞的补丁</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>三列不是三个部门，是同一个风险的三个时间点。<b>事前</b>列的目标是让机构不容易倒——资本、流动性、压力测试、业务限制；<b>事中</b>列的目标是让它倒得不乱——央行贷款、接管程序、跨境协调；<b>事后</b>列的目标是让损失有人付——长期债吸收损失、系统重要性附加资本、行业分摊处置成本。底部时间轴是这套框架的四次调整：2010 年立法，2015 年补上"吸收损失的能力"，2018 年放松门槛，2023 年被地区银行危机再考一次。读的时候注意时间轴的方向：每一次调整，都是被上一层的漏洞推着走。
@@ -136,38 +120,34 @@
 <p>最后一讲不再讲事件，讲方法。索尔金给了我们一间会议室的视角；接下来要做的，是把那间会议室里的判断，变成可以带到别处的框架。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 压力测试为什么被认为是危机后最成功的监管创新？</p>
+  <p>1. 压力测试为什么被认为是危机后最成功的监管创新？</p>
   <details><summary>看答案</summary>
     <p>因为它解决的是信息问题，不是资本问题。同一套假设、同一个模型、全部公开，让市场第一次能把十九家银行放在一张表上比较；同时政府承诺缺口由 TARP 兜底，使"参加测试"不等于"承认自己不行"。信息一旦对称，恐慌就失去落脚点，同业拆借才敢恢复。它的局限是只测资本、不测流动性，且依赖资产估值模型。</p>
   </details>
 
-  <p class="prompt">2. 多德-弗兰克解决了"大而不倒"吗？</p>
+  <p>2. 多德-弗兰克解决了"大而不倒"吗？</p>
   <details><summary>看答案</summary>
     <p>没有解决，但改变了它的形态。它把判断提前写进规则：更高的资本与流动性、年度压力测试、沃尔克规则、有序清算机制、生前遗嘱和 TLAC。对最大的几家银行，无序倒闭的概率确实下降了；但行业集中度更高、隐性补贴仍在、风险向非银领域转移。它是"让倒闭更可管理"，不是"让倒闭不再发生"。</p>
   </details>
 
-  <p class="prompt">3. 2023 年硅谷银行的倒闭，对这套框架提出了什么质疑？</p>
+  <p>3. 2023 年硅谷银行的倒闭，对这套框架提出了什么质疑？</p>
   <details><summary>看答案</summary>
     <p>它说明按资产规模划线的监管会漏掉真正的风险。硅谷银行约 2090 亿美元资产，不在最严格的规则之内，但它的存款高度集中、可以一键转移，挤兑速度不比 2008 年的投行慢；它的债券浮亏又和许多中型银行同质。风险的关键变量是关联度、负债结构和资产同质性，不是单纯的规模。最后 FDIC 仍然动用了"系统性风险例外"，等于承认它也是"大而不倒"。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把多德-弗兰克的条款按标题拆开讲，或者带你算一遍 TLAC 的损失吸收顺序。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把多德-弗兰克的条款按标题拆开讲，或者带你算一遍 TLAC 的损失吸收顺序。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://home.treasury.gov/data/troubled-assets-relief-program" target="_blank" rel="noopener">
   U.S. Treasury, Troubled Assets Relief Program</a> ——
   财政部 TARP 数据页，含逐笔交易、偿还记录与净成本估算，是核对本讲所有金额的起点。
   制度背景可对照
   <a href="https://www.federalreservehistory.org/essays/dodd-frank-act" target="_blank" rel="noopener">Federal Reserve History, "Dodd-Frank Act"</a>。
-  <br />上一讲：<a href="0010-goldman-morgan-stanley.html">第 10 讲 · 最后两家投行</a> ·
+   上一讲：<a href="0010-goldman-morgan-stanley.html">第 10 讲 · 最后两家投行</a> ·
   下一讲：<a href="0012-reading-the-crisis.html">第 12 讲 · 把叙事变成判断</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>

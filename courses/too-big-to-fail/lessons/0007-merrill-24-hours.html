@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 7 讲 · 美林 24 小时</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 7 讲</p>
+<!-- lc-lesson v1 -->
 <h1>美林 24 小时：同一夜，为什么一家找到买家</h1>
-<p class="lede">雷曼在纽约联储的会议室里耗尽了最后一个周末；隔几条街，美林用不到一天把自己卖了。这一讲拆开那 24 小时，看"被收购"为什么也是一种救助。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  <a href="0006-lehman-falls.html">← 上一讲 · 雷曼倒下</a>
-  &nbsp;·&nbsp; <a href="0008-aig.html">下一讲 · AIG：850 亿 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语表</a>
-</p>
+<p class="lc-lede">雷曼在纽约联储的会议室里耗尽了最后一个周末；隔几条街，美林用不到一天把自己卖了。这一讲拆开那 24 小时，看"被收购"为什么也是一种救助。</p>
 
 <p>2008 年 9 月 14 日，星期天，刚过中午。约翰·塞恩（John Thain）从几个街区外的纽约联储（Federal Reserve Bank of New York）走回美林（Merrill Lynch）总部。那栋楼在曼哈顿下城维西街 250 号，世界金融中心四号楼，玻璃幕墙正对着哈德逊河。过去四十多个小时，他坐在那间铺着长桌的会议室里，和十几位银行家一起给雷曼兄弟（Lehman Brothers）找买家。会已经散了：巴克莱（Barclays）的收购被英国监管机构拦下，美国银行（Bank of America）的团队也起身离开。</p>
 
@@ -44,56 +28,56 @@
 
 <p>第四层，也是最不容易写进合同的一层：政府站在背后。据索尔金记述，保尔森（Hank Paulson）在电话里向刘易斯表达过"监管者不会在交易完成后袖手旁观"的意思。这句话没有变成条款，却改变了刘易斯的风险计算——合并后的美国银行会同时拥有存款、房贷、信用卡、投行和经纪业务，规模大到任何一届政府都不敢让它倒。事实也如此：美国银行在 10 月拿到 150 亿美元问题资产救助计划（Troubled Assets Relief Program，TARP）注资，美林另拿 100 亿；2009 年 1 月又追加 200 亿，前后合计 450 亿美元。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 396" role="img" aria-labelledby="fig-merrill-t">
     <title id="fig-merrill-t">美林出售的三条通道：股权换股、资产负债表并入、政府隐性背书，以及当天的时间轴</title>
     <defs>
       <marker id="m7-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-accent" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-accent" />
       </marker>
     </defs>
 
-    <text x="14" y="20" font-size="11.5" font-weight="600" class="t-muted">① 股权：全股票，不出现金</text>
-    <rect x="14" y="30" width="126" height="54" rx="8" class="f-bg s-rule" />
-    <text x="77" y="53" text-anchor="middle" font-size="13">美林股东</text>
-    <text x="77" y="72" text-anchor="middle" font-size="10.5" class="t-muted">1 股换 0.8595 股</text>
-    <line x1="146" y1="57" x2="292" y2="57" class="s-accent" stroke-width="1.6" marker-end="url(#m7-arrow)" />
-    <text x="219" y="48" text-anchor="middle" font-size="10.5" class="t-accent">作价 29 美元</text>
-    <rect x="300" y="30" width="126" height="54" rx="8" class="f-wash s-accent" />
-    <text x="363" y="53" text-anchor="middle" font-size="13">美国银行股东</text>
-    <text x="363" y="72" text-anchor="middle" font-size="10.5" class="t-muted">股权被稀释</text>
+    <text x="14" y="20" font-size="11.5" font-weight="600" fill="currentColor" class="lc-svg-muted">① 股权：全股票，不出现金</text>
+    <rect x="14" y="30" width="126" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="77" y="53" text-anchor="middle" font-size="13" fill="currentColor">美林股东</text>
+    <text x="77" y="72" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">1 股换 0.8595 股</text>
+    <line x1="146" y1="57" x2="292" y2="57" stroke-width="1.6" marker-end="url(#m7-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <text x="219" y="48" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">作价 29 美元</text>
+    <rect x="300" y="30" width="126" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="363" y="53" text-anchor="middle" font-size="13" fill="currentColor">美国银行股东</text>
+    <text x="363" y="72" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">股权被稀释</text>
 
-    <text x="14" y="112" font-size="11.5" font-weight="600" class="t-muted">② 资产负债表：全部并入</text>
-    <rect x="14" y="122" width="126" height="54" rx="8" class="f-bg s-rule" />
-    <text x="77" y="145" text-anchor="middle" font-size="13">美林资产</text>
-    <text x="77" y="164" text-anchor="middle" font-size="10.5" class="t-muted">约 8750 亿美元</text>
-    <line x1="146" y1="149" x2="292" y2="149" class="s-accent" stroke-width="1.6" marker-end="url(#m7-arrow)" />
-    <text x="219" y="140" text-anchor="middle" font-size="10.5" class="t-accent">未定价的尾部风险</text>
-    <rect x="300" y="122" width="126" height="54" rx="8" class="f-bg s-rule" />
-    <text x="363" y="145" text-anchor="middle" font-size="13">合并后实体</text>
-    <text x="363" y="164" text-anchor="middle" font-size="10.5" class="t-muted">约 2.7 万亿美元</text>
+    <text x="14" y="112" font-size="11.5" font-weight="600" fill="currentColor" class="lc-svg-muted">② 资产负债表：全部并入</text>
+    <rect x="14" y="122" width="126" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="77" y="145" text-anchor="middle" font-size="13" fill="currentColor">美林资产</text>
+    <text x="77" y="164" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">约 8750 亿美元</text>
+    <line x1="146" y1="149" x2="292" y2="149" stroke-width="1.6" marker-end="url(#m7-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <text x="219" y="140" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">未定价的尾部风险</text>
+    <rect x="300" y="122" width="126" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="363" y="145" text-anchor="middle" font-size="13" fill="currentColor">合并后实体</text>
+    <text x="363" y="164" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">约 2.7 万亿美元</text>
 
-    <text x="14" y="204" font-size="11.5" font-weight="600" class="t-muted">③ 政府：没有出钱，但站在背后</text>
-    <rect x="14" y="214" width="412" height="52" rx="8" class="f-wash s-accent" />
-    <text x="220" y="236" text-anchor="middle" font-size="12.5">财政部 · 美联储 · FDIC</text>
-    <text x="220" y="255" text-anchor="middle" font-size="10.5" class="t-muted">口头保证 + 事后 450 亿美元 TARP 注资</text>
-    <line x1="363" y1="214" x2="363" y2="182" class="s-accent" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#m7-arrow)" />
+    <text x="14" y="204" font-size="11.5" font-weight="600" fill="currentColor" class="lc-svg-muted">③ 政府：没有出钱，但站在背后</text>
+    <rect x="14" y="214" width="412" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="236" text-anchor="middle" font-size="12.5" fill="currentColor">财政部 · 美联储 · FDIC</text>
+    <text x="220" y="255" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">口头保证 + 事后 450 亿美元 TARP 注资</text>
+    <line x1="363" y1="214" x2="363" y2="182" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#m7-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
-    <line x1="30" y1="318" x2="410" y2="318" class="s-rule" />
-    <circle cx="58" cy="318" r="4" class="f-accent" />
-    <circle cx="174" cy="318" r="4" class="f-accent" />
-    <circle cx="292" cy="318" r="4" class="f-accent" />
-    <circle cx="396" cy="318" r="4" class="f-accent" />
-    <text x="58" y="306" text-anchor="middle" font-size="10" class="t-muted">周日中午</text>
-    <text x="174" y="306" text-anchor="middle" font-size="10" class="t-muted">周日下午</text>
-    <text x="292" y="306" text-anchor="middle" font-size="10" class="t-muted">周日深夜</text>
-    <text x="396" y="306" text-anchor="middle" font-size="10" class="t-muted">周一开盘前</text>
-    <text x="58" y="338" text-anchor="middle" font-size="11">电话</text>
-    <text x="174" y="338" text-anchor="middle" font-size="11">会面</text>
-    <text x="292" y="338" text-anchor="middle" font-size="11">董事会</text>
-    <text x="396" y="338" text-anchor="middle" font-size="11">公告</text>
+    <line x1="30" y1="318" x2="410" y2="318" stroke="currentColor" class="lc-svg-line" />
+    <circle cx="58" cy="318" r="4" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="174" cy="318" r="4" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="292" cy="318" r="4" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="396" cy="318" r="4" fill="currentColor" class="lc-svg-accent" />
+    <text x="58" y="306" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">周日中午</text>
+    <text x="174" y="306" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">周日下午</text>
+    <text x="292" y="306" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">周日深夜</text>
+    <text x="396" y="306" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">周一开盘前</text>
+    <text x="58" y="338" text-anchor="middle" font-size="11" fill="currentColor">电话</text>
+    <text x="174" y="338" text-anchor="middle" font-size="11" fill="currentColor">会面</text>
+    <text x="292" y="338" text-anchor="middle" font-size="11" fill="currentColor">董事会</text>
+    <text x="396" y="338" text-anchor="middle" font-size="11" fill="currentColor">公告</text>
 
-    <text x="14" y="374" font-size="11" class="t-accent">三条通道同时成立，交易才敢在一天内签字。</text>
+    <text x="14" y="374" font-size="11" fill="currentColor" class="lc-svg-accent">三条通道同时成立，交易才敢在一天内签字。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>上面三条横带是这笔交易的三条通道，缺一条都做不成。<b>①股权</b>：美林股东拿到的是美国银行股票，不是现金，所以买方不需要在周末筹钱；<b>②资产负债表</b>：美林的 8750 亿美元资产整体并入，所有没被定价的 CDO 和商业地产风险跟着一起过去；<b>③政府</b>：虚线向上指，表示监管者没有在签约当天出钱，却用"不会让它倒"的暗示为交易兜底，事后以 450 亿美元 TARP 兑现。底部时间轴是那 24 小时：周日中午一个电话，周一开盘前公告——而雷曼已在几小时前申请破产。
@@ -123,36 +107,32 @@
 <p>下一讲会看到另一条路径。AIG 没有买家，也没有可以整体卖掉的经纪网络，它的资产是一张张写在别人资产负债表上的保险合同。当一家公司不能被卖掉、也不能被清算时，政府只剩下一个动作：自己走进去，把它买下来。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 美林的资产负债表比雷曼更大，为什么反而先卖掉了？</p>
+  <p>1. 美林的资产负债表比雷曼更大，为什么反而先卖掉了？</p>
   <details><summary>看答案</summary>
     <p>因为买家能不能在几天内看懂账，比账的大小更重要。美林在 7 月已经把 306 亿美元 CDO 以约 22 美分对 1 美元出清，账虽难看但"标过价"；雷曼的房地产和 RMBS 头寸既没出清也没有可信市价，买家无法定价。再加上美林的经纪网络是明确的战略资产，美国银行愿意接手。</p>
   </details>
 
-  <p class="prompt">2. 这笔交易里政府当天没有出一分钱，为什么仍说它有政府背书？</p>
+  <p>2. 这笔交易里政府当天没有出一分钱，为什么仍说它有政府背书？</p>
   <details><summary>看答案</summary>
     <p>因为买方的风险计算里包含了"合并后的公司大到政府不敢让它倒"这一项，而且监管者在电话里明确表达过不会袖手旁观。事后美国银行和美林合计拿到 450 亿美元 TARP 注资，2009 年 1 月还有一份约 1180 亿美元的损失分担安排，说明背书是真的、只是延迟兑现。</p>
   </details>
 
-  <p class="prompt">3. 2009 年 1 月披露的 153 亿美元季度亏损，对"48 小时成交"提出了什么质疑？</p>
+  <p>3. 2009 年 1 月披露的 153 亿美元季度亏损，对"48 小时成交"提出了什么质疑？</p>
   <details><summary>看答案</summary>
     <p>它说明价格是在几乎没有尽调的情况下定的。买方在签约时并不知道自己买到了什么，事后想用"重大不利变化"条款退出，又被监管者按回去。这暴露了一个结构性缺口：交易被促成了，但没有任何一方对"没读到的东西"负责，最后兜底的是财政部和纳税人。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重画交易结构，或把美林与贝尔斯登的两次出售并排比较。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重画交易结构，或把美林与贝尔斯登的两次出售并排比较。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.federalreservehistory.org/essays/great-recession-of-200709" target="_blank" rel="noopener">
   Federal Reserve History, "The Great Recession"</a> ——
   美联储官方历史项目对 2007–2009 年的综述，用来把这 24 小时放回整条时间线，并核对 TARP 注资的批次与金额。
-  <br />上一讲：<a href="0006-lehman-falls.html">第 6 讲 · 雷曼倒下</a> ·
+   上一讲：<a href="0006-lehman-falls.html">第 6 讲 · 雷曼倒下</a> ·
   下一讲：<a href="0008-aig.html">第 8 讲 · AIG：850 亿</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>

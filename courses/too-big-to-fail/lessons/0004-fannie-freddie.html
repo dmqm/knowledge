@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 4 讲 · 两房接管</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 4 讲</p>
+<!-- lc-lesson v1 -->
 <h1>两房接管：雷曼周末之前，政府已经开过一枪</h1>
-<p class="lede">2008 年 9 月 7 日，星期天，美国政府把两家担保着半个国家房贷的公司收归托管。这不是危机的开始，却是政策空间的转折点——此后每一次"不救"，都有一句潜台词：我们已经用掉了那张牌。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  上一讲：<a href="0003-bear-stearns.html">← 第 3 讲 · 贝尔斯登</a>
-  &nbsp;·&nbsp; <a href="0005-lehman-weekend.html">下一讲 · 雷曼周末 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">金融术语表</a>
-</p>
+<p class="lc-lede">2008 年 9 月 7 日，星期天，美国政府把两家担保着半个国家房贷的公司收归托管。这不是危机的开始，却是政策空间的转折点——此后每一次"不救"，都有一句潜台词：我们已经用掉了那张牌。</p>
 
 <h2>那个星期天上午的电话</h2>
 
@@ -38,7 +22,7 @@
 
 <p>问题在于，这种安排让两家公司有极强的动力去扩张，却没有相应的资本约束。它们的股本相对担保规模薄得惊人，监管资本要求也远低于商业银行。用一句通俗的话说：<strong>它们拿的是主权级的信用，做的是高杠杆的生意，承担的是准公共的使命</strong>。这三件事在房价上涨时互不冲突，在房价下跌时互相撕扯。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 392" role="img" aria-labelledby="fig-gse-t">
     <title id="fig-gse-t">两房在房贷链条中的位置：信用来自政府，风险留在表外</title>
 
@@ -48,50 +32,50 @@
       </marker>
     </defs>
 
-    <rect x="120" y="8" width="200" height="42" rx="8" class="f-wash s-accent" />
-    <text x="220" y="27" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">财政部 + FHFA</text>
-    <text x="220" y="42" text-anchor="middle" font-size="9" class="t-muted">隐性担保 / 9 月 7 日起托管</text>
-    <line x1="180" y1="50" x2="180" y2="94" class="s-accent" stroke-dasharray="3 3" />
-    <line x1="260" y1="50" x2="260" y2="94" class="s-accent" stroke-dasharray="3 3" />
+    <rect x="120" y="8" width="200" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="27" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">财政部 + FHFA</text>
+    <text x="220" y="42" text-anchor="middle" font-size="9" fill="currentColor" class="lc-svg-muted">隐性担保 / 9 月 7 日起托管</text>
+    <line x1="180" y1="50" x2="180" y2="94" stroke-dasharray="3 3" stroke="currentColor" class="lc-svg-accent" />
+    <line x1="260" y1="50" x2="260" y2="94" stroke-dasharray="3 3" stroke="currentColor" class="lc-svg-accent" />
 
-    <rect x="8" y="94" width="84" height="56" rx="8" class="f-bg s-rule" />
-    <text x="50" y="117" text-anchor="middle" font-size="11">借款人</text>
-    <text x="50" y="133" text-anchor="middle" font-size="9" class="t-muted">三十年房贷</text>
+    <rect x="8" y="94" width="84" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="50" y="117" text-anchor="middle" font-size="11" fill="currentColor">借款人</text>
+    <text x="50" y="133" text-anchor="middle" font-size="9" fill="currentColor" class="lc-svg-muted">三十年房贷</text>
 
-    <rect x="102" y="94" width="84" height="56" rx="8" class="f-bg s-rule" />
-    <text x="144" y="117" text-anchor="middle" font-size="11">放款银行</text>
-    <text x="144" y="133" text-anchor="middle" font-size="9" class="t-muted">卖给两房</text>
+    <rect x="102" y="94" width="84" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="144" y="117" text-anchor="middle" font-size="11" fill="currentColor">放款银行</text>
+    <text x="144" y="133" text-anchor="middle" font-size="9" fill="currentColor" class="lc-svg-muted">卖给两房</text>
 
-    <rect x="196" y="94" width="96" height="56" rx="8" class="f-wash s-accent" />
-    <text x="244" y="115" text-anchor="middle" font-size="11" font-weight="600" class="t-accent">房利美·房地美</text>
-    <text x="244" y="132" text-anchor="middle" font-size="9" class="t-muted">担保 5 万亿</text>
+    <rect x="196" y="94" width="96" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="244" y="115" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" class="lc-svg-accent">房利美·房地美</text>
+    <text x="244" y="132" text-anchor="middle" font-size="9" fill="currentColor" class="lc-svg-muted">担保 5 万亿</text>
 
-    <rect x="302" y="94" width="70" height="56" rx="8" class="f-bg s-rule" />
-    <text x="337" y="117" text-anchor="middle" font-size="11">MBS</text>
-    <text x="337" y="133" text-anchor="middle" font-size="9" class="t-muted">AAA</text>
+    <rect x="302" y="94" width="70" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="337" y="117" text-anchor="middle" font-size="11" fill="currentColor">MBS</text>
+    <text x="337" y="133" text-anchor="middle" font-size="9" fill="currentColor" class="lc-svg-muted">AAA</text>
 
-    <rect x="380" y="94" width="52" height="56" rx="8" class="f-bg s-rule" />
-    <text x="406" y="115" text-anchor="middle" font-size="10">全球</text>
-    <text x="406" y="129" text-anchor="middle" font-size="10">投资者</text>
+    <rect x="380" y="94" width="52" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="406" y="115" text-anchor="middle" font-size="10" fill="currentColor">全球</text>
+    <text x="406" y="129" text-anchor="middle" font-size="10" fill="currentColor">投资者</text>
 
-    <line x1="92" y1="122" x2="100" y2="122" class="s-ink" stroke-width="1.5" marker-end="url(#f4-arrow)" />
-    <line x1="186" y1="122" x2="194" y2="122" class="s-ink" stroke-width="1.5" marker-end="url(#f4-arrow)" />
-    <line x1="292" y1="122" x2="300" y2="122" class="s-ink" stroke-width="1.5" marker-end="url(#f4-arrow)" />
-    <line x1="372" y1="122" x2="378" y2="122" class="s-ink" stroke-width="1.5" marker-end="url(#f4-arrow)" />
+    <line x1="92" y1="122" x2="100" y2="122" stroke-width="1.5" marker-end="url(#f4-arrow)" stroke="currentColor" />
+    <line x1="186" y1="122" x2="194" y2="122" stroke-width="1.5" marker-end="url(#f4-arrow)" stroke="currentColor" />
+    <line x1="292" y1="122" x2="300" y2="122" stroke-width="1.5" marker-end="url(#f4-arrow)" stroke="currentColor" />
+    <line x1="372" y1="122" x2="378" y2="122" stroke-width="1.5" marker-end="url(#f4-arrow)" stroke="currentColor" />
 
-    <rect x="8" y="176" width="424" height="56" rx="8" class="f-surface s-rule" />
-    <text x="22" y="197" font-size="11" font-weight="600">利差生意</text>
-    <text x="22" y="215" font-size="9" class="t-muted">以接近国债的利率借钱 → 买房贷 → 收中间的利差。信用越好，借得越便宜，规模越大。</text>
+    <rect x="8" y="176" width="424" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="22" y="197" font-size="11" font-weight="600" fill="currentColor">利差生意</text>
+    <text x="22" y="215" font-size="9" fill="currentColor" class="lc-svg-muted">以接近国债的利率借钱 → 买房贷 → 收中间的利差。信用越好，借得越便宜，规模越大。</text>
 
-    <rect x="8" y="246" width="424" height="56" rx="8" class="f-surface s-rule" />
-    <text x="22" y="267" font-size="11" font-weight="600">资本约束</text>
-    <text x="22" y="285" font-size="9" class="t-muted">股本约 700 亿，担保约 5 万亿。房价一跌，损失直接吃掉股本。</text>
+    <rect x="8" y="246" width="424" height="56" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="22" y="267" font-size="11" font-weight="600" fill="currentColor">资本约束</text>
+    <text x="22" y="285" font-size="9" fill="currentColor" class="lc-svg-muted">股本约 700 亿，担保约 5 万亿。房价一跌，损失直接吃掉股本。</text>
 
-    <rect x="8" y="316" width="424" height="52" rx="8" class="f-surface s-rule" />
-    <text x="22" y="337" font-size="11" font-weight="600">9 月 7 日之后</text>
-    <text x="22" y="355" font-size="9" class="t-muted">政府成为优先股股东（79.9% 认股权证），普通股被稀释，股息暂停。</text>
+    <rect x="8" y="316" width="424" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="22" y="337" font-size="11" font-weight="600" fill="currentColor">9 月 7 日之后</text>
+    <text x="22" y="355" font-size="9" fill="currentColor" class="lc-svg-muted">政府成为优先股股东（79.9% 认股权证），普通股被稀释，股息暂停。</text>
 
-    <text x="8" y="384" font-size="9" class="t-muted">读法：链条越往右，风险越分散；越往左，信用越集中。</text>
+    <text x="8" y="384" font-size="9" fill="currentColor" class="lc-svg-muted">读法：链条越往右，风险越分散；越往左，信用越集中。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>从左往右是资金的流向，从右往左是风险的流向。两房站在中间：<b>左边</b>它向银行买贷款，<b>右边</b>它把打包好的 MBS 卖给全球投资者。
@@ -137,36 +121,32 @@
 <p><strong>第三，如果 9 月 7 日没有接管两房，9 月 15 日会发生什么？</strong>这是一个反事实问题，书里没有答案。可以确定的是：如果两房在 9 月中旬违约，雷曼的倒闭会和一个更大的冲击同时发生，那时的政策选项只会更少。保尔森选择在雷曼之前动手，很可能正是为了避免这个"同时发生"。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 两房能用接近国债的利率借钱，靠的是什么？</p>
+  <p>1. 两房能用接近国债的利率借钱，靠的是什么？</p>
   <details><summary>看答案</summary>
     <p>靠市场对"政府不会让它们违约"的信念，也就是隐性担保。这个担保不写在资产负债表上，却实实在在压低了它们的融资成本，让它们能以极薄的股本撑起约 5 万亿美元的担保规模。</p>
   </details>
 
-  <p class="prompt">2. 为什么"让它们自己融资"这条路走不通？</p>
+  <p>2. 为什么"让它们自己融资"这条路走不通？</p>
   <details><summary>看答案</summary>
     <p>因为融资这个动作本身就会暴露"我需要钱"，股价随之下跌、融资成本上升、对手方收紧，形成死亡螺旋。7 月的注资授权本意是震慑市场，结果反而让市场确信它们非救不可。</p>
   </details>
 
-  <p class="prompt">3. 接管两房如何缩小了雷曼那个周末的选择空间？</p>
+  <p>3. 接管两房如何缩小了雷曼那个周末的选择空间？</p>
   <details><summary>看答案</summary>
     <p>三层：财政部的钱和政治授权被用掉一次；保尔森"不会出手"的可信度受损；"股东归零、债权人保全"的先例被立下。于是雷曼既难拿到国会的新授权，也难以让对手方相信"这次真的不救"。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.fhfa.gov/conservatorship/history" target="_blank" rel="noopener">
   FHFA："History of the Conservatorships"</a> ——
   官方对 2008 年 9 月 7 日托管安排的说明，含接管的法律依据与注资结构，适合与本讲的"三条路"对照阅读。
-  <br />上一讲：<a href="0003-bear-stearns.html">第 3 讲 · 贝尔斯登</a> ·
+   上一讲：<a href="0003-bear-stearns.html">第 3 讲 · 贝尔斯登</a> ·
   下一讲：<a href="0005-lehman-weekend.html">第 5 讲 · 雷曼周末</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>

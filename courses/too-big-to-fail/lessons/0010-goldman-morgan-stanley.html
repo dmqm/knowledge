@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 10 讲 · 最后两家投行</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 10 讲</p>
+<!-- lc-lesson v1 -->
 <h1>最后两家投行：高盛与摩根士丹利的身份转换</h1>
-<p class="lede">五大独立投行，一周之内少了三家。剩下两家没有倒，也没有被卖——它们换了一个身份。这一讲拆开"转成银行控股公司"这笔交易：换来了什么，付出了什么。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  <a href="0009-tarp.html">← 上一讲 · TARP</a>
-  &nbsp;·&nbsp; <a href="0011-aftermath-and-regulation.html">下一讲 · 余波与监管 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语表</a>
-</p>
+<p class="lc-lede">五大独立投行，一周之内少了三家。剩下两家没有倒，也没有被卖——它们换了一个身份。这一讲拆开"转成银行控股公司"这笔交易：换来了什么，付出了什么。</p>
 
 <p>2008 年 9 月 21 日，星期日，晚上。美联储理事会通过了两份申请，批准高盛（Goldman Sachs）和摩根士丹利（Morgan Stanley）转为银行控股公司（bank holding company）。消息在当晚发出，第二天开盘，两家公司就以另一种法律身份开始营业。</p>
 
@@ -36,46 +20,46 @@
 
 <p>9 月 19 日，美国证券交易委员会（Securities and Exchange Commission，SEC）发布紧急命令，禁止对约 800 只金融股进行裸卖空（naked short selling）。这道禁令暂时止住了股价的失血，但它治的是症状。真正的问题在那之前就已经很清楚：这两家公司的商业模式，建立在"随时可以借到钱"这个假设上，而那个假设已经不存在了。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 386" role="img" aria-labelledby="fig-ib-t">
     <title id="fig-ib-t">投行商业模式的三道裂缝：资金端、对手方、客户，以及转为银行控股公司之后的接续</title>
-    <rect x="14" y="38" width="130" height="212" rx="10" class="f-bg s-rule" />
-    <rect x="155" y="38" width="130" height="212" rx="10" class="f-bg s-rule" />
-    <rect x="296" y="38" width="130" height="212" rx="10" class="f-bg s-rule" />
+    <rect x="14" y="38" width="130" height="212" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="155" y="38" width="130" height="212" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="296" y="38" width="130" height="212" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
 
-    <text x="79" y="62" text-anchor="middle" font-size="12" font-weight="600">① 资金端</text>
-    <text x="79" y="86" text-anchor="middle" font-size="10.5" class="t-muted">隔夜回购</text>
-    <text x="79" y="105" text-anchor="middle" font-size="10.5" class="t-muted">商业票据</text>
-    <text x="79" y="124" text-anchor="middle" font-size="10.5" class="t-muted">无担保债券</text>
-    <line x1="24" y1="140" x2="134" y2="140" class="s-rule" />
-    <text x="79" y="162" text-anchor="middle" font-size="10.5" class="t-accent">借不到钱</text>
-    <text x="79" y="182" text-anchor="middle" font-size="10.5" class="t-muted">不需要资不抵债</text>
-    <text x="79" y="200" text-anchor="middle" font-size="10.5" class="t-muted">当天就违约</text>
+    <text x="79" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">① 资金端</text>
+    <text x="79" y="86" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">隔夜回购</text>
+    <text x="79" y="105" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">商业票据</text>
+    <text x="79" y="124" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">无担保债券</text>
+    <line x1="24" y1="140" x2="134" y2="140" stroke="currentColor" class="lc-svg-line" />
+    <text x="79" y="162" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">借不到钱</text>
+    <text x="79" y="182" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">不需要资不抵债</text>
+    <text x="79" y="200" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">当天就违约</text>
 
-    <text x="220" y="62" text-anchor="middle" font-size="12" font-weight="600">② 对手方</text>
-    <text x="220" y="86" text-anchor="middle" font-size="10.5" class="t-muted">CDS 利差走阔</text>
-    <text x="220" y="105" text-anchor="middle" font-size="10.5" class="t-muted">抵押品追缴</text>
-    <text x="220" y="124" text-anchor="middle" font-size="10.5" class="t-muted">清算行加保</text>
-    <line x1="165" y1="140" x2="275" y2="140" class="s-rule" />
-    <text x="220" y="162" text-anchor="middle" font-size="10.5" class="t-accent">被要求补钱</text>
-    <text x="220" y="182" text-anchor="middle" font-size="10.5" class="t-muted">越缺钱越要补</text>
-    <text x="220" y="200" text-anchor="middle" font-size="10.5" class="t-muted">越补越像要倒</text>
+    <text x="220" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">② 对手方</text>
+    <text x="220" y="86" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">CDS 利差走阔</text>
+    <text x="220" y="105" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">抵押品追缴</text>
+    <text x="220" y="124" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">清算行加保</text>
+    <line x1="165" y1="140" x2="275" y2="140" stroke="currentColor" class="lc-svg-line" />
+    <text x="220" y="162" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">被要求补钱</text>
+    <text x="220" y="182" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">越缺钱越要补</text>
+    <text x="220" y="200" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">越补越像要倒</text>
 
-    <text x="361" y="62" text-anchor="middle" font-size="12" font-weight="600">③ 客户</text>
-    <text x="361" y="86" text-anchor="middle" font-size="10.5" class="t-muted">prime brokerage</text>
-    <text x="361" y="105" text-anchor="middle" font-size="10.5" class="t-muted">对冲基金提款</text>
-    <text x="361" y="124" text-anchor="middle" font-size="10.5" class="t-muted">证券转托管</text>
-    <line x1="306" y1="140" x2="416" y2="140" class="s-rule" />
-    <text x="361" y="162" text-anchor="middle" font-size="10.5" class="t-accent">客户跑光</text>
-    <text x="361" y="182" text-anchor="middle" font-size="10.5" class="t-muted">余额是活期的</text>
-    <text x="361" y="200" text-anchor="middle" font-size="10.5" class="t-muted">信任一旦消失</text>
+    <text x="361" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">③ 客户</text>
+    <text x="361" y="86" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">prime brokerage</text>
+    <text x="361" y="105" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">对冲基金提款</text>
+    <text x="361" y="124" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">证券转托管</text>
+    <line x1="306" y1="140" x2="416" y2="140" stroke="currentColor" class="lc-svg-line" />
+    <text x="361" y="162" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">客户跑光</text>
+    <text x="361" y="182" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">余额是活期的</text>
+    <text x="361" y="200" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">信任一旦消失</text>
 
-    <text x="220" y="272" text-anchor="middle" font-size="10.5" class="t-muted">三道裂缝同时张开，任何一道都足以致命</text>
+    <text x="220" y="272" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">三道裂缝同时张开，任何一道都足以致命</text>
 
-    <rect x="14" y="288" width="412" height="72" rx="10" class="f-wash s-accent" />
-    <text x="220" y="312" text-anchor="middle" font-size="12.5" font-weight="600">9 月 21 日：转为银行控股公司</text>
-    <text x="220" y="332" text-anchor="middle" font-size="10.5" class="t-muted">换来：贴现窗口 · 存款 · FDIC 担保 · 美联储最后贷款人</text>
-    <text x="220" y="350" text-anchor="middle" font-size="10.5" class="t-muted">付出：永久监管 · 资本规则 · 后来的自营交易禁令</text>
+    <rect x="14" y="288" width="412" height="72" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="312" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">9 月 21 日：转为银行控股公司</text>
+    <text x="220" y="332" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">换来：贴现窗口 · 存款 · FDIC 担保 · 美联储最后贷款人</text>
+    <text x="220" y="350" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">付出：永久监管 · 资本规则 · 后来的自营交易禁令</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>三列是同一家投行的三条命脉，从上往下读：每一列先列出平时的融资或业务来源，横线以下是被切断之后发生的事。<b>①资金端</b>是负债到期不续；<b>②对手方</b>是衍生品合约追缴抵押品；<b>③客户</b>是对冲基金把托管余额提走。三者的共同点是：都不需要公司真的资不抵债，只需要别人相信它可能会。底部横条是解法——转换身份，把三条命脉里的前两条接到美联储和存款保险上，代价是接受过去不受的监管。
@@ -117,36 +101,32 @@
 <p>下一讲把镜头拉远：救助之后，钱怎么还，规则怎么改，以及十六年后的今天，"大而不倒"到底是结束了，还是换了一件衣服。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. "转成银行控股公司"为什么能救命？它换来了什么，代价是什么？</p>
+  <p>1. "转成银行控股公司"为什么能救命？它换来了什么，代价是什么？</p>
   <details><summary>看答案</summary>
     <p>它把投行接进了商业银行的安全网：可以拿资产去美联储贴现窗口借钱，可以吸收存款，可以发行 FDIC 担保的债券，倒闭时也有现成的接管程序。代价是接受美联储的资本、压力测试和业务范围监管，后来还被迫放弃自营交易。它解决的是"没有最后贷款人"这条最致命的裂缝，不是资本不足。</p>
   </details>
 
-  <p class="prompt">2. 贝尔斯登、雷曼、美林、高盛与摩根士丹利，四种结局的差别在哪里？</p>
+  <p>2. 贝尔斯登、雷曼、美林、高盛与摩根士丹利，四种结局的差别在哪里？</p>
   <details><summary>看答案</summary>
     <p>差别在"有没有可用的处置工具"。贝尔斯登有买家加政府贷款；雷曼既没有买家也没有合格抵押品，只能破产；美林有战略买家，且资产已部分出清，所以在 24 小时内被卖；高盛和摩根士丹利不需要钱，只需要一个法律身份，于是转为银行控股公司。同样是系统重要性机构，结局由工具箱决定，而不是由该不该救决定。</p>
   </details>
 
-  <p class="prompt">3. 巴菲特的注资条款说明了什么？</p>
+  <p>3. 巴菲特的注资条款说明了什么？</p>
   <details><summary>看答案</summary>
     <p>说明在那一周，信任的价格由出资方定。10% 的优先股股息加认股权证远高于正常融资成本，高盛接受它，买的不是便宜的钱而是"巴菲特在股东名单上"这个信号——它能让对手方相信公司还能交易。这也反过来说明：当一家机构需要靠外部背书来维持日常业务时，它已经在挤兑之中了。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把贴现窗口、存款保险和最后贷款人三者的法律边界讲透，或者带你比较 2008 年与 2023 年地区银行危机的处置工具。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把贴现窗口、存款保险和最后贷款人三者的法律边界讲透，或者带你比较 2008 年与 2023 年地区银行危机的处置工具。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.federalreservehistory.org/essays/great-recession-of-200709" target="_blank" rel="noopener">
   Federal Reserve History, "The Great Recession"</a> ——
   美联储官方综述，用来核对 9 月 21 日批准转换的时点，以及此后贴现窗口、FDIC 债务担保等工具的启用顺序。
-  <br />上一讲：<a href="0009-tarp.html">第 9 讲 · TARP：三页纸与两次投票</a> ·
+   上一讲：<a href="0009-tarp.html">第 9 讲 · TARP：三页纸与两次投票</a> ·
   下一讲：<a href="0011-aftermath-and-regulation.html">第 11 讲 · 余波与监管</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 8 讲 · AIG：850 亿</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 8 讲</p>
+<!-- lc-lesson v1 -->
 <h1>AIG：850 亿，和一张看不见的网</h1>
-<p class="lede">雷曼倒下的第二天，美国政府做了一件它前一天刚说过不会做的事：用纳税人的钱，救一家保险公司。这一讲讲清楚——为什么是 AIG，为什么是 850 亿，以及这笔钱真正流向了谁。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  <a href="0007-merrill-24-hours.html">← 上一讲 · 美林 24 小时</a>
-  &nbsp;·&nbsp; <a href="0009-tarp.html">下一讲 · TARP →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语表</a>
-</p>
+<p class="lc-lede">雷曼倒下的第二天，美国政府做了一件它前一天刚说过不会做的事：用纳税人的钱，救一家保险公司。这一讲讲清楚——为什么是 AIG，为什么是 850 亿，以及这笔钱真正流向了谁。</p>
 
 <p>2008 年 9 月 15 日，星期一，上午。罗伯特·威卢姆斯塔德（Robert Willumstad）坐在曼哈顿下城松树街 70 号的顶层会议室里。他接任美国国际集团（American International Group，AIG）首席执行官才十三周。桌上摊着三份文件：标普、穆迪、惠誉三家评级机构当天早上发来的降级通知；一份列出 AIG 需要在当天补足的抵押品清单，金额约 145 亿美元；还有一张公司股价的走势图——上个星期五收盘 12.14 美元，当天开盘后一路下坠，收在 4.76 美元，跌了六成。</p>
 
@@ -40,47 +24,47 @@
 
 <p>更要命的是合同条款。这些 CDS 里写着抵押品触发条件：一旦 AIG 的评级被下调，或者被保险的 CDO 本身被下调，AIGFP 就必须向交易对手追加现金或高等级证券作为抵押。它卖的是保险，签的却是保证金合约。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 386" role="img" aria-labelledby="fig-aig-t">
     <title id="fig-aig-t">AIG 的中心—外围结构：AIGFP 向多家交易对手卖出 CDS 保护，评级下调后抵押品从四面八方向中心追缴</title>
     <defs>
       <marker id="m8-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-accent" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-accent" />
       </marker>
     </defs>
 
-    <line x1="220" y1="168" x2="220" y2="42" class="s-muted" stroke-width="1.2" />
-    <line x1="220" y1="168" x2="356" y2="98" class="s-muted" stroke-width="1.2" />
-    <line x1="220" y1="168" x2="356" y2="246" class="s-muted" stroke-width="1.2" />
-    <line x1="220" y1="168" x2="220" y2="312" class="s-muted" stroke-width="1.2" />
-    <line x1="220" y1="168" x2="84" y2="246" class="s-muted" stroke-width="1.2" />
-    <line x1="220" y1="168" x2="84" y2="98" class="s-muted" stroke-width="1.2" />
+    <line x1="220" y1="168" x2="220" y2="42" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="220" y1="168" x2="356" y2="98" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="220" y1="168" x2="356" y2="246" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="220" y1="168" x2="220" y2="312" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="220" y1="168" x2="84" y2="246" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="220" y1="168" x2="84" y2="98" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
 
-    <rect x="168" y="11" width="104" height="30" rx="7" class="f-surface s-rule" />
-    <text x="220" y="31" text-anchor="middle" font-size="11.5">高盛 约 140 亿</text>
+    <rect x="168" y="11" width="104" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="220" y="31" text-anchor="middle" font-size="11.5" fill="currentColor">高盛 约 140 亿</text>
 
-    <rect x="316" y="83" width="112" height="30" rx="7" class="f-surface s-rule" />
-    <text x="372" y="103" text-anchor="middle" font-size="11.5">德意志银行</text>
+    <rect x="316" y="83" width="112" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="372" y="103" text-anchor="middle" font-size="11.5" fill="currentColor">德意志银行</text>
 
-    <rect x="316" y="231" width="112" height="30" rx="7" class="f-surface s-rule" />
-    <text x="372" y="251" text-anchor="middle" font-size="11.5">法兴 · 美林</text>
+    <rect x="316" y="231" width="112" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="372" y="251" text-anchor="middle" font-size="11.5" fill="currentColor">法兴 · 美林</text>
 
-    <rect x="145" y="297" width="150" height="30" rx="7" class="f-surface s-rule" />
-    <text x="220" y="317" text-anchor="middle" font-size="11.5">货币基金 · 市政债</text>
+    <rect x="145" y="297" width="150" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="220" y="317" text-anchor="middle" font-size="11.5" fill="currentColor">货币基金 · 市政债</text>
 
-    <rect x="12" y="231" width="112" height="30" rx="7" class="f-surface s-rule" />
-    <text x="68" y="251" text-anchor="middle" font-size="11.5">证券借贷对手</text>
+    <rect x="12" y="231" width="112" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="68" y="251" text-anchor="middle" font-size="11.5" fill="currentColor">证券借贷对手</text>
 
-    <rect x="12" y="83" width="112" height="30" rx="7" class="f-surface s-rule" />
-    <text x="68" y="103" text-anchor="middle" font-size="11.5">保险子公司</text>
+    <rect x="12" y="83" width="112" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="68" y="103" text-anchor="middle" font-size="11.5" fill="currentColor">保险子公司</text>
 
-    <circle cx="220" cy="168" r="52" class="f-wash s-accent" stroke-width="1.6" />
-    <text x="220" y="163" text-anchor="middle" font-size="14" font-weight="600">AIG FP</text>
-    <text x="220" y="182" text-anchor="middle" font-size="10.5" class="t-muted">CDS 卖方</text>
+    <circle cx="220" cy="168" r="52" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="163" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">AIG FP</text>
+    <text x="220" y="182" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">CDS 卖方</text>
 
-    <line x1="128" y1="356" x2="300" y2="356" class="s-accent" stroke-width="1.5" marker-end="url(#m8-arrow)" />
-    <text x="214" y="348" text-anchor="middle" font-size="10.5" class="t-accent">抵押品追缴的方向：从外围流向中心</text>
-    <text x="14" y="378" font-size="10.5" class="t-muted">中心没有对冲，只有承诺。</text>
+    <line x1="128" y1="356" x2="300" y2="356" stroke-width="1.5" marker-end="url(#m8-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <text x="214" y="348" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">抵押品追缴的方向：从外围流向中心</text>
+    <text x="14" y="378" font-size="10.5" fill="currentColor" class="lc-svg-muted">中心没有对冲，只有承诺。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>中心那个圆是 AIGFP——它不持有资产，只卖出保护，所以它的问题不是"资产贬值"，而是"承诺要兑现"。六个外围节点是真实存在的交易对手类型：投行（高盛、德意志银行、法兴、美林）、货币市场基金与市政债发行人（它们持有 AIG 担保的票据）、证券借贷对手、以及 AIG 自己的保险子公司。<b>关键在读连线</b>：这些线平时代表保费流向中心，评级下调的那一刻全部反向——抵押品从外围涌向中心。中心没有足够的现金，于是整张网同时收紧。
@@ -124,36 +108,32 @@
 <p>下一讲回到华盛顿。当保尔森发现，一家一家地救已经来不及，他需要的不再是电话和贷款，而是一部法律——而国会正在准备拒绝他。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. AIG 卖的是"保险"，为什么一次评级下调就能立刻要它的命？</p>
+  <p>1. AIG 卖的是"保险"，为什么一次评级下调就能立刻要它的命？</p>
   <details><summary>看答案</summary>
     <p>因为它签的不是普通保险合同，而是带抵押品触发条款的 CDS。评级每降一档，就必须按市值向对手方追加现金或高等级证券。三家机构同时在 9 月 15 日降级，触发约 145 亿美元当天到期的追缴，而 AIG 账上没有这笔现金——它遇到的不是资不抵债，是当天的流动性断裂。</p>
   </details>
 
-  <p class="prompt">2. 美联储用第 13(3) 条救了 AIG 却没救雷曼，官方理由是什么？这个理由够不够？</p>
+  <p>2. 美联储用第 13(3) 条救了 AIG 却没救雷曼，官方理由是什么？这个理由够不够？</p>
   <details><summary>看答案</summary>
     <p>官方理由是法律约束：13(3) 要求贷款必须有足额担保，美联储判断 AIG 有可估值的资产（含保险子公司股权）作抵押，而雷曼的房地产与结构化资产无法可靠估值、无法在违约时变现。这个理由解释了"能不能"，但没回答"该不该"——真正让美联储下决心的是 AIG 违约会让一批大银行同时确认巨额减记。</p>
   </details>
 
-  <p class="prompt">3. 说"AIG 救了高盛"准确吗？更准确的说法是什么？</p>
+  <p>3. 说"AIG 救了高盛"准确吗？更准确的说法是什么？</p>
   <details><summary>看答案</summary>
     <p>不准确，但也不全错。高盛确实从 AIG 的救助中间接收到约 140 亿美元（含 Maiden Lane III 支付的 25 亿），因为它是 CDS 买方；但钱是按合同面值付的，不是政府指定给它的。更准确的说法是：政府为了保住整张 CDS 网络的合同确定性，选择让所有对手方按面值兑付，高盛只是其中最大的一家。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把 CDS、抵押品追缴和 13(3) 条的法律边界再拆细一层，或者带你算一遍 AIG 的现金流缺口。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把 CDS、抵押品追缴和 13(3) 条的法律边界再拆细一层，或者带你算一遍 AIG 的现金流缺口。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.federalreservehistory.org/essays/support-for-specific-institutions" target="_blank" rel="noopener">
   Federal Reserve History, "Support for Specific Institutions"</a> ——
   美联储官方对 9 月 16 日这笔交易的复盘，含 850 亿美元额度、79.9% 股权与后续重组的原始数字，适合与本讲的叙事逐条对照。
-  <br />上一讲：<a href="0007-merrill-24-hours.html">第 7 讲 · 美林 24 小时</a> ·
+   上一讲：<a href="0007-merrill-24-hours.html">第 7 讲 · 美林 24 小时</a> ·
   下一讲：<a href="0009-tarp.html">第 9 讲 · TARP：三页纸与两次投票</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 贝尔斯登：第一次测试</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">大而不倒 · 第 3 讲</p>
+<!-- lc-lesson v1 -->
 <h1>贝尔斯登：第一次测试</h1>
-<p class="lede">2008 年 3 月，一家 85 年的投行在四天里失去了几乎所有现金。政府第一次出手，价格是每股 2 美元，后来改成 10 美元。这次救援定下了一个此后谁也无法摆脱的先例。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  上一讲：<a href="0002-how-the-machine-was-built.html">← 第 2 讲 · 次贷机器</a>
-  &nbsp;·&nbsp; <a href="0004-fannie-freddie.html">下一讲 · 两房接管 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">金融术语表</a>
-</p>
+<p class="lc-lede">2008 年 3 月，一家 85 年的投行在四天里失去了几乎所有现金。政府第一次出手，价格是每股 2 美元，后来改成 10 美元。这次救援定下了一个此后谁也无法摆脱的先例。</p>
 
 <h2>四天，从 180 亿到 20 亿</h2>
 
@@ -50,7 +34,7 @@
 
 <p>交易完成后，贝尔斯登这个名字在几个月内消失，1.4 万名员工里有一批在一年内被裁掉，股东拿到的对价不到危机前市值的十分之一。这些后果在书里只是一笔带过，但它们提醒读者：<strong>"被救"从来不等于"没事"</strong>。被救的是系统里的连接，不是公司里的人。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 386" role="img" aria-labelledby="fig-repo-run-t">
     <title id="fig-repo-run-t">回购挤兑的自我强化循环：四步走完只需要几天</title>
 
@@ -60,32 +44,32 @@
       </marker>
     </defs>
 
-    <rect x="110" y="14" width="200" height="54" rx="9" class="f-bg s-rule" />
-    <text x="210" y="37" text-anchor="middle" font-size="13" font-weight="600">① 抵押品价格下跌</text>
-    <text x="210" y="55" text-anchor="middle" font-size="10" class="t-muted">次级 MBS 没人报价</text>
+    <rect x="110" y="14" width="200" height="54" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="210" y="37" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">① 抵押品价格下跌</text>
+    <text x="210" y="55" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">次级 MBS 没人报价</text>
 
-    <rect x="272" y="146" width="132" height="60" rx="9" class="f-bg s-rule" />
-    <text x="338" y="170" text-anchor="middle" font-size="13" font-weight="600">② 折价率上调</text>
-    <text x="338" y="188" text-anchor="middle" font-size="10" class="t-muted">从 2% 到 5%</text>
+    <rect x="272" y="146" width="132" height="60" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="338" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">② 折价率上调</text>
+    <text x="338" y="188" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">从 2% 到 5%</text>
 
-    <rect x="110" y="298" width="200" height="54" rx="9" class="f-bg s-rule" />
-    <text x="210" y="321" text-anchor="middle" font-size="13" font-weight="600">③ 必须当天补现金</text>
-    <text x="210" y="339" text-anchor="middle" font-size="10" class="t-muted">补不上就违约</text>
+    <rect x="110" y="298" width="200" height="54" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="210" y="321" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">③ 必须当天补现金</text>
+    <text x="210" y="339" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">补不上就违约</text>
 
-    <rect x="16" y="146" width="132" height="60" rx="9" class="f-bg s-rule" />
-    <text x="82" y="170" text-anchor="middle" font-size="13" font-weight="600">④ 抛售资产</text>
-    <text x="82" y="188" text-anchor="middle" font-size="10" class="t-muted">越卖越跌</text>
+    <rect x="16" y="146" width="132" height="60" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="82" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">④ 抛售资产</text>
+    <text x="82" y="188" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">越卖越跌</text>
 
-    <path d="M312 46 Q368 82 342 142" fill="none" class="s-accent" stroke-width="1.8" marker-end="url(#f3-arrow)" />
-    <path d="M336 208 Q330 268 314 296" fill="none" class="s-accent" stroke-width="1.8" marker-end="url(#f3-arrow)" />
-    <path d="M108 320 Q42 292 60 210" fill="none" class="s-accent" stroke-width="1.8" marker-end="url(#f3-arrow)" />
-    <path d="M80 144 Q74 82 108 50" fill="none" class="s-accent" stroke-width="1.8" marker-end="url(#f3-arrow)" />
+    <path d="M312 46 Q368 82 342 142" fill="none" stroke-width="1.8" marker-end="url(#f3-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M336 208 Q330 268 314 296" fill="none" stroke-width="1.8" marker-end="url(#f3-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M108 320 Q42 292 60 210" fill="none" stroke-width="1.8" marker-end="url(#f3-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M80 144 Q74 82 108 50" fill="none" stroke-width="1.8" marker-end="url(#f3-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
-    <rect x="150" y="152" width="120" height="64" rx="10" class="f-wash s-accent" />
-    <text x="210" y="176" text-anchor="middle" font-size="13" font-weight="600" class="t-accent">回购挤兑</text>
-    <text x="210" y="194" text-anchor="middle" font-size="10" class="t-muted">不需要储户排队</text>
+    <rect x="150" y="152" width="120" height="64" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="210" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" class="lc-svg-accent">回购挤兑</text>
+    <text x="210" y="194" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">不需要储户排队</text>
 
-    <text x="16" y="372" font-size="10" class="t-muted">贝尔斯登：周初约 180 亿美元现金，周四约 20 亿。</text>
+    <text x="16" y="372" font-size="10" fill="currentColor" class="lc-svg-muted">贝尔斯登：周初约 180 亿美元现金，周四约 20 亿。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>从 ① 开始顺时针走一圈。抵押品跌价不是"亏钱"那么简单，它同时触发了 ②：借钱给你的对手方要求更高的折价率，
@@ -120,36 +104,32 @@
 <p><strong>第三，谁来决定"连接太多"？</strong>贝尔斯登被救的理由是"连接"，可"连接"没有刻度。美联储、财政部、SEC 在那个周末凭的是判断，不是规则。这就留下了一个无法回避的问题：<strong>当下一次有人说"这家倒了会连锁"时，我们凭什么相信他？</strong></p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 贝尔斯登的现金为什么会在四天里烧掉九成？</p>
+  <p>1. 贝尔斯登的现金为什么会在四天里烧掉九成？</p>
   <details><summary>看答案</summary>
     <p>因为它的钱不是存款，而是隔夜回购：对手方每天决定是否续借。当抵押品跌价、折价率上调，对手方同时要求更多抵押或直接不续，公司就必须在当天补现金，补不上就只能违约。这是抵押品挤兑，不是经营亏损。</p>
   </details>
 
-  <p class="prompt">2. 美联储 3 月这笔钱，为什么在法律上必须"有抵押"？这对 9 月意味着什么？</p>
+  <p>2. 美联储 3 月这笔钱，为什么在法律上必须"有抵押"？这对 9 月意味着什么？</p>
   <details><summary>看答案</summary>
     <p>因为 13(3) 只授权在紧急情况下发放"令美联储满意地担保"的贷款，不能白给。贝尔斯登有大量流动性较好的机构 MBS 可押，所以能贷；9 月雷曼的资产以难估值的商业地产和杠杆贷款为主，美联储认为无法满足这个条件，于是贷不出来。</p>
   </details>
 
-  <p class="prompt">3. 每股 2 美元改成 10 美元，说明了什么？</p>
+  <p>3. 每股 2 美元改成 10 美元，说明了什么？</p>
   <details><summary>看答案</summary>
     <p>说明救援的价格不只由金融逻辑决定，也由政治压力决定。2 美元是为了惩罚股东、避免道德风险；但股东和国会的反弹立刻迫使三方重新定价。救援从来不是一次纯技术操作。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.federalreservehistory.org/essays/support-for-specific-institutions" target="_blank" rel="noopener">
   美联储历史项目："Support for Specific Institutions"</a> ——
   官方版本，写清了摩根大通、纽约联储与约 290 亿美元支持的结构，可以拿来对照书里那个周末的谈判细节。
-  <br />上一讲：<a href="0002-how-the-machine-was-built.html">第 2 讲 · 次贷机器</a> ·
+   上一讲：<a href="0002-how-the-machine-was-built.html">第 2 讲 · 次贷机器</a> ·
   下一讲：<a href="0004-fannie-freddie.html">第 4 讲 · 两房接管</a> ·
   速查：<a href="../reference/0001-glossary.html">金融术语表</a>
 </p>
-
-</body>
-</html>
