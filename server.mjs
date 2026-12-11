@@ -15,8 +15,18 @@ import fsp from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { renderMarkdown } from './lib/md.mjs';
-import { scanCourses, readCourse, searchCourses, exists } from './lib/scan.mjs';
+import {
+  applyCatalog,
+  buildCourseDetail,
+  buildCourseSummary,
+  buildGroups,
+  exists,
+  readCatalog,
+  readCourse,
+  readCourseStubs,
+  scanCourses,
+  searchCourses,
+} from './lib/scan.mjs';
 import { progressStore } from './lib/store.mjs';
 import { makeAuth } from './lib/auth.mjs';
 import {
@@ -270,20 +280,13 @@ function loginPage() {
 // API
 // ---------------------------------------------------------------------------
 
-function courseSummary(course, progress) {
-  const lessons = course.lessons;
-  const map = (progress.courses[course.id] || {}).lessons || {};
-  const done = lessons.filter((l) => map[l.file] && map[l.file].status === 'done').length;
-  return {
-    id: course.id,
-    title: course.title,
-    group: course.group || '更多主题',
-    counts: course.counts,
-    done,
-    total: lessons.length,
-    lastLesson: lessons.length ? lessons[lessons.length - 1].file : null,
-    mtime: course.mtime,
-  };
+// `categories.json` problems are reported once, not on every request (the
+// portal rescans the content root per API call, by design — no cache to bust).
+let lastCatalogWarning = null;
+function reportCatalogWarning(warning) {
+  if (!warning || warning === lastCatalogWarning) return;
+  lastCatalogWarning = warning;
+  console.warn(`[catalog] ${warning}`);
 }
 
 // Resolve a course id to a directory that is provably inside the content root.
@@ -304,35 +307,38 @@ async function buildDetail(contentRoot, store, id) {
   const course = await readCourse(dir, id);
   if (!course) return null;
 
-  const [resourcesRaw, notesRaw, full] = await Promise.all([
-    course.hasResources ? fsp.readFile(path.join(dir, 'RESOURCES.md'), 'utf8').catch(() => '') : '',
-    course.hasNotes ? fsp.readFile(path.join(dir, 'NOTES.md'), 'utf8').catch(() => '') : '',
-    store.get(),
-  ]);
-
-  const records = [];
-  for (const rec of course.records) {
-    const raw = await fsp
-      .readFile(path.join(dir, 'learning-records', rec.file), 'utf8')
-      .catch(() => '');
-    records.push({ ...rec, html: renderMarkdown(raw) });
+  // Catalog fields (group/tags/related/prev/next) are computed against *all*
+  // courses, but the detail payload only renders this one: a lightweight id +
+  // mtime pass is enough, so the page does not re-read every lesson body.
+  const catalog = await readCatalog(contentRoot);
+  if (catalog.warning) reportCatalogWarning(catalog.warning);
+  const stubs = await readCourseStubs(contentRoot);
+  applyCatalog(stubs, catalog);
+  const stub = stubs.find((entry) => entry.id === course.id);
+  if (stub) {
+    for (const key of [
+      'group',
+      'groupOrder',
+      'color',
+      'tags',
+      'summary',
+      'series',
+      'seriesIndex',
+      'seriesTotal',
+      'prev',
+      'next',
+      'related',
+    ]) {
+      course[key] = stub[key];
+    }
+  } else {
+    applyCatalog([course], catalog);
   }
 
+  const full = await store.get();
+
   return {
-    course: {
-      id: course.id,
-      title: course.title,
-      missionTitle: course.title,
-      missionHtml: renderMarkdown(course.mission),
-      resourcesHtml: resourcesRaw ? renderMarkdown(resourcesRaw) : '',
-      notesHtml: notesRaw ? renderMarkdown(notesRaw) : '',
-      hasResources: course.hasResources,
-      hasNotes: course.hasNotes,
-      lessons: course.lessons,
-      reference: course.reference,
-      records,
-      counts: course.counts,
-    },
+    course: await buildCourseDetail(course, { dir, courses: stubs }),
     progress: (full.courses[course.id] || {}).lessons || {},
   };
 }
@@ -478,8 +484,28 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/courses' && req.method === 'GET') {
-      const [courses, full] = await Promise.all([scanCourses(config.contentRoot), store.get()]);
-      sendJson(res, 200, { courses: courses.map((c) => courseSummary(c, full)) });
+      // The group list comes from the same catalog scan, so a malformed file
+      // warns once and the payload still degrades to an empty list.
+      let catalog = null;
+      const [courses, full] = await Promise.all([
+        scanCourses(config.contentRoot, {
+          onCatalogWarning: reportCatalogWarning,
+          onCatalog: (value) => {
+            catalog = value;
+          },
+        }),
+        store.get(),
+      ]);
+      sendJson(res, 200, {
+        courses: courses.map((course) => {
+          const map = (full.courses[course.id] || {}).lessons || {};
+          const done = course.lessons.filter(
+            (lesson) => map[lesson.file] && map[lesson.file].status === 'done',
+          ).length;
+          return buildCourseSummary(course, { done, courses });
+        }),
+        groups: buildGroups(catalog),
+      });
       return;
     }
 

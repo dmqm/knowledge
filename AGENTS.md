@@ -60,6 +60,45 @@ CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 即自动导出并�
 3. 想临时不发布也不出现在列表:目录名以 `.` 开头(扫描跳过)。
 4. `teach` / `show-me` 不在技能默认列表,装在 `C:\Users\admin\.agents\skills\` 下。
 
+`courses/categories.json` 是全部课程元数据的唯一入口(该文件要提交),新字段全部可选,
+旧版只有 `groups[].name/courses` 的文件继续可用:
+
+```json
+{
+  "groups": [
+    {
+      "name": "财富与社会",
+      "description": "看懂投资决策与政府如何参与经济",
+      "order": 1,
+      "color": "wealth",
+      "courses": ["duan-yongping", "inside-the-system"]
+    }
+  ],
+  "series": [
+    {
+      "name": "情感与关系",
+      "courses": ["intimate-relationships-01-foundations", "intimate-relationships-02-self"]
+    }
+  ],
+  "courses": {
+    "duan-yongping": {
+      "tags": ["投资", "商业"],
+      "summary": "把「买股票就是买公司」拆成判断顺序",
+      "related": ["inside-the-system"]
+    }
+  }
+}
+```
+
+- `groups[]`:`description` 是首页分组说明(≤30 字);`order` 决定分组先后(缺省按数组顺序);
+  `color` 只能取 `wealth / economy / mind / body / aesthetic / media / net`,缺省或未知 token
+  回退中性色,新增分组不要再往 `public/app.js` 里加颜色常量。
+- `series[]`:顶层数组,`courses` 的顺序就是阅读顺序,扫描器据此推导每门课的 `prev`/`next`
+  与 `series` 名称/序号,不必逐课手写;6 门亲密关系课就是这样登记的。
+- `courses`:按课程 id 声明 `tags`(2–4 个中文短词)与一句话 `summary`(≤30 字);
+  `related` 是人工强关联(同组与共享标签已自动补齐,这里只写确有把握的跨组关联),
+  `prev`/`next` 可覆盖系列推导值。引用不存在的 id 会被忽略,不会产生幽灵课程。
+
 内容标准:**一开始就按整本书深度写**,单讲正文 2500–4000 字,讲「机制 + 真实案例 + 决策链」;
 每页配内联 SVG 示意图(离线可用、跟随主题、**不写死颜色**);外部资源 URL 必须查证可达,
 不许凭记忆编。

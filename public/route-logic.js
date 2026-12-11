@@ -75,6 +75,129 @@ export function courseStats(lessons, progress) {
   return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
 }
 
+// ------------------------------------------------------------- bookshelf ----
+// Reading-list state, ordering and streak live here (not in app.js) so the
+// browser and `node --test` share one implementation. Inputs are plain data:
+// course summaries (server or static) and the `lc:last-read` map.
+
+const READER_SCALES = [1, 1.15, 1.3, 0.85];
+const READER_LINE_HEIGHTS = [null, 1.7, 1.9, 2.1];
+const READER_MEASURES = [null, 640, 760, 880];
+const DEFAULT_READER_PREFS = { scale: 1, lineHeight: null, measure: null };
+
+// reading / unread / done, derived from progress only. Server summaries carry
+// done/total; a course detail carries `lessons` (objects) and needs `progress`.
+export function shelfStatus(course, progress) {
+  if (!course) return 'unread';
+  let total = Number(course.total);
+  let done = Number(course.done);
+  if (!Number.isFinite(total) || !Number.isFinite(done)) {
+    const stats = courseStats(course.lessons, progress || {});
+    total = stats.total;
+    done = stats.done;
+  }
+  if (total > 0 && done >= total) return 'done';
+  if (done > 0) return 'reading';
+  return 'unread';
+}
+
+// Recently opened courses first (last-read `at` desc), everything else by
+// mtime desc. Returns a new array; ties keep the input order (stable sort).
+export function sortShelf(courses, lastRead) {
+  const list = Array.isArray(courses) ? courses.slice() : [];
+  const recs = lastRead && typeof lastRead === 'object' ? lastRead : {};
+  const atOf = (course) => {
+    const rec = course ? recs[course.id] : null;
+    const at = rec && Number(rec.at);
+    return Number.isFinite(at) ? at : null;
+  };
+  return list.sort((a, b) => {
+    const atA = atOf(a);
+    const atB = atOf(b);
+    if (atA !== null && atB !== null) return atB - atA;
+    if (atA !== null) return -1;
+    if (atB !== null) return 1;
+    return (Number(b && b.mtime) || 0) - (Number(a && a.mtime) || 0);
+  });
+}
+
+// Local calendar day, not UTC: a lesson read at 23:30 local counts for that
+// day everywhere the reader lives. Noon anchors keep setDate() off DST edges.
+function localDayKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function dayKeyOf(timestamp) {
+  const value = Number(timestamp);
+  if (!Number.isFinite(value)) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? null : localDayKey(date);
+}
+
+// Consecutive reading days ending today (or yesterday, so the count does not
+// collapse before the first lesson of the day). Deduped by local date string.
+export function computeStreak(lastRead, now = Date.now()) {
+  const keys = new Set();
+  if (lastRead && typeof lastRead === 'object') {
+    for (const rec of Object.values(lastRead)) {
+      if (!rec || typeof rec !== 'object') continue;
+      const key = dayKeyOf(rec.at);
+      if (key) keys.add(key);
+    }
+  }
+  if (!keys.size) return 0;
+  const nowDate = new Date(now);
+  if (Number.isNaN(nowDate.getTime())) return 0;
+  const cursor = new Date(nowDate.getFullYear(), nowDate.getMonth(), nowDate.getDate(), 12);
+  if (!keys.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  if (!keys.has(localDayKey(cursor))) return 0;
+  let streak = 0;
+  while (keys.has(localDayKey(cursor))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+// Reader typography prefs. Old builds stored a bare scale under
+// `lc:font-scale`; anything not in the allowed set falls back per field.
+export function resolveReaderPrefs(stored) {
+  let value = stored;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (!trimmed) return { ...DEFAULT_READER_PREFS };
+    try {
+      value = JSON.parse(trimmed);
+    } catch {
+      value = trimmed; // not JSON — keep it for the numeric-scale branch
+    }
+  }
+  if (typeof value === 'number') {
+    const scale = Number(value);
+    return {
+      ...DEFAULT_READER_PREFS,
+      scale: READER_SCALES.includes(scale) ? scale : 1,
+    };
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    return { ...DEFAULT_READER_PREFS };
+  }
+  const scale = Number(value.scale);
+  const lineHeight =
+    value.lineHeight == null || value.lineHeight === ''
+      ? null
+      : Number(value.lineHeight);
+  const measure = value.measure == null || value.measure === '' ? null : Number(value.measure);
+  return {
+    scale: READER_SCALES.includes(scale) ? scale : 1,
+    lineHeight: READER_LINE_HEIGHTS.includes(lineHeight) ? lineHeight : null,
+    measure: READER_MEASURES.includes(measure) ? measure : null,
+  };
+}
+
 // ------------------------------------------------------------ static store ----
 // Browser-local progress lives in localStorage under `lc:progress`. A corrupt
 // value used to be dropped silently, so the user's history vanished with no

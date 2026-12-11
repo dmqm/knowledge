@@ -14,8 +14,13 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-import { renderMarkdown } from '../lib/md.mjs';
-import { scanCourses, exists } from '../lib/scan.mjs';
+import {
+  buildCourseDetail,
+  buildCourseSummary,
+  buildGroups,
+  scanCourses,
+  exists,
+} from '../lib/scan.mjs';
 import { isSameOrInside, realPath } from '../lib/safe-path.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -129,52 +134,10 @@ async function copyDir(src, dest) {
 // ----------------------------------------------------------------- build ----
 
 // The per-course detail payload. Mirrors the `course` half of server.mjs's
-// GET /api/courses/:id (no progress — the browser owns that).
-async function buildCourseJson(dir, course) {
-  const [resourcesRaw, notesRaw] = await Promise.all([
-    course.hasResources ? readText(path.join(dir, 'RESOURCES.md')) : '',
-    course.hasNotes ? readText(path.join(dir, 'NOTES.md')) : '',
-  ]);
-
-  const records = [];
-  for (const rec of course.records) {
-    const raw = await readText(path.join(dir, 'learning-records', rec.file));
-    records.push({ ...rec, html: renderMarkdown(raw) });
-  }
-
-  return {
-    course: {
-      id: course.id,
-      title: course.title,
-      missionTitle: course.title,
-      missionHtml: renderMarkdown(course.mission),
-      resourcesHtml: resourcesRaw ? renderMarkdown(resourcesRaw) : '',
-      notesHtml: notesRaw ? renderMarkdown(notesRaw) : '',
-      hasResources: course.hasResources,
-      hasNotes: course.hasNotes,
-      lessons: course.lessons,
-      reference: course.reference,
-      records,
-      counts: course.counts,
-    },
-  };
-}
-
-// The list payload. `done` is recomputed in the browser from localStorage, so
-// we ship the lesson file names for it to count against.
-function courseSummary(course) {
-  const lessons = course.lessons;
-  return {
-    id: course.id,
-    title: course.title,
-    group: course.group || '更多主题',
-    counts: course.counts,
-    done: 0,
-    total: lessons.length,
-    lessons: lessons.map((l) => l.file),
-    lastLesson: lessons.length ? lessons[lessons.length - 1].file : null,
-    mtime: course.mtime,
-  };
+// GET /api/courses/:id (no progress — the browser owns that). Both sides call
+// the same builder in lib/scan.mjs, so the field set cannot drift.
+async function buildCourseJson(dir, course, courses) {
+  return { course: await buildCourseDetail(course, { dir, strict: true, courses }) };
 }
 
 async function buildSearchIndex(courses) {
@@ -335,16 +298,30 @@ async function main() {
   await fs.rm(outDir, { recursive: true, force: true });
   await fs.mkdir(outDir, { recursive: true });
 
-  const courses = await scanCourses(contentRoot, { strict: true });
+  const catalogWarnings = [];
+  let catalog = null;
+  const courses = await scanCourses(contentRoot, {
+    strict: true,
+    onCatalogWarning: (warning) => catalogWarnings.push(warning),
+    onCatalog: (value) => {
+      catalog = value;
+    },
+  });
 
   await writeShell();
-  await writeJson(path.join(outDir, 'api', 'courses.json'), { courses: courses.map(courseSummary) });
+  await writeJson(path.join(outDir, 'api', 'courses.json'), {
+    // `done` is recomputed in the browser from localStorage, so the static list
+    // ships the lesson file names for it to count against.
+    courses: courses.map((course) => buildCourseSummary(course, { lessons: true, courses })),
+    // Same `{ name, description, order, color }` entries as GET /api/courses.
+    groups: buildGroups(catalog),
+  });
 
   for (const course of courses) {
     const dir = path.join(contentRoot, course.id);
     await writeJson(
       path.join(outDir, 'api', 'courses', `${course.id}.json`),
-      await buildCourseJson(dir, course),
+      await buildCourseJson(dir, course, courses),
     );
     await copyCourseFiles(course);
   }
@@ -364,6 +341,9 @@ async function main() {
     process.exit(1);
   }
 
+  if (catalogWarnings.length) {
+    console.warn(`提示：${catalogWarnings.join('；')}`);
+  }
   console.log(`已导出 ${courses.length} 个主题 / ${lessons} 篇讲义 → ${path.relative(root, outDir)}`);
 }
 
