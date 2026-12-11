@@ -13,6 +13,12 @@
 | `hine-power-house-mechanic.jpg` | 《发电站机修工》 | Lewis Hine | 1920 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Lewis_Hine_Power_house_mechanic_working_on_steam_pump.jpg) |
 | `curtis-inupiat-family.jpg` | 《诺阿塔克的因纽皮亚特一家》 | Edward S. Curtis | 1929 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Inupiat_Family_from_Noatak,_Alaska,_1929,_Edward_S._Curtis_(restored).jpg) |
 | `cameron-darwin.jpg` | 查尔斯·达尔文肖像 | Julia Margaret Cameron | 约 1868 | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Charles_Darwin_by_Julia_Margaret_Cameron,_c._1868.jpg) |
+| `rothstein-dust-storm.jpg` | 《农夫与儿子迎向沙尘暴》（俄克拉何马州锡马龙县） | Arthur Rothstein | 1936 | Public domain（PD-USGov-FSA） | [Commons](https://commons.wikimedia.org/wiki/File:Farmer_walking_in_dust_storm_Cimarron_County_Oklahoma2.jpg) |
+| `strand-wall-street.jpg` | 《华尔街》 | Paul Strand | 1915 | Public domain（PD-US-1923） | [Commons](https://commons.wikimedia.org/wiki/File:Paul_Strand,_Wall_Street,_New_York_City,_1915.jpg) |
+| `coburn-octopus.jpg` | 《章鱼，纽约》（自麦迪逊广场上空俯瞰） | Alvin Langdon Coburn | 1912 | Public domain（PD-Art / PD-1923） | [Commons](https://commons.wikimedia.org/wiki/File:Alvin_Langdon_Coburn_-_The_Octopus,_New_York_-_Google_Art_Project.jpg) |
+| `braun-rose-of-sharon.jpg` | 《花习作：木槿》（Flower Study, Rose of Sharon） | Adolphe Braun | 约 1854 | CC0（大都会博物馆 Open Access） | [Commons](https://commons.wikimedia.org/wiki/File:-Flower_Study,_Rose_of_Sharon-_MET_DT1158.jpg) · [Met](https://www.metmuseum.org/art/collection/search/265726) |
+| `fenton-still-life-fruit.jpg` | 《水果与玻璃瓶静物》（Still Life with Fruit and Decanter） | Roger Fenton | 1860 | Public domain（PD-Art / PD-old-100） | [Commons](https://commons.wikimedia.org/wiki/File:Roger_Fenton_(English_-_Still_Life_with_Fruit_and_Decanter_-_Google_Art_Project.jpg) |
+| `emerson-water-lilies.jpg` | 《采睡莲》（Gathering Water-Lilies） | Peter Henry Emerson | 1886 | CC0（大都会博物馆 Open Access） | [Commons](https://commons.wikimedia.org/wiki/File:Gathering_Water-Lilies_MET_DP138139.jpg) · [Met](https://www.metmuseum.org/art/collection/search/286671) |
 
 ## 使用说明
 

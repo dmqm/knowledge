@@ -104,6 +104,80 @@
   —— 当代纪实的最高水平。**看照片别只看一张，看一个人的一整组。**
 - **[维基共享资源](https://commons.wikimedia.org/)** —— 找公有领域老照片（需自己确认授权）。
 
+### 本课新增照片的来源、许可与处理（2026-12-11 实测）
+
+> 选件标准是**能指着图讲清一个判断**，不是有名。许可只按来源页自带的公有领域 / CC0 标识判定，
+> 不引用二手转载页，也不引用 Wikipedia 条目页。下表每条来源页都用 HTTP 实测过（`Invoke-WebRequest`），
+> 状态码写在同一行；拿不准的作品直接换掉，不在 `assets/CREDITS.md` 里写推测性许可。
+
+| slug | 用在 | 来源页 | 页面许可标识 | 实测 |
+| --- | --- | --- | --- | --- |
+| `rothstein-dust-storm` | 0005 构图四个决定 | [Commons 文件页](https://commons.wikimedia.org/wiki/File:Farmer_walking_in_dust_storm_Cimarron_County_Oklahoma2.jpg) | `{{PD-USGov-FSA}}`（FSA 政府作品） | 200 |
+| `strand-wall-street` | 0008 选片与影调 | [Commons 文件页](https://commons.wikimedia.org/wiki/File:Paul_Strand,_Wall_Street,_New_York_City,_1915.jpg) | `{{PD-US-1923}}` | 200 |
+| `coburn-octopus` | 0015 构图进阶 | [Commons 文件页](https://commons.wikimedia.org/wiki/File:Alvin_Langdon_Coburn_-_The_Octopus,_New_York_-_Google_Art_Project.jpg) | `PD-Art` + `PD-1923` | 200 |
+| `braun-rose-of-sharon` | 0019 近摄小物 | [Commons 文件页](https://commons.wikimedia.org/wiki/File:-Flower_Study,_Rose_of_Sharon-_MET_DT1158.jpg) · [Met 265726](https://www.metmuseum.org/art/collection/search/265726) | `{{Cc-zero}}`（大都会 Open Access） | 200 · 429 |
+| `fenton-still-life-fruit` | 0020 饭桌食物 | [Commons 文件页](https://commons.wikimedia.org/wiki/File:Roger_Fenton_(English_-_Still_Life_with_Fruit_and_Decanter_-_Google_Art_Project.jpg) | `PD-Art` + `PD-old-100-1923` | 200 |
+| `emerson-water-lilies` | 0022 输出与打印 | [Commons 文件页](https://commons.wikimedia.org/wiki/File:Gathering_Water-Lilies_MET_DP138139.jpg) · [Met 286671](https://www.metmuseum.org/art/collection/search/286671) | `{{Cc-zero}}`（大都会 Open Access） | 200 · 429 |
+
+**几个不能省的核对动作（下次复用同一流程时照做）**
+
+- **metmuseum.org 对本机返回 429**（整站限流，`www.metmuseum.org` 首页也是 429），所以两件大都会作品
+  的许可以 Commons 镜像页的 `{{Cc-zero}}` 为准，再用 Met Collection API 复核
+  （`https://collectionapi.metmuseum.org/public/collection/v1/objects/265726` 与 `/286671`，
+  两条都返回 200 且 `isPublicDomain: true`）。收藏页链接仍写进 CREDITS，方便有浏览器的人去看原作。
+- **loc.gov 对本机返回 403**，所以 Rothstein 那张不引国会图书馆页面，引 Commons 文件页的
+  `{{PD-USGov-FSA}}`；国会图书馆的原始条目（`loc.gov/pictures/item/2017760335/`）只写在这里作溯源。
+- **留意"修复版"**：Rothstein 这张 Commons 提供的是修复版（除尘、裁切、直方图调整），不是未处理的
+  TIFF（`00241u.tif`）。用于讲构图无妨，但别拿它当"原始扫描"引用。
+- 下载走 `upload.wikimedia.org` 的 1920px 缩略图（Wikimedia 只接受白名单尺寸：1280 / 1920 等，
+  2560 会返回 400）；请求必须带描述性 User-Agent，否则返回 429 并让你去看 robot policy。
+
+**处理命令（本机 Pillow 13.0.0，没有 ImageMagick，也不引 npm 依赖）**
+
+Windows 上多行 `python -c` 的引号很容易被 PowerShell 吃掉，所以存成脚本再跑（本次就是这么做的）：
+
+```python
+# tools 之外的临时脚本，不进仓库；把 SRC / SLUG 换成实际值
+from PIL import Image
+
+SRC = "downloaded.jpg"
+SLUG = "<slug>"            # 例：rothstein-dust-storm
+OPT = "courses/photography/assets/img/opt"
+
+im = Image.open(SRC).convert("RGB")          # 灰度作品用 .convert("L")
+w, h = im.size
+
+# webp 按**宽度** 640 / 1000（与 HTML 里 srcset 的 640w / 1000w 描述符对齐）
+im.resize((640, round(h * 640 / w)), Image.LANCZOS).save(
+    f"{OPT}/{SLUG}-640.webp", "WEBP", quality=78, method=6)
+im.resize((1000, round(h * 1000 / w)), Image.LANCZOS).save(
+    f"{OPT}/{SLUG}-1000.webp", "WEBP", quality=78, method=6)
+
+# jpg 兜底按**长边** 1280（竖幅也不会被压到 1280 高以下）
+long = max(w, h)
+scale = 1280 / long
+im.resize((round(w * scale), round(h * scale)), Image.LANCZOS).save(
+    f"{OPT}/{SLUG}.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+```
+
+体积红线：单张 webp ≤120 KB、jpg ≤250 KB。超了就按 78 → 74 → 70（webp）、82 → 78 → 75（jpg）
+逐档降质量重跑，**不降尺寸**（降到 1280 / 1000 以下，兜底档就糊了）。本次 6 件的实测值：
+
+| slug | `_originals` | `<slug>-640.webp` | `<slug>-1000.webp` | `<slug>.jpg` |
+| --- | --- | --- | --- | --- |
+| `rothstein-dust-storm` | 1280×1251 | 640×626 · 17.4 KB（q78） | 1000×978 · 81.8 KB（q78） | 1280×1251 · 211.3 KB（q78） |
+| `strand-wall-street` | 1280×991 | 640×496 · 19.3 KB（q78） | 1000×774 · 47.0 KB（q78） | 1280×991 · 161.4 KB（q82） |
+| `coburn-octopus` | 965×1280 | 640×849 · 61.3 KB（q78） | 1000×1326 · 102.4 KB（q74） | 965×1280 · 198.5 KB（q82） |
+| `braun-rose-of-sharon` | 1280×1149 | 640×574 · 37.3 KB（q78） | 1000×897 · 83.1 KB（q78） | 1280×1149 · 219.8 KB（q78） |
+| `fenton-still-life-fruit` | 1280×1064 | 640×532 · 53.1 KB（q78） | 1000×831 · 111.2 KB（q74） | 1280×1064 · 243.8 KB（q75） |
+| `emerson-water-lilies` | 1280×869 | 640×434 · 55.9 KB（q78） | 1000×679 · 104.6 KB（q74） | 1280×869 · 226.3 KB（q78） |
+
+`width` / `height` 属性就照这张表的**成片像素**填（用 `.jpg` 那一列的宽高），否则图片加载时会跳一下。
+注意仓库里早先 7 件的 `.jpg` 是 1000 px 宽，本次按 design 的「长边 1280」做，两者并存不影响展示。
+
+灰度作品（`strand-wall-street`）存成 `L` 模式，其余是带暖调的单色印相，保留 `RGB`——转灰度会把
+1850 年代蛋白印的纸色一起洗掉，讲"影调/纸张"时就少了一半素材。
+
 ## Wisdom（社群）
 
 > 真人反馈比教程管用。中文社群优先，因为能发帖、能回帖。
