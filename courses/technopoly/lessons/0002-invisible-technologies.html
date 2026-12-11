@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 看不见的技术</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">技术垄断 · 第 2 讲</p>
+<!-- lc-lesson v1 -->
 <h1>看不见的技术：那些被当作自然事实的发明</h1>
-<p class="lede">语言、数字、统计、IQ 测验、民意调查——最厉害的机器，是让你意识不到它是机器的那一种。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0001-three-cultures.html">上一讲 · 三种文化</a>
-  &nbsp;·&nbsp; <a href="0003-scientism.html">下一讲 · 科学主义</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">语言、数字、统计、IQ 测验、民意调查——最厉害的机器，是让你意识不到它是机器的那一种。</p>
 
 <h2>引子：会议上没人看见的那台"机器"</h2>
 <p>第 3 章开头，波兹曼安排了一个耐人寻味的场景：商务会议。与会者可以指认会议室里所有硬技术——麦克风、投影仪、笔记本——但没有人意识到，"会议"这个形式本身就是一种技术，一套关于程序与格言的发明：从哪一项议程开始、如何表决、发言要守什么规则。它是被设计出来的，有它的前提假设（比如"问题可以被列成清单逐项解决"），却从来没人对它做塔姆斯式的审视。</p>
@@ -26,35 +10,35 @@
 
 <h3>它们回答"怎么问"，而不是"答什么"</h3>
 <p>波兹曼把这类东西统称为"看不见的技术"（第 3 章）：语言、数字、统计、测验、调查、评分、管理。它们的共同点不是由齿轮和电路构成，而是<strong>由符号、程序与假设构成</strong>。一个关键例子是"问题"本身。他引用了一个观点：提问是一种技术装置，规定了答案的形状。一份问卷问"你满意吗"，就把"你的感受"预制成"满意/不满意"这个刻度——它没有在测量你的态度，它在<strong>生产</strong>一种叫做"态度"的东西。</p>
-<div class="card">
+<aside class="lc-card">
   <p><strong>判断一件事是不是"观念技术"的两步：</strong>① 它是被发明出来的吗？（换一套符号系统，结论会不会变？）② 它隐含了什么假设？（它预先把世界切成了哪几块？）两问皆"是"，它就是一台需要被审视的机器。</p>
-</div>
+</aside>
 
 <h3>它们把"人造物"变成"自然事实"</h3>
 <p>第二共同点更隐蔽。数字"零"是人类文化的发明——不是任何文明都一开始就有——但用久了之后，我们不再觉得"用数字描述一切"本身是一个决定。同理：IQ 分数发明之后，"智力"仿佛成了像身高一样客观存在的东西，而忘了分数只是<strong>对一组题目的反应的汇总</strong>。波兹曼称之为把概念"具体化"（reification）：先发明一把尺子，再宣称尺子量到的东西本来就独立存在。统计学的版本更宏大规模：有了统计方法，"公众""平均人""社会"这些抽象物开始像石头一样"存在"，可以被引用、被比较、被代表。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 380" role="img" aria-labelledby="fig-iceberg">
     <title id="fig-iceberg">技术冰山：水面上是看得见的硬技术，水面下是更庞大的隐形观念技术</title>
 
-    <path class="f-rule" d="M 20,150 L 420,150 L 420,170 L 20,170 Z" />
-    <text class="t-muted" x="26" y="144" font-size="12">看得见</text>
-    <text class="t-muted" x="26" y="188" font-size="12">看不见</text>
+    <path d="M 20,150 L 420,150 L 420,170 L 20,170 Z" fill="currentColor" fill-opacity="0.35" />
+    <text x="26" y="144" font-size="12" fill="currentColor" class="lc-svg-muted">看得见</text>
+    <text x="26" y="188" font-size="12" fill="currentColor" class="lc-svg-muted">看不见</text>
 
     <!-- 水面上 -->
-    <rect class="f-bg s-ink" x="140" y="70" width="90" height="70" rx="6" stroke-width="1.5" />
-    <text x="185" y="110" text-anchor="middle" font-size="12">电脑、手机</text>
-    <rect class="f-bg s-ink" x="260" y="95" width="80" height="45" rx="6" stroke-width="1.5" />
-    <text x="300" y="122" text-anchor="middle" font-size="12">医疗仪器</text>
+    <rect x="140" y="70" width="90" height="70" rx="6" stroke-width="1.5" stroke="currentColor" fill="currentColor" fill-opacity="0.03" />
+    <text x="185" y="110" text-anchor="middle" font-size="12" fill="currentColor">电脑、手机</text>
+    <rect x="260" y="95" width="80" height="45" rx="6" stroke-width="1.5" stroke="currentColor" fill="currentColor" fill-opacity="0.03" />
+    <text x="300" y="122" text-anchor="middle" font-size="12" fill="currentColor">医疗仪器</text>
 
     <!-- 水面下（更大） -->
-    <path class="f-wash" d="M 60,170 L 360,170 L 320,270 L 230,340 L 140,300 Z" />
-    <text class="t-accent" x="230" y="212" text-anchor="middle" font-size="13">语言 · 问题 · 提问格式</text>
-    <text class="t-accent" x="230" y="242" text-anchor="middle" font-size="13">数字 · 统计 · 平均人</text>
-    <text class="t-accent" x="230" y="272" text-anchor="middle" font-size="13">IQ 测验 · 民意调查 · 评分</text>
-    <text class="t-accent" x="230" y="302" text-anchor="middle" font-size="13">管理 · 官僚程序 · 标准</text>
+    <path d="M 60,170 L 360,170 L 320,270 L 230,340 L 140,300 Z" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="230" y="212" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">语言 · 问题 · 提问格式</text>
+    <text x="230" y="242" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">数字 · 统计 · 平均人</text>
+    <text x="230" y="272" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">IQ 测验 · 民意调查 · 评分</text>
+    <text x="230" y="302" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">管理 · 官僚程序 · 标准</text>
 
-    <text class="t-muted" x="230" y="366" text-anchor="middle" font-size="12">最有力量的技术，是让你意识不到它是机器的那一种</text>
+    <text x="230" y="366" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">最有力量的技术，是让你意识不到它是机器的那一种</text>
   </svg>
   <figcaption><b>技术冰山。</b>水面上是人人会审视的硬技术；水面下的观念技术体积更大、位置更深，却因为"看起来像自然事实"而从不被追问。波兹曼第 3 章要做的，就是把水线以下的物件一件件捞上来。</figcaption>
 </figure>
@@ -76,8 +60,8 @@
 
 <h2>为什么重要，以及两个常见误解</h2>
 <p>这一讲之所以放在全课第二讲，因为它给了我们一副"夜视镜"：后面讲科学主义、医疗、计算机时，主角全是这些隐形机器的近亲。看不见它们的课，会变成笼统的"科技焦虑"；看得见它们，才能逐件追问。</p>
-<p><span class="pill">误解 1</span> <strong>"所以语言、数字都是坏的？"</strong>恰恰相反。波兹曼的态度是塔姆斯式的：礼物是双刃的，不是恶意的。他自己在书里大量使用统计与测验。问题不在"用"，而在<strong>忘了它们是发明</strong>——一旦忘了，人就失去跟它们谈判的位置。</p>
-<p><span class="pill">误解 2</span> <strong>"这些是学术问题，与我无关。"</strong>看看你手边的自托管生活：NAS 的仪表盘替你决定"值得看"的是什么（可用空间、CPU 温度）；备份脚本替你决定"重要"的是什么（凡是能 md5 的）；工具的 issue 模板替你决定"一个请求"该长什么样。观念技术不在实验室里，它在你每天打开的每一个界面里。</p>
+<p><mark class="lc-pill">误解 1</mark> <strong>"所以语言、数字都是坏的？"</strong>恰恰相反。波兹曼的态度是塔姆斯式的：礼物是双刃的，不是恶意的。他自己在书里大量使用统计与测验。问题不在"用"，而在<strong>忘了它们是发明</strong>——一旦忘了，人就失去跟它们谈判的位置。</p>
+<p><mark class="lc-pill">误解 2</mark> <strong>"这些是学术问题，与我无关。"</strong>看看你手边的自托管生活：NAS 的仪表盘替你决定"值得看"的是什么（可用空间、CPU 温度）；备份脚本替你决定"重要"的是什么（凡是能 md5 的）；工具的 issue 模板替你决定"一个请求"该长什么样。观念技术不在实验室里，它在你每天打开的每一个界面里。</p>
 
 <h2>决策链：给隐形机器"显影"的三步</h2>
 <ol>
@@ -87,47 +71,43 @@
 </ol>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三道小题 · 先自己回答，再展开核对</h3>
 
-  <p class="prompt">1. 波兹曼说"最有力量的技术"是哪一种？</p>
-  <div class="options">
+  <p>1. 波兹曼说"最有力量的技术"是哪一种？</p>
+
     <p>A. 运算最快的：算力越大，影响越深</p>
     <p>B. 隐形的：被当作自然事实的那一种</p>
     <p>C. 普及最广的：使用者最多的那一种</p>
-  </div>
+
   <details><summary>看答案</summary>
     <p>选 B。看得见的技术至少会被追问；隐形的观念技术（语言、数字、测验、调查）被当作自然事实，只被使用、不被讨论，因此从不受到塔姆斯式的审视（第 3 章）。</p>
   </details>
 
-  <p class="prompt">2. 民意调查的核心问题，按本讲是什么？</p>
-  <div class="options">
+  <p>2. 民意调查的核心问题，按本讲是什么？</p>
+
     <p>A. 样本太小，代表性总是不足</p>
     <p>B. 电话抽样的误差率难以控制</p>
     <p>C. 它生产态度，而不是测出态度</p>
-  </div>
+
   <details><summary>看答案</summary>
     <p>选 C。措辞、顺序与选项预先规定了答案的形状；"没意见"无处安放，对虚构或冷门议题受访者照样表态。统计数字一旦印出，又反过来给这套生产过程加冕（第 3 章）。</p>
   </details>
 
-  <p class="prompt">3. IQ 分数的"具体化"陷阱是什么？</p>
-  <div class="options">
+  <p>3. IQ 分数的"具体化"陷阱是什么？</p>
+
     <p>A. 先造尺子，再宣称"智力"本来就存在</p>
     <p>B. 分数太低会打击被测者的自信心</p>
     <p>C. 题目难度设置不科学，分数波动大</p>
-  </div>
+
   <details><summary>看答案</summary>
     <p>选 A。测验把"在一组题目上的表现"汇总成一个数，随后被拿来命名被测者，仿佛智力是可被读出的器官。随之而来的是制度按单一刻度运转，教师的判断被让渡（第 3 章）。</p>
   </details>
-</div>
 
-<p class="ask">想把"显影三步"用在你的某个仪表盘、问卷或评分场景上，或对哪台隐形机器还有疑问——随时向派蒙追问。</p>
+<p>想把"显影三步"用在你的某个仪表盘、问卷或评分场景上，或对哪台隐形机器还有疑问——随时向派蒙追问。</p>
 
-<p class="foot">
+<p>
   上一讲：<a href="0001-three-cultures.html">第 1 讲 · 三种文化</a> ·
   下一讲：<a href="0003-scientism.html">第 3 讲 · 科学主义</a> ·
   速查：<a href="../reference/0001-core-concepts.html">核心概念速查表</a>
 </p>
-
-</body>
-</html>

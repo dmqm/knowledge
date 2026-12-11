@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 7 讲 · 数字时代的续集</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">童年的消逝 · 第 7 讲</p>
+<!-- lc-lesson v1 -->
 <h1>数字时代的续集：把 1982 年的论断外推到算法推送</h1>
-<p class="lede">波兹曼没见过智能手机——所以这一讲由你来判断：他命中了什么，错看了什么。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0006-evidence-and-its-limits.html">上一讲 · 当下的证据</a>
-  &nbsp;·&nbsp; <a href="0008-can-childhood-survive.html">下一讲 · 童年能幸存吗 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">波兹曼没见过智能手机——所以这一讲由你来判断：他命中了什么，错看了什么。</p>
 
 <h2>引子：一台比电视更像电视的东西</h2>
 <p>如果把第 3 讲的"电视三问"原封不动地递给智能手机，会发生什么？——它要求使用者先会什么？（会看、会点。）它能不能分级？（推送流连"换台"动作都替你省了。）谁握着遮蔽权？（家长面对的是无限滚动、个性化推荐与不透明的平台规则。）三问之后，结论比电视更彻底：<strong>智能手机是门槛更低的电视，而且是随身携带、全天候开机的那一台。</strong></p>
@@ -41,25 +25,25 @@
 <h3>修正四：连"共同文化"也碎了</h3>
 <p>这是波兹曼最不可能预料的一层。电视虽然抹平了年龄界线，但它至少给了全社会一个<strong>共同的电视网</strong>：全国人在同一个晚上看同一场比赛、同一部剧，第二天全家与同事都有话说。共享的信息流虽然危险，却也是社会的黏合剂。算法推送则更进一步——它不仅抹平年龄，还打散了所有人的共同经验：每个人刷到的是"为你定制"的信息流，同一屋檐下的两个人可能活在与对方毫无交集的内容宇宙里。于是出现一个悖论：信息等级消失了，但<strong>共同文化也消失了</strong>；童年的保护没了，可供全家一起谈论的东西也没了。这层"碎片化"是波兹曼框架里没有的变量，它提醒我们：问题已经不是"孩子看了不该看的"，而是"一家人不再看一样的"。第 8 讲的守门清单里，"餐桌与卧室无屏幕"一条之所以排在前面，正是为了把这层黏合剂找回来。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 620 320" role="img" aria-labelledby="fig-timeline-t">
     <title id="fig-timeline-t">口传、印刷、电视、数字四个时代的门槛兴衰时间轴</title>
-    <path class="s-rule" d="M 40,240 L 590,240" stroke-width="1.5" />
-    <path class="s-accent" d="M 60,200 C 100,120 140,100 190,95" fill="none" stroke-width="2.5" />
-    <text class="t-accent" x="92" y="82" font-size="12">门槛立起</text>
-    <text x="150" y="130" font-size="12">印刷社会</text>
-    <text class="t-muted" x="150" y="150" font-size="11">童年发明</text>
-    <path class="s-accent" d="M 190,95 L 340,95" fill="none" stroke-width="2.5" />
-    <text x="265" y="82" text-anchor="middle" font-size="12">童年扩张（四百年）</text>
-    <path class="s-ink" d="M 340,95 C 380,120 420,180 470,215" fill="none" stroke-width="2.5" />
-    <text x="330" y="132" font-size="12">电视社会</text>
-    <text class="t-muted" x="330" y="152" font-size="11">门槛失效</text>
-    <text class="t-muted" x="405" y="172" font-size="12">数字社会</text>
-    <text class="t-accent" x="480" y="248" font-size="12">低点</text>
-    <path class="s-muted" d="M 470,215 C 500,205 540,175 570,140" fill="none" stroke-width="2" stroke-dasharray="6 4" />
-    <text class="t-accent" x="520" y="118" font-size="12">新门槛？</text>
-    <text class="t-muted" x="520" y="140" font-size="11">媒介素养</text>
-    <text class="t-muted" x="60" y="286" font-size="12">口传：无门槛 · 印刷：识字门槛 · 电视：门槛失效 · 数字：门槛换形式（能否驾驭媒介）</text>
+    <path d="M 40,240 L 590,240" stroke-width="1.5" stroke="currentColor" class="lc-svg-line" />
+    <path d="M 60,200 C 100,120 140,100 190,95" fill="none" stroke-width="2.5" stroke="currentColor" class="lc-svg-accent" />
+    <text x="92" y="82" font-size="12" fill="currentColor" class="lc-svg-accent">门槛立起</text>
+    <text x="150" y="130" font-size="12" fill="currentColor">印刷社会</text>
+    <text x="150" y="150" font-size="11" fill="currentColor" class="lc-svg-muted">童年发明</text>
+    <path d="M 190,95 L 340,95" fill="none" stroke-width="2.5" stroke="currentColor" class="lc-svg-accent" />
+    <text x="265" y="82" text-anchor="middle" font-size="12" fill="currentColor">童年扩张（四百年）</text>
+    <path d="M 340,95 C 380,120 420,180 470,215" fill="none" stroke-width="2.5" stroke="currentColor" />
+    <text x="330" y="132" font-size="12" fill="currentColor">电视社会</text>
+    <text x="330" y="152" font-size="11" fill="currentColor" class="lc-svg-muted">门槛失效</text>
+    <text x="405" y="172" font-size="12" fill="currentColor" class="lc-svg-muted">数字社会</text>
+    <text x="480" y="248" font-size="12" fill="currentColor" class="lc-svg-accent">低点</text>
+    <path d="M 470,215 C 500,205 540,175 570,140" fill="none" stroke-width="2" stroke-dasharray="6 4" stroke="currentColor" class="lc-svg-muted" />
+    <text x="520" y="118" font-size="12" fill="currentColor" class="lc-svg-accent">新门槛？</text>
+    <text x="520" y="140" font-size="11" fill="currentColor" class="lc-svg-muted">媒介素养</text>
+    <text x="60" y="286" font-size="12" fill="currentColor" class="lc-svg-muted">口传：无门槛 · 印刷：识字门槛 · 电视：门槛失效 · 数字：门槛换形式（能否驾驭媒介）</text>
   </svg>
   <figcaption><b>门槛的兴衰线。</b>印刷术把门槛立起，童年在其后四百年里扩张；电视让门槛失效，童年开始消逝；数字时代把失效推到低点，但一条虚线也在生长——新的门槛换到了"能否驾驭媒介"的位置上。这条虚线是否长成实体，取决于接下来怎么教育。</figcaption>
 </figure>
@@ -73,11 +57,11 @@
 <p>三笔账算完，就到了最后一问：既然结构可以被设计，那家庭、学校、社区到底能做什么？第 8 讲给出清单。</p>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三道小题 · 先自己选，再展开核对</h3>
 
-  <p class="prompt">1. 为什么说智能手机是"门槛更低的电视"？</p>
-  <ul class="options" style="list-style:none;padding-left:0;">
+  <p>1. 为什么说智能手机是"门槛更低的电视"？</p>
+  <ul>
     <li>A. 因为它的屏幕尺寸通常比电视机小</li>
     <li>B. 因为它拆掉了电视仅剩的时空约束</li>
     <li>C. 因为它的节目内容比电视更加无聊</li>
@@ -86,8 +70,8 @@
     <p><strong>B 正确。</strong>客厅、沙发、固定播出时间这些最后的物理约束被随身设备拆掉，三岁与三十岁刷同一条信息流且全天候可用。A、C 都在讲次要属性，未触及门槛与信息结构。</p>
   </details>
 
-  <p class="prompt">2. 本讲对波兹曼最重要的修正是哪一项？</p>
-  <ul class="options" style="list-style:none;padding-left:0;">
+  <p>2. 本讲对波兹曼最重要的修正是哪一项？</p>
+  <ul>
     <li>A. 门槛并未消失，而是换到了驾驭媒介的能力</li>
     <li>B. 儿童实际上比八十年代阅读得更少了</li>
     <li>C. 电视对童年的伤害被当年的研究夸大了</li>
@@ -96,8 +80,8 @@
     <p><strong>A 正确。</strong>新的分层出现在元层面——理解算法、管理注意力、评估信息质量的能力构成新"识字层"，童年因此重新有了存在的理由。B 不是本讲的修正点，C 则是本讲明确反对的另一种懒惰。</p>
   </details>
 
-  <p class="prompt">3. "儿童从观众变成生产者"带来什么新问题？</p>
-  <ul class="options" style="list-style:none;padding-left:0;">
+  <p>3. "儿童从观众变成生产者"带来什么新问题？</p>
+  <ul>
     <li>A. 儿童内容产量不足导致平台衰退</li>
     <li>B. 发布行为提前训练儿童进入成人市场</li>
     <li>C. 家长终于可以完全掌握孩子的一切</li>
@@ -105,15 +89,11 @@
   <details><summary>看答案</summary>
     <p><strong>B 正确。</strong>拍摄、经营账号让孩子提前进入成人的注意力市场，"商业征用"以更轻巧的方式完成——这是波兹曼框架里没有的新位置。C 与现实相反，设备反而让家长更难掌握；A 是无稽之谈。</p>
   </details>
-</div>
 
-<p class="ask">想一起给某个具体 App 或某个年龄段的孩子算一算"三笔账"，有疑问随时向派蒙追问。</p>
+<p>想一起给某个具体 App 或某个年龄段的孩子算一算"三笔账"，有疑问随时向派蒙追问。</p>
 
-<p class="foot">
+<p>
   上一讲：<a href="0006-evidence-and-its-limits.html">第 6 讲 · 当下的证据</a> ·
   下一讲：<a href="0008-can-childhood-survive.html">第 8 讲 · 童年能幸存吗</a> ·
   速查：<a href="../reference/0001-core-concepts.html">核心概念速查表</a>
 </p>
-
-</body>
-</html>
