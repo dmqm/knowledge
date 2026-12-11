@@ -1047,7 +1047,7 @@ a.row:active { transform: none; opacity: 0.75; }
 }
 
 /* ------------------------------------------------------------------ reader */
-.reader { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; }
+.reader { position: fixed; inset: 0; z-index: 40; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
 .reader .rbar {
   position: relative;
   isolation: isolate;
@@ -1328,6 +1328,23 @@ a.row:active { transform: none; opacity: 0.75; }
   --paper-danger: #e0795f;
 }
 
+/* Reader chrome (bar, foot, drawers) reads the same tokens as the page, so a
+   paper choice repaints the whole screen instead of leaving cream bars around
+   a night-paper lesson. `auto` keeps the global theme: it defines no paper
+   tokens, and the mapping below explicitly excludes it. No literal colours —
+   every slot points at an existing pair of theme variables. */
+.reader[data-paper]:not([data-paper="auto"]) {
+  --bg: var(--paper-bg);
+  --panel: var(--paper-soft);
+  --panel-2: var(--paper-soft);
+  --border: var(--paper-line);
+  --border-soft: var(--paper-line);
+  --text: var(--paper-text);
+  --muted: var(--paper-muted);
+  --accent: var(--paper-accent);
+  --danger: var(--paper-danger);
+}
+
 .lc-scroll {
   position: relative;
   flex: 1;
@@ -1397,7 +1414,7 @@ a.row:active { transform: none; opacity: 0.75; }
 }
 .lc-content code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.88em;
+  font-size: 0.9em;
   background: var(--paper-soft, var(--panel));
   padding: 0.12em 0.35em;
   border-radius: 5px;
@@ -1409,10 +1426,13 @@ a.row:active { transform: none; opacity: 0.75; }
   border: 1px solid var(--paper-line, var(--border));
   border-radius: 10px;
   overflow-x: auto;
-  font-size: 0.88em;
+  font-size: 0.95em;
   line-height: 1.65;
 }
-.lc-content pre code { background: none; padding: 0; }
+/* Code inside a block keeps the block's size: stacking both 0.88em steps
+   shrank it to ~0.77em (≈14px at the 18px base), which was the reported
+   "too small" case for SDP-style listings. */
+.lc-content pre code { background: none; padding: 0; font-size: 1em; }
 
 /* Definition lists: term bold, gloss muted and indented. */
 .lc-content dl { margin: 1.2em 0; }
@@ -1420,10 +1440,16 @@ a.row:active { transform: none; opacity: 0.75; }
 .lc-content dd { margin: 0.2em 0 0 1.3em; color: var(--paper-muted, var(--muted)); }
 
 /* Tables scroll inside their own box in scroll mode (a wide table never pushes
-   the page sideways); in paged mode it falls back to scroll per lesson. */
+   the page sideways); in paged mode it falls back to scroll per lesson.
+   `width: max-content` makes the anonymous table size itself by content, so
+   columns keep their natural widths instead of being squeezed; `min-width`
+   keeps a short table filling the measure. Edge columns get a floor so a
+   "题组"-style one-word column can no longer collapse to one glyph per line
+   when the middle columns are wide. */
 .lc-content table {
   display: block;
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
@@ -1437,6 +1463,20 @@ a.row:active { transform: none; opacity: 0.75; }
   vertical-align: top;
   border-bottom: 1px solid var(--paper-line, var(--border));
 }
+
+/* Phone-width tables: shave the horizontal padding so a three-column table of
+   identifiers (`a=fingerprint`, `group:BUNDLE`) fits the measure whole. Without
+   this the widest webrtc table sat ~19px past the right edge — and the only
+   CSS-only alternatives were clipping it or breaking those identifiers. */
+@media (max-width: 480px) {
+  .lc-content table { font-size: 0.9em; }
+  .lc-content th,
+  .lc-content td { padding: 0.5em 0.42em; }
+}
+.lc-content th:first-child,
+.lc-content td:first-child,
+.lc-content th:last-child,
+.lc-content td:last-child { min-width: 4.5em; }
 .lc-content th { font-weight: 600; background: var(--paper-soft, var(--panel)); }
 
 /* Figures stay inside the text column; inline SVG never exceeds 60vh. */
