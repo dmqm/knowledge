@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 货币与价格：东西到底值多少</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">国富论 · 第 3 讲</p>
+<!-- lc-lesson v1 -->
 <h1>货币与价格：东西到底值多少</h1>
-<p class="lede">斯密在这里犯了一个影响后世一百年的错误，也在这里提出了一个至今没人能绕开的问题：价格是由什么拼起来的？</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  上一讲 · <a href="0002-division-of-labour.html">分工</a>
-  &nbsp;·&nbsp; <a href="0004-wages-profit-rent.html">下一讲 · 工资、利润与地租 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语速查</a>
-</p>
+<p class="lc-lede">斯密在这里犯了一个影响后世一百年的错误，也在这里提出了一个至今没人能绕开的问题：价格是由什么拼起来的？</p>
 
 <p>设想一个没有货币的镇子。屠户有肉，酿酒师有酒，面包师有面包。他们当然愿意互相换，
 可麻烦在于：<strong>屠户今天想要面包，面包师却想要一双鞋</strong>。三个人要凑成一笔交易，
@@ -116,45 +100,44 @@
 而不是地租高把价格推上去。这两句话不能同时成立。这不是翻译问题，是斯密自己的疏漏，
 后来的李嘉图正是抓住这一点，把地租从"价格构成"里彻底剔了出去。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 330" role="img" aria-labelledby="fig-price-t">
     <title id="fig-price-t">价格的三分解，以及市场价格围绕自然价格的摆动</title>
     <defs>
       <marker id="f3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-accent" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-accent" />
       </marker>
     </defs>
 
-    <text x="14" y="16" font-size="12.5" font-weight="600">一、自然价格 = 工资 + 利润 + 地租</text>
+    <text x="14" y="16" font-size="12.5" font-weight="600" fill="currentColor">一、自然价格 = 工资 + 利润 + 地租</text>
 
-    <rect x="30" y="40" width="160" height="44" class="f-accent" />
-    <rect x="190" y="40" width="120" height="44" class="f-wash s-accent" />
-    <rect x="310" y="40" width="80" height="44" class="f-surface s-rule" />
+    <rect x="30" y="40" width="160" height="44" fill="currentColor" class="lc-svg-accent" />
+    <rect x="190" y="40" width="120" height="44" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <rect x="310" y="40" width="80" height="44" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
 
-    <text x="110" y="32" text-anchor="middle" font-size="11" class="t-muted">工资</text>
-    <text x="250" y="32" text-anchor="middle" font-size="11" class="t-muted">利润</text>
-    <text x="350" y="32" text-anchor="middle" font-size="11" class="t-muted">地租</text>
+    <text x="110" y="32" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">工资</text>
+    <text x="250" y="32" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">利润</text>
+    <text x="350" y="32" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">地租</text>
 
-    <text x="110" y="67" text-anchor="middle" font-size="11" class="f-surface">劳动者的报酬</text>
-    <text x="250" y="67" text-anchor="middle" font-size="11" class="t-accent">资本的报酬</text>
-    <text x="350" y="67" text-anchor="middle" font-size="11">土地的报酬</text>
+    <text x="110" y="67" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-fill">劳动者的报酬</text>
+    <text x="250" y="67" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-accent">资本的报酬</text>
+    <text x="350" y="67" text-anchor="middle" font-size="11" fill="currentColor">土地的报酬</text>
 
-    <text x="30" y="102" font-size="10.5" class="t-muted">猎人社会：没有资本、没有土地占有 → 全部归劳动者，只剩第一段</text>
-    <text x="30" y="119" font-size="10.5" class="t-muted">斯密的裂缝：第六章说地租是价格的一部分，第十一章说它是价格的结果</text>
+    <text x="30" y="102" font-size="10.5" fill="currentColor" class="lc-svg-muted">猎人社会：没有资本、没有土地占有 → 全部归劳动者，只剩第一段</text>
+    <text x="30" y="119" font-size="10.5" fill="currentColor" class="lc-svg-muted">斯密的裂缝：第六章说地租是价格的一部分，第十一章说它是价格的结果</text>
 
-    <line x1="14" y1="132" x2="406" y2="132" class="s-rule" />
+    <line x1="14" y1="132" x2="406" y2="132" stroke="currentColor" class="lc-svg-line" />
 
-    <text x="14" y="152" font-size="12.5" font-weight="600">二、市场价格围绕自然价格上下摆动</text>
+    <text x="14" y="152" font-size="12.5" font-weight="600" fill="currentColor">二、市场价格围绕自然价格上下摆动</text>
 
-    <line x1="30" y1="248" x2="392" y2="248" class="s-accent" stroke-dasharray="5 4" stroke-width="1.4" />
-    <text x="392" y="242" text-anchor="end" font-size="10.5" class="t-accent">自然价格</text>
+    <line x1="30" y1="248" x2="392" y2="248" stroke-dasharray="5 4" stroke-width="1.4" stroke="currentColor" class="lc-svg-accent" />
+    <text x="392" y="242" text-anchor="end" font-size="10.5" fill="currentColor" class="lc-svg-accent">自然价格</text>
 
-    <polyline points="30,248 50,232 70,212 90,226 110,248 130,270 150,280 170,266 190,238 210,214 230,206 250,222 270,248 290,270 310,278 330,264 350,240 370,250 390,248"
-              fill="none" class="s-ink" stroke-width="1.6" stroke-linejoin="round" />
-    <text x="230" y="198" text-anchor="middle" font-size="10.5" class="t-muted">市场价格</text>
+    <polyline points="30,248 50,232 70,212 90,226 110,248 130,270 150,280 170,266 190,238 210,214 230,206 250,222 270,248 290,270 310,278 330,264 350,240 370,250 390,248" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke="currentColor" />
+    <text x="230" y="198" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">市场价格</text>
 
-    <text x="30" y="300" font-size="10.5" class="t-muted">市价高于自然价格 → 资本涌入、供给增加 → 回落</text>
-    <text x="30" y="317" font-size="10.5" class="t-muted">市价低于自然价格 → 资本退出、供给减少 → 回升</text>
+    <text x="30" y="300" font-size="10.5" fill="currentColor" class="lc-svg-muted">市价高于自然价格 → 资本涌入、供给增加 → 回落</text>
+    <text x="30" y="317" font-size="10.5" fill="currentColor" class="lc-svg-muted">市价低于自然价格 → 资本退出、供给减少 → 回升</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>上半部分是一条被切成三段的横条：<b>工资</b>给劳动者，<b>利润</b>给垫付资本的雇主，
@@ -192,44 +175,40 @@
 而是因为它让一部分人靠特权拿走了别人劳动的一部分。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 斯密为什么把"水与钻石"绕开，而不是解决它？绕开带来了什么后果？</p>
+  <p>1. 斯密为什么把"水与钻石"绕开，而不是解决它？绕开带来了什么后果？</p>
   <details><summary>看答案</summary>
     <p>他区分了使用价值与交换价值，发现两者不成比例，于是决定不研究使用价值，只研究交换价值由什么决定。
     后果是他的价格理论变成了成本理论，无法解释"为什么水便宜、钻石贵"，这个缺口要等边际效用理论
     在十九世纪七十年代才补上。</p>
   </details>
 
-  <p class="prompt">2. 真实价格与名义价格的区别是什么？为什么斯密认为谷物比白银更适合做长期尺子？</p>
+  <p>2. 真实价格与名义价格的区别是什么？为什么斯密认为谷物比白银更适合做长期尺子？</p>
   <details><summary>看答案</summary>
     <p>真实价格是取得一件东西所付出的辛苦与麻烦（劳动），名义价格是用货币标出的价格。
     白银的产量会因新矿发现而剧变，尺子本身在伸缩；谷物的成本主要取决于劳动，受矿藏偶然性影响小，
     所以在几十年、上百年的尺度上更稳——但短期的歉收会让粮价剧烈波动。</p>
   </details>
 
-  <p class="prompt">3. 什么情况下市场价格会长期高于自然价格？这说明了什么？</p>
+  <p>3. 什么情况下市场价格会长期高于自然价格？这说明了什么？</p>
   <details><summary>看答案</summary>
     <p>垄断和制度性准入限制（行会、学徒制、特许权）。正常竞争中，高价格会引来资本、增加供给、
     把价格压回去；只有当有人能把竞争者挡在门外时，钟摆才会卡在高位。所以很多价格问题
     本质上是准入问题，而不是定价问题。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.gutenberg.org/files/3300/3300-h/3300-h.htm" target="_blank" rel="noopener">
   《国富论》单页 HTML 全文（Gutenberg）</a> ——
   搜索 "toil and trouble" 与 "natural price"，读第一卷第五至七章。斯密的原文比转述啰嗦得多，
   但那种啰嗦里藏着他的犹豫，值得亲眼看一次。
-  <br />上一讲：<a href="0002-division-of-labour.html">第 2 讲 · 分工</a> ·
+   上一讲：<a href="0002-division-of-labour.html">第 2 讲 · 分工</a> ·
   下一讲：<a href="0004-wages-profit-rent.html">第 4 讲 · 工资、利润与地租</a> ·
   速查：<a href="../reference/0001-glossary.html">概念速查表</a>
 </p>
-
-</body>
-</html>

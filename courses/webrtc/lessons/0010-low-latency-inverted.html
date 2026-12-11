@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 10 讲 · 反着配：云游戏与远程操控</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0009-scenario-map.html">← 第 9 讲 · 场景地图</a>
-    <a class="tag" href="../reference/0003-scenario-cheatsheet.html">场景速查表</a>
-    <a class="tag" href="../reference/0002-debug-ladder.html">排障阶梯</a>
-  </nav>
-
-  <p class="kicker">深入 WebRTC · 第 10 讲</p>
+<!-- lc-lesson v1 -->
   <h1>反着配：云游戏与远程操控</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清为什么「把这套参数搬去做云游戏，必然没法玩」，并知道保真型场景在哪三处与前八讲的默认做法完全相反——以及什么时候根本不该用 WebRTC。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清为什么「把这套参数搬去做云游戏，必然没法玩」，并知道保真型场景在哪三处与前八讲的默认做法完全相反——以及什么时候根本不该用 WebRTC。</p>
 
   <h2>引子：一次照抄配置的事故</h2>
 
@@ -30,29 +14,29 @@
 
   <p>云游戏的共识临界值是<strong>总延迟 100 毫秒</strong>——从你按下按键，到屏幕上看到结果。这个数字在多项 QoE 研究里反复出现：超过它就「能被察觉」，玩家的操作表现开始稳定变差；到 200 毫秒，多数人就不愿意继续玩了。而在这 100 毫秒里，大约 <strong>20 毫秒</strong>要留给播放与端侧处理，剩下能分给网络的只有 <strong>80 毫秒</strong>左右。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 214" role="img">
       <title>同样的四段延迟，会议与云游戏的预算分配完全不同</title>
-      <text class="t-muted" x="40" y="34" font-size="10">会议 / 对话型 · 预算约 300 ms</text>
-      <rect class="f-wash" x="60" y="44" width="40" height="26" rx="4" />
-      <rect class="f-rule" x="100" y="44" width="80" height="26" rx="4" />
-      <rect class="f-wash" x="180" y="44" width="150" height="26" rx="4" />
-      <rect class="f-rule" x="330" y="44" width="60" height="26" rx="4" />
-      <text class="t-muted" x="60" y="86" font-size="9">采集编码</text>
-      <text class="t-muted" x="100" y="100" font-size="9">网络</text>
-      <text class="t-accent" x="180" y="86" font-size="9">抖动缓冲 150 ms</text>
-      <text class="t-muted" x="330" y="100" font-size="9">解码显示</text>
+      <text x="40" y="34" font-size="10" fill="currentColor" class="lc-svg-muted">会议 / 对话型 · 预算约 300 ms</text>
+      <rect x="60" y="44" width="40" height="26" rx="4" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect x="100" y="44" width="80" height="26" rx="4" fill="currentColor" fill-opacity="0.35" />
+      <rect x="180" y="44" width="150" height="26" rx="4" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect x="330" y="44" width="60" height="26" rx="4" fill="currentColor" fill-opacity="0.35" />
+      <text x="60" y="86" font-size="9" fill="currentColor" class="lc-svg-muted">采集编码</text>
+      <text x="100" y="100" font-size="9" fill="currentColor" class="lc-svg-muted">网络</text>
+      <text x="180" y="86" font-size="9" fill="currentColor" class="lc-svg-accent">抖动缓冲 150 ms</text>
+      <text x="330" y="100" font-size="9" fill="currentColor" class="lc-svg-muted">解码显示</text>
 
-      <text class="t-muted" x="40" y="132" font-size="10">云游戏 / 保真型 · 预算 100 ms</text>
-      <rect class="f-wash" x="60" y="142" width="18" height="26" rx="4" />
-      <rect class="f-rule" x="78" y="142" width="72" height="26" rx="4" />
-      <rect class="f-accent" x="150" y="142" width="10" height="26" rx="4" />
-      <rect class="f-rule" x="160" y="142" width="10" height="26" rx="4" />
-      <text class="t-muted" x="60" y="184" font-size="9">编码</text>
-      <text class="t-muted" x="84" y="184" font-size="9">网络 ≤80 ms</text>
-      <text class="t-accent" x="176" y="184" font-size="9">缓冲几乎为零</text>
+      <text x="40" y="132" font-size="10" fill="currentColor" class="lc-svg-muted">云游戏 / 保真型 · 预算 100 ms</text>
+      <rect x="60" y="142" width="18" height="26" rx="4" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect x="78" y="142" width="72" height="26" rx="4" fill="currentColor" fill-opacity="0.35" />
+      <rect x="150" y="142" width="10" height="26" rx="4" fill="currentColor" class="lc-svg-accent" />
+      <rect x="160" y="142" width="10" height="26" rx="4" fill="currentColor" fill-opacity="0.35" />
+      <text x="60" y="184" font-size="9" fill="currentColor" class="lc-svg-muted">编码</text>
+      <text x="84" y="184" font-size="9" fill="currentColor" class="lc-svg-muted">网络 ≤80 ms</text>
+      <text x="176" y="184" font-size="9" fill="currentColor" class="lc-svg-accent">缓冲几乎为零</text>
 
-      <text class="t-muted" x="40" y="204" font-size="9">同样的四段，总长度差三倍；差别几乎全在缓冲那一段</text>
+      <text x="40" y="204" font-size="9" fill="currentColor" class="lc-svg-muted">同样的四段，总长度差三倍；差别几乎全在缓冲那一段</text>
     </svg>
     <figcaption>读法：<strong>不要把「延迟」当成一个整体去优化，它由四段拼成，而各段的可压缩程度完全不同。</strong> 编码与解码受编码器限制，网络受光速与路由限制，只有抖动缓冲是你可以自由裁量的——也正因如此，会议把预算的大部分花在缓冲上（换来流畅），云游戏几乎不给它留位置（换来跟手）。<strong>同一份代码，这个参数一改，体验就从「能开会」变成「不能玩」。</strong></figcaption>
   </figure>
@@ -116,85 +100,53 @@
 
   <p>不是记住云游戏的参数，而是意识到：<strong>前九讲那些「最佳实践」，全部建立在一个隐含前提上——「可以用等待换质量」。</strong> 一旦这个前提不成立，几乎所有默认值都要反过来。所以以后看到任何一条 WebRTC 的「推荐配置」，先问它假设了什么。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 云游戏里 NACK 重传为什么基本不可用？</p>
-      <button type="button" class="opt">因为云游戏的丢包率通常远高于会议</button>
-      <button type="button" class="opt" data-correct="true">一次重传就吃掉大部分网络预算</button>
-      <button type="button" class="opt">因为浏览器不支持在高帧率下重传</button>
-      <button type="button" class="opt">因为重传会破坏 SRTP 的序列号校验</button>
-      <p class="fb" hidden data-explain="网络侧预算只有 80 毫秒左右，而一次重传至少一个 RTT（40–80 毫秒），等于把整份预算花光。更关键的是缓冲被压到 1–2 帧后，重传回来的包早已错过显示时刻。所以改用 FEC，或者接受短暂花屏不补。"></p>
-    </div>
+      <p>1. 云游戏里 NACK 重传为什么基本不可用？</p>
+      <ul>
+  <li>因为云游戏的丢包率通常远高于会议</li>
+  <li><b>一次重传就吃掉大部分网络预算</b></li>
+  <li>因为浏览器不支持在高帧率下重传</li>
+  <li>因为重传会破坏 SRTP 的序列号校验</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>网络侧预算只有 80 毫秒左右，而一次重传至少一个 RTT（40–80 毫秒），等于把整份预算花光。更关键的是缓冲被压到 1–2 帧后，重传回来的包早已错过显示时刻。所以改用 FEC，或者接受短暂花屏不补。</p>
 
-    <div class="q">
-      <p class="stem">2. 带宽不足时，保真型场景的优先顺序是？</p>
-      <button type="button" class="opt">先降分辨率，再降帧率，最后降画质</button>
-      <button type="button" class="opt" data-correct="true">先保帧完整，再保分辨率，最后才降帧率</button>
-      <button type="button" class="opt">先加深缓冲，把抖动全部吸收掉再说</button>
-      <button type="button" class="opt">先关掉 FEC，把带宽让给主体画面</button>
-      <p class="fb" hidden data-explain="画面里的 HUD、小字提示、远处目标都依赖分辨率，一降就不可读；而 60 帧降到 30 帧多数人能忍。缓冲一加深就直接变成输入延迟，所以不能靠它救场。结论：帧完整 > 分辨率 > 帧率，与会议的「流畅 > 清晰」正好相反。"></p>
-    </div>
+      <p>2. 带宽不足时，保真型场景的优先顺序是？</p>
+      <ul>
+  <li>先降分辨率，再降帧率，最后降画质</li>
+  <li><b>先保帧完整，再保分辨率，最后才降帧率</b></li>
+  <li>先加深缓冲，把抖动全部吸收掉再说</li>
+  <li>先关掉 FEC，把带宽让给主体画面</li>
+</ul>
+<p></p>
 
-    <div class="q">
-      <p class="stem">3. 输入通道为什么用「不可靠无序」的 DataChannel 就够？</p>
-      <button type="button" class="opt">因为输入数据量极小，丢包的损失可以忽略</button>
-      <button type="button" class="opt" data-correct="true">因为传的是绝对状态，下一包会自动自愈</button>
-      <button type="button" class="opt">因为 UDP 本身保证了输入包的到达顺序</button>
-      <button type="button" class="opt">因为浏览器会自动为输入通道补发丢失包</button>
-      <p class="fb" hidden data-explain="「左摇杆在 (0.3,-0.7)」是绝对状态：丢一包无所谓，16 毫秒后新状态就覆盖了。如果传的是「向左移动 3 像素」这种增量，丢一包就永久错位，那就必须可靠传输、必须等重传，也就把延迟预算吃光了。选绝对量等于免费获得抗丢包。"></p>
-    </div>
+      <p>3. 输入通道为什么用「不可靠无序」的 DataChannel 就够？</p>
+      <ul>
+  <li>因为输入数据量极小，丢包的损失可以忽略</li>
+  <li><b>因为传的是绝对状态，下一包会自动自愈</b></li>
+  <li>因为 UDP 本身保证了输入包的到达顺序</li>
+  <li>因为浏览器会自动为输入通道补发丢失包</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「左摇杆在 (0.3,-0.7)」是绝对状态：丢一包无所谓，16 毫秒后新状态就覆盖了。如果传的是「向左移动 3 像素」这种增量，丢一包就永久错位，那就必须可靠传输、必须等重传，也就把延迟预算吃光了。选绝对量等于免费获得抗丢包。</p>
 
-    <div class="q">
-      <p class="stem">4. 远程操控比云游戏更在意哪一项？</p>
-      <button type="button" class="opt">画面的峰值亮度与色彩准确度</button>
-      <button type="button" class="opt" data-correct="true">延迟的稳定性而非平均值高低</button>
-      <button type="button" class="opt">单位时间内可承载的最大分辨率</button>
-      <button type="button" class="opt">同时接入的操控端数量上限</button>
-      <p class="fb" hidden data-explain="控制回路要靠「延迟可预测」来做补偿：稳定 60 毫秒的链路可以被补偿掉，而「平时 20 毫秒、偶尔 150 毫秒」会让补偿算错，表现为机械臂过冲。所以要看 RTT 分布的尾部（P95/P99）与抖动，拥塞控制也要调保守。"></p>
-    </div>
-  </div>
+      <p>4. 远程操控比云游戏更在意哪一项？</p>
+      <ul>
+  <li>画面的峰值亮度与色彩准确度</li>
+  <li><b>延迟的稳定性而非平均值高低</b></li>
+  <li>单位时间内可承载的最大分辨率</li>
+  <li>同时接入的操控端数量上限</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>控制回路要靠「延迟可预测」来做补偿：稳定 60 毫秒的链路可以被补偿掉，而「平时 20 毫秒、偶尔 150 毫秒」会让补偿算错，表现为机械臂过冲。所以要看 RTT 分布的尾部（P95/P99）与抖动，拥塞控制也要调保守。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://ir.library.osaka-u.ac.jp/repo/ouka/all/96225/34144_Dissertation.pdf" target="_blank" rel="noopener">A Study on Delay and Traffic Reduction for Cloud Gaming Systems（大阪大学博士论文）</a>
-    —— 我引的「100 ms 临界 / 其中约 20 ms 是播放与处理 / 网络侧不超过 80 ms」出自它对 Choy 等人研究的复述与实验框架。读第 2 章的延迟分解，你会看到延迟预算怎么被逐段拆开、每一段的物理下限在哪；这比记住任何一组参数都有用。<br />
-    <strong>诚实提示：</strong>这一讲的工程结论（FEC 优于 NACK、缓冲压到 1–2 帧、intra-refresh）属于业界实践共识，<strong>没有</strong>公开的一手测量能证明「某个具体参数最优」——它高度依赖你的网络与终端。请把它们当<strong>方向</strong>，具体数值自己压测。<br />
+    —— 我引的「100 ms 临界 / 其中约 20 ms 是播放与处理 / 网络侧不超过 80 ms」出自它对 Choy 等人研究的复述与实验框架。读第 2 章的延迟分解，你会看到延迟预算怎么被逐段拆开、每一段的物理下限在哪；这比记住任何一组参数都有用。
+    <strong>诚实提示：</strong>这一讲的工程结论（FEC 优于 NACK、缓冲压到 1–2 帧、intra-refresh）属于业界实践共识，<strong>没有</strong>公开的一手测量能证明「某个具体参数最优」——它高度依赖你的网络与终端。请把它们当<strong>方向</strong>，具体数值自己压测。
     相关：<a href="../lessons/0009-scenario-map.html">第 9 讲 · 场景地图</a> ·
     <a href="../lessons/0006-rtp-packets.html">第 6 讲 · 丢包之后发生了什么</a> ·
     <a href="../lessons/0007-congestion-control.html">第 7 讲 · 糊一下是算出来的</a> ·
     <a href="../reference/0003-scenario-cheatsheet.html">场景速查表</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

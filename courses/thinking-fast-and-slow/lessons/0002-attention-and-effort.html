@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 注意力与努力</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 2 讲</p>
+<!-- lc-lesson v1 -->
 <h1>注意力与努力：系统 2 为什么这么费脑</h1>
-<p class="lede">"心力"是一种会被用光的资源。看清它的上限，才能知道什么时候不该做决定。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0001-two-systems.html">上一讲 · 系统 1 与系统 2</a>
-  &nbsp;·&nbsp; <a href="0003-associative-machine.html">下一讲 · 联想机器与启动 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">"心力"是一种会被用光的资源。看清它的上限，才能知道什么时候不该做决定。</p>
 
 <p>傍晚六点，你刚开完一个会，脑子里还嗡嗡的。家里还有一件事等你拍板：两份保险保费差不多、
 条款却不一样，选哪份？你以为自己会逐条比对——结果你只是扫了一眼，凭"哪份看着顺眼"
@@ -39,7 +23,7 @@
 这件事第一次有了刻度：越接近自己的极限，瞳孔扩得越大，据 Kahneman 描述，扩张幅度可以
 大到接近一半（如下图）。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 380 320" role="img" aria-labelledby="fig-effort-curve-t">
     <title id="fig-effort-curve-t">心智努力曲线：难度越高瞳孔越大，越过能力上限就失败</title>
     <defs>
@@ -48,25 +32,25 @@
       </marker>
     </defs>
 
-    <line x1="48" y1="250" x2="368" y2="250" class="s-ink" stroke-width="1.3" marker-end="url(#f2-arrow)" />
-    <line x1="48" y1="250" x2="48" y2="30" class="s-ink" stroke-width="1.3" marker-end="url(#f2-arrow)" />
-    <text x="48" y="268" text-anchor="middle" font-size="13" class="t-muted">低</text>
-    <text x="368" y="268" text-anchor="middle" font-size="13" class="t-muted">高</text>
-    <text x="208" y="292" text-anchor="middle" font-size="13" class="t-muted">任务难度／负荷</text>
-    <text x="22" y="150" transform="rotate(-90 22 150)" text-anchor="middle" font-size="13" class="t-muted">瞳孔直径／投入</text>
+    <line x1="48" y1="250" x2="368" y2="250" stroke-width="1.3" marker-end="url(#f2-arrow)" stroke="currentColor" />
+    <line x1="48" y1="250" x2="48" y2="30" stroke-width="1.3" marker-end="url(#f2-arrow)" stroke="currentColor" />
+    <text x="48" y="268" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">低</text>
+    <text x="368" y="268" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">高</text>
+    <text x="208" y="292" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">任务难度／负荷</text>
+    <text x="22" y="150" transform="rotate(-90 22 150)" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">瞳孔直径／投入</text>
 
-    <line x1="280" y1="250" x2="280" y2="70" class="s-accent" stroke-width="1.4" stroke-dasharray="5 4" />
-    <text x="280" y="58" text-anchor="middle" font-size="13" class="t-accent">能力上限</text>
+    <line x1="280" y1="250" x2="280" y2="70" stroke-width="1.4" stroke-dasharray="5 4" stroke="currentColor" class="lc-svg-accent" />
+    <text x="280" y="58" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">能力上限</text>
 
-    <path d="M48 242 C110 238 142 210 172 182 C202 154 240 118 280 104" class="s-ink" fill="none" stroke-width="2.2" stroke-linecap="round" />
-    <text x="140" y="196" text-anchor="end" font-size="13" class="t-muted">越难越费力</text>
-    <text x="238" y="88" text-anchor="middle" font-size="13" class="t-muted">接近上限</text>
-    <circle cx="280" cy="104" r="3.5" class="f-accent" />
+    <path d="M48 242 C110 238 142 210 172 182 C202 154 240 118 280 104" fill="none" stroke-width="2.2" stroke-linecap="round" stroke="currentColor" />
+    <text x="140" y="196" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">越难越费力</text>
+    <text x="238" y="88" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">接近上限</text>
+    <circle cx="280" cy="104" r="3.5" fill="currentColor" class="lc-svg-accent" />
 
-    <path d="M280 104 C308 96 326 104 356 122" class="s-accent" fill="none" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round" />
-    <path d="M350 116 L362 128 M350 128 L362 116" class="s-accent" fill="none" stroke-width="2" />
-    <text x="296" y="160" font-size="13" class="t-accent">超出上限</text>
-    <text x="296" y="178" font-size="13" class="t-accent">出错或放弃</text>
+    <path d="M280 104 C308 96 326 104 356 122" fill="none" stroke-width="2.2" stroke-dasharray="6 4" stroke-linecap="round" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M350 116 L362 128 M350 128 L362 116" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+    <text x="296" y="160" font-size="13" fill="currentColor" class="lc-svg-accent">超出上限</text>
+    <text x="296" y="178" font-size="13" fill="currentColor" class="lc-svg-accent">出错或放弃</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>横轴是任务的难度／负荷，纵轴是瞳孔直径，也就是投入的心力。曲线一路向右上方走
@@ -99,11 +83,11 @@ Christopher Chabris 与 Daniel Simons 在 1999 年的实验。请人观看一段
 
 <h2>最省力法则</h2>
 
-<div class="card">
+<aside class="lc-card">
   <p>Kahneman 用"<strong>最省力法则</strong>"来概括心智的默认倾向：就像身体总想用最小的力完成
   动作，认知也总想挑最省力的做法。<strong>系统 2 的本能就是能不接管就不接管</strong>——
   所以他干脆把第 3 章的标题取作"懒惰的掌控者"。</p>
-</div>
+</aside>
 
 <p>这条法则解释了为什么"改变答案"比"给出答案"累得多：前者要求系统 2 上线，后者交给系统 1
 就好。它也解释了一个常被忽略的现象——<strong>费力本身让人不愉快</strong>。人天生回避脑力上的
@@ -170,37 +154,33 @@ Alexander Fedorikhin 在 1999 年做过一个很有名的设计：让受试者�
 回琐事。因为琐事花掉的，正是同一笔预算。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 为什么说"努力"是可测量的，而不是玄学？</p>
+  <p>1. 为什么说"努力"是可测量的，而不是玄学？</p>
   <details><summary>看答案</summary>
     <p>因为心算时瞳孔会扩大、题目越难扩得越大、答完就缩回——心智负荷留下了可观测的生理痕迹，而且它有容量上限。这说明努力是一种有限的资源。</p>
   </details>
 
-  <p class="prompt">2. "看不见的大猩猩"实验和"注意力是零和的"有什么关系？</p>
+  <p>2. "看不见的大猩猩"实验和"注意力是零和的"有什么关系？</p>
   <details><summary>看答案</summary>
     <p>数球任务把注意力全部占住后，显眼的大猩猩就没被登记。它说明注意力分给一处就少了另一处，专注本身就是排他性的占用；我们看到的"完整世界"其实是筛选后的结果。</p>
   </details>
 
-  <p class="prompt">3. "认知繁忙"为什么会导致更自私、更肤浅的选择？</p>
+  <p>3. "认知繁忙"为什么会导致更自私、更肤浅的选择？</p>
   <details><summary>看答案</summary>
     <p>因为系统 2 被别的事占满，系统 1 的草稿得不到复核就被放行。Shiv 与 Fedorikhin 的零食实验就是例子：记更多位数的人更倾向于选蛋糕。</p>
   </details>
-</div>
 
-<p class="ask">想更细地聊"怎么给自己的注意力排预算"，或者对瞳孔那项研究、对自我损耗的争议好奇？
+<p>想更细地聊"怎么给自己的注意力排预算"，或者对瞳孔那项研究、对自我损耗的争议好奇？
 回到 OpenCode 问你的老师（那个正在运行 <code>teach</code> 的 agent），它可以带你逐步拆开。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://doi.org/10.1126/science.154.3756.1583" target="_blank" rel="noopener">
   D. Kahneman &amp; J. Beatty, "Pupil Diameter and Load on Memory"（Science, 1966）</a> ——
   把"心智努力"第一次变成可测量量的原始论文。
-  <br />回顾：<a href="0001-two-systems.html">第 1 讲 · 系统 1 与系统 2</a> ·
+   回顾：<a href="0001-two-systems.html">第 1 讲 · 系统 1 与系统 2</a> ·
   下一讲：<a href="0003-associative-machine.html">第 3 讲 · 联想机器</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
 </p>
-
-</body>
-</html>

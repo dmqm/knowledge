@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 5 讲 · 跳向结论</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 5 讲</p>
+<!-- lc-lesson v1 -->
 <h1>跳向结论：当"故事讲得通"冒充"证据够充分"</h1>
-<p class="lede">WYSIATI、光环效应与确认偏误——系统 1 如何在信息不全时先定案，再替自己找证据。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0004-norms-and-surprises.html">上一讲 · 常态与意外</a>
-  &nbsp;·&nbsp; <a href="0006-anchoring.html">下一讲 · 锚定效应 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">WYSIATI、光环效应与确认偏误——系统 1 如何在信息不全时先定案，再替自己找证据。</p>
 
 <h2>引子：三行邮件，一个完整的判断</h2>
 <p>上午十点，你收到同事的一条消息，只有三行，句尾没有表情，语气比平时冷。你读完的瞬间就已经"知道"了：他对我有意见，可能是上周那件事。接下来十分钟，你开始回想——他上个月是不是也没接我电话？开会时那句"随便吧"是不是这个意思？</p>
@@ -31,46 +15,46 @@
 <p>Kahneman 在书里把这句话说得非常直接：</p>
 <blockquote>
   The measure of success for System 1 is the coherence of the story it manages to create. The amount and quality of the data on which the story is based are largely irrelevant.
-  <cite>Daniel Kahneman, <em>Thinking, Fast and Slow</em>（第 7 章）——衡量系统 1 成败的标准，是它讲出的故事有多连贯；而故事所依据材料的数量与质量，基本无关紧要。</cite>
+  <em>Daniel Kahneman, <em>Thinking, Fast and Slow</em>（第 7 章）——衡量系统 1 成败的标准，是它讲出的故事有多连贯；而故事所依据材料的数量与质量，基本无关紧要。</em>
 </blockquote>
 <p>这句话值得停一下。它意味着：你感到"我很确定"的那一刻，系统 1 交给你的<strong>其实是"这个说法很顺"</strong>，而不是"这个说法有证据"。<strong>信心来自连贯，不来自证据。</strong>于是会出现一个反直觉的后果——信息越少，故事往往越容易讲得圆（因为没有矛盾的材料来打扰它），你就可能越自信。这条流水线，用一张漏斗图看最清楚（如下图）。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 330" role="img" aria-labelledby="fig-wysiati-t">
     <title id="fig-wysiati-t">WYSIATI 漏斗：全部可获得的信息向下收窄为可见、易得的一小部分，最后拼出一个连贯的故事</title>
 
-    <polygon class="f-wash s-rule" stroke-width="1.5" points="24,52 300,52 278,132 46,132" />
-    <polygon class="f-wash s-rule" stroke-width="1.5" points="46,132 278,132 232,212 92,212" />
-    <polygon class="f-wash s-accent" stroke-width="2" points="92,212 232,212 214,272 110,272" />
+    <polygon stroke-width="1.5" points="24,52 300,52 278,132 46,132" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+    <polygon stroke-width="1.5" points="46,132 278,132 232,212 92,212" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+    <polygon stroke-width="2" points="92,212 232,212 214,272 110,272" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
 
-    <text x="162" y="88" text-anchor="middle" font-size="15">可获得的信息</text>
-    <text class="t-muted" x="162" y="110" text-anchor="middle" font-size="13">数量与质量，系统 1 并不盘点</text>
-    <text x="162" y="178" text-anchor="middle" font-size="13">只取用可见、易得的一小部分</text>
-    <text class="t-accent" x="162" y="249" text-anchor="middle" font-size="15">一个连贯的故事</text>
+    <text x="162" y="88" text-anchor="middle" font-size="15" fill="currentColor">可获得的信息</text>
+    <text x="162" y="110" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">数量与质量，系统 1 并不盘点</text>
+    <text x="162" y="178" text-anchor="middle" font-size="13" fill="currentColor">只取用可见、易得的一小部分</text>
+    <text x="162" y="249" text-anchor="middle" font-size="15" fill="currentColor" class="lc-svg-accent">一个连贯的故事</text>
 
-    <text class="t-muted" x="365" y="96" text-anchor="middle" font-size="13">被丢弃的信息</text>
-    <rect class="f-bg s-rule" stroke-width="1" x="302" y="112" width="126" height="26" rx="6" />
-    <text class="t-muted" x="365" y="130" text-anchor="middle" font-size="13">不一致的线索</text>
-    <rect class="f-bg s-rule" stroke-width="1" x="302" y="146" width="126" height="26" rx="6" />
-    <text class="t-muted" x="365" y="164" text-anchor="middle" font-size="13">太复杂、记不住</text>
-    <rect class="f-bg s-rule" stroke-width="1" x="302" y="180" width="126" height="26" rx="6" />
-    <text class="t-muted" x="365" y="198" text-anchor="middle" font-size="13">根本没出现在眼前</text>
+    <text x="365" y="96" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">被丢弃的信息</text>
+    <rect stroke-width="1" x="302" y="112" width="126" height="26" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="365" y="130" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">不一致的线索</text>
+    <rect stroke-width="1" x="302" y="146" width="126" height="26" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="365" y="164" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">太复杂、记不住</text>
+    <rect stroke-width="1" x="302" y="180" width="126" height="26" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="365" y="198" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">根本没出现在眼前</text>
 
-    <path class="s-muted" d="M 256,178 Q 282,180 296,164" fill="none" stroke-width="1.5" />
-    <path class="s-muted" d="M 287,167 L 297,163 L 294,174" fill="none" stroke-width="1.5" />
+    <path d="M 256,178 Q 282,180 296,164" fill="none" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
+    <path d="M 287,167 L 297,163 L 294,174" fill="none" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
 
-    <text class="t-muted" x="162" y="304" text-anchor="middle" font-size="13">越往下：信息越少，故事越连贯</text>
+    <text x="162" y="304" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">越往下：信息越少，故事越连贯</text>
   </svg>
   <figcaption><b>怎么读：</b>漏斗顶部是你真正拿到的全部信息；往下每一次收窄，都意味着一些材料被丢掉——不一致的、太复杂的、当时根本没被想起来的。系统 1 只带着中部那一小部分继续往下走，最后交给你一个形状完整的故事。故事的说服力来自它的连贯，而不来自顶部材料的多少。</figcaption>
 </figure>
 
 <h3>二、从"聪明、坚强"到"好领导"</h3>
 <p>Kahneman 用一个两句话的演示让这件事变得非常具体：</p>
-<div class="card">
+<aside class="lc-card">
   <p>"Will Mindik be a good leader? She is intelligent and strong…"</p>
   <p>看到这里，多数人心里已经冒出了答案：能。而且是毫不费力地冒出来的。</p>
   <p>接着往下读，新信息告诉你：<strong>Mindik 是腐败的</strong>。故事被改写了，但 Kahneman 提醒读者注意两件事：你从来没有停下来问过"要判断一个人的领导力，我至少需要知道什么？"；而且，书里明确写道，<strong>这里仍然残留着偏向第一印象的偏袒</strong>。</p>
-</div>
+</aside>
 <p>这就是"跳向结论"的全过程：<strong>系统 1 从第一个形容词就开始建造答案</strong>，后面的信息只是往已经搭好的架子上挂东西。如果后来的材料与架子冲突，它会被勉强容纳，但架子本身不会拆掉重来——除非系统 2 被专门叫来重建，而系统 2 很懒。</p>
 
 <h3>三、光环效应：一处亮，处处亮</h3>
@@ -88,7 +72,7 @@
 <p>结果正好相反：各项评分之间的相关性高得离谱——体格好的人几乎"必然"被评得更聪明、更有领导力，尽管这些特质之间没有理由一起变化。Thorndike 的结论是，评分者不是在逐项打分，而是在先决定"这个人整体不错还是不行"，再让这个总体感觉去涂色每一个具体维度。他自己写的原话是：</p>
 <blockquote>
   Their ratings were apparently affected by a marked tendency to think of the person in general as rather good or rather inferior and to color the judgments of the qualities by this general feeling.
-  <cite>E. L. Thorndike, "A Constant Error in Psychological Ratings"（1920）——评分者明显倾向于先把人整体地看成"挺好"或"挺差"，再用这个总体感觉去为各项特质上色。</cite>
+  <em>E. L. Thorndike, "A Constant Error in Psychological Ratings"（1920）——评分者明显倾向于先把人整体地看成"挺好"或"挺差"，再用这个总体感觉去为各项特质上色。</em>
 </blockquote>
 <p>注意他论文标题里的"constant error"（恒定误差）：这不是偶发的失误，而是会<strong>系统性地、朝同一方向</strong>发生的偏移。</p>
 
@@ -108,9 +92,9 @@
 
 <h2>为什么重要，以及三个常见误解</h2>
 <p>这一讲讲的是全书的地基。后面所有的偏误——锚定、可得性、代表性——都建立在同一个前提上：<strong>系统 1 会先用很少的信息做出一个连贯判断，而我们对这个判断的"信心"与它的真实可靠性几乎不挂钩。</strong>对使命里说的"在决定现场多出半秒觉察"，这半秒最该问的不是"我有没有想错"，而是"我手里到底有几条证据？"</p>
-<p><span class="pill">误解 1</span> <strong>"跳向结论是因为懒或笨。"</strong>更准确的说法是：这是系统 1 的设计功能，而且在多数日常情境里它是高效的——只有当你身处<strong>陌生的处境、很高的赌注、又没有时间去补材料</strong>时，它才变得危险。Kahneman 在书里的原意正是如此。</p>
-<p><span class="pill">误解 2</span> <strong>"光环效应就是以貌取人。"</strong>以貌取人只是它最显眼的一种。光环污染的是<strong>所有维度</strong>：一次成功的演示会让人顺便觉得方案的成本也合理；一个被喜欢的领导，其所有决策都会显得更明智。它也能倒着来（犄角效应），把一个人从一处坏印象开始整体否定。</p>
-<p><span class="pill">误解 3</span> <strong>"确认偏误=我只看我想看的。"</strong>比"主动过滤"更贴合机制的说法是：系统 1 在<strong>理解</strong>的瞬间就已经相信了，撤销需要系统 2 主动做功。你不是在筛证据，你是在"读完就信"，而系统 2 从不上班检查。</p>
+<p><mark class="lc-pill">误解 1</mark> <strong>"跳向结论是因为懒或笨。"</strong>更准确的说法是：这是系统 1 的设计功能，而且在多数日常情境里它是高效的——只有当你身处<strong>陌生的处境、很高的赌注、又没有时间去补材料</strong>时，它才变得危险。Kahneman 在书里的原意正是如此。</p>
+<p><mark class="lc-pill">误解 2</mark> <strong>"光环效应就是以貌取人。"</strong>以貌取人只是它最显眼的一种。光环污染的是<strong>所有维度</strong>：一次成功的演示会让人顺便觉得方案的成本也合理；一个被喜欢的领导，其所有决策都会显得更明智。它也能倒着来（犄角效应），把一个人从一处坏印象开始整体否定。</p>
+<p><mark class="lc-pill">误解 3</mark> <strong>"确认偏误=我只看我想看的。"</strong>比"主动过滤"更贴合机制的说法是：系统 1 在<strong>理解</strong>的瞬间就已经相信了，撤销需要系统 2 主动做功。你不是在筛证据，你是在"读完就信"，而系统 2 从不上班检查。</p>
 <p>最后，一个诚实的补充。有研究者（Klayman 与 Ha，1987）指出，Wason 实验里的"正面检验"并不总是愚蠢——先试最可能的那个假设，本来就是一种省力的合理策略；后续研究也发现，只要给人的假设明确的对立面，多数人会更主动地去求证。这一讲的要点不是"你在骗自己"，而是：<strong>当赌注变高时，请把撤销信任的动作，主动交给系统 2。</strong></p>
 
 <h2>用起来：独立评分，延迟汇总</h2>
@@ -123,36 +107,32 @@
 <p>这两步都不需要你更聪明，只是把"先定案"的顺序倒过来。</p>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三道小题 · 先自己回答，再展开核对</h3>
 
-  <p class="prompt">1. WYSIATI 最要害的一点是什么？系统 1 对什么不敏感？</p>
+  <p>1. WYSIATI 最要害的一点是什么？系统 1 对什么不敏感？</p>
   <details><summary>看答案</summary>
     <p>它只用手里已有的信息拼一个最连贯的故事，并把故事当事实；对<strong>信息的数量与质量都不敏感</strong>。后果是：我们感到的"确定"来自故事的连贯度，而不是证据的可靠性。</p>
   </details>
 
-  <p class="prompt">2. Asch 实验中词一模一样、只是顺序相反，为什么印象会翻过来？</p>
+  <p>2. Asch 实验中词一模一样、只是顺序相反，为什么印象会翻过来？</p>
   <details><summary>看答案</summary>
     <p>因为<strong>先出现的词改变了后面词的含义</strong>。"聪明人的固执"显得像有原则；"固执的人的聪明"则显得可疑。系统 1 不是逐项加总，而是一次成型地拼出一个人。</p>
   </details>
 
-  <p class="prompt">3. Wason 的 2-4-6 实验里，人们失败在哪里？</p>
+  <p>3. Wason 的 2-4-6 实验里，人们失败在哪里？</p>
   <details><summary>看答案</summary>
     <p>他们只提出<strong>能证实</strong>自己猜想的序列，几乎不去构建<strong>能推翻</strong>它的序列。29 人中只有 6 人找到真正的规则（任意递增的三个数）。要对抗这一点，得主动去找证伪的方向。</p>
   </details>
-</div>
 
-<p class="ask">想拿自己最近一个"越看越顺眼"或者"一票否决"的判断来核对，或想知道怎么给团队减少光环效应？回到 OpenCode 直接问你的老师（那个正在运行 <code>teach</code> 的 agent），它可以陪你逐条过。</p>
+<p>想拿自己最近一个"越看越顺眼"或者"一票否决"的判断来核对，或想知道怎么给团队减少光环效应？回到 OpenCode 直接问你的老师（那个正在运行 <code>teach</code> 的 agent），它可以陪你逐条过。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://doi.org/10.1037/h0055756" target="_blank" rel="noopener">
   Solomon Asch, "Forming Impressions of Personality"（<em>Journal of Abnormal and Social Psychology</em>, 1946）</a> ——
   "Alan 与 Ben"、以及"热情/冷淡"中心特质的原始研究，是首因效应与光环效应最早的实验来源之一。
-  <br />回顾：<a href="0004-norms-and-surprises.html">第 4 讲 · 常态与意外</a> ·
+   回顾：<a href="0004-norms-and-surprises.html">第 4 讲 · 常态与意外</a> ·
   下一讲：<a href="0006-anchoring.html">第 6 讲 · 锚定效应</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
 </p>
-
-</body>
-</html>

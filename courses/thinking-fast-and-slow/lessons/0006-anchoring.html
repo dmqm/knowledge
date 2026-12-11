@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 锚定效应</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 6 讲</p>
+<!-- lc-lesson v1 -->
 <h1>锚定：一个无关的数字，如何拉动你全部的判断</h1>
-<p class="lede">转盘、骰子与挂牌价——连法官和房产经纪都躲不开的那股拉力。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0005-jumping-to-conclusions.html">上一讲 · 跳向结论</a>
-  &nbsp;·&nbsp; <a href="0007-availability-and-emotion.html">下一讲 · 可得性与情感 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">转盘、骰子与挂牌价——连法官和房产经纪都躲不开的那股拉力。</p>
 
 <h2>引子：划掉的价格，为什么真的让人心动</h2>
 <p>商场里一件外套挂着"原价 1,299，现价 699"。你其实并不想要这件外套，甚至有点怀疑它本来值不了 1,299。可你走出店门时，心里仍揣着一个念头：699 挺划算的。</p>
@@ -37,10 +21,10 @@
 
 <h3>锚定是可以量出来的：锚定指数</h3>
 <p>锚定难得的地方在于：它不只被观察到，还能被<strong>测量</strong>。方法很干净——</p>
-<div class="card">
+<aside class="lc-card">
   <p><strong>锚定指数 =（高锚组的平均估计 − 低锚组的平均估计）÷（高锚 − 低锚）</strong></p>
   <p>它回答的是：两个锚之间的那段距离，有多少被"吸收"进了人的答案里。</p>
-</div>
+</aside>
 <p>书里用红杉树高度做过实测。研究者问参观者："最高的红杉比 1,200 英尺高还是矮？"然后请他们猜高度；另一组拿到的参照是 <strong>180 英尺</strong>。两组锚差了 1,020 英尺。结果：高锚组平均猜 <strong>844 英尺</strong>，低锚组平均猜 <strong>282 英尺</strong>——估计差了 562 英尺，指数大约 <strong>0.55</strong>。而真实最高的红杉约 380 英尺。也就是说，锚与真值之间那段距离里，有一半以上被搬进了人的答案。</p>
 <p>同一章里还有一个更离谱的演示：问甘地去世时是不是超过某个不可能的高龄，再请人估他的享年——低锚组平均估到约 <strong>50 岁</strong>，高锚组约 <strong>67 岁</strong>，而正确答案是 78 岁。<strong>人明知那个锚荒谬，估计照样偏。</strong></p>
 
@@ -51,50 +35,50 @@
 <p>结果：看到转盘停在 <strong>10</strong> 的人，估计的中位数约 <strong>25%</strong>；看到停在 <strong>65</strong> 的人，中位数约 <strong>45%</strong>。一个明摆着随机、与联合国毫无关系的数字，把答案拉高了将近一倍。更关键的一句写在论文里：</p>
 <blockquote>
   Payoffs for accuracy did not reduce the anchoring effect.
-  <cite>A. Tversky &amp; D. Kahneman, "Judgment under Uncertainty: Heuristics and Biases"（<em>Science</em>, 1974）——即使为估计的准确性给付奖金，锚定效应也没有减轻。</cite>
+  <em>A. Tversky &amp; D. Kahneman, "Judgment under Uncertainty: Heuristics and Biases"（<em>Science</em>, 1974）——即使为估计的准确性给付奖金，锚定效应也没有减轻。</em>
 </blockquote>
 <p>同一篇论文里还有一个不靠外部数字的版本，更能说明"锚"有多灵活。研究者让两组高中生<strong>在五秒内</strong>估算 <code>1×2×3×4×5×6×7×8</code>。五秒做不完，人只能先算前几步，那个"部分结果"本身就成了锚：从 1 开头的组，中位数估到 <strong>512</strong>；倒过来从 8 开头的组，中位数估到 <strong>2,250</strong>。正确答案是 <strong>40,320</strong>——两组都远远偏低，但偏向哪一侧，取决于那道题<strong>先让谁出场</strong>。上面这些估计，以及"修不够就停"的机制，可以放在一张两联图里看（如下图）。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 450" role="img" aria-labelledby="fig-anchor-t">
     <title id="fig-anchor-t">转盘实验两组的估计中位数（约 25% 与约 45%），以及从锚点出发、调整不足就停下的示意</title>
 
-    <text x="24" y="30" font-size="14">（a）转盘实验：两组的估计中位数</text>
+    <text x="24" y="30" font-size="14" fill="currentColor">（a）转盘实验：两组的估计中位数</text>
 
-    <path class="s-rule" d="M 64,130 L 420,130" stroke-dasharray="5 5" />
-    <path class="s-rule" d="M 64,44 L 64,200 L 420,200" fill="none" stroke-width="1.5" />
-    <path class="s-rule" d="M 57,60 L 64,60" />
-    <path class="s-rule" d="M 57,130 L 64,130" />
-    <text class="t-muted" x="52" y="64" text-anchor="end" font-size="13">50%</text>
-    <text class="t-muted" x="52" y="134" text-anchor="end" font-size="13">25%</text>
-    <text class="t-muted" x="52" y="204" text-anchor="end" font-size="13">0</text>
+    <path d="M 64,130 L 420,130" stroke-dasharray="5 5" stroke="currentColor" class="lc-svg-line" />
+    <path d="M 64,44 L 64,200 L 420,200" fill="none" stroke-width="1.5" stroke="currentColor" class="lc-svg-line" />
+    <path d="M 57,60 L 64,60" stroke="currentColor" class="lc-svg-line" />
+    <path d="M 57,130 L 64,130" stroke="currentColor" class="lc-svg-line" />
+    <text x="52" y="64" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">50%</text>
+    <text x="52" y="134" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">25%</text>
+    <text x="52" y="204" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">0</text>
 
-    <rect class="f-bg s-muted" stroke-width="1.5" x="140" y="130" width="72" height="70" />
-    <rect class="f-wash s-accent" stroke-width="1.5" x="300" y="74" width="72" height="126" />
-    <text class="t-muted" x="176" y="118" text-anchor="middle" font-size="15">约 25%</text>
-    <text class="t-accent" x="336" y="62" text-anchor="middle" font-size="16">约 45%</text>
-    <text class="t-muted" x="176" y="222" text-anchor="middle" font-size="13">转盘停在 10</text>
-    <text class="t-muted" x="336" y="222" text-anchor="middle" font-size="13">转盘停在 65</text>
-    <text class="t-muted" x="240" y="252" text-anchor="middle" font-size="13">同一道题，答案被无关数字拉高近一倍</text>
+    <rect stroke-width="1.5" x="140" y="130" width="72" height="70" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-muted" />
+    <rect stroke-width="1.5" x="300" y="74" width="72" height="126" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="176" y="118" text-anchor="middle" font-size="15" fill="currentColor" class="lc-svg-muted">约 25%</text>
+    <text x="336" y="62" text-anchor="middle" font-size="16" fill="currentColor" class="lc-svg-accent">约 45%</text>
+    <text x="176" y="222" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">转盘停在 10</text>
+    <text x="336" y="222" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">转盘停在 65</text>
+    <text x="240" y="252" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">同一道题，答案被无关数字拉高近一倍</text>
 
-    <path class="s-rule" d="M 24,276 L 416,276" />
+    <path d="M 24,276 L 416,276" stroke="currentColor" class="lc-svg-line" />
 
-    <text x="24" y="306" font-size="14">（b）锚定 → 调整不足</text>
-    <text class="t-muted" x="24" y="328" font-size="13">从锚点出发向合理值调整，没走到就停下了</text>
+    <text x="24" y="306" font-size="14" fill="currentColor">（b）锚定 → 调整不足</text>
+    <text x="24" y="328" font-size="13" fill="currentColor" class="lc-svg-muted">从锚点出发向合理值调整，没走到就停下了</text>
 
-    <path class="s-rule" d="M 40,400 L 410,400" stroke-width="1.5" />
-    <path class="s-ink" d="M 70,392 L 70,408" stroke-width="2" />
-    <path class="s-muted" d="M 360,392 L 360,408" />
-    <path class="s-accent" d="M 230,388 L 230,410" stroke-width="2" />
-    <path class="s-accent" d="M 78,400 L 226,400" fill="none" stroke-width="2" />
-    <path class="s-accent" d="M 218,394 L 228,400 L 218,406" fill="none" stroke-width="2" />
-    <path class="s-muted" d="M 238,400 L 352,400" stroke-dasharray="6 4" stroke-width="1.5" />
+    <path d="M 40,400 L 410,400" stroke-width="1.5" stroke="currentColor" class="lc-svg-line" />
+    <path d="M 70,392 L 70,408" stroke-width="2" stroke="currentColor" />
+    <path d="M 360,392 L 360,408" stroke="currentColor" class="lc-svg-muted" />
+    <path d="M 230,388 L 230,410" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M 78,400 L 226,400" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M 218,394 L 228,400 L 218,406" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M 238,400 L 352,400" stroke-dasharray="6 4" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
 
-    <text x="150" y="372" text-anchor="middle" font-size="13">系统 2 的调整</text>
-    <text class="t-accent" x="230" y="372" text-anchor="middle" font-size="13">停下</text>
-    <text class="t-muted" x="300" y="372" text-anchor="middle" font-size="13">调整不足</text>
-    <text x="70" y="428" text-anchor="middle" font-size="13">锚点</text>
-    <text class="t-muted" x="360" y="428" text-anchor="middle" font-size="13">合理值</text>
+    <text x="150" y="372" text-anchor="middle" font-size="13" fill="currentColor">系统 2 的调整</text>
+    <text x="230" y="372" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">停下</text>
+    <text x="300" y="372" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">调整不足</text>
+    <text x="70" y="428" text-anchor="middle" font-size="13" fill="currentColor">锚点</text>
+    <text x="360" y="428" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">合理值</text>
   </svg>
   <figcaption><b>（a）</b>同一道题、同一个随机转盘，只因停在不同数字上，两组估计的中位数就差了近一倍：看到 10 的约估 25%，看到 65 的约估 45%。<b>（b）</b>锚定发生的过程：系统 2 确实从锚点朝合理值挪了，但挪到一半就停下——虚线那段就是"没走到的部分"，也就是调整不足。</figcaption>
 </figure>
@@ -111,9 +95,9 @@
 
 <h2>为什么重要，以及三个常见误解</h2>
 <p>锚定是全书里最"能用"的一课，因为它几乎每天都出现在你的生活里：标价与折扣、薪资谈判、房租与中介费、赔偿与罚款、预算与工期、孩子"能不能再看十分钟"。它也被列为实验心理学中最稳健的发现之一——2014 年多个实验室联合重复（Many Labs 1）成功复现了锚定效应。</p>
-<p><span class="pill">误解 1</span> <strong>"被锚定说明我不懂行。"</strong>法官和房产经纪就是最好的反例。专长能让你更会算，但<strong>不自动关闭</strong>这条自动通道；有时恰恰相反，越是需要快速给出一个数字的人，越依赖手边现成的参照。</p>
-<p><span class="pill">误解 2</span> <strong>"我知道那是随便给的，所以不受影响。"</strong>1974 年的实验已经说明，连<strong>给奖金</strong>都压不下它；Ariely 的实验说明，明确告知"这个数字是随机的"也压不下。真正能削弱它的是另一种动作：<strong>主动去构造反方向的理由</strong>（读作"考虑相反面"）。有研究（Mussweiler, Strack &amp; Pfeiffer, 2000）发现，认真去想"如果真实的数比这个锚低/高，会是因为什么"，能明显减小锚的影响。<strong>光知道没用，得动手反驳。</strong></p>
-<p><span class="pill">误解 3</span> <strong>"锚定就是一种欺诈手法。"</strong>其实锚有时是<strong>有效线索</strong>：红杉树那道题里，"有人愿意问 1,200 英尺"本身也许暗示真值不会太小。危险的不是"有锚"，而是"锚与你正在判断的量无关"。所以问题从来不是"有没有锚"，而是"这个锚凭什么参与我的判断"。</p>
+<p><mark class="lc-pill">误解 1</mark> <strong>"被锚定说明我不懂行。"</strong>法官和房产经纪就是最好的反例。专长能让你更会算，但<strong>不自动关闭</strong>这条自动通道；有时恰恰相反，越是需要快速给出一个数字的人，越依赖手边现成的参照。</p>
+<p><mark class="lc-pill">误解 2</mark> <strong>"我知道那是随便给的，所以不受影响。"</strong>1974 年的实验已经说明，连<strong>给奖金</strong>都压不下它；Ariely 的实验说明，明确告知"这个数字是随机的"也压不下。真正能削弱它的是另一种动作：<strong>主动去构造反方向的理由</strong>（读作"考虑相反面"）。有研究（Mussweiler, Strack &amp; Pfeiffer, 2000）发现，认真去想"如果真实的数比这个锚低/高，会是因为什么"，能明显减小锚的影响。<strong>光知道没用，得动手反驳。</strong></p>
+<p><mark class="lc-pill">误解 3</mark> <strong>"锚定就是一种欺诈手法。"</strong>其实锚有时是<strong>有效线索</strong>：红杉树那道题里，"有人愿意问 1,200 英尺"本身也许暗示真值不会太小。危险的不是"有锚"，而是"锚与你正在判断的量无关"。所以问题从来不是"有没有锚"，而是"这个锚凭什么参与我的判断"。</p>
 
 <h2>用起来：在听到对方的数字之前，先写下自己的</h2>
 <p>谈判与估值里最实用的一条规则，是<strong>先把锚锁在自己这一侧</strong>。具体到可以照做的三步：</p>
@@ -125,36 +109,32 @@
 <p>这三步在预算、砍价、谈薪、分账、甚至和朋友决定旅行花费时都通用。它的价值不在于让你每次都赢，而在于让你<strong>知道自己是在跟什么比</strong>。</p>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三道小题 · 先自己回答，再展开核对</h3>
 
-  <p class="prompt">1. 转盘实验最想说明什么？为什么奖金也没能压住它？</p>
+  <p>1. 转盘实验最想说明什么？为什么奖金也没能压住它？</p>
   <details><summary>看答案</summary>
     <p>即使锚完全随机、与问题无关，也会拉动随后的估计：看到 10 的人估约 25%，看到 65 的人估约 45%。论文明确写道，给付准确性奖金并没有减少锚定——说明它不是"不想答对"，而是自动的联想启动加上修不足。</p>
   </details>
 
-  <p class="prompt">2. 锚定指数是什么？红杉树的例子里它约为多少？</p>
+  <p>2. 锚定指数是什么？红杉树的例子里它约为多少？</p>
   <details><summary>看答案</summary>
     <p>高锚组均值减低锚组均值，再除以两个锚之间的差。红杉树：1,200 与 180 英尺两个锚相差 1,020 英尺，两组估计分别是 844 与 282 英尺，指数约 0.55——锚与真值距离的一半以上被吸收进了答案。</p>
   </details>
 
-  <p class="prompt">3. 知道了锚定的机制，为什么"知道"仍然不够？</p>
+  <p>3. 知道了锚定的机制，为什么"知道"仍然不够？</p>
   <details><summary>看答案</summary>
     <p>因为机制之一是系统 1 的自动联想启动，无法靠"知晓"关掉；另一个是系统 2 调整不足，而"知道"并不等于它会多做功。法官明知骰子随机、经纪人事后否认受影响，都说明了这一点。有效的动作是主动构造反方向理由，并提前独立写下自己的估计。</p>
   </details>
-</div>
 
-<p class="ask">想把锚定用在你真实的某次报价、砍价、谈薪或预算上，或者想让我陪你演练一次"先写数再谈"？回到 OpenCode 直接问你的老师（那个正在运行 <code>teach</code> 的 agent），它可以从你的具体情境出发陪你走一遍。</p>
+<p>想把锚定用在你真实的某次报价、砍价、谈薪或预算上，或者想让我陪你演练一次"先写数再谈"？回到 OpenCode 直接问你的老师（那个正在运行 <code>teach</code> 的 agent），它可以从你的具体情境出发陪你走一遍。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://doi.org/10.1126/science.185.4157.1124" target="_blank" rel="noopener">
   A. Tversky &amp; D. Kahneman, "Judgment under Uncertainty: Heuristics and Biases"（<em>Science</em>, 1974）</a> ——
   锚定概念的原始论文，含转盘实验、乘法题，以及"奖金不能减轻锚定"这一关键结论。
-  <br />回顾：<a href="0005-jumping-to-conclusions.html">第 5 讲 · 跳向结论</a> ·
+   回顾：<a href="0005-jumping-to-conclusions.html">第 5 讲 · 跳向结论</a> ·
   下一讲：<a href="0007-availability-and-emotion.html">第 7 讲 · 可得性与情感</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
 </p>
-
-</body>
-</html>

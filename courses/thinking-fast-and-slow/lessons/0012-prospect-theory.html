@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 12 讲 · 前景理论</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 12 讲</p>
+<!-- lc-lesson v1 -->
 <h1>前景理论：为什么失去的痛，比得到的爽更重</h1>
-<p class="lede">一个可以马上用的技能：做选择前先问“我拿什么当参照点”，再问“我是不是把同一笔得失，当成了两回事”。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0011-illusion-of-validity.html">上一讲 · 有效性错觉</a>
-  &nbsp;·&nbsp; <a href="0013-framing-and-mental-accounts.html">下一讲 · 框架与心理账户 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">一个可以马上用的技能：做选择前先问“我拿什么当参照点”，再问“我是不是把同一笔得失，当成了两回事”。</p>
 
 <h2>引子：一枚硬币，你赌不赌？</h2>
 <p>同事掏出一枚硬币，规则很简单：“正面，你赢 <strong>150 元</strong>；反面，你输 <strong>100 元</strong>。
@@ -67,64 +51,64 @@ Kahneman 与 Tversky 用前景理论刻画人<strong>实际</strong>怎么做风
 
 <p>把价值函数画出来是这样的（如下图）：左图是它本身的形状，右图是把“概率是高还是低”也叠上去之后，
 前景理论给出的四重模式。</p>
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 360 620" role="img" aria-labelledby="fig-prospect-title">
     <title id="fig-prospect-title">前景理论：由价值函数构成的不对称 S 形曲线，以及四重模式 2×2 图</title>
 
     <!-- ============ （a）价值函数 ============ -->
-    <text x="16" y="22" font-size="14" class="t-accent">（a）价值函数</text>
+    <text x="16" y="22" font-size="14" fill="currentColor" class="lc-svg-accent">（a）价值函数</text>
 
     <!-- 坐标轴 -->
-    <line x1="14" y1="176" x2="340" y2="176" class="s-ink" stroke-width="1.5" />
-    <line x1="168" y1="32" x2="168" y2="312" class="s-ink" stroke-width="1.5" />
+    <line x1="14" y1="176" x2="340" y2="176" stroke-width="1.5" stroke="currentColor" />
+    <line x1="168" y1="32" x2="168" y2="312" stroke-width="1.5" stroke="currentColor" />
 
     <!-- 曲线：过原点；收益段凹，损失段凸、且在原点附近陡得多 -->
-    <path d="M168 176 Q 252 112 338 98" fill="none" class="s-accent" stroke-width="2.5" />
-    <path d="M168 176 Q 106 244 20 292" fill="none" class="s-accent" stroke-width="2.5" />
+    <path d="M168 176 Q 252 112 338 98" fill="none" stroke-width="2.5" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M168 176 Q 106 244 20 292" fill="none" stroke-width="2.5" stroke="currentColor" class="lc-svg-accent" />
 
     <!-- 参照点 -->
-    <circle cx="168" cy="176" r="4" class="f-accent" />
-    <text x="176" y="196" font-size="12" class="t-accent">参照点</text>
+    <circle cx="168" cy="176" r="4" fill="currentColor" class="lc-svg-accent" />
+    <text x="176" y="196" font-size="12" fill="currentColor" class="lc-svg-accent">参照点</text>
 
     <!-- 注解 -->
-    <text x="336" y="56" text-anchor="end" font-size="12" class="t-muted">收益段：凹 · 边际递减</text>
-    <text x="20" y="310" font-size="12" class="t-muted">损失段：凸 · 更陡</text>
-    <text x="172" y="34" font-size="12" class="t-muted">主观价值</text>
-    <text x="40" y="196" font-size="13" class="t-muted">损失</text>
-    <text x="332" y="196" text-anchor="end" font-size="13" class="t-muted">收益</text>
+    <text x="336" y="56" text-anchor="end" font-size="12" fill="currentColor" class="lc-svg-muted">收益段：凹 · 边际递减</text>
+    <text x="20" y="310" font-size="12" fill="currentColor" class="lc-svg-muted">损失段：凸 · 更陡</text>
+    <text x="172" y="34" font-size="12" fill="currentColor" class="lc-svg-muted">主观价值</text>
+    <text x="40" y="196" font-size="13" fill="currentColor" class="lc-svg-muted">损失</text>
+    <text x="332" y="196" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">收益</text>
 
     <!-- 分隔 -->
-    <line x1="16" y1="340" x2="344" y2="340" class="s-rule" stroke-width="1" />
+    <line x1="16" y1="340" x2="344" y2="340" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
     <!-- ============ （b）四重模式 ============ -->
-    <text x="16" y="366" font-size="14" class="t-accent">（b）四重模式</text>
+    <text x="16" y="366" font-size="14" fill="currentColor" class="lc-svg-accent">（b）四重模式</text>
 
     <!-- 列名与行名 -->
-    <text x="130" y="392" text-anchor="middle" font-size="13">面对收益</text>
-    <text x="270" y="392" text-anchor="middle" font-size="13">面对损失</text>
-    <text x="54" y="460" text-anchor="end" font-size="12" class="t-muted">高概率</text>
-    <text x="54" y="565" text-anchor="end" font-size="12" class="t-muted">低概率</text>
+    <text x="130" y="392" text-anchor="middle" font-size="13" fill="currentColor">面对收益</text>
+    <text x="270" y="392" text-anchor="middle" font-size="13" fill="currentColor">面对损失</text>
+    <text x="54" y="460" text-anchor="end" font-size="12" fill="currentColor" class="lc-svg-muted">高概率</text>
+    <text x="54" y="565" text-anchor="end" font-size="12" fill="currentColor" class="lc-svg-muted">低概率</text>
 
     <!-- 网格 -->
-    <rect x="60" y="402" width="280" height="210" fill="none" class="s-muted" stroke-width="1.2" />
-    <line x1="200" y1="402" x2="200" y2="612" class="s-ink" stroke-width="1.5" />
-    <line x1="60" y1="507" x2="340" y2="507" class="s-ink" stroke-width="1.5" />
+    <rect x="60" y="402" width="280" height="210" fill="none" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="200" y1="402" x2="200" y2="612" stroke-width="1.5" stroke="currentColor" />
+    <line x1="60" y1="507" x2="340" y2="507" stroke-width="1.5" stroke="currentColor" />
 
     <!-- 高概率 × 收益 -->
-    <text x="130" y="448" text-anchor="middle" font-size="14" class="t-accent">风险规避</text>
-    <text x="130" y="470" text-anchor="middle" font-size="12" class="t-muted">宁要稳的</text>
+    <text x="130" y="448" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">风险规避</text>
+    <text x="130" y="470" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">宁要稳的</text>
 
     <!-- 高概率 × 损失 -->
-    <text x="270" y="448" text-anchor="middle" font-size="14" class="t-accent">风险寻求</text>
-    <text x="270" y="470" text-anchor="middle" font-size="12" class="t-muted">宁可赌一把</text>
+    <text x="270" y="448" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">风险寻求</text>
+    <text x="270" y="470" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">宁可赌一把</text>
 
     <!-- 低概率 × 收益 -->
-    <text x="130" y="553" text-anchor="middle" font-size="14" class="t-accent">风险寻求</text>
-    <text x="130" y="575" text-anchor="middle" font-size="12" class="t-muted">买彩票</text>
+    <text x="130" y="553" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">风险寻求</text>
+    <text x="130" y="575" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">买彩票</text>
 
     <!-- 低概率 × 损失 -->
-    <text x="270" y="553" text-anchor="middle" font-size="14" class="t-accent">风险规避</text>
-    <text x="270" y="575" text-anchor="middle" font-size="12" class="t-muted">买保险</text>
+    <text x="270" y="553" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">风险规避</text>
+    <text x="270" y="575" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">买保险</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>（a）横轴是相对参照点的变化（左亏右赚），纵轴是主观价值。曲线穿过原点；
@@ -171,7 +155,7 @@ Kahneman 与 Tversky 则用一组组实验把它变成了可重复的规律。</
 <p>到此为止我们盯着“得失”；再加上一个维度“<strong>概率是高还是低</strong>”，前景理论就给出了一个
 非常漂亮的<strong>四重模式</strong>，一举解释了许多看似互相矛盾的行为：</p>
 
-<div class="card">
+<aside class="lc-card">
   <ul>
     <li><strong>大概率收益 → 风险规避</strong>：宁可要一笔稳的，不赌更大的。（第 3 题。）</li>
     <li><strong>大概率损失 → 风险寻求</strong>：明知不划算，也宁可赌一把，不愿接受确定的亏损。</li>
@@ -180,7 +164,7 @@ Kahneman 与 Tversky 则用一组组实验把它变成了可重复的规律。</
   </ul>
   <p>它顺带解开一个老谜题：<strong>同一个人，为什么会既买保险又买彩票？</strong>
   因为他对小概率的损失格外小心，又对小概率的收益格外向往——同一套心理，两种截然相反的动作。</p>
-</div>
+</aside>
 
 <p>四重模式还解释了不少真实行为。比如在高概率损失的局面里，人容易“硬扛不肯认亏”、
 加注想翻本；在小概率收益的诱惑下，人又会对彩票、抽奖、小概率暴富的故事失去抵抗力。Kahneman
@@ -203,48 +187,44 @@ Kahneman 与 Tversky 则用一组组实验把它变成了可重复的规律。</
 <h2>用起来：换一个参照点，冲动就松了</h2>
 <p>当你发现自己“死活不肯认亏、非要回本不可”时，这是大概率损失下的风险寻求在发作。
 做这一步：<strong>把已经亏掉的部分从账上划掉，只问一个问题——</strong></p>
-<div class="card">
+<aside class="lc-card">
   <p><strong>“如果我现在是空手，还会主动选这一注吗？”</strong></p>
   <p>如果答案是不会，那你买的只是“不想承认损失”的止痛药，而不是一个划算的机会。看清参照点，
   往往就松开了那一下冲动。反过来，当你要说服别人（或自己）接受一个改变时，也别忘了先想：
   <strong>对方此刻的参照点在哪里？</strong>把它挪对，同一件事就从“损失”变成了“收益”。</p>
-</div>
+</aside>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三题 · 先自己回答，再点开核对</h3>
 
-  <p class="prompt">1. 前景理论取代了旧理论里的哪一个核心假设？</p>
+  <p>1. 前景理论取代了旧理论里的哪一个核心假设？</p>
   <details><summary>看答案</summary>
     <p>它取代了“人按财富总量、按期望效用理性最大化”的假设。前景理论认为，人衡量的是相对于
     某个<strong>参照点</strong>的得失，而不是绝对财富。</p>
   </details>
 
-  <p class="prompt">2. 什么是确定性效应？它在第 3、4 题里如何体现？</p>
+  <p>2. 什么是确定性效应？它在第 3、4 题里如何体现？</p>
   <details><summary>看答案</summary>
     <p>人对“确定”赋予额外权重。第 3 题里多数人宁可稳拿 3000 而不赌期望值更高的方案；第 4 题只是
     把概率同比例缩小，偏好却反转——两组同构却选择相反，说明了确定性效应。</p>
   </details>
 
-  <p class="prompt">3. 为什么一个人会既买保险、又买彩票？</p>
+  <p>3. 为什么一个人会既买保险、又买彩票？</p>
   <details><summary>看答案</summary>
     <p>因为四重模式里，小概率损失对应风险规避（买保险，为小概率灾难付费），小概率收益对应风险寻求
     （买彩票，为小概率大奖掏钱）。同一套心理，在两种概率—得失组合下给出了相反的动作。</p>
   </details>
-</div>
 
-<p class="ask">想用自己的一笔投资或一次取舍来练这个“换参照点”的动作？回到 OpenCode 里直接问你的老师
+<p>想用自己的一笔投资或一次取舍来练这个“换参照点”的动作？回到 OpenCode 里直接问你的老师
 （那个正在运行 <code>teach</code> 的 agent）——它陪你把它重讲一遍、换个数再算一次。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://doi.org/10.2307/1914185" target="_blank" rel="noopener">
   D. Kahneman &amp; A. Tversky, “Prospect Theory: An Analysis of Decision under
   Risk”（Econometrica, 1979）</a> —— 前景理论的原始论文，第 3、4 题与四重模式均出自其中。
-  <br />回顾：<a href="0011-illusion-of-validity.html">第 11 讲 · 有效性错觉</a> ·
+   回顾：<a href="0011-illusion-of-validity.html">第 11 讲 · 有效性错觉</a> ·
   下一讲：<a href="0013-framing-and-mental-accounts.html">第 13 讲 · 框架与心理账户</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
 </p>
-
-</body>
-</html>

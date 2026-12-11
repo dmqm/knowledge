@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 11 讲 · 有效性错觉</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 11 讲</p>
+<!-- lc-lesson v1 -->
 <h1>有效性错觉：什么时候可以相信专家的直觉</h1>
-<p class="lede">一个可以马上用的技能：在依赖直觉之前，先检查两件事——环境有规律吗？你得到过及时可靠的反馈吗？</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0010-narrative-fallacy.html">上一讲 · 叙事谬误</a>
-  &nbsp;·&nbsp; <a href="0012-prospect-theory.html">下一讲 · 前景理论 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">一个可以马上用的技能：在依赖直觉之前，先检查两件事——环境有规律吗？你得到过及时可靠的反馈吗？</p>
 
 <h2>引子：一场让你“一见倾心”的面试</h2>
 <p>面试进行到十分钟，你已经在心里做了决定：“就是他了。眼神坦荡、回答利落，一看就知道能扛事。”
@@ -46,12 +30,12 @@
 Gary Klein 合作，把几十年里彼此看似矛盾的发现摊在一起梳理，最终在一件事上达成一致：<strong>直觉值得
 信赖，需要两个条件同时满足。</strong></p>
 
-<div class="card">
-  <p><span class="pill">条件一</span> <strong>环境足够有规律、可预测。</strong>
+<aside class="lc-card">
+  <p><mark class="lc-pill">条件一</mark> <strong>环境足够有规律、可预测。</strong>
   象棋、消防、麻醉、桥牌、早期医学诊断——同样的局面里，正确的做法大体一致，反复出现，因此可以被学到。</p>
-  <p><span class="pill">条件二</span> <strong>你有机会通过大量练习，并获得及时而有效的反馈。</strong>
+  <p><mark class="lc-pill">条件二</mark> <strong>你有机会通过大量练习，并获得及时而有效的反馈。</strong>
   做对了能立刻看出来，做错了也能立刻看出来，规律才有机会被慢慢“写进”直觉。</p>
-</div>
+</aside>
 
 <p>反过来，在所谓<strong>低效度的“奇怪情境”</strong>里——长期预测政治走向、挑选股票、
 靠一场自由面试判断一个人的未来——<strong>环境本身就充满偶然，再多的经验也长不出真本事。</strong>
@@ -61,42 +45,42 @@ Gary Klein 合作，把几十年里彼此看似矛盾的发现摊在一起梳理
 “有规律 + 有反馈”同时成立，经验才会变成真正的专长。</strong></p>
 
 <p>把这两条判据放在一张图上，四个象限立刻分出了「可信」与「不可信」（如下图）：</p>
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 360 320" role="img" aria-labelledby="fig-validity-title">
     <title id="fig-validity-title">直觉何时可信：环境是否有规律 × 是否有快速反馈</title>
 
     <!-- 两个关键象限的底色 -->
-    <rect x="201" y="26" width="137" height="120" class="f-wash" />
-    <rect x="64" y="146" width="137" height="120" class="f-rule" />
+    <rect x="201" y="26" width="137" height="120" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <rect x="64" y="146" width="137" height="120" fill="currentColor" fill-opacity="0.35" />
 
     <!-- 外框与中轴 -->
-    <rect x="64" y="26" width="274" height="240" fill="none" class="s-muted" stroke-width="1.2" />
-    <line x1="201" y1="26" x2="201" y2="266" class="s-ink" stroke-width="1.5" />
-    <line x1="64" y1="146" x2="338" y2="146" class="s-ink" stroke-width="1.5" />
+    <rect x="64" y="26" width="274" height="240" fill="none" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="201" y1="26" x2="201" y2="266" stroke-width="1.5" stroke="currentColor" />
+    <line x1="64" y1="146" x2="338" y2="146" stroke-width="1.5" stroke="currentColor" />
 
     <!-- 右上：有规律 + 有反馈 -->
-    <text x="270" y="62" text-anchor="middle" font-size="13">象棋 · 消防</text>
-    <text x="270" y="82" text-anchor="middle" font-size="13">麻醉 · 桥牌</text>
-    <text x="270" y="112" text-anchor="middle" font-size="14" class="t-accent">→ 直觉可信</text>
+    <text x="270" y="62" text-anchor="middle" font-size="13" fill="currentColor">象棋 · 消防</text>
+    <text x="270" y="82" text-anchor="middle" font-size="13" fill="currentColor">麻醉 · 桥牌</text>
+    <text x="270" y="112" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">→ 直觉可信</text>
 
     <!-- 左上：无规律 + 有反馈 -->
-    <text x="132" y="62" text-anchor="middle" font-size="13">赌场 · 短期行情</text>
-    <text x="132" y="82" text-anchor="middle" font-size="13">反馈很快</text>
-    <text x="132" y="112" text-anchor="middle" font-size="13" class="t-muted">但学到的是噪声</text>
+    <text x="132" y="62" text-anchor="middle" font-size="13" fill="currentColor">赌场 · 短期行情</text>
+    <text x="132" y="82" text-anchor="middle" font-size="13" fill="currentColor">反馈很快</text>
+    <text x="132" y="112" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">但学到的是噪声</text>
 
     <!-- 左下：无规律 + 无反馈 -->
-    <text x="132" y="182" text-anchor="middle" font-size="13">股票 · 政治预测</text>
-    <text x="132" y="202" text-anchor="middle" font-size="13">自由面试选人</text>
-    <text x="132" y="232" text-anchor="middle" font-size="14" class="t-accent">→ 伪直觉 · 不可信</text>
+    <text x="132" y="182" text-anchor="middle" font-size="13" fill="currentColor">股票 · 政治预测</text>
+    <text x="132" y="202" text-anchor="middle" font-size="13" fill="currentColor">自由面试选人</text>
+    <text x="132" y="232" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">→ 伪直觉 · 不可信</text>
 
     <!-- 右下：有规律 + 无反馈 -->
-    <text x="270" y="182" text-anchor="middle" font-size="13">长期投资 · 药效</text>
-    <text x="270" y="202" text-anchor="middle" font-size="13">规律存在，</text>
-    <text x="270" y="222" text-anchor="middle" font-size="13">但反馈太少太慢</text>
+    <text x="270" y="182" text-anchor="middle" font-size="13" fill="currentColor">长期投资 · 药效</text>
+    <text x="270" y="202" text-anchor="middle" font-size="13" fill="currentColor">规律存在，</text>
+    <text x="270" y="222" text-anchor="middle" font-size="13" fill="currentColor">但反馈太少太慢</text>
 
     <!-- 轴名 -->
-    <text x="201" y="16" text-anchor="middle" font-size="13" class="t-muted">快速反馈 ↑</text>
-    <text x="336" y="308" text-anchor="end" font-size="13" class="t-muted">环境有规律 →</text>
+    <text x="201" y="16" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">快速反馈 ↑</text>
+    <text x="336" y="308" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">环境有规律 →</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>横轴向右，是环境越有规律；纵轴向上，是反馈越快、越可靠。
@@ -148,51 +132,47 @@ Meehl 预料到这结论会遭人讨厌，却没想到它会一次次被重述�
 
 <h2>用起来：花十秒做一次“情境体检”</h2>
 <p>下次你要“凭多年经验一眼拍板”时，先别急，问自己这两句话：</p>
-<div class="card">
+<aside class="lc-card">
   <ul>
     <li>“这个领域有稳定的规律，还是本身就充满偶然？”</li>
     <li>“我过去得到过清楚、及时、诚实的反馈吗？还是只记住了成功的那几次？”</li>
   </ul>
   <p>如果两问都含糊，就把决定交给更“笨”的东西：<strong>一张清单、一个简单的打分公式、
   或一位没有利益瓜葛的局外人。</strong>让过程替你的自信兜底。</p>
-</div>
+</aside>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三题 · 先自己回答，再点开核对</h3>
 
-  <p class="prompt">1. 直觉值得信赖，需要哪两个条件同时成立？</p>
+  <p>1. 直觉值得信赖，需要哪两个条件同时成立？</p>
   <details><summary>看答案</summary>
     <p>一是环境足够有规律、可预测；二是你有机会大量练习，并及时得到有效反馈。象棋、消防、麻醉
     满足条件，长期预测政治或股市则不然。</p>
   </details>
 
-  <p class="prompt">2. Kahneman 在选拔测试里学到的教训，关键不在“预测不准”，而在于什么？</p>
+  <p>2. Kahneman 在选拔测试里学到的教训，关键不在“预测不准”，而在于什么？</p>
   <details><summary>看答案</summary>
     <p>在于那份自信完全没有依据：自信来自“故事讲得顺”、来自一个连贯的人物形象，而不是来自真实的
     预测能力。这正是有效性错觉。</p>
   </details>
 
-  <p class="prompt">3. Meehl 与 Dawes 的研究都指向什么结论？为什么“粗糙公式”也能赢？</p>
+  <p>3. Meehl 与 Dawes 的研究都指向什么结论？为什么“粗糙公式”也能赢？</p>
   <details><summary>看答案</summary>
     <p>在反复的同类预测中，简单公式常常不输、甚至胜过专家的整体直觉；Dawes 还发现等权相加的粗糙
     模型表现也常常不逊于精细模型。原因不在公式多聪明，而在人的直觉太容易被故事、近期印象、
     情绪与疲劳扰动。</p>
   </details>
-</div>
 
-<p class="ask">不确定你的领域到底算不算“高效度”？回到 OpenCode 里直接问你的老师
+<p>不确定你的领域到底算不算“高效度”？回到 OpenCode 里直接问你的老师
 （那个正在运行 <code>teach</code> 的 agent）——它陪你把这两问落到你自己的具体情境里。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://doi.org/10.1037/a0016755" target="_blank" rel="noopener">
   D. Kahneman &amp; G. Klein, “Conditions for Intuitive Expertise: A Failure to
   Disagree”（2009）</a> —— 系统论述“直觉何时可信”的原始论文。
-  <br />回顾：<a href="0010-narrative-fallacy.html">第 10 讲 · 叙事谬误</a> ·
+   回顾：<a href="0010-narrative-fallacy.html">第 10 讲 · 叙事谬误</a> ·
   下一讲：<a href="0012-prospect-theory.html">第 12 讲 · 前景理论</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
 </p>
-
-</body>
-</html>

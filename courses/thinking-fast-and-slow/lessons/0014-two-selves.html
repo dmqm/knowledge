@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 14 讲 · 两个自我</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 14 讲</p>
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0013-framing-and-mental-accounts.html">上一讲 · 框架与心理账户</a>
-  &nbsp;·&nbsp; <a href="0001-two-systems.html">回到第 1 讲 · 系统 1 与系统 2 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
-
+<!-- lc-lesson v1 -->
 <h1>两个自我：你不记得，你只是以为自己记得</h1>
-<p class="lede">一个可以马上用的技能：做重要决定前，分清你是在为"当下的体验"买单，还是在为"以后的回忆"买单。</p>
+<p class="lc-lede">一个可以马上用的技能：做重要决定前，分清你是在为"当下的体验"买单，还是在为"以后的回忆"买单。</p>
 
 <h2>引子：你凭什么说那次旅行"很值"</h2>
 <p>回想你最近一次旅行。途中有赶路、排队、淋雨，也许还和同伴吵了一架、累到脚疼。可当朋友问起，你脱口而出的往往是某个傍晚：日落、海风、那顿饭。<strong>"这次旅行真好"——你其实是拿一两个画面，替整整几天盖了章。</strong></p>
@@ -29,37 +13,35 @@
 <p>记忆自我并不忠实地记录全过程。它更像是在给一段经历打分时，只取了<strong>最强烈的时刻（峰）</strong>和<strong>结尾</strong>两个点，再据此给出总体印象。这就是<b>峰终定律</b>（peak-end rule）：<strong>一段经历留给你的总体评价，主要由最强烈的时刻与结尾决定，几乎与它持续了多久无关。</strong></p>
 <p>注意这个结论有多反直觉：一段两小时的难受，和一段十分钟的难受，只要峰和尾相同，事后就被记得差不多糟。<strong>持续时间，在记忆里几乎不占分量（如下图）。</strong></p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 480 285" role="img" font-size="13" aria-labelledby="fig-peakend-t">
     <title id="fig-peakend-t">峰终定律：一段经历的即时痛苦曲线，以及记忆自我只取用的峰值与结尾两点</title>
 
-    <line x1="60" y1="240" x2="440" y2="240" class="s-muted" stroke-width="1.5" />
-    <line x1="60" y1="240" x2="60" y2="50" class="s-muted" stroke-width="1.5" />
-    <text x="30" y="150" class="t-muted" text-anchor="middle" transform="rotate(-90 30 150)">即时痛苦</text>
-    <text x="440" y="232" class="t-muted" text-anchor="end">时间 →</text>
+    <line x1="60" y1="240" x2="440" y2="240" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="60" y1="240" x2="60" y2="50" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
+    <text x="30" y="150" text-anchor="middle" transform="rotate(-90 30 150)" fill="currentColor" class="lc-svg-muted">即时痛苦</text>
+    <text x="440" y="232" text-anchor="end" fill="currentColor" class="lc-svg-muted">时间 →</text>
 
-    <line x1="60" y1="85" x2="205" y2="85" class="s-rule" stroke-dasharray="4 4" />
-    <line x1="205" y1="85" x2="205" y2="240" class="s-rule" stroke-dasharray="4 4" />
+    <line x1="60" y1="85" x2="205" y2="85" stroke-dasharray="4 4" stroke="currentColor" class="lc-svg-line" />
+    <line x1="205" y1="85" x2="205" y2="240" stroke-dasharray="4 4" stroke="currentColor" class="lc-svg-line" />
 
-    <path d="M60,205 C115,195 150,120 205,85 C240,68 270,95 305,125"
-          fill="none" class="s-accent" stroke-width="2.5" />
-    <path d="M305,125 C340,145 366,156 386,162"
-          fill="none" class="s-muted" stroke-width="2.5" stroke-dasharray="7 5" />
+    <path d="M60,205 C115,195 150,120 205,85 C240,68 270,95 305,125" fill="none" stroke-width="2.5" stroke="currentColor" class="lc-svg-accent" />
+    <path d="M305,125 C340,145 366,156 386,162" fill="none" stroke-width="2.5" stroke-dasharray="7 5" stroke="currentColor" class="lc-svg-muted" />
 
-    <circle cx="205" cy="85" r="4.5" class="f-accent" />
-    <circle cx="305" cy="125" r="4.5" class="f-accent" />
-    <circle cx="386" cy="162" r="4.5" class="f-surface s-muted" stroke-width="2" />
+    <circle cx="205" cy="85" r="4.5" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="305" cy="125" r="4.5" fill="currentColor" class="lc-svg-accent" />
+    <circle cx="386" cy="162" r="4.5" stroke-width="2" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-muted" />
 
-    <text x="216" y="70" class="t-accent">峰值（最痛的一刻）</text>
-    <text x="316" y="112" class="t-accent">结尾（最后一刻）</text>
+    <text x="216" y="70" fill="currentColor" class="lc-svg-accent">峰值（最痛的一刻）</text>
+    <text x="316" y="112" fill="currentColor" class="lc-svg-accent">结尾（最后一刻）</text>
 
-    <line x1="305" y1="240" x2="305" y2="247" class="s-muted" />
-    <line x1="386" y1="240" x2="386" y2="247" class="s-muted" />
-    <text x="305" y="262" class="t-muted" text-anchor="middle">60 秒</text>
-    <text x="386" y="262" class="t-muted" text-anchor="middle">+30 秒</text>
+    <line x1="305" y1="240" x2="305" y2="247" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="386" y1="240" x2="386" y2="247" stroke="currentColor" class="lc-svg-muted" />
+    <text x="305" y="262" text-anchor="middle" fill="currentColor" class="lc-svg-muted">60 秒</text>
+    <text x="386" y="262" text-anchor="middle" fill="currentColor" class="lc-svg-muted">+30 秒</text>
 
-    <text x="436" y="196" class="t-muted" text-anchor="end">若结尾更平缓（多浸 30 秒、水温回暖）</text>
-    <text x="436" y="216" class="t-muted" text-anchor="end">整段经历反而被记得更轻</text>
+    <text x="436" y="196" text-anchor="end" fill="currentColor" class="lc-svg-muted">若结尾更平缓（多浸 30 秒、水温回暖）</text>
+    <text x="436" y="216" text-anchor="end" fill="currentColor" class="lc-svg-muted">整段经历反而被记得更轻</text>
   </svg>
   <figcaption><b>怎么读：</b>横轴是时间，纵轴是此刻有多难受——曲线越高越痛。记忆自我给整段经历打分时只取两点：实心点标出的<b>峰值</b>（最痛的一刻）与<b>结尾</b>（最后一刻），虚线把它们引到轴上。曲线下方真正难受了多久（时长）几乎不进这份评分：虚线那段是“结尾更平缓”的版本，它比实线多持续了 30 秒，收尾却更轻，于是被记得没那么糟（空心点）。这正是冷水实验里，多数人愿意重复更长那一次的原因。</figcaption>
 </figure>
@@ -122,17 +104,14 @@
   <p>DRM（日重现法）重建昨天的活动、逐段为情绪打分，用来度量<strong>经验幸福</strong>；U-index 则是一天中处于不愉快状态的时间比例。它们测的是"经验自我"真实的当下感受，而"人生满意度"是"记忆自我"给出的总体评价。两个自我本就可以给出不同答案，所以两个指标也常常对不上——都很真实，只是测的不是同一个人。</p>
 </details>
 
-<p class="ask">到这里，14 讲走完了全书的主线。哪一讲你想回头再练、或想接着往哪走？回到 OpenCode 里
+<p>到这里，14 讲走完了全书的主线。哪一讲你想回头再练、或想接着往哪走？回到 OpenCode 里
 直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它会根据你的目标，为你安排下一步。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://www.ted.com/talks/daniel_kahneman_the_riddle_of_experience_vs_memory" target="_blank" rel="noopener">
   Daniel Kahneman 的 TED 演讲《The riddle of experience vs. memory》(2010)</a> —— 十几分钟讲清"经验自我与记忆自我"。
-  <br />回顾：<a href="0013-framing-and-mental-accounts.html">第 13 讲 · 框架与心理账户</a> ·
+   回顾：<a href="0013-framing-and-mental-accounts.html">第 13 讲 · 框架与心理账户</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a> ·
   清单：<a href="../reference/0002-decision-checklist.html">更好决策清单</a>
 </p>
-
-</body>
-</html>

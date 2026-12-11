@@ -1,28 +1,13 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>概念速查表 · 深入 WebRTC</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="导航">
-    <a class="tag" href="../lessons/0001-not-a-protocol.html">第 1 讲 · 它不是协议</a>
-    <a class="tag" href="../reference/0002-debug-ladder.html">排障阶梯</a>
-  </nav>
-
-  <p class="kicker">深入 WebRTC · 速查表</p>
+<!-- lc-lesson v1 -->
   <h1>概念速查表</h1>
-  <p class="lede">本课的术语基准。所有讲义都按这里的用词与定义来说话；遇到同一个东西有多个叫法时，这里选定一个，其余标注为「别称」。</p>
+  <p class="lc-lede">本课的术语基准。所有讲义都按这里的用词与定义来说话；遇到同一个东西有多个叫法时，这里选定一个，其余标注为「别称」。</p>
 
   <h2>协商</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>SDP</dt>
     <dd>描述一次会话的文本格式：有哪些媒体、用什么编解码、怎么连、对端身份指纹是什么。它是<strong>状态描述</strong>，不是配置项。
-      <span class="alias">别称：session description</span></dd>
+      别称：session description</dd>
 
     <dt>offer / answer</dt>
     <dd>两次单向的 SDP 交换，构成一次协商。发起方给 offer，应答方给 answer，双方此后都受这份结果约束。</dd>
@@ -45,7 +30,7 @@
 
   <h2>连通与穿越</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>candidate（候选）</dt>
     <dd>一个「别人可能用这个地址找到我」的猜测。类型分 host / srflx / prflx / relay 四种。</dd>
 
@@ -97,7 +82,7 @@
 
   <h2>加密</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>DTLS</dt>
     <dd>跑在 UDP 上的 TLS。要自己处理丢包、乱序、分片，代价是握手更慢更脆。</dd>
 
@@ -119,7 +104,7 @@
 
   <h2>媒体</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>RTP / RTCP</dt>
     <dd>媒体传输（RTP）与它的控制通道（RTCP）。RTP 带序列号与时间戳；RTCP 回传报告、请求与反馈。</dd>
 
@@ -153,7 +138,7 @@
 
   <h2>自适应</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>GCC</dt>
     <dd>libwebrtc 里那套基于延迟的拥塞控制（常被称为 Google Congestion Control）。不是某个 RFC，而是实现的集合：延迟梯度估计 + 过载检测 + 码率控制。</dd>
 
@@ -173,12 +158,9 @@
     <dd><code>candidate-pair</code> 里估计出的可用上行带宽。与 <code>maxBitrate</code> 对比即可判断瓶颈在配置还是网络。</dd>
   </dl>
 
-  <p class="foot">
-    <strong>怎么用这张表：</strong>读讲义时遇到不认识的名词回来查一次；写代码或看日志时按名字对齐字段。定义会随理解加深而修订——如果你发现某条与你实测不一致，那是这条定义该改了，告诉你的老师。<br />
+  <p>
+    <strong>怎么用这张表：</strong>读讲义时遇到不认识的名词回来查一次；写代码或看日志时按名字对齐字段。定义会随理解加深而修订——如果你发现某条与你实测不一致，那是这条定义该改了，告诉你的老师。
     相关：<a href="../reference/0002-debug-ladder.html">排障阶梯</a> ·
     <a href="../lessons/0001-not-a-protocol.html">第 1 讲</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-</body>
-</html>

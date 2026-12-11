@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 协商是一台状态机</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0001-not-a-protocol.html">← 第 1 讲 · 它不是协议，是一套强制约定</a>
-    <a class="tag" href="../lessons/0003-ice-candidates.html">第 3 讲 · 候选、检查与提名 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">深入 WebRTC · 第 2 讲</p>
+<!-- lc-lesson v1 -->
   <h1>协商是一台状态机</h1>
-  <p class="lede">一句话目标：读完这一讲，你能一眼挑出 SDP 里真正决定「通不通」的那几行，能判断一次改动要不要重新协商，并且明白为什么「手改 SDP」几乎总是错的那一步。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能一眼挑出 SDP 里真正决定「通不通」的那几行，能判断一次改动要不要重新协商，并且明白为什么「手改 SDP」几乎总是错的那一步。</p>
 
   <h2>引子：两个人都没说谎</h2>
 
@@ -111,7 +95,7 @@ a=rtpmap:96 VP8/90000</code></pre>
 
   <blockquote>
     <p><strong>offer 是「我能这样」，answer 是「那就这样」。answer 只能收窄，不能扩张。</strong></p>
-    <p><cite>—— 应答方不能新增 <code>m=</code> 段，不能启用 offer 没提到的载荷类型，不能把 <code>sendonly</code> 变成 <code>sendrecv</code>。</cite></p>
+    <p><em>—— 应答方不能新增 <code>m=</code> 段，不能启用 offer 没提到的载荷类型，不能把 <code>sendonly</code> 变成 <code>sendrecv</code>。</em></p>
   </blockquote>
 
   <p>为什么这么死板？因为它保证了一件事：<strong>交换结束那一刻，两端对「谈成了什么」的理解必然一致。</strong> 否则 answer 可以塞进 offer 没有的东西，发起方还得再问一轮，协商永远不收敛。</p>
@@ -132,64 +116,64 @@ a=rtpmap:96 VP8/90000</code></pre>
 
   <p>JSEP 把协商压成一台只有三个状态的小机器。规范是 RFC 9429（2024-04 发布，<strong>废止 RFC 8829</strong>——网上大量教程还写着 8829）。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 620 400" role="img">
       <title>offer/answer 的三态：发起方与应答方各维护一台对偶的状态机</title>
       <defs>
         <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
         <marker id="arr2a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-accent" x="60" y="30" width="180" height="44" rx="8" />
-      <text class="t-accent" x="150" y="50" font-size="13" text-anchor="middle">stable</text>
-      <text class="t-muted" x="150" y="65" font-size="9" text-anchor="middle">空闲，可以发新 offer</text>
+      <rect x="60" y="30" width="180" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-accent" />
+      <text x="150" y="50" font-size="13" text-anchor="middle" fill="currentColor" class="lc-svg-accent">stable</text>
+      <text x="150" y="65" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">空闲，可以发新 offer</text>
 
-      <rect class="f-bg s-rule" x="60" y="170" width="180" height="44" rx="8" />
-      <text x="150" y="190" font-size="11" text-anchor="middle">have-local-offer</text>
-      <text class="t-muted" x="150" y="205" font-size="9" text-anchor="middle">我发了，等 answer</text>
+      <rect x="60" y="170" width="180" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="150" y="190" font-size="11" text-anchor="middle" fill="currentColor">have-local-offer</text>
+      <text x="150" y="205" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">我发了，等 answer</text>
 
-      <rect class="f-bg s-accent" x="60" y="310" width="180" height="44" rx="8" />
-      <text class="t-accent" x="150" y="330" font-size="13" text-anchor="middle">stable</text>
-      <text class="t-muted" x="150" y="345" font-size="9" text-anchor="middle">谈成了</text>
+      <rect x="60" y="310" width="180" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-accent" />
+      <text x="150" y="330" font-size="13" text-anchor="middle" fill="currentColor" class="lc-svg-accent">stable</text>
+      <text x="150" y="345" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">谈成了</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M150 76 L150 166" marker-end="url(#arr2)" />
-      <text x="162" y="112" font-size="9">createOffer()</text>
-      <text class="t-muted" x="162" y="124" font-size="9">setLocal(offer)</text>
+      <path fill="none" stroke-width="1.2" d="M150 76 L150 166" marker-end="url(#arr2)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="162" y="112" font-size="9" fill="currentColor">createOffer()</text>
+      <text x="162" y="124" font-size="9" fill="currentColor" class="lc-svg-muted">setLocal(offer)</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M150 216 L150 306" marker-end="url(#arr2)" />
-      <text x="162" y="252" font-size="9">setRemote(answer)</text>
-      <text class="t-muted" x="162" y="264" font-size="9">等价于「接受」</text>
+      <path fill="none" stroke-width="1.2" d="M150 216 L150 306" marker-end="url(#arr2)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="162" y="252" font-size="9" fill="currentColor">setRemote(answer)</text>
+      <text x="162" y="264" font-size="9" fill="currentColor" class="lc-svg-muted">等价于「接受」</text>
 
-      <rect class="f-bg s-accent" x="380" y="30" width="180" height="44" rx="8" />
-      <text class="t-accent" x="470" y="50" font-size="13" text-anchor="middle">stable</text>
-      <text class="t-muted" x="470" y="65" font-size="9" text-anchor="middle">空闲，可以发新 offer</text>
+      <rect x="380" y="30" width="180" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-accent" />
+      <text x="470" y="50" font-size="13" text-anchor="middle" fill="currentColor" class="lc-svg-accent">stable</text>
+      <text x="470" y="65" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">空闲，可以发新 offer</text>
 
-      <rect class="f-bg s-rule" x="380" y="170" width="180" height="44" rx="8" />
-      <text x="470" y="190" font-size="11" text-anchor="middle">have-remote-offer</text>
-      <text class="t-muted" x="470" y="205" font-size="9" text-anchor="middle">收到 offer，等我还价</text>
+      <rect x="380" y="170" width="180" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="470" y="190" font-size="11" text-anchor="middle" fill="currentColor">have-remote-offer</text>
+      <text x="470" y="205" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">收到 offer，等我还价</text>
 
-      <rect class="f-bg s-accent" x="380" y="310" width="180" height="44" rx="8" />
-      <text class="t-accent" x="470" y="330" font-size="13" text-anchor="middle">stable</text>
-      <text class="t-muted" x="470" y="345" font-size="9" text-anchor="middle">谈成了</text>
+      <rect x="380" y="310" width="180" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-accent" />
+      <text x="470" y="330" font-size="13" text-anchor="middle" fill="currentColor" class="lc-svg-accent">stable</text>
+      <text x="470" y="345" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">谈成了</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M470 76 L470 166" marker-end="url(#arr2)" />
-      <text x="352" y="112" font-size="9" text-anchor="end">setRemote(offer)</text>
-      <text class="t-muted" x="352" y="124" font-size="9" text-anchor="end">不能直接改用</text>
+      <path fill="none" stroke-width="1.2" d="M470 76 L470 166" marker-end="url(#arr2)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="352" y="112" font-size="9" text-anchor="end" fill="currentColor">setRemote(offer)</text>
+      <text x="352" y="124" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">不能直接改用</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M470 216 L470 306" marker-end="url(#arr2)" />
-      <text x="352" y="252" font-size="9" text-anchor="end">createAnswer()</text>
-      <text class="t-muted" x="352" y="264" font-size="9" text-anchor="end">setLocal(answer)</text>
+      <path fill="none" stroke-width="1.2" d="M470 216 L470 306" marker-end="url(#arr2)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="352" y="252" font-size="9" text-anchor="end" fill="currentColor">createAnswer()</text>
+      <text x="352" y="264" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">setLocal(answer)</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.2" stroke-dasharray="4 3" d="M242 196 L376 196" marker-end="url(#arr2a)" />
-      <text class="t-accent" x="309" y="188" font-size="9" text-anchor="middle">rollback</text>
-      <text class="t-muted" x="309" y="212" font-size="8" text-anchor="middle">glare 时吃掉自己的 offer</text>
+      <path fill="none" stroke-width="1.2" stroke-dasharray="4 3" d="M242 196 L376 196" marker-end="url(#arr2a)" stroke="currentColor" class="lc-svg-accent" />
+      <text x="309" y="188" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-accent">rollback</text>
+      <text x="309" y="212" font-size="8" text-anchor="middle" fill="currentColor" class="lc-svg-muted">glare 时吃掉自己的 offer</text>
 
-      <text class="t-muted" x="150" y="382" font-size="10" text-anchor="middle">发起方 A</text>
-      <text class="t-muted" x="470" y="382" font-size="10" text-anchor="middle">应答方 B</text>
+      <text x="150" y="382" font-size="10" text-anchor="middle" fill="currentColor" class="lc-svg-muted">发起方 A</text>
+      <text x="470" y="382" font-size="10" text-anchor="middle" fill="currentColor" class="lc-svg-muted">应答方 B</text>
     </svg>
     <figcaption>读法：<strong>这是两台机器，不是一台。</strong> A 走左边一列，B 走右边一列，中间的虚线只在「两人同时开口」时才发生。三条要点：① 只有 <code>stable</code> 能发出新 offer，另两态 <code>setLocalDescription</code> 会抛异常；② 回到 <code>stable</code> 的那一步由<strong>不同的人</strong>完成；③ 中间两态不是错误状态，卡在那里只说明对面那一步没到。</figcaption>
   </figure>
@@ -239,47 +223,47 @@ async function onDescription(description) {
 
   <p>今天默认合并。<code>a=group:BUNDLE 0 1 2</code> 声明这三条归一组，每条 <code>m=</code> 用 <code>a=mid</code> 拿一个名字，整组共用一条传输。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 620 340" role="img">
       <title>一条 BUNDLE 传输承载三个 m= 段：mid 是绑定的钥匙</title>
       <defs>
         <marker id="arr2c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-wash s-accent" x="24" y="20" width="270" height="30" rx="15" />
-      <text class="t-accent" x="38" y="39" font-size="10" font-family="monospace">a=group:BUNDLE 0 1 2</text>
+      <rect x="24" y="20" width="270" height="30" rx="15" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="38" y="39" font-size="10" font-family="monospace" fill="currentColor" class="lc-svg-accent">a=group:BUNDLE 0 1 2</text>
 
-      <rect class="f-bg s-rule" x="24" y="64" width="270" height="64" rx="8" />
-      <text x="36" y="84" font-size="9.5" font-family="monospace">m=audio 50000 UDP/TLS/RTP/SAVPF 111</text>
-      <text class="t-muted" x="36" y="100" font-size="8.5" font-family="monospace">a=mid:0  a=sendrecv  a=rtcp-mux</text>
-      <text class="t-muted" x="36" y="115" font-size="8.5" font-family="monospace">a=rtpmap:111 opus/48000/2</text>
+      <rect x="24" y="64" width="270" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="36" y="84" font-size="9.5" font-family="monospace" fill="currentColor">m=audio 50000 UDP/TLS/RTP/SAVPF 111</text>
+      <text x="36" y="100" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">a=mid:0  a=sendrecv  a=rtcp-mux</text>
+      <text x="36" y="115" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">a=rtpmap:111 opus/48000/2</text>
 
-      <rect class="f-bg s-rule" x="24" y="140" width="270" height="64" rx="8" />
-      <text x="36" y="160" font-size="9.5" font-family="monospace">m=video 50000 UDP/TLS/RTP/SAVPF 96</text>
-      <text class="t-muted" x="36" y="176" font-size="8.5" font-family="monospace">a=mid:1  a=sendrecv  a=rtcp-mux</text>
-      <text class="t-muted" x="36" y="191" font-size="8.5" font-family="monospace">a=rtpmap:96 VP8/90000</text>
+      <rect x="24" y="140" width="270" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="36" y="160" font-size="9.5" font-family="monospace" fill="currentColor">m=video 50000 UDP/TLS/RTP/SAVPF 96</text>
+      <text x="36" y="176" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">a=mid:1  a=sendrecv  a=rtcp-mux</text>
+      <text x="36" y="191" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">a=rtpmap:96 VP8/90000</text>
 
-      <rect class="f-bg s-rule" x="24" y="216" width="270" height="64" rx="8" />
-      <text x="36" y="236" font-size="9.5" font-family="monospace">m=application 50000 UDP/DTLS/SCTP</text>
-      <text class="t-muted" x="36" y="252" font-size="8.5" font-family="monospace">a=mid:2  a=sctp-port:5000</text>
-      <text class="t-muted" x="36" y="267" font-size="8.5" font-family="monospace">（这一条是 DataChannel）</text>
+      <rect x="24" y="216" width="270" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="36" y="236" font-size="9.5" font-family="monospace" fill="currentColor">m=application 50000 UDP/DTLS/SCTP</text>
+      <text x="36" y="252" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">a=mid:2  a=sctp-port:5000</text>
+      <text x="36" y="267" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">（这一条是 DataChannel）</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M296 96 L392 118" marker-end="url(#arr2c)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M296 172 L392 160" marker-end="url(#arr2c)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M296 248 L392 202" marker-end="url(#arr2c)" />
+      <path fill="none" stroke-width="1.2" d="M296 96 L392 118" marker-end="url(#arr2c)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M296 172 L392 160" marker-end="url(#arr2c)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M296 248 L392 202" marker-end="url(#arr2c)" stroke="currentColor" class="lc-svg-accent" />
 
-      <rect class="f-bg s-accent" x="396" y="96" width="200" height="130" rx="8" />
-      <text class="t-accent" x="408" y="118" font-size="11">一条传输，一个端口</text>
-      <text class="t-muted" x="408" y="138" font-size="8.5" font-family="monospace">ice-ufrag: 8hV2（一条）</text>
-      <text class="t-muted" x="408" y="152" font-size="8.5" font-family="monospace">ice-pwd: k9Qm…（一条）</text>
-      <text class="t-muted" x="408" y="166" font-size="8.5" font-family="monospace">fingerprint: sha-256…（一份）</text>
-      <text class="t-muted" x="408" y="180" font-size="8.5" font-family="monospace">setup: actpass</text>
-      <text class="t-muted" x="408" y="194" font-size="8.5" font-family="monospace">端口 50000，DTLS 只握一次</text>
-      <text class="t-muted" x="408" y="212" font-size="8.5">三份合同，一条链路</text>
+      <rect x="396" y="96" width="200" height="130" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-accent" />
+      <text x="408" y="118" font-size="11" fill="currentColor" class="lc-svg-accent">一条传输，一个端口</text>
+      <text x="408" y="138" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">ice-ufrag: 8hV2（一条）</text>
+      <text x="408" y="152" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">ice-pwd: k9Qm…（一条）</text>
+      <text x="408" y="166" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">fingerprint: sha-256…（一份）</text>
+      <text x="408" y="180" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">setup: actpass</text>
+      <text x="408" y="194" font-size="8.5" font-family="monospace" fill="currentColor" class="lc-svg-muted">端口 50000，DTLS 只握一次</text>
+      <text x="408" y="212" font-size="8.5" fill="currentColor" class="lc-svg-muted">三份合同，一条链路</text>
 
-      <text class="t-muted" x="24" y="306" font-size="9">合并的收益可量化：三次连通性检查 → 一次，三次 DTLS 握手 → 一次，三个 NAT 映射 → 一个。</text>
+      <text x="24" y="306" font-size="9" fill="currentColor" class="lc-svg-muted">合并的收益可量化：三次连通性检查 → 一次，三次 DTLS 握手 → 一次，三个 NAT 映射 → 一个。</text>
     </svg>
     <figcaption>读法：<strong>左边三块是「合同」，右边那个框是「链路」。</strong> 三个 <code>m=</code> 共用同一组 <code>ice-ufrag</code>、<code>ice-pwd</code>、<code>fingerprint</code>，所以只需一次打洞、一次握手。中间的箭头由 <code>a=mid</code> 决定归属——<strong>箭头一旦对错，媒体就会跑到错误的合同上去</strong>，而 ICE 看起来一切正常。</figcaption>
   </figure>
@@ -326,7 +310,7 @@ transceiver.stop()                   // 永久废弃这条 m=。不可逆</code>
 
   <p>「我加了 track，对面还是没画面」，按这个顺序查，三步之内能定位：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>看对端那条 <code>m=</code> 的方向。</strong> answer 里若是 <code>inactive</code> 或 <code>recvonly</code>，问题不在你这儿——对方压根没打算收。</li>
     <li><strong>看本地 sender 有没有真绑上 track。</strong> <code>getSenders()</code> 里逐个看 <code>sender.track</code> 是否为 <code>null</code>、<code>track.readyState</code> 是不是 <code>live</code>。设备被别处抢走时 track 会变 <code>ended</code>，页面毫无提示。</li>
     <li><strong>看有没有真的在发。</strong> <code>outbound-rtp</code> 的 <code>bytesSent</code> 涨不涨——这一步能一刀切开「没发」与「发了但对面没收到」。</li>
@@ -336,7 +320,7 @@ transceiver.stop()                   // 永久废弃这条 m=。不可逆</code>
 
   <p>判断标准只有一句：<strong>这次改动是否改变了合同条款？</strong> 改了就得重签，没改就不用。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>改变流的数量或方向 → 必须重新协商。</strong> 加一路屏幕共享、把 <code>sendrecv</code> 改成 <code>sendonly</code>、恢复一条 <code>inactive</code> 的流，都是改条款。</li>
     <li><strong>只改编码参数 → 不需要。</strong> 码率上限、帧率、分辨率、请求关键帧，都走 <code>setParameters()</code>。合同一个字没改。</li>
     <li><strong>只换媒体源、不换类型 → 不需要。</strong> <code>replaceTrack()</code> 换摄像头、从摄像头切到屏幕共享（都是 video），<code>mid</code> 与编码都不变。这是最被低估的一招。</li>
@@ -355,90 +339,58 @@ transceiver.stop()                   // 永久废弃这条 m=。不可逆</code>
 
   <p>下一讲进 ICE：合同签好了，可两端还不知道对方在哪。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 收到 <code>a=sendonly</code> 的 offer，answer 的方向可以是？</p>
-      <button type="button" class="opt">sendonly，或者 sendrecv 都行</button>
-      <button type="button" class="opt">两种方向都可以自由选择</button>
-      <button type="button" class="opt" data-correct="true">recvonly，或者 inactive 都行</button>
-      <button type="button" class="opt">必须回 sendrecv 保持对称</button>
-      <p class="fb" hidden data-explain="offer 说「我只发」，应答方就不可能回「我也只发」——那等于单方面宣布要往一条你没打算收的流里发东西。RFC 3264 规定 answer 只能收窄不能扩张，合法回应只有 recvonly 和 inactive。这也是单向黑屏最常见的来源：一端想发，另一端从没答应收。"></p>
-    </div>
+      <p>1. 收到 <code>a=sendonly</code> 的 offer，answer 的方向可以是？</p>
+      <ul>
+  <li>sendonly，或者 sendrecv 都行</li>
+  <li>两种方向都可以自由选择</li>
+  <li><b>recvonly，或者 inactive 都行</b></li>
+  <li>必须回 sendrecv 保持对称</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>offer 说「我只发」，应答方就不可能回「我也只发」——那等于单方面宣布要往一条你没打算收的流里发东西。RFC 3264 规定 answer 只能收窄不能扩张，合法回应只有 recvonly 和 inactive。这也是单向黑屏最常见的来源：一端想发，另一端从没答应收。</p>
 
-    <div class="q">
-      <p class="stem">2. 关于 JSEP 的文档版本，哪一句是对的？</p>
-      <button type="button" class="opt">8829 仍是现行版，9429 只是草案</button>
-      <button type="button" class="opt" data-correct="true">9429 于 2024 年发布，并废止 8829</button>
-      <button type="button" class="opt">两份文档并行有效，看浏览器版本挑</button>
-      <button type="button" class="opt">JSEP 已被 W3C 收编，不再有 RFC 编号</button>
-      <p class="fb" hidden data-explain="JSEP 的现行标准是 RFC 9429，2024 年 4 月发布，明确废止了 RFC 8829。大量教程、博客、甚至库的注释还写着 8829——读到就按旧版处理，别拿它去核对新行为。浏览器实现这一侧的最终依据，是 W3C 的 WebRTC 推荐标准。"></p>
-    </div>
+      <p>2. 关于 JSEP 的文档版本，哪一句是对的？</p>
+      <ul>
+  <li>8829 仍是现行版，9429 只是草案</li>
+  <li><b>9429 于 2024 年发布，并废止 8829</b></li>
+  <li>两份文档并行有效，看浏览器版本挑</li>
+  <li>JSEP 已被 W3C 收编，不再有 RFC 编号</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>JSEP 的现行标准是 RFC 9429，2024 年 4 月发布，明确废止了 RFC 8829。大量教程、博客、甚至库的注释还写着 8829——读到就按旧版处理，别拿它去核对新行为。浏览器实现这一侧的最终依据，是 W3C 的 WebRTC 推荐标准。</p>
 
-    <div class="q">
-      <p class="stem">3. 下面哪件事不需要重新协商就能生效？</p>
-      <button type="button" class="opt">给对方新增一路屏幕共享的流</button>
-      <button type="button" class="opt">把某条流从 sendrecv 改成 sendonly</button>
-      <button type="button" class="opt">让两端重新收集一遍 ICE 候选</button>
-      <button type="button" class="opt" data-correct="true">用 replaceTrack 换一个摄像头</button>
-      <p class="fb" hidden data-explain="replaceTrack 只换 sender 送进编码器的源，mid、编码、方向全不变，合同一个字没改，所以不协商也不闪。新增流、改方向都动了条款，必须发新 offer。至于「重新收集候选」，那不是普通协商而是 ICE restart：m= 不加，但 ufrag/pwd 要换，仍得走一遍 offer/answer。"></p>
-    </div>
+      <p>3. 下面哪件事不需要重新协商就能生效？</p>
+      <ul>
+  <li>给对方新增一路屏幕共享的流</li>
+  <li>把某条流从 sendrecv 改成 sendonly</li>
+  <li>让两端重新收集一遍 ICE 候选</li>
+  <li><b>用 replaceTrack 换一个摄像头</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>replaceTrack 只换 sender 送进编码器的源，mid、编码、方向全不变，合同一个字没改，所以不协商也不闪。新增流、改方向都动了条款，必须发新 offer。至于「重新收集候选」，那不是普通协商而是 ICE restart：m= 不加，但 ufrag/pwd 要换，仍得走一遍 offer/answer。</p>
 
-    <div class="q">
-      <p class="stem">4. 手改 SDP 最阴的后果是哪一条？</p>
-      <button type="button" class="opt" data-correct="true">只改了发出去的那份，本地状态没变</button>
-      <button type="button" class="opt">浏览器会当场抛出语法错误</button>
-      <button type="button" class="opt">对端一定拒绝，协商直接失败</button>
-      <button type="button" class="opt">加密失效，媒体会退化成明文</button>
-      <p class="fb" hidden data-explain="浏览器以本地状态为准：transceiver 集合、sender 绑的 track、transport 的候选与密钥。你改的是「即将发出去的字符串」，下次 setLocalDescription 会从本地状态重新生成并覆盖它。于是现象变成「改了有用，过一会儿又不行」，而对端一直按你改过的合同行事——后续每次协商都在错的前提上跑。"></p>
-    </div>
-  </div>
+      <p>4. 手改 SDP 最阴的后果是哪一条？</p>
+      <ul>
+  <li><b>只改了发出去的那份，本地状态没变</b></li>
+  <li>浏览器会当场抛出语法错误</li>
+  <li>对端一定拒绝，协商直接失败</li>
+  <li>加密失效，媒体会退化成明文</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>浏览器以本地状态为准：transceiver 集合、sender 绑的 track、transport 的候选与密钥。你改的是「即将发出去的字符串」，下次 setLocalDescription 会从本地状态重新生成并覆盖它。于是现象变成「改了有用，过一会儿又不行」，而对端一直按你改过的合同行事——后续每次协商都在错的前提上跑。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。特别是想不通「为什么 answer 不能扩」的时候，值得让它就 RFC 3264 那条不对称规则再推一遍。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。特别是想不通「为什么 answer 不能扩」的时候，值得让它就 RFC 3264 那条不对称规则再推一遍。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.rfc-editor.org/rfc/rfc9429.html" target="_blank" rel="noopener">RFC 9429 — JSEP</a>
-    —— 不用通读。读两处就够：一是它对 SDP 语义的约束（哪些 <code>a=</code> 行必须被尊重、哪些组合非法），二是 <code>setLocalDescription</code> / <code>setRemoteDescription</code> 处理流程那一章——那里解释了<strong>为什么规范坚持让 JS 显式调这两个方法</strong>。<br />
+    —— 不用通读。读两处就够：一是它对 SDP 语义的约束（哪些 <code>a=</code> 行必须被尊重、哪些组合非法），二是 <code>setLocalDescription</code> / <code>setRemoteDescription</code> 处理流程那一章——那里解释了<strong>为什么规范坚持让 JS 显式调这两个方法</strong>。
     对照读 <a href="https://www.rfc-editor.org/rfc/rfc3264.html" target="_blank" rel="noopener">RFC 3264 — An Offer/Answer Model with SDP</a>
-    —— 重点读「Modifying the Session」那一章：重新协商时哪些能变、哪些必须保持，以及用端口 0 拒绝一条流的写法。这是「什么时候不需要协商」那张清单的法理来源。<br />
+    —— 重点读「Modifying the Session」那一章：重新协商时哪些能变、哪些必须保持，以及用端口 0 拒绝一条流的写法。这是「什么时候不需要协商」那张清单的法理来源。
     状态机的最终依据在 <a href="https://www.w3.org/TR/webrtc/" target="_blank" rel="noopener">W3C: WebRTC</a>
-    —— 现行推荐标准，2021-01-26 首发、2025-03-13 修订。查 <code>signalingState</code> 的定义、以及各方法在非法状态下抛什么异常，比任何博客可靠。<br />
-    背景见 <a href="https://www.rfc-editor.org/rfc/rfc8825.html" target="_blank" rel="noopener">RFC 8825</a> 第 3 节：信令被明确排除在标准之外——所以「SDP 怎么送到对面」永远是你自己的问题。<br />
+    —— 现行推荐标准，2021-01-26 首发、2025-03-13 修订。查 <code>signalingState</code> 的定义、以及各方法在非法状态下抛什么异常，比任何博客可靠。
+    背景见 <a href="https://www.rfc-editor.org/rfc/rfc8825.html" target="_blank" rel="noopener">RFC 8825</a> 第 3 节：信令被明确排除在标准之外——所以「SDP 怎么送到对面」永远是你自己的问题。
     相关：<a href="../lessons/0001-not-a-protocol.html">第 1 讲 · 它不是协议，是一套强制约定</a> ·
     <a href="../lessons/0003-ice-candidates.html">第 3 讲 · 候选、检查与提名</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

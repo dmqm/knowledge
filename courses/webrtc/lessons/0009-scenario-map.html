@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 场景地图：同一套协议，三种取舍</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0008-topology-and-cost.html">← 第 8 讲 · 架构选型与那道账单</a>
-    <a class="tag" href="../lessons/0010-low-latency-inverted.html">第 10 讲 · 反着配 →</a>
-    <a class="tag" href="../reference/0003-scenario-cheatsheet.html">场景速查表</a>
-  </nav>
-
-  <p class="kicker">深入 WebRTC · 第 9 讲</p>
+<!-- lc-lesson v1 -->
   <h1>场景地图：同一套协议，三种取舍</h1>
-  <p class="lede">一句话目标：读完这一讲，拿到任何一个「要用实时音视频」的需求，你能在十分钟内判断它归到哪一组、以及归组之后哪几个参数必须改——而不是从别人的 demo 里抄一套配置。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，拿到任何一个「要用实时音视频」的需求，你能在十分钟内判断它归到哪一组、以及归组之后哪几个参数必须改——而不是从别人的 demo 里抄一套配置。</p>
 
   <h2>引子：三个客户，说的是同一句话</h2>
 
@@ -48,38 +32,38 @@
 
   <p>把前两个变量叉开，场景自己就落位了。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 268" role="img">
       <title>以延迟预算和对称性为两轴，把场景归入三组</title>
-      <line class="s-rule" x1="60" y1="28" x2="60" y2="210" stroke-width="1" />
-      <line class="s-rule" x1="60" y1="210" x2="430" y2="210" stroke-width="1" />
-      <text class="t-muted" x="14" y="34" font-size="9">延迟</text>
-      <text class="t-muted" x="14" y="46" font-size="9">预算</text>
-      <text class="t-muted" x="14" y="120" font-size="9">紧</text>
-      <text class="t-muted" x="366" y="224" font-size="9">对称性 →</text>
-      <text class="t-muted" x="72" y="224" font-size="9">少数人发</text>
-      <text class="t-muted" x="330" y="224" font-size="9">人人收发</text>
+      <line x1="60" y1="28" x2="60" y2="210" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="60" y1="210" x2="430" y2="210" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <text x="14" y="34" font-size="9" fill="currentColor" class="lc-svg-muted">延迟</text>
+      <text x="14" y="46" font-size="9" fill="currentColor" class="lc-svg-muted">预算</text>
+      <text x="14" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">紧</text>
+      <text x="366" y="224" font-size="9" fill="currentColor" class="lc-svg-muted">对称性 →</text>
+      <text x="72" y="224" font-size="9" fill="currentColor" class="lc-svg-muted">少数人发</text>
+      <text x="330" y="224" font-size="9" fill="currentColor" class="lc-svg-muted">人人收发</text>
 
-      <rect class="f-wash" x="70" y="40" width="170" height="76" rx="8" />
-      <rect class="s-accent" fill="none" stroke-width="1.2" x="70" y="40" width="170" height="76" rx="8" />
-      <text class="t-accent" x="84" y="62" font-size="11">广播型</text>
-      <text class="t-muted" x="84" y="80" font-size="9">大班课 · 直播 · 安防拉流</text>
-      <text class="t-muted" x="84" y="96" font-size="9">2–5 秒也能接受</text>
+      <rect x="70" y="40" width="170" height="76" rx="8" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect fill="none" stroke-width="1.2" x="70" y="40" width="170" height="76" rx="8" stroke="currentColor" class="lc-svg-accent" />
+      <text x="84" y="62" font-size="11" fill="currentColor" class="lc-svg-accent">广播型</text>
+      <text x="84" y="80" font-size="9" fill="currentColor" class="lc-svg-muted">大班课 · 直播 · 安防拉流</text>
+      <text x="84" y="96" font-size="9" fill="currentColor" class="lc-svg-muted">2–5 秒也能接受</text>
 
-      <rect class="f-wash" x="258" y="40" width="164" height="76" rx="8" />
-      <rect class="s-accent" fill="none" stroke-width="1.2" x="258" y="40" width="164" height="76" rx="8" />
-      <text class="t-accent" x="272" y="62" font-size="11">保真型</text>
-      <text class="t-muted" x="272" y="80" font-size="9">云游戏 · 远程操控</text>
-      <text class="t-muted" x="272" y="96" font-size="9">预算 100 ms 且要帧完整</text>
+      <rect x="258" y="40" width="164" height="76" rx="8" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect fill="none" stroke-width="1.2" x="258" y="40" width="164" height="76" rx="8" stroke="currentColor" class="lc-svg-accent" />
+      <text x="272" y="62" font-size="11" fill="currentColor" class="lc-svg-accent">保真型</text>
+      <text x="272" y="80" font-size="9" fill="currentColor" class="lc-svg-muted">云游戏 · 远程操控</text>
+      <text x="272" y="96" font-size="9" fill="currentColor" class="lc-svg-muted">预算 100 ms 且要帧完整</text>
 
-      <rect class="f-wash" x="258" y="128" width="164" height="66" rx="8" />
-      <rect class="s-accent" fill="none" stroke-width="1.2" x="258" y="128" width="164" height="66" rx="8" />
-      <text class="t-accent" x="272" y="150" font-size="11">对话型</text>
-      <text class="t-muted" x="272" y="168" font-size="9">会议 · 问诊 · 客服 · 1 对 1</text>
+      <rect x="258" y="128" width="164" height="66" rx="8" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect fill="none" stroke-width="1.2" x="258" y="128" width="164" height="66" rx="8" stroke="currentColor" class="lc-svg-accent" />
+      <text x="272" y="150" font-size="11" fill="currentColor" class="lc-svg-accent">对话型</text>
+      <text x="272" y="168" font-size="9" fill="currentColor" class="lc-svg-muted">会议 · 问诊 · 客服 · 1 对 1</text>
 
-      <text class="t-muted" x="70" y="152" font-size="9">这一格几乎不存在：</text>
-      <text class="t-muted" x="70" y="168" font-size="9">没人会对「只有少数人发」</text>
-      <text class="t-muted" x="70" y="184" font-size="9">还要求 150 ms 对话级延迟</text>
+      <text x="70" y="152" font-size="9" fill="currentColor" class="lc-svg-muted">这一格几乎不存在：</text>
+      <text x="70" y="168" font-size="9" fill="currentColor" class="lc-svg-muted">没人会对「只有少数人发」</text>
+      <text x="70" y="184" font-size="9" fill="currentColor" class="lc-svg-muted">还要求 150 ms 对话级延迟</text>
     </svg>
     <figcaption>读法：<strong>两轴一叉，场景自己就归位了。</strong> 左上角是空的——因为「只有少数人发」通常意味着观众在看，而他并不需要 150 毫秒级的对话延迟。这个空格本身就是一个判据：<strong>如果一个需求同时落在「非对称」和「紧延迟」上，先怀疑需求描述错了</strong>（比如「我们要做低延迟直播，观众还要能连麦」——那其实是两个系统）。</figcaption>
   </figure>
@@ -108,30 +92,30 @@
 
   <p>「延迟」这个词太粗。工程上要问的是<strong>玻璃到玻璃</strong>（glass-to-glass）：从摄像头/画面产生，到对方屏幕上显示出来，一共多久。分成四档，每档对应完全不同的技术栈。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 200" role="img">
       <title>延迟预算的四个档位与对应的协议栈</title>
-      <line class="s-rule" x1="40" y1="96" x2="430" y2="96" stroke-width="1" />
-      <path class="s-accent" fill="none" stroke-width="1" d="M40 90 L40 102 M200 90 L200 102 M300 90 L300 102 M370 90 L370 102 M430 90 L430 102" />
+      <line x1="40" y1="96" x2="430" y2="96" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <path fill="none" stroke-width="1" d="M40 90 L40 102 M200 90 L200 102 M300 90 L300 102 M370 90 L370 102 M430 90 L430 102" stroke="currentColor" class="lc-svg-accent" />
 
-      <text class="t-muted" x="30" y="120" font-size="9">0</text>
-      <text class="t-muted" x="186" y="120" font-size="9">150 ms</text>
-      <text class="t-muted" x="286" y="120" font-size="9">500 ms</text>
-      <text class="t-muted" x="354" y="120" font-size="9">2–5 s</text>
+      <text x="30" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">0</text>
+      <text x="186" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">150 ms</text>
+      <text x="286" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">500 ms</text>
+      <text x="354" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">2–5 s</text>
 
-      <rect class="f-wash" x="40" y="52" width="160" height="30" rx="5" />
-      <text class="t-accent" x="50" y="72" font-size="10">对话级 · 会议 / 问诊</text>
-      <rect class="f-wash" x="200" y="52" width="100" height="30" rx="5" />
-      <text class="t-accent" x="210" y="72" font-size="10">交互级</text>
-      <rect class="f-wash" x="300" y="52" width="70" height="30" rx="5" />
-      <text class="t-accent" x="308" y="72" font-size="10">广播级</text>
-      <rect class="f-rule" x="370" y="52" width="60" height="30" rx="5" />
-      <text class="t-muted" x="378" y="72" font-size="10">点播级</text>
+      <rect x="40" y="52" width="160" height="30" rx="5" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="50" y="72" font-size="10" fill="currentColor" class="lc-svg-accent">对话级 · 会议 / 问诊</text>
+      <rect x="200" y="52" width="100" height="30" rx="5" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="210" y="72" font-size="10" fill="currentColor" class="lc-svg-accent">交互级</text>
+      <rect x="300" y="52" width="70" height="30" rx="5" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="308" y="72" font-size="10" fill="currentColor" class="lc-svg-accent">广播级</text>
+      <rect x="370" y="52" width="60" height="30" rx="5" fill="currentColor" fill-opacity="0.35" />
+      <text x="378" y="72" font-size="10" fill="currentColor" class="lc-svg-muted">点播级</text>
 
-      <text class="t-muted" x="40" y="150" font-size="9">WebRTC，抖动缓冲 40–200 ms</text>
-      <text class="t-muted" x="300" y="150" font-size="9">LL-HLS / LL-DASH</text>
-      <text class="t-muted" x="40" y="170" font-size="9">重传与缓冲都还有空间</text>
-      <text class="t-muted" x="40" y="186" font-size="9">越往右，CDN 能参与的程度越高，单位成本越低</text>
+      <text x="40" y="150" font-size="9" fill="currentColor" class="lc-svg-muted">WebRTC，抖动缓冲 40–200 ms</text>
+      <text x="300" y="150" font-size="9" fill="currentColor" class="lc-svg-muted">LL-HLS / LL-DASH</text>
+      <text x="40" y="170" font-size="9" fill="currentColor" class="lc-svg-muted">重传与缓冲都还有空间</text>
+      <text x="40" y="186" font-size="9" fill="currentColor" class="lc-svg-muted">越往右，CDN 能参与的程度越高，单位成本越低</text>
     </svg>
     <figcaption>读法：<strong>延迟档位不是一个连续偏好，而是几个断开的技术栈。</strong> 0–500 毫秒这一段只有 WebRTC 能做；2 秒以上 LL-HLS 能以低得多的成本做到；两者之间存在一段「谁都不擅长」的夹缝。所以真正要回答的问题不是「能不能再快一点」，而是<strong>「我这个业务到底落在哪一档」</strong>——落在哪档，栈就定了。</figcaption>
   </figure>
@@ -171,85 +155,53 @@
 
   <p>右上角的「保真型」我只给了位置，没给配置。因为它的做法与前八讲几乎全部相反：<strong>重传是不能用的、缓冲是不能留的、分辨率是不能降的</strong>。这三条每一条都在推翻前面的结论，值得单独一讲——下一讲就拆它，顺便回头验证第 6、7 讲里那些「为什么可以这样」的前提。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 决定架构的两个变量是什么？</p>
-      <button type="button" class="opt">规模大小，以及服务器的地理分布</button>
-      <button type="button" class="opt" data-correct="true">延迟预算，以及收发的对称程度</button>
-      <button type="button" class="opt">编码格式，以及终端的硬件性能</button>
-      <button type="button" class="opt">预算多少，以及团队的技术栈偏好</button>
-      <p class="fb" hidden data-explain="延迟预算决定用哪套协议栈与能留多深的缓冲；对称性决定上行怎么算、选 P2P 还是 SFU。规模与合规同样重要，但它们主要影响成本与工程形态，不改变架构的基本形状。两轴一叉，场景自己就归位了。"></p>
-    </div>
+      <p>1. 决定架构的两个变量是什么？</p>
+      <ul>
+  <li>规模大小，以及服务器的地理分布</li>
+  <li><b>延迟预算，以及收发的对称程度</b></li>
+  <li>编码格式，以及终端的硬件性能</li>
+  <li>预算多少，以及团队的技术栈偏好</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>延迟预算决定用哪套协议栈与能留多深的缓冲；对称性决定上行怎么算、选 P2P 还是 SFU。规模与合规同样重要，但它们主要影响成本与工程形态，不改变架构的基本形状。两轴一叉，场景自己就归位了。</p>
 
-    <div class="q">
-      <p class="stem">2. 为什么大观众量的直播通常不全程用 WebRTC？</p>
-      <button type="button" class="opt">WebRTC 对并发连接数有协议层上限</button>
-      <button type="button" class="opt" data-correct="true">SFU 要给每个观众单独出口，单位成本高</button>
-      <button type="button" class="opt">浏览器播放 WebRTC 流需要额外插件</button>
-      <button type="button" class="opt">WebRTC 无法承载超过一路的视频流</button>
-      <p class="fb" hidden data-explain="不是协议做不到，是经济性不成立：每个观众都要一条持续连接与一份独立出口流量，而 CDN 靠缓存与就近分发把单位成本压低一到两个数量级。所以常见做法是混合——主播与连麦走 WebRTC 保互动，普通观众走 LL-HLS 摊成本。"></p>
-    </div>
+      <p>2. 为什么大观众量的直播通常不全程用 WebRTC？</p>
+      <ul>
+  <li>WebRTC 对并发连接数有协议层上限</li>
+  <li><b>SFU 要给每个观众单独出口，单位成本高</b></li>
+  <li>浏览器播放 WebRTC 流需要额外插件</li>
+  <li>WebRTC 无法承载超过一路的视频流</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>不是协议做不到，是经济性不成立：每个观众都要一条持续连接与一份独立出口流量，而 CDN 靠缓存与就近分发把单位成本压低一到两个数量级。所以常见做法是混合——主播与连麦走 WebRTC 保互动，普通观众走 LL-HLS 摊成本。</p>
 
-    <div class="q">
-      <p class="stem">3. 「广播型」与「保真型」在带宽不足时的取舍有何不同？</p>
-      <button type="button" class="opt">两者都优先降分辨率以保住帧率</button>
-      <button type="button" class="opt" data-correct="true">广播降画质，保真优先保帧的完整性</button>
-      <button type="button" class="opt">两者都优先提高缓冲以吸收抖动</button>
-      <button type="button" class="opt">广播优先降延迟，保真优先降码率</button>
-      <p class="fb" hidden data-explain="广播型（大班课、直播）观众能接受画质下降与秒级延迟，所以降码率、加深缓冲都可行。保真型（云游戏）里画面上的 HUD 文字与操作反馈不能被糊掉，而且缓冲一加深就等于增加输入延迟，所以它宁可短暂花屏也不降分辨率、不留缓冲。"></p>
-    </div>
+      <p>3. 「广播型」与「保真型」在带宽不足时的取舍有何不同？</p>
+      <ul>
+  <li>两者都优先降分辨率以保住帧率</li>
+  <li><b>广播降画质，保真优先保帧的完整性</b></li>
+  <li>两者都优先提高缓冲以吸收抖动</li>
+  <li>广播优先降延迟，保真优先降码率</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>广播型（大班课、直播）观众能接受画质下降与秒级延迟，所以降码率、加深缓冲都可行。保真型（云游戏）里画面上的 HUD 文字与操作反馈不能被糊掉，而且缓冲一加深就等于增加输入延迟，所以它宁可短暂花屏也不降分辨率、不留缓冲。</p>
 
-    <div class="q">
-      <p class="stem">4. 判断「延迟是否够低」的正确问法是？</p>
-      <button type="button" class="opt">行业里同类产品的延迟是多少</button>
-      <button type="button" class="opt">能不能做到五百毫秒以内</button>
-      <button type="button" class="opt" data-correct="true">迟到多少毫秒这件事就废了</button>
-      <button type="button" class="opt">当前网络条件下的理论最低值</button>
-      <p class="fb" hidden data-explain="延迟不是越低越好：压到亚秒通常意味着放弃 CDN、改成 SFU 直连每个观众，单位成本可能翻几倍。所以要先问业务能容忍多少——体育博彩的赔率必须与画面同步是硬需求，录播课晚几秒没人投诉。落在哪一档，协议栈就定了。"></p>
-    </div>
-  </div>
+      <p>4. 判断「延迟是否够低」的正确问法是？</p>
+      <ul>
+  <li>行业里同类产品的延迟是多少</li>
+  <li>能不能做到五百毫秒以内</li>
+  <li><b>迟到多少毫秒这件事就废了</b></li>
+  <li>当前网络条件下的理论最低值</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>延迟不是越低越好：压到亚秒通常意味着放弃 CDN、改成 SFU 直连每个观众，单位成本可能翻几倍。所以要先问业务能容忍多少——体育博彩的赔率必须与画面同步是硬需求，录播课晚几秒没人投诉。落在哪一档，协议栈就定了。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.rfc-editor.org/rfc/rfc8216.html" target="_blank" rel="noopener">RFC 8216 — HTTP Live Streaming</a> ＋
     <a href="https://developer.apple.com/documentation/http-live-streaming" target="_blank" rel="noopener">Apple 的 HLS 文档</a>
-    —— 想理解「为什么广播级延迟卡在 2 秒以上下不来」，答案在分段与播放列表这套机制里，不在播放器参数里。读这两份你会明白：LL-HLS 已经把这套模型优化到极限，再往下压就必须换协议。<br />
-    <strong>诚实提示：</strong>这一讲的延迟区间（对话级 ≤150 ms、LL-HLS 2–5 s）来自工程界的普遍实现与厂商文档，<strong>没有</strong>像第 4 讲那种公开的一手测量。请当量级用，并且在你自己的网络与设备上实测之后再做承诺。<br />
+    —— 想理解「为什么广播级延迟卡在 2 秒以上下不来」，答案在分段与播放列表这套机制里，不在播放器参数里。读这两份你会明白：LL-HLS 已经把这套模型优化到极限，再往下压就必须换协议。
+    <strong>诚实提示：</strong>这一讲的延迟区间（对话级 ≤150 ms、LL-HLS 2–5 s）来自工程界的普遍实现与厂商文档，<strong>没有</strong>像第 4 讲那种公开的一手测量。请当量级用，并且在你自己的网络与设备上实测之后再做承诺。
     相关：<a href="../lessons/0008-topology-and-cost.html">第 8 讲 · 架构选型与那道账单</a> ·
     <a href="../lessons/0010-low-latency-inverted.html">第 10 讲 · 反着配</a> ·
     <a href="../reference/0003-scenario-cheatsheet.html">场景速查表</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

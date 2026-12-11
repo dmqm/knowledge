@@ -1,21 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>排障阶梯 · 深入 WebRTC</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="导航">
-    <a class="tag" href="../lessons/0001-not-a-protocol.html">第 1 讲 · 它不是协议</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">深入 WebRTC · 速查表</p>
+<!-- lc-lesson v1 -->
   <h1>排障阶梯</h1>
-  <p class="lede">按协议栈自下而上定位。核心纪律：<strong>每一层都必须拿到证据再往上走</strong>，不要因为「看起来像网络问题」就跳到改码率。</p>
+  <p class="lc-lede">按协议栈自下而上定位。核心纪律：<strong>每一层都必须拿到证据再往上走</strong>，不要因为「看起来像网络问题」就跳到改码率。</p>
 
   <h2>为什么是阶梯，不是流程图</h2>
 
@@ -107,7 +92,7 @@
 
   <h2>五个典型画像</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>「我家能用，客户公司不能用」</strong>——第 2 层。企业网封 UDP 或强制代理。处方：TURN over TCP/TLS 443，并确认 TURN 域名可达。</li>
     <li><strong>「两个人在同一个办公室反而连不上」</strong>——第 2 层。hairpinning 失败。处方：允许走 relay，或让 SFU 兜底。</li>
     <li><strong>「连上了但完全没画面，也没声音」</strong>——第 3 层或方向协商。先看 <code>connectionState</code>，再看 SDP 的 <code>direction</code> 是否为 <code>inactive</code>。</li>
@@ -123,15 +108,12 @@
 
   <p><strong>三、区分「失败」与「降级」。</strong> 走了中继、码率降到 300 kbps、分辨率降到 360p——这些多数是<strong>系统在正常工作</strong>，不是 bug。真正要修的是「为什么必须降级」，而不是把降级逻辑关掉。</p>
 
-  <p class="foot">
+  <p>
     <strong>配套资料：</strong>
     <a href="https://www.w3.org/TR/webrtc-stats/" target="_blank" rel="noopener">W3C WebRTC 统计 API（webrtc-stats）</a>（各统计对象的字段名与枚举值是权威来源；<code>getStats()</code> 方法本身定义在 <a href="https://www.w3.org/TR/webrtc/" target="_blank" rel="noopener">主规范</a>里）·
-    <a href="https://webrtchacks.com/usage-stats/" target="_blank" rel="noopener">webrtcHacks 的真实失败率数据</a>（用来看「哪些故障最普遍」，注意年份）<br />
+    <a href="https://webrtchacks.com/usage-stats/" target="_blank" rel="noopener">webrtcHacks 的真实失败率数据</a>（用来看「哪些故障最普遍」，注意年份）
     相关：<a href="../lessons/0003-ice-candidates.html">第 3 讲 · 候选、检查与提名</a> ·
     <a href="../lessons/0005-dtls-srtp.html">第 5 讲 · 谁在替你保密</a> ·
     <a href="../lessons/0007-congestion-control.html">第 7 讲 · 糊一下是算出来的</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a>
   </p>
-
-</body>
-</html>

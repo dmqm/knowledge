@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 4 讲 · 常态与意外</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">思考，快与慢 · 第 4 讲</p>
+<!-- lc-lesson v1 -->
 <h1>常态与意外：系统 1 如何自动写因果故事</h1>
-<p class="lede">你脑中有一张"什么算正常"的底稿，还有一台随时开机的"找原因"机器。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0003-associative-machine.html">上一讲 · 联想机器</a>
-  &nbsp;·&nbsp; <a href="0005-jumping-to-conclusions.html">下一讲 · 跳向结论 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
+<p class="lc-lede">你脑中有一张"什么算正常"的底稿，还有一台随时开机的"找原因"机器。</p>
 
 <p>深夜，你一个人在家。你听到一声轻响——不是熟悉的门锁声，也不是冰箱的嗡鸣。还没等你
 判断那是什么，心跳已经加快，身体已经准备起身去看。</p>
@@ -39,40 +23,40 @@
 发生你也毫不意外——因为它"本来就该这样"。你听到邻居家的狗叫不会多看一眼，可要是狗用
 人声喊你的名字，你会当场愣住。差别只在<strong>它是否符合那张底稿</strong>（如下图）。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 380 300" role="img" aria-labelledby="fig-norms-t">
     <title id="fig-norms-t">常态底稿与意外：偏离基线时系统 1 自动补上因果</title>
     <defs>
       <marker id="f4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-accent" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-accent" />
       </marker>
     </defs>
 
-    <rect x="150" y="14" width="180" height="54" rx="8" class="f-surface s-accent" stroke-width="1.4" />
-    <text x="240" y="40" text-anchor="middle" font-size="14" font-weight="600" class="t-accent">系统 1 立刻补一个原因</text>
-    <text x="240" y="60" text-anchor="middle" font-size="13" class="t-muted">「一定是……干的」</text>
+    <rect x="150" y="14" width="180" height="54" rx="8" stroke-width="1.4" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent" />
+    <text x="240" y="40" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor" class="lc-svg-accent">系统 1 立刻补一个原因</text>
+    <text x="240" y="60" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">「一定是……干的」</text>
 
-    <line x1="232" y1="108" x2="232" y2="72" class="s-accent" stroke-width="1.6" marker-end="url(#f4-arrow)" />
-    <text x="208" y="120" text-anchor="end" font-size="14" font-weight="600" class="t-accent">意外</text>
-    <circle cx="232" cy="116" r="3.5" class="f-accent" />
+    <line x1="232" y1="108" x2="232" y2="72" stroke-width="1.6" marker-end="url(#f4-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <text x="208" y="120" text-anchor="end" font-size="14" font-weight="600" fill="currentColor" class="lc-svg-accent">意外</text>
+    <circle cx="232" cy="116" r="3.5" fill="currentColor" class="lc-svg-accent" />
 
-    <rect x="40" y="154" width="316" height="44" class="f-bg" />
-    <line x1="40" y1="154" x2="356" y2="154" class="s-rule" stroke-dasharray="4 4" />
-    <line x1="40" y1="198" x2="356" y2="198" class="s-rule" stroke-dasharray="4 4" />
-    <line x1="40" y1="176" x2="356" y2="176" class="s-muted" stroke-width="1.5" />
+    <rect x="40" y="154" width="316" height="44" fill="currentColor" class="lc-svg-fill" />
+    <line x1="40" y1="154" x2="356" y2="154" stroke-dasharray="4 4" stroke="currentColor" class="lc-svg-line" />
+    <line x1="40" y1="198" x2="356" y2="198" stroke-dasharray="4 4" stroke="currentColor" class="lc-svg-line" />
+    <line x1="40" y1="176" x2="356" y2="176" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
 
-    <text x="44" y="144" font-size="13" font-weight="600" class="t-accent">常态底稿（预期基线）</text>
-    <text x="356" y="144" text-anchor="end" font-size="13" class="t-muted">第二次就不意外了</text>
-    <text x="356" y="190" text-anchor="end" font-size="13" class="t-muted">符合 → 无声流过</text>
+    <text x="44" y="144" font-size="13" font-weight="600" fill="currentColor" class="lc-svg-accent">常态底稿（预期基线）</text>
+    <text x="356" y="144" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">第二次就不意外了</text>
+    <text x="356" y="190" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-muted">符合 → 无声流过</text>
 
-    <path d="M40 182 L68 170 L96 186 L124 172 L152 184 L180 174 L196 178" class="s-muted" fill="none" stroke-width="1.6" />
-    <path d="M196 178 L214 150 L232 116 L250 140 L268 164 L276 172" class="s-accent" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" />
+    <path d="M40 182 L68 170 L96 186 L124 172 L152 184 L180 174 L196 178" fill="none" stroke-width="1.6" stroke="currentColor" class="lc-svg-muted" />
+    <path d="M196 178 L214 150 L232 116 L250 140 L268 164 L276 172" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke="currentColor" class="lc-svg-accent" />
 
-    <line x1="40" y1="226" x2="316" y2="226" class="s-muted" stroke-width="1.4" />
-    <path d="M308 221 L316 226 L308 231" class="s-muted" fill="none" stroke-width="1.4" />
-    <text x="330" y="231" font-size="13" class="t-muted">时间</text>
+    <line x1="40" y1="226" x2="316" y2="226" stroke-width="1.4" stroke="currentColor" class="lc-svg-muted" />
+    <path d="M308 221 L316 226 L308 231" fill="none" stroke-width="1.4" stroke="currentColor" class="lc-svg-muted" />
+    <text x="330" y="231" font-size="13" fill="currentColor" class="lc-svg-muted">时间</text>
 
-    <text x="44" y="272" font-size="13" class="t-muted">系统 1 把偏离读成信号，而不是运气</text>
+    <text x="44" y="272" font-size="13" fill="currentColor" class="lc-svg-muted">系统 1 把偏离读成信号，而不是运气</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>中间的浅色带是"常态底稿"的预期范围，横向代表时间。带内的起伏符合预期，
@@ -169,37 +153,33 @@ Michotte 把它称为"发射效应"。这不是推理出来的结论，而是<st
 解释，你只是亲手提醒自己一句：<strong>那个"一眼看穿"的感觉，本身并不是证据。</strong></p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 系统 1 维护"常态模型"的主要目的是什么？</p>
+  <p>1. 系统 1 维护"常态模型"的主要目的是什么？</p>
   <details><summary>看答案</summary>
     <p>让大多数事情变得可预测、几乎不耗力，把注意力省下来，只留给偏离常态的"意外"。它也由此区分主动期待与被动期待。</p>
   </details>
 
-  <p class="prompt">2. 米肖特的"发射效应"和海德-西梅尔动画，共同说明了什么？</p>
+  <p>2. 米肖特的"发射效应"和海德-西梅尔动画，共同说明了什么？</p>
   <details><summary>看答案</summary>
     <p>说明因果是被"感知"到、而非推理出来的：米肖特证明物理因果（谁撞了谁）能被直接看见，连六个月婴儿也有；海德-西梅尔则显示意图因果（谁欺负谁）会自动上线——只有几何图形，观众却看见了欺负与反击。</p>
   </details>
 
-  <p class="prompt">3. "巧合常常显得意味深长"，这台机器在做什么？</p>
+  <p>3. "巧合常常显得意味深长"，这台机器在做什么？</p>
   <details><summary>看答案</summary>
     <p>系统 1 缺少"纯靠运气也可能出现"的直觉，于是把少见事件读成信号。它用有限信息拼出连贯故事（WYSIATI），在纯随机的地方把噪声误当成原因。</p>
   </details>
-</div>
 
-<p class="ask">想知道怎么把"因果直觉"用在真正需要它的地方，或者哪些场合最该警惕它？回到
+<p>想知道怎么把"因果直觉"用在真正需要它的地方，或者哪些场合最该警惕它？回到
 OpenCode 问你的老师（那个正在运行 <code>teach</code> 的 agent），它可以陪你把一个真实案例拆开。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://doi.org/10.2307/1416950" target="_blank" rel="noopener">
   F. Heider &amp; M. Simmel, "An Experimental Study of Apparent Behavior"（American Journal of Psychology, 1944）</a>
   —— 大三角、小三角与圆圈那部动画的原始论文。
-  <br />回顾：<a href="0003-associative-machine.html">第 3 讲 · 联想机器</a> ·
+   回顾：<a href="0003-associative-machine.html">第 3 讲 · 联想机器</a> ·
   下一讲：<a href="0005-jumping-to-conclusions.html">第 5 讲 · 跳向结论</a> ·
   速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
 </p>
-
-</body>
-</html>
