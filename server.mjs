@@ -289,6 +289,16 @@ function reportCatalogWarning(warning) {
   console.warn(`[catalog] ${warning}`);
 }
 
+// 新格式讲义校验失败：服务器不 500、不丢课程，只按旧格式路径继续渲染并告警。
+// 每次 API 请求都会重新扫描内容根，所以同一条告警只打一次；告警本身带文件路径，
+// 不同文件不会互相吞掉。
+const reportedLessonWarnings = new Set();
+function reportLessonWarning(warning) {
+  if (!warning || reportedLessonWarnings.has(warning)) return;
+  reportedLessonWarnings.add(warning);
+  console.warn(`[lesson] ${warning}`);
+}
+
 // Resolve a course id to a directory that is provably inside the content root.
 // Returns null when the id is not a plain directory name or when the resolved
 // real path escapes the root (e.g. `..`, an absolute path, or a symlink).
@@ -304,7 +314,7 @@ async function buildDetail(contentRoot, store, id) {
   const dir = await resolveCourseDir(contentRoot, id);
   if (!dir) return null;
   if (!(await exists(dir))) return null;
-  const course = await readCourse(dir, id);
+  const course = await readCourse(dir, id, { onLessonWarning: reportLessonWarning });
   if (!course) return null;
 
   // Catalog fields (group/tags/related/prev/next) are computed against *all*
@@ -490,6 +500,7 @@ const server = http.createServer(async (req, res) => {
       const [courses, full] = await Promise.all([
         scanCourses(config.contentRoot, {
           onCatalogWarning: reportCatalogWarning,
+          onLessonWarning: reportLessonWarning,
           onCatalog: (value) => {
             catalog = value;
           },
@@ -591,7 +602,9 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       const dir = await resolveCourseDir(config.contentRoot, course);
-      const known = dir ? await readCourse(dir, course) : null;
+      const known = dir
+        ? await readCourse(dir, course, { onLessonWarning: reportLessonWarning })
+        : null;
       if (!known) {
         sendJson(res, 404, { error: '未找到该主题' });
         return;

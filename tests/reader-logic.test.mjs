@@ -144,68 +144,121 @@ test('computeStreak is 0 without records or with stale records', () => {
 
 // --- reader prefs ------------------------------------------------------------
 
-test('resolveReaderPrefs keeps every allowed value', () => {
-  assert.deepEqual(resolveReaderPrefs({ scale: 1.15, lineHeight: 1.9, measure: 760 }), {
-    scale: 1.15,
-    lineHeight: 1.9,
-    measure: 760,
-  });
-  assert.deepEqual(resolveReaderPrefs({ scale: 0.85, lineHeight: 2.1, measure: 880 }), {
-    scale: 0.85,
-    lineHeight: 2.1,
-    measure: 880,
-  });
+// --- reader prefs (v2) -------------------------------------------------------
+
+const DEFAULT_PREFS = {
+  v: 2,
+  fontStep: 1,
+  lineHeight: null,
+  measure: null,
+  paper: 'auto',
+  pageMode: 'scroll',
+};
+
+test('resolveReaderPrefs keeps every allowed v2 value', () => {
+  assert.deepEqual(
+    resolveReaderPrefs({
+      v: 2,
+      fontStep: 3,
+      lineHeight: 2,
+      measure: 840,
+      paper: 'sepia',
+      pageMode: 'paged',
+    }),
+    {
+      v: 2,
+      fontStep: 3,
+      lineHeight: 2,
+      measure: 840,
+      paper: 'sepia',
+      pageMode: 'paged',
+    },
+  );
+  assert.deepEqual(
+    resolveReaderPrefs({
+      v: 2,
+      fontStep: 0,
+      lineHeight: 1.6,
+      measure: 620,
+      paper: 'dark',
+      pageMode: 'scroll',
+    }),
+    {
+      v: 2,
+      fontStep: 0,
+      lineHeight: 1.6,
+      measure: 620,
+      paper: 'dark',
+      pageMode: 'scroll',
+    },
+  );
 });
 
-test('resolveReaderPrefs falls back per field on invalid values', () => {
-  assert.deepEqual(resolveReaderPrefs({ scale: 2, lineHeight: 1.2, measure: 500 }), {
-    scale: 1,
-    lineHeight: null,
-    measure: null,
+test('resolveReaderPrefs falls back per field on invalid v2 values', () => {
+  assert.deepEqual(
+    resolveReaderPrefs({
+      v: 2,
+      fontStep: 9,
+      lineHeight: 1.2,
+      measure: 500,
+      paper: 'pink',
+      pageMode: 'flip',
+    }),
+    DEFAULT_PREFS,
+  );
+  assert.deepEqual(resolveReaderPrefs({ v: 2, fontStep: 2 }), {
+    ...DEFAULT_PREFS,
+    fontStep: 2,
   });
-  assert.deepEqual(resolveReaderPrefs({ scale: 1.3 }), {
-    scale: 1.3,
-    lineHeight: null,
-    measure: null,
-  });
-  assert.deepEqual(resolveReaderPrefs({ lineHeight: 1.7, measure: 640 }), {
-    scale: 1,
-    lineHeight: 1.7,
-    measure: 640,
-  });
+  // A future schema is not guessed at.
+  assert.deepEqual(resolveReaderPrefs({ v: 3, fontStep: 3 }), DEFAULT_PREFS);
 });
 
 test('resolveReaderPrefs handles missing or garbage input', () => {
-  const defaults = { scale: 1, lineHeight: null, measure: null };
-  assert.deepEqual(resolveReaderPrefs(undefined), defaults);
-  assert.deepEqual(resolveReaderPrefs(null), defaults);
-  assert.deepEqual(resolveReaderPrefs(''), defaults);
-  assert.deepEqual(resolveReaderPrefs('not json'), defaults);
-  assert.deepEqual(resolveReaderPrefs([]), defaults);
-  assert.deepEqual(resolveReaderPrefs('"1.3"'), defaults);
+  assert.deepEqual(resolveReaderPrefs(undefined), DEFAULT_PREFS);
+  assert.deepEqual(resolveReaderPrefs(null), DEFAULT_PREFS);
+  assert.deepEqual(resolveReaderPrefs(''), DEFAULT_PREFS);
+  assert.deepEqual(resolveReaderPrefs('not json'), DEFAULT_PREFS);
+  assert.deepEqual(resolveReaderPrefs([]), DEFAULT_PREFS);
+  assert.deepEqual(resolveReaderPrefs('"1.3"'), DEFAULT_PREFS);
+  assert.deepEqual(resolveReaderPrefs({ v: 2, pageMode: null }), DEFAULT_PREFS);
+});
+
+test('resolveReaderPrefs migrates a v1 record to the nearest v2 tiers', () => {
+  assert.deepEqual(resolveReaderPrefs({ scale: 1.15, lineHeight: 1.9, measure: 760 }), {
+    ...DEFAULT_PREFS,
+    fontStep: 2,
+    lineHeight: 2,
+    measure: 720,
+  });
+  assert.deepEqual(resolveReaderPrefs({ scale: 0.85, lineHeight: 2.1, measure: 880 }), {
+    ...DEFAULT_PREFS,
+    fontStep: 0,
+    lineHeight: 2,
+    measure: 840,
+  });
+  // 1.7 ties 1.6/1.8; design resolves the tie upward.
+  assert.deepEqual(resolveReaderPrefs({ scale: 1.3, lineHeight: 1.7, measure: 640 }), {
+    ...DEFAULT_PREFS,
+    fontStep: 3,
+    lineHeight: 1.8,
+    measure: 620,
+  });
+  // v1 defaults survive as v2 defaults.
+  assert.deepEqual(resolveReaderPrefs({ scale: 1 }), DEFAULT_PREFS);
+  // Values outside the v1 sets were invalid there too — fall back, don't snap.
+  assert.deepEqual(resolveReaderPrefs({ scale: 2, lineHeight: 1.2, measure: 500 }), DEFAULT_PREFS);
 });
 
 test('resolveReaderPrefs migrates the legacy bare font scale', () => {
-  assert.deepEqual(resolveReaderPrefs(1.15), {
-    scale: 1.15,
-    lineHeight: null,
-    measure: null,
-  });
-  assert.deepEqual(resolveReaderPrefs(1.3), {
-    scale: 1.3,
-    lineHeight: null,
-    measure: null,
-  });
-  assert.deepEqual(resolveReaderPrefs(2), {
-    scale: 1,
-    lineHeight: null,
-    measure: null,
-  });
+  assert.deepEqual(resolveReaderPrefs(1.15), { ...DEFAULT_PREFS, fontStep: 2 });
+  assert.deepEqual(resolveReaderPrefs(1.3), { ...DEFAULT_PREFS, fontStep: 3 });
+  assert.deepEqual(resolveReaderPrefs(2), DEFAULT_PREFS);
   // The old key stored a string; accept it as well.
-  assert.equal(resolveReaderPrefs('0.85').scale, 0.85);
+  assert.deepEqual(resolveReaderPrefs('0.85'), { ...DEFAULT_PREFS, fontStep: 0 });
   assert.deepEqual(resolveReaderPrefs('{"scale":1.3,"measure":880}'), {
-    scale: 1.3,
-    lineHeight: null,
-    measure: 880,
+    ...DEFAULT_PREFS,
+    fontStep: 3,
+    measure: 840,
   });
 });

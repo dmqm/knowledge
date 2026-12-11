@@ -61,6 +61,39 @@ export function sameRoute(a, b) {
   );
 }
 
+// New-format fragments are injected into the reader page, so their relative
+// `href`/`src`/`srcset` no longer resolve against the lesson document the way
+// they did inside the legacy iframe. Rebase them against the lesson's own URL
+// before insertion. Pure (no DOM) so both callers and tests share one rule.
+//
+// Left untouched: `#anchor`/`#<svg id>` references, absolute URLs and
+// protocol-relative ones, `mailto:`/`tel:` and other schemes (the sanitizer
+// already dropped `javascript:`).
+export function resolveLessonUrl(value, base) {
+  const raw = String(value ?? '').trim();
+  if (!raw || raw.startsWith('#')) return value;
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return value;
+  try {
+    return new URL(raw, base).href;
+  } catch {
+    return value;
+  }
+}
+
+// `srcset` is a comma-separated list of `url [descriptor]`. Rebase each URL and
+// keep its descriptor verbatim (width/density candidates must not collapse).
+export function resolveLessonSrcset(value, base) {
+  return String(value ?? '')
+    .split(',')
+    .map((part) => {
+      const match = part.trim().match(/^(\S+)(\s+.+)?$/);
+      if (!match) return part.trim();
+      return resolveLessonUrl(match[1], base) + (match[2] ? ' ' + match[2].trim() : '');
+    })
+    .filter(Boolean)
+    .join(', ');
+}
+
 // done/total for a lesson list. Shared by the course hero, the home cards and
 // the tests. Lessons may be objects ({ file }) or plain file names (static
 // home list).
@@ -80,10 +113,97 @@ export function courseStats(lessons, progress) {
 // browser and `node --test` share one implementation. Inputs are plain data:
 // course summaries (server or static) and the `lc:last-read` map.
 
-const READER_SCALES = [1, 1.15, 1.3, 0.85];
-const READER_LINE_HEIGHTS = [null, 1.7, 1.9, 2.1];
-const READER_MEASURES = [null, 640, 760, 880];
-const DEFAULT_READER_PREFS = { scale: 1, lineHeight: null, measure: null };
+// Reader typography/page preferences, version 2. One JSON object under
+// `lc:reader-prefs`:
+//   { v: 2, fontStep: 0|1|2|3, lineHeight: null|1.6|1.8|2.0,
+//     measure: null|620|720|840, paper: 'auto'|'warm'|'sepia'|'dark',
+//     pageMode: 'scroll'|'paged' }
+// `null` means "engine default" (18px / 1.8 / 720px). Builds before v2 wrote
+// `{ scale, lineHeight, measure }` with no `v`; those are migrated to the
+// nearest tier on first read. Out-of-set values fall back per field and this
+// function never throws, so corrupt storage can only cost the user their tweaks.
+const FONT_STEPS = [0, 1, 2, 3]; // 16 / 18 / 20 / 22 px, default step 1
+const LINE_HEIGHTS = [null, 1.6, 1.8, 2.0];
+const MEASURES = [null, 620, 720, 840];
+const PAPERS = ['auto', 'warm', 'sepia', 'dark'];
+const PAGE_MODES = ['scroll', 'paged'];
+const DEFAULT_READER_PREFS = Object.freeze({
+  v: 2,
+  fontStep: 1,
+  lineHeight: null,
+  measure: null,
+  paper: 'auto',
+  pageMode: 'scroll',
+});
+
+// v1 zoom tiers → v2 font steps (0.85→16px, 1→18px, 1.15→20px, 1.3→22px).
+const V1_SCALE_TO_STEP = new Map([
+  [0.85, 0],
+  [1, 1],
+  [1.15, 2],
+  [1.3, 3],
+]);
+const V1_LINE_HEIGHTS = [null, 1.7, 1.9, 2.1];
+const V1_MEASURES = [null, 640, 760, 880];
+
+function defaultReaderPrefs() {
+  return { ...DEFAULT_READER_PREFS };
+}
+
+// Nearest tier, ties resolved upward (design: 1.7 → 1.8, and 760 → 720).
+function nearestTier(value, tiers) {
+  let best = tiers[0];
+  let bestDist = Infinity;
+  for (const tier of tiers) {
+    // Quantize: 1.9-1.8 and 2.0-1.9 differ in the last float bit, and a tie
+    // must go upward on purpose (1.7→1.8), not by accident of rounding.
+    const dist = Math.round(Math.abs(value - tier) * 1000) / 1000;
+    if (dist <= bestDist) {
+      best = tier;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
+function finiteOrNull(value) {
+  if (value == null || value === '') return null;
+  const num = Number(value);
+  return Number.isFinite(num) ? num : null;
+}
+
+// v1 record: { scale, lineHeight, measure } with the old allowed sets. Values
+// outside those sets were already "invalid" in v1, so they fall back instead of
+// being snapped to a tier the user never chose.
+function migrateReaderPrefsV1(record) {
+  const prefs = defaultReaderPrefs();
+  const scale = Number(record.scale);
+  if (V1_SCALE_TO_STEP.has(scale)) prefs.fontStep = V1_SCALE_TO_STEP.get(scale);
+  const lineHeight = finiteOrNull(record.lineHeight);
+  if (V1_LINE_HEIGHTS.includes(lineHeight) && lineHeight != null) {
+    prefs.lineHeight = nearestTier(lineHeight, [1.6, 1.8, 2.0]);
+  }
+  const measure = finiteOrNull(record.measure);
+  if (V1_MEASURES.includes(measure) && measure != null) {
+    prefs.measure = nearestTier(measure, [620, 720, 840]);
+  }
+  return prefs;
+}
+
+function clampReaderPrefsV2(record) {
+  const prefs = defaultReaderPrefs();
+  const fontStep = Number(record.fontStep);
+  if (FONT_STEPS.includes(fontStep)) prefs.fontStep = fontStep;
+  const lineHeight = finiteOrNull(record.lineHeight);
+  if (lineHeight != null && LINE_HEIGHTS.includes(lineHeight)) prefs.lineHeight = lineHeight;
+  const measure = finiteOrNull(record.measure);
+  if (measure != null && MEASURES.includes(measure)) prefs.measure = measure;
+  if (typeof record.paper === 'string' && PAPERS.includes(record.paper)) prefs.paper = record.paper;
+  if (typeof record.pageMode === 'string' && PAGE_MODES.includes(record.pageMode)) {
+    prefs.pageMode = record.pageMode;
+  }
+  return prefs;
+}
 
 // reading / unread / done, derived from progress only. Server summaries carry
 // done/total; a course detail carries `lessons` (objects) and needs `progress`.
@@ -162,13 +282,14 @@ export function computeStreak(lastRead, now = Date.now()) {
   return streak;
 }
 
-// Reader typography prefs. Old builds stored a bare scale under
-// `lc:font-scale`; anything not in the allowed set falls back per field.
+// Reader typography prefs. Accepts anything the store can return: a JSON
+// string, a plain number/string (the older bare scale), or an object. Returns a
+// fully populated v2 object — a v1 record (no `v`) is migrated, never rejected.
 export function resolveReaderPrefs(stored) {
   let value = stored;
   if (typeof value === 'string') {
     const trimmed = value.trim();
-    if (!trimmed) return { ...DEFAULT_READER_PREFS };
+    if (!trimmed) return defaultReaderPrefs();
     try {
       value = JSON.parse(trimmed);
     } catch {
@@ -176,26 +297,16 @@ export function resolveReaderPrefs(stored) {
     }
   }
   if (typeof value === 'number') {
-    const scale = Number(value);
-    return {
-      ...DEFAULT_READER_PREFS,
-      scale: READER_SCALES.includes(scale) ? scale : 1,
-    };
+    const prefs = defaultReaderPrefs();
+    if (V1_SCALE_TO_STEP.has(value)) prefs.fontStep = V1_SCALE_TO_STEP.get(value);
+    return prefs;
   }
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return { ...DEFAULT_READER_PREFS };
-  }
-  const scale = Number(value.scale);
-  const lineHeight =
-    value.lineHeight == null || value.lineHeight === ''
-      ? null
-      : Number(value.lineHeight);
-  const measure = value.measure == null || value.measure === '' ? null : Number(value.measure);
-  return {
-    scale: READER_SCALES.includes(scale) ? scale : 1,
-    lineHeight: READER_LINE_HEIGHTS.includes(lineHeight) ? lineHeight : null,
-    measure: READER_MEASURES.includes(measure) ? measure : null,
-  };
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return defaultReaderPrefs();
+  // An explicit `v` other than 2 is a shape this build does not know; defaults
+  // beat guessing at a future schema.
+  if (value.v != null && Number(value.v) !== 2) return defaultReaderPrefs();
+  if (value.v == null) return migrateReaderPrefsV1(value);
+  return clampReaderPrefsV2(value);
 }
 
 // ------------------------------------------------------------ static store ----

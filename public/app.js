@@ -14,6 +14,8 @@ import {
   encodeSegment,
   loadLocalProgress,
   readerHash,
+  resolveLessonSrcset,
+  resolveLessonUrl,
   resolveReaderPrefs,
   routeFromFilePath,
   routeFromIndexUrl,
@@ -21,15 +23,25 @@ import {
   shelfStatus,
   sortShelf,
 } from './route-logic.js';
+// The one content contract: format marker, validator and the sanitizer that
+// shares its vocabulary. Node (scan/export) imports the same file, so a
+// fragment can never be "valid on the server, unsafe in the reader".
+import {
+  detectLessonFormat,
+  LESSON_FORMAT,
+  sanitizeLessonFragment,
+  validateLessonFragment,
+} from './content-contract.js';
 
 const STATIC = typeof window !== 'undefined' && window.__LC_STATIC__ === true;
 const PROGRESS_KEY = 'lc:progress';
 // Last-read position per course, for the "继续阅读" strip (both modes).
 const LASTREAD_KEY = 'lc:last-read';
-// Reader typography: { scale, lineHeight, measure }. Scale still zooms the
-// lesson document; line height and reading width are injected as a stylesheet.
-// Builds before this change stored a bare scale under `lc:font-scale`; it is
-// read once and migrated (see readerPrefs()).
+// Reader typography/page preferences, v2 (see resolveReaderPrefs): font step,
+// line height, reading width, paper and page mode in one object. v1 stores
+// ({ scale, lineHeight, measure }) are migrated and written back as v2 on the
+// first read, so the two shapes can never disagree later. Builds before v1
+// stored a bare scale under `lc:font-scale`; that key is still honoured once.
 const PREFS_KEY = 'lc:reader-prefs';
 const LEGACY_FONTSCALE_KEY = 'lc:font-scale';
 
@@ -138,18 +150,20 @@ function writeLocalLesson(courseId, file, status) {
 
 // The reader registers itself here so the final scroll position can be forced
 // to disk on the way out (hash change / pagehide) instead of being dropped by
-// the throttle.
+// the throttle. `activeReaderY` returns the live vertical offset: the engine
+// container in the reflow pipeline, the iframe window in legacy.
 let activeReader = null;
+let activeReaderY = null;
 
 function flushActiveReaderY() {
   if (!activeReader) return;
+  let y = 0;
   try {
-    const w = document.getElementById('r-frame').contentWindow;
-    const y = w.scrollY || 0;
-    saveLastRead({ ...activeReader, y, at: Date.now() });
+    y = activeReaderY ? Number(activeReaderY()) || 0 : 0;
   } catch {
-    // frame gone cross-origin — nothing to save
+    y = 0; // frame gone cross-origin — nothing to save
   }
+  saveLastRead({ ...activeReader, y, at: Date.now() });
 }
 
 function readLastRead() {
@@ -698,6 +712,8 @@ function parseHash() {
 async function render() {
   flushActiveReaderY(); // reader about to unmount — save the exact position
   document.body.classList.remove('reader-open');
+  destroyReaderChrome();
+  activeReaderY = null;
   if (readerKeys) {
     document.removeEventListener('keydown', readerKeys);
     readerKeys = null;
@@ -812,7 +828,10 @@ function paintProgressWarning() {
 }
 
 // The first slot on home belongs to the highest-frequency action: picking up
-// the last lesson you were reading (exact scroll position included).
+// the last lesson you were reading (exact scroll position included). It is the
+// one book left open, so it leads the shelf as a full-width card carrying that
+// course's generated cover, its progress and the resume link. No history = no
+// card, and the search box keeps its usual top margin.
 function paintResume(courses) {
   const box = document.getElementById('resume');
   if (!box) return;
@@ -823,22 +842,234 @@ function paintResume(courses) {
   }
   const { c, r } = found;
   const title = lessonTitle(r.title) || r.file;
+  const { total, done } = courseProgress(c);
+  const pct = total ? Math.round((done / total) * 100) : 0;
   box.innerHTML = `
-    <a class="resume" href="#/read/${encodeURIComponent(c.id)}/lessons/${encodeURIComponent(r.file)}"
-       title="${esc(title)}">
-      <span class="rtag">继续</span>
-      <div class="rt">${esc(c.title)} · <b>${esc(title)}</b></div>
-      <span class="rarrow">›</span>
+    <a class="reading-card" data-course="${esc(c.id)}" data-cat-key="${courseCat(c)}"
+       title="${esc(c.title)}"
+       href="#/read/${encodeURIComponent(c.id)}/lessons/${encodeURIComponent(r.file)}">
+      <span class="rc-cover cover cv-v${coverVariant(c.id)}">${coverBody(c, { big: true })}</span>
+      <span class="rc-body">
+        <span class="rc-kicker">在读</span>
+        <span class="rc-title">${esc(c.title)}</span>
+        <span class="rc-lesson">${esc(title)}</span>
+        ${total
+          ? `<span class="rc-prog">
+               <span class="bar"><span style="width:${pct}%"></span></span>
+               <span class="rc-num"><b>${done}</b>/${total} 讲</span>
+             </span>`
+          : ''}
+        <span class="rc-cta">继续读 ›</span>
+      </span>
     </a>`;
-  box.querySelector('.resume').addEventListener('click', (e) => {
+  box.querySelector('.reading-card').addEventListener('click', (e) => {
     e.preventDefault();
     stashRestoreAndGo(c.id, r.file, r.y);
   });
 }
 
-// One flat, full-width grid plus a category chip row. Sections would cap each
-// group at its own course count and leave most of a wide screen empty, so the
-// group is a filter here instead — classification without losing density.
+// ------------------------------------------------------- generated covers ----
+// The shelf shows books, not rows: each card is a typographic cover built from
+// fields the catalogue already publishes — title, group, colour token, tags and
+// the series position (design Decision 5). No images, no new categories.json
+// keys, no derived files in dist/. Server and static mode render the same
+// payload through this same function, so both shelves are identical.
+
+// FNV-1a (32-bit). The variant must be stable for a given course id: a cover
+// that reshuffles on reload reads as a bug, and Math.random() would also make
+// the two modes disagree. Deterministic hash, never a random pick.
+function coverHash(text) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < text.length; i += 1) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+
+// Layout variants live in styles.css as .cv-v0/.cv-v1/.cv-v2; keep this count
+// in step with them.
+const COVER_VARIANTS = 3;
+const coverVariant = (id) => coverHash(String(id ?? '')) % COVER_VARIANTS;
+
+// Title face by glyph count: a four-character title can be huge, a
+// fifteen-character one steps down so it still fits without a hard clip.
+function coverTitleSize(title) {
+  const glyphs = [...String(title || '').trim()].length;
+  if (glyphs <= 6) return 'xl';
+  if (glyphs <= 10) return 'l';
+  if (glyphs <= 14) return 'm';
+  return 's';
+}
+
+// { name, index, total } or null. One-book "series" (total < 2) is not a
+// series as far as the shelf is concerned: no badge, no pile.
+function coverSeries(c) {
+  const series = c && c.series;
+  if (!series || typeof series !== 'object' || !series.name) return null;
+  const total = Number(series.total) || 0;
+  if (total < 2) return null;
+  return { name: String(series.name), total, index: Number(series.index) || 1 };
+}
+
+// Everything printed on the cover itself. `big` is the reading card's larger
+// face: title and kicker only, since progress moves into the card body.
+// The kicker row carries the course count on its right end — the same slot the
+// old card's stat used, and the one `syncCourseStats` keeps live in place.
+function coverBody(c, { big = false } = {}) {
+  const series = coverSeries(c);
+  const tags = big ? [] : courseTags(c).slice(0, 2);
+  const { total, done } = courseProgress(c);
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const title = String((c && c.title) || '').trim() || '未命名';
+  return `
+    ${series ? `<span class="cv-badge">共 ${series.total} 册 · 第 ${series.index} 册</span>` : ''}
+    <span class="cv-kicker"><span class="cv-group">${esc((c && c.group) || '更多主题')}</span>${
+      !big && total ? `<span class="stat">${done}/${total}</span>` : ''
+    }</span>
+    <span class="cv-title cv-t-${coverTitleSize(title)}">${esc(title)}</span>
+    ${tags.length ? `<span class="cv-tags">${tags.map((t) => `<span class="cv-tag">${esc(t)}</span>`).join('')}</span>` : ''}
+    ${big || !total ? '' : `<span class="bar"><span style="width:${pct}%"></span></span>`}`;
+}
+
+function coverHTML(c) {
+  return `<a class="card cover cv-v${coverVariant(c.id)}" data-course="${esc(c.id)}"
+    data-cat-key="${courseCat(c)}" title="${esc(c.title)}"
+    href="#/c/${encodeURIComponent(c.id)}">${coverBody(c)}</a>`;
+}
+
+// A series is one book with several volumes: the first volume shows in full,
+// the rest peek out as spine edges behind it, and a corner button opens the
+// strip with one cover per volume. The strip lives beside the row (not inside
+// the horizontal scroller) so it can span the shelf's width.
+function pileHTML(item, stripId) {
+  const lead = item.courses[0];
+  const count = item.courses.length;
+  const edges = Array.from(
+    { length: Math.min(count - 1, 3) },
+    (_, i) => `<span class="pile-edge e${i + 1}" aria-hidden="true"></span>`,
+  ).reverse().join('');
+  return `<div class="pile" data-cat-key="${courseCat(lead)}">
+    ${edges}
+    ${coverHTML(lead)}
+    <button class="pile-more" type="button" data-series-toggle="${stripId}"
+            data-series-name="${esc(item.series)}"
+            aria-expanded="false" aria-controls="${stripId}"
+            aria-label="展开「${esc(item.series)}」系列，共 ${count} 册">+${count - 1}</button>
+  </div>`;
+}
+
+function stripHTML(item, id) {
+  return `<div class="series-strip" id="${id}" hidden>
+    <div class="strip-head">系列 · ${esc(item.series)} · 共 ${item.courses[0].series.total} 册</div>
+    <div class="strip-row">${item.courses.map(coverHTML).join('')}</div>
+  </div>`;
+}
+
+// Group sections, in the catalogue's own order (the same order the chips row
+// uses). Within a section the courses keep the shelf order (recent first), and
+// consecutive volumes of one series collapse into a single pile at the slot of
+// the earliest volume on screen.
+function shelfHTML(all, shown) {
+  const groups = [];
+  const byGroup = new Map();
+  for (const c of all) {
+    const name = c.group || '更多主题';
+    if (!byGroup.has(name)) {
+      byGroup.set(name, []);
+      groups.push(name);
+    }
+  }
+  for (const c of shown) {
+    const name = c.group || '更多主题';
+    if (!byGroup.has(name)) {
+      byGroup.set(name, []);
+      groups.push(name);
+    }
+    byGroup.get(name).push(c);
+  }
+
+  let seq = 0;
+  const sections = [];
+  for (const name of groups) {
+    const members = byGroup.get(name);
+    if (!members.length) continue;
+    // A series only becomes a pile when more than one volume is on screen; a
+    // lone volume (filtered out siblings) stays a plain cover with its badge.
+    const seriesCount = new Map();
+    for (const c of members) {
+      const series = coverSeries(c);
+      if (series) seriesCount.set(series.name, (seriesCount.get(series.name) || 0) + 1);
+    }
+    const items = [];
+    const pileAt = new Map();
+    for (const c of members) {
+      const series = coverSeries(c);
+      if (series && (seriesCount.get(series.name) || 0) > 1) {
+        if (pileAt.has(series.name)) {
+          items[pileAt.get(series.name)].courses.push(c);
+        } else {
+          pileAt.set(series.name, items.length);
+          items.push({ series: series.name, courses: [c] });
+        }
+      } else {
+        items.push({ course: c });
+      }
+    }
+    const strips = [];
+    const cells = items.map((item) => {
+      if (!item.courses) return coverHTML(item.course);
+      // Volumes read in order, not by recency: 第 1 册 leads the pile.
+      item.courses.sort((a, b) => coverSeries(a).index - coverSeries(b).index);
+      const id = `series-strip-${(seq += 1)}`;
+      strips.push(stripHTML(item, id));
+      return pileHTML(item, id);
+    });
+    sections.push(`
+      <section class="shelf" aria-label="${esc(name)}">
+        <div class="shelf-head"><h2>${esc(name)}</h2><span class="shelf-count">${members.length} 门</span></div>
+        <div class="shelf-row">${cells.join('')}</div>
+        ${strips.join('')}
+      </section>`);
+  }
+  return sections.join('');
+}
+
+// Clicks are re-bound on every paint (the nodes are rebuilt), same as the chip
+// rows. The strip is toggled in place so the page never re-renders on expand.
+function wireShelf(root) {
+  root.querySelectorAll('[data-series-toggle]').forEach((btn) => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const strip = document.getElementById(btn.dataset.seriesToggle);
+      if (!strip) return;
+      const opening = strip.hidden;
+      strip.hidden = !opening;
+      const name = btn.dataset.seriesName || '';
+      const total = strip.querySelectorAll('.cover').length;
+      btn.setAttribute('aria-expanded', String(opening));
+      btn.setAttribute(
+        'aria-label',
+        `${opening ? '收起' : '展开'}「${name}」系列，共 ${total} 册`,
+      );
+      btn.textContent = opening ? '收起' : `+${total - 1}`;
+      if (opening) strip.scrollIntoView({ block: 'nearest' });
+    };
+  });
+  // The exposed spine edges are the obvious thing to tap on the pile.
+  root.querySelectorAll('.pile-edge').forEach((edge) => {
+    edge.addEventListener('click', () => {
+      const btn = edge.parentElement.querySelector('[data-series-toggle]');
+      if (btn) btn.click();
+    });
+  });
+}
+
+// The shelf is one row of covers per catalogue group (shelfHTML below); the
+// chips row is the fast way to jump to a single group, and the shelf tabs and
+// tag chips narrow what each row shows. Filtering never changes a course's
+// state, only whether it is on the shelf.
 // --- category chips: edge fade ------------------------------------------------
 // The chips row is a single scroll line that overflows on every phone width.
 // CSS fades both edges (mask-image); here we drop the fade on whichever side
@@ -1027,7 +1258,8 @@ function paintHome(courses) {
     return true;
   });
   if (shown.length) {
-    list.innerHTML = `<div class="cards">${shown.map(courseCard).join('')}</div>`;
+    list.innerHTML = shelfHTML(courses, shown);
+    wireShelf(list);
     return;
   }
   if (!courses.length) {
@@ -1049,29 +1281,6 @@ function paintHome(courses) {
       paintHome(courses);
     };
   }
-}
-
-function courseCard(c) {
-  const { total, done } = courseProgress(c);
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  const complete = total > 0 && done === total;
-  const size = c.counts && c.counts.lessons ? `${c.counts.lessons} 讲` : '尚无内容';
-  const summary = typeof c.summary === 'string' ? c.summary.trim() : '';
-  const tags = courseTags(c).slice(0, 3);
-  return `
-    <a class="card" data-course="${esc(c.id)}" data-cat-key="${courseCat(c)}" title="${esc(c.title)}" href="#/c/${encodeURIComponent(c.id)}">
-      <span class="tile">${esc(c.title.trim().charAt(0) || '?')}</span>
-      <div class="tile-txt">
-        <h3>${esc(c.title)}</h3>
-        <div class="meta">
-          ${total ? `<span class="stat ${complete ? 'good' : ''}">${done}/${total}</span><span>·</span>` : ''}
-          <span>${size}</span>
-        </div>
-        ${summary ? `<div class="summary">${esc(summary)}</div>` : ''}
-        ${tags.length ? `<div class="ctags">${tags.map((t) => `<span class="ctag">${esc(t)}</span>`).join('')}</div>` : ''}
-      </div>
-      ${total ? `<span class="bar"><span style="width:${pct}%"></span></span>` : ''}
-    </a>`;
 }
 
 // Progress changed without a full re-render (ticking a lesson on the course
@@ -1457,14 +1666,19 @@ function wireLessonRows(course) {
   });
 }
 
-// Reader typography. Lessons are standalone HTML with px-based styles, so the
-// only generic levers are zoom (font size) and an injected stylesheet (line
-// height, reading width). Every stored value goes through resolveReaderPrefs,
-// so corrupt or out-of-range data can never throw and never escapes the set.
+// Reader typography and page preferences. Two pipelines share one store:
+// the reflow engine maps prefs to CSS variables on the content container; the
+// legacy iframe keeps its zoom + injected stylesheet, mapped from the same v2
+// values. Every stored value goes through resolveReaderPrefs, so corrupt or
+// out-of-range data can never throw and never escapes the allowed sets.
+
+// Font step → px (engine) and → zoom (legacy iframe). Steps: 16/18/20/22.
+const FONT_PX_BY_STEP = [16, 18, 20, 22];
+const FONT_SCALE_BY_STEP = [0.85, 1, 1.15, 1.3];
 
 // Read order: lc:reader-prefs → legacy lc:font-scale (older builds) → defaults.
-// A legacy value is migrated on first read: the new key is written and the old
-// one removed, so the two can never disagree later.
+// A v1 record (no `v`) or an invalid value is resolved to v2 and written back
+// on first read; the legacy key is removed so the two can never disagree.
 function readerPrefs() {
   let raw = null;
   try {
@@ -1479,13 +1693,19 @@ function readerPrefs() {
     } catch {
       legacy = null;
     }
-    if (legacy != null) {
-      const prefs = resolveReaderPrefs(legacy);
-      writeReaderPrefs(prefs);
-      return prefs;
+    if (legacy != null) return writeReaderPrefs(resolveReaderPrefs(legacy));
+  }
+  const prefs = resolveReaderPrefs(raw);
+  if (raw !== JSON.stringify(prefs)) {
+    // v1 shape, non-canonical JSON, or an out-of-range value: persist the
+    // resolved v2 object so the next read is a no-op (Scenario: 旧偏好就近迁移).
+    try {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
+    } catch {
+      // storage disabled — the resolved value still applies for this visit
     }
   }
-  return resolveReaderPrefs(raw);
+  return prefs;
 }
 
 function writeReaderPrefs(prefs) {
@@ -1503,9 +1723,10 @@ function writeReaderPrefs(prefs) {
   return clean;
 }
 
-function applyReaderFontScale(scale) {
+function applyReaderFontScale(fontStep) {
   const frame = document.getElementById('r-frame');
   if (!frame) return;
+  const scale = FONT_SCALE_BY_STEP[fontStep] ?? 1;
   try {
     const doc = frame.contentDocument;
     if (doc && doc.body) doc.body.style.zoom = scale === 1 ? '' : String(scale);
@@ -1514,11 +1735,11 @@ function applyReaderFontScale(scale) {
   }
 }
 
-// Line height and reading width live inside the lesson document, so they are
-// injected as <style id="lc-reader-prefs">. The default tier injects nothing,
-// leaving the lesson's own layout untouched, and the tag is removed again if
-// every setting returns to default. Runs on each iframe load: an in-lesson link
-// replaces the document (and its injected styles) wholesale.
+// Legacy pipeline: line height and reading width live inside the lesson
+// document, so they are injected as <style id="lc-reader-prefs">. The default
+// tier injects nothing, leaving the lesson's own layout untouched, and the tag
+// is removed again if every setting returns to default. Runs on each iframe
+// load: an in-lesson link replaces the document (and its injected styles).
 function applyReaderStyle(prefs) {
   const frame = document.getElementById('r-frame');
   if (!frame) return;
@@ -1550,17 +1771,45 @@ function applyReaderStyle(prefs) {
 }
 
 function applyReaderPrefs(prefs) {
-  applyReaderFontScale(prefs.scale);
+  const content = document.getElementById('lc-content');
+  if (content) {
+    applyEnginePrefs(content, prefs);
+    return;
+  }
+  applyReaderFontScale(prefs.fontStep);
   applyReaderStyle(prefs);
 }
 
-// The three tiers offered by the typography sheet. `null` is the default tier:
-// it removes the injected rule instead of writing a magic value.
+// Engine pipeline: prefs are CSS custom properties on the content container, so
+// font size / line height / measure / paper change instantly without touching
+// any lesson markup. `null` means the frozen default tier (18px/1.8/720px).
+function applyEnginePrefs(content, prefs) {
+  const size = FONT_PX_BY_STEP[prefs.fontStep] ?? 18;
+  content.style.setProperty('--lc-font-size', `${size}px`);
+  content.style.setProperty('--lc-line-height', String(prefs.lineHeight ?? 1.8));
+  content.style.setProperty('--lc-measure', `${prefs.measure ?? 720}px`);
+  const reader = content.closest('.reader');
+  if (!reader) return;
+  reader.dataset.paper = prefs.paper;
+  setReaderPageMode(reader, prefs.pageMode);
+}
+
+// The typography sheet tiers. `null` is the default tier: it removes the
+// override instead of writing a magic value. Numeric keys are parsed back to
+// numbers; paper/pageMode are strings.
 const PREF_TIERS = [
-  ['scale', '字号', [[1, '默认'], [1.15, '115%'], [1.3, '130%'], [0.85, '85%']]],
-  ['lineHeight', '行距', [[null, '默认'], [1.7, '1.7'], [1.9, '1.9'], [2.1, '2.1']]],
-  ['measure', '宽度', [[null, '默认'], [640, '640'], [760, '760'], [880, '880']]],
+  ['fontStep', '字号', [[0, '16'], [1, '18'], [2, '20'], [3, '22']]],
+  ['lineHeight', '行距', [[null, '默认'], [1.6, '1.6'], [1.8, '1.8'], [2, '2.0']]],
+  ['measure', '宽度', [[null, '默认'], [620, '620'], [720, '720'], [840, '840']]],
+  ['paper', '纸张', [['auto', '自动'], ['warm', '暖白'], ['sepia', '米色'], ['dark', '夜间']]],
+  ['pageMode', '翻页', [['scroll', '滚动'], ['paged', '左右']]],
 ];
+const PREF_NUMERIC_KEYS = new Set(['fontStep', 'lineHeight', 'measure']);
+
+function prefValueFromSeg(key, raw) {
+  if (raw === '') return null;
+  return PREF_NUMERIC_KEYS.has(key) ? Number(raw) : raw;
+}
 
 function prefsRowsHTML(prefs) {
   return PREF_TIERS.map(
@@ -1569,7 +1818,7 @@ function prefsRowsHTML(prefs) {
               <span class="rprefs-label">${label}</span>
               <div class="rprefs-opts">${options
                 .map(([value, text]) => {
-                  const on = (prefs[key] ?? null) === value;
+                  const on = String(prefs[key] ?? '') === String(value ?? '');
                   return `<button type="button" class="rseg ${on ? 'on' : ''}" data-pref="${key}" data-value="${
                     value == null ? '' : value
                   }" aria-pressed="${on}">${text}</button>`;
@@ -1583,8 +1832,7 @@ function paintPrefSegs(prefs) {
   const panel = document.getElementById('r-prefs');
   if (!panel) return;
   panel.querySelectorAll('.rseg').forEach((btn) => {
-    const value = btn.dataset.value === '' ? null : Number(btn.dataset.value);
-    const on = (prefs[btn.dataset.pref] ?? null) === value;
+    const on = String(prefs[btn.dataset.pref] ?? '') === btn.dataset.value;
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
@@ -1621,6 +1869,394 @@ function anyReaderPanelOpen() {
 }
 
 // ---------------------------------------------------------------- reader ----
+
+// ------------------------------------------------------- reflow engine ----
+// Pipeline: fetch the fragment → validate against the one content contract →
+// sanitize with the same vocabulary → inject into the parent-page container.
+// Anything else (legacy full HTML, a fragment that fails validation, a failed
+// fetch) falls through to the iframe pipeline, which stays byte-for-byte the
+// pre-change path.
+
+// Per-lesson paged fallback: a lesson whose unbreakable figure/table cannot fit
+// a column is remembered for this visit and opened in scroll mode ("按讲记忆
+// 一次"). Keyed `course/kind/file`.
+const pagedOverflowLessons = new Set();
+let activeReaderKey = null;
+let readerChromeDestroy = null;
+
+function destroyReaderChrome() {
+  if (!readerChromeDestroy) return;
+  try {
+    readerChromeDestroy();
+  } catch {
+    // the reader DOM is gone already — nothing to unhook
+  }
+  readerChromeDestroy = null;
+}
+
+async function fetchLessonText(url) {
+  try {
+    const res = await fetch(url, { headers: { Accept: 'text/html' } });
+    if (!res.ok) return null;
+    const type = (res.headers.get('content-type') || '').toLowerCase();
+    // An auth/error endpoint can answer 200 with JSON; never feed that to the
+    // engine (or the iframe) as if it were a lesson.
+    if (type.includes('application/json')) return null;
+    return await res.text();
+  } catch {
+    return null;
+  }
+}
+
+// True while the user has a non-empty text selection — in the page or inside
+// the legacy iframe. The chrome must not fold away over the selection handles.
+function readerSelectionActive(frame = null) {
+  try {
+    const sel = window.getSelection();
+    if (sel && !sel.isCollapsed && String(sel).trim()) return true;
+  } catch {
+    // selection API unavailable — treat as no selection
+  }
+  if (frame) {
+    try {
+      const sel = frame.contentWindow.getSelection();
+      if (sel && !sel.isCollapsed && String(sel).trim()) return true;
+    } catch {
+      // cross-origin frame — no selection we can see
+    }
+  }
+  return false;
+}
+
+// Chrome auto-hide: fade the bars on scroll-down, bring them back on scroll-up,
+// tap or keypress, and after 2.5 s of no interaction. A live selection pins
+// them open. Returns { onScroll, destroy } — scroll handlers must call onScroll.
+function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
+  const HIDE_DELAY = 2500;
+  let timer = null;
+  let lastY = null;
+  let destroyed = false;
+
+  const currentY = () => {
+    if (frame) {
+      try {
+        return frame.contentWindow.scrollY || 0;
+      } catch {
+        return 0;
+      }
+    }
+    if (!scroll) return 0;
+    if (reader.dataset.pageMode === 'paged') return scroll.scrollLeft || 0;
+    return scroll.scrollTop || 0;
+  };
+  const clearTimer = () => {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+  };
+  const hide = () => {
+    if (destroyed) return;
+    if (anyReaderPanelOpen() || readerSelectionActive(frame)) return;
+    reader.classList.add('chrome-hidden');
+  };
+  const arm = () => {
+    clearTimer();
+    timer = setTimeout(hide, HIDE_DELAY);
+  };
+  const show = () => {
+    if (destroyed) return;
+    reader.classList.remove('chrome-hidden');
+    arm();
+  };
+  const onScroll = () => {
+    // In paged mode a scroll is a page turn; keep the bars up rather than
+    // hiding them mid-flip.
+    if (reader.dataset.pageMode === 'paged') {
+      show();
+      return;
+    }
+    const y = currentY();
+    if (lastY == null) {
+      lastY = y;
+      arm();
+      return;
+    }
+    const delta = y - lastY;
+    if (Math.abs(delta) < 6) return;
+    lastY = y;
+    if (delta > 0) hide();
+    else show();
+  };
+  const onSelectionChange = () => {
+    if (readerSelectionActive(frame)) show();
+    else arm();
+  };
+
+  reader.addEventListener('pointerdown', show);
+  reader.addEventListener('keydown', show);
+  document.addEventListener('selectionchange', onSelectionChange);
+  if (frame) {
+    try {
+      frame.contentDocument.addEventListener('selectionchange', onSelectionChange);
+    } catch {
+      // cross-origin frame — page-level selectionchange still works
+    }
+  }
+  // Start from the current position (the restored one, if any), so the very
+  // first downward nudge already counts as scroll-down and folds the bars.
+  lastY = currentY();
+  arm();
+
+  return {
+    onScroll,
+    destroy() {
+      destroyed = true;
+      clearTimer();
+      document.removeEventListener('selectionchange', onSelectionChange);
+      try {
+        if (frame) frame.contentDocument.removeEventListener('selectionchange', onSelectionChange);
+      } catch {
+        // gone already
+      }
+    },
+  };
+}
+
+// `requested` is the stored preference; the applied mode can be `scroll` when
+// this lesson overflowed a column before (remembered for the visit).
+function setReaderPageMode(reader, requested) {
+  if (!reader) return;
+  const key = activeReaderKey || '';
+  const mode = requested === 'paged' && !pagedOverflowLessons.has(key) ? 'paged' : 'scroll';
+  reader.dataset.pageMode = mode;
+  const scroll = document.getElementById('lc-scroll');
+  if (!scroll) return;
+  if (mode !== 'paged') {
+    removeSnapTrack(scroll);
+    return;
+  }
+  requestAnimationFrame(() => {
+    if (!scroll.isConnected || reader.dataset.pageMode !== 'paged') return;
+    syncColumnWidth(scroll);
+    if (engineColumnOverflows(scroll)) {
+      pagedOverflowLessons.add(key);
+      reader.dataset.pageMode = 'scroll';
+      removeSnapTrack(scroll);
+      toast('本讲含超高图表，已切回滚动阅读');
+      return;
+    }
+    buildSnapTrack(scroll);
+  });
+}
+
+// Column width is the container's content box. cqw would do it in modern
+// browsers; writing the px value keeps older engines working and guarantees the
+// snap step matches the rendered column exactly.
+function syncColumnWidth(scroll) {
+  const content = scroll.querySelector('.lc-content');
+  if (!content) return;
+  const style = getComputedStyle(scroll);
+  const padLeft = parseFloat(style.paddingLeft) || 0;
+  const padRight = parseFloat(style.paddingRight) || 0;
+  const width = Math.max(0, scroll.clientWidth - padLeft - padRight);
+  if (width > 0) content.style.setProperty('--lc-column', `${width}px`);
+}
+
+// A figure/table/pre/SVG taller than the column, or a table wider than it,
+// breaks CSS paging: that single lesson drops to scroll instead of clipping.
+function engineColumnOverflows(scroll) {
+  const content = scroll.querySelector('.lc-content');
+  if (!content) return false;
+  const colWidth = content.clientWidth;
+  const colHeight = content.clientHeight;
+  if (!(colWidth > 0) || !(colHeight > 0)) return false;
+  for (const el of content.querySelectorAll('figure, table, pre, svg, img, dl, blockquote')) {
+    const rect = el.getBoundingClientRect();
+    if (rect.height > colHeight + 1) return true;
+    if (rect.width > colWidth + 1) return true;
+    // These two scroll horizontally inside their own box (see styles.css), so a
+    // wider-than-column table shows up here, not in the rect.
+    if ((el.tagName === 'TABLE' || el.tagName === 'PRE') && el.scrollWidth > el.clientWidth + 2) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Snap anchors: one invisible dot at every column boundary. CSS multicol does
+// not expose column edges as snap targets, so the dots are the targets that
+// `scroll-snap-type: x mandatory` aligns to. No DOM splitting, no JS paging.
+function buildSnapTrack(scroll) {
+  const content = scroll.querySelector('.lc-content');
+  if (!content) return;
+  const colWidth = content.clientWidth;
+  const gap = parseFloat(getComputedStyle(content).columnGap) || 0;
+  const step = Math.round((colWidth + gap) * 100) / 100;
+  if (!(step > 0)) return;
+  const total = scroll.scrollWidth;
+  const count = Math.max(1, Math.round((total + gap) / step));
+  let track = scroll.querySelector('.lc-snap');
+  if (!track) {
+    track = document.createElement('div');
+    track.className = 'lc-snap';
+    track.setAttribute('aria-hidden', 'true');
+    scroll.appendChild(track);
+  }
+  track.textContent = '';
+  track.style.width = `${total}px`;
+  const pad = parseFloat(getComputedStyle(scroll).paddingLeft) || 0;
+  for (let i = 0; i < count; i += 1) {
+    const dot = document.createElement('i');
+    dot.className = 'lc-snap-dot';
+    // scroll-padding-left cancels `pad`, so the column lands with a gutter.
+    dot.style.left = `${pad + i * step}px`;
+    track.appendChild(dot);
+  }
+  scroll.dataset.pageStep = String(step);
+}
+
+function removeSnapTrack(scroll) {
+  const track = scroll && scroll.querySelector('.lc-snap');
+  if (track) track.remove();
+  if (scroll) delete scroll.dataset.pageStep;
+}
+
+// Tap the left/right edge of the text to turn one page.
+function scrollReaderPage(direction) {
+  const scroll = document.getElementById('lc-scroll');
+  if (!scroll) return;
+  const step = Number(scroll.dataset.pageStep) || scroll.clientWidth || 0;
+  if (!(step > 0)) return;
+  const max = Math.max(0, scroll.scrollWidth - scroll.clientWidth);
+  const current = Math.round(scroll.scrollLeft / step);
+  const target = Math.min(max, Math.max(0, (current + direction) * step));
+  scroll.scrollTo({ left: target, behavior: 'smooth' });
+}
+
+// Inject the sanitized fragment and wire scrolling, progress, paging and chrome.
+// Fragments keep the lesson's own relative URLs (`../assets/img/…`, `../lessons/…`).
+// Inside the legacy iframe those resolved against the lesson document; injected
+// into the parent page they would resolve against the reader route, so every
+// image 404s and every in-lesson link leaves the app. Rebase them against the
+// lesson's real URL, and let a mapped link stay an in-app route.
+function rebaseEngineUrls(content, baseUrl) {
+  if (!baseUrl) return;
+  for (const a of content.querySelectorAll('a[href]')) {
+    const raw = a.getAttribute('href');
+    if (String(raw).startsWith('#')) continue;
+    const resolved = resolveLessonUrl(raw, baseUrl);
+    a.setAttribute('href', resolved);
+    let route = null;
+    try {
+      route = routeFromFilePath(new URL(resolved, location.href).pathname);
+    } catch {
+      route = null;
+    }
+    // A same-origin file that is not a reader route (CREDITS.md, an image…)
+    // opens beside the reader instead of tearing the SPA down.
+    if (!route) {
+      try {
+        if (new URL(resolved, location.href).origin === location.origin) {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener');
+        }
+      } catch {
+        // keep the authored href
+      }
+    }
+  }
+  for (const el of content.querySelectorAll('img[src], source[src]')) {
+    el.setAttribute('src', resolveLessonUrl(el.getAttribute('src'), baseUrl));
+  }
+  for (const el of content.querySelectorAll('img[srcset], source[srcset]')) {
+    el.setAttribute('srcset', resolveLessonSrcset(el.getAttribute('srcset'), baseUrl));
+  }
+}
+
+function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
+  const reader = document.querySelector('.reader');
+  const scroll = document.getElementById('lc-scroll');
+  const content = document.getElementById('lc-content');
+  if (!reader || !scroll || !content) return;
+
+  content.innerHTML = html;
+  rebaseEngineUrls(content, baseUrl);
+  content.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    if (!link) return;
+    let route = null;
+    try {
+      route = routeFromFilePath(new URL(link.href).pathname);
+    } catch {
+      route = null;
+    }
+    if (!route) return;
+    event.preventDefault();
+    go(readerHash(route.courseId, route.kind, route.file));
+  });
+  activeReaderY = () =>
+    reader.dataset.pageMode === 'paged' ? 0 : scroll.scrollTop || 0;
+  applyReaderPrefs(readerPrefs());
+  if (restoreY) scroll.scrollTop = Number(restoreY) || 0;
+  const load = document.getElementById('r-load');
+  if (load) load.hidden = true;
+
+  const prog = document.getElementById('r-prog');
+  const update = () => {
+    const paged = reader.dataset.pageMode === 'paged';
+    const max = paged
+      ? scroll.scrollWidth - scroll.clientWidth
+      : scroll.scrollHeight - scroll.clientHeight;
+    const position = paged ? scroll.scrollLeft : scroll.scrollTop;
+    if (prog && prog.firstElementChild) {
+      const pct = max > 0 ? Math.min(100, Math.round((position / max) * 100)) : 0;
+      prog.firstElementChild.style.width = `${pct}%`;
+    }
+    if (!paged) rememberY(position);
+  };
+  scroll.addEventListener('scroll', update, { passive: true });
+  update();
+
+  const chrome = wireReaderChrome(reader, { scroll });
+  scroll.addEventListener('scroll', chrome.onScroll, { passive: true });
+
+  scroll.addEventListener('click', (event) => {
+    if (reader.dataset.pageMode !== 'paged') return;
+    if (event.target instanceof Element && event.target.closest('a')) return;
+    if (readerSelectionActive()) return;
+    const rect = scroll.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    if (x < rect.width * 0.22) scrollReaderPage(-1);
+    else if (x > rect.width * 0.78) scrollReaderPage(1);
+  });
+
+  let resizeQueued = false;
+  const onResize = () => {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => {
+      resizeQueued = false;
+      if (!scroll.isConnected || reader.dataset.pageMode !== 'paged') return;
+      syncColumnWidth(scroll);
+      if (engineColumnOverflows(scroll)) {
+        if (activeReaderKey) pagedOverflowLessons.add(activeReaderKey);
+        reader.dataset.pageMode = 'scroll';
+        removeSnapTrack(scroll);
+        return;
+      }
+      buildSnapTrack(scroll);
+    });
+  };
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', onResize);
+
+  readerChromeDestroy = () => {
+    chrome.destroy();
+    window.removeEventListener('resize', onResize);
+    window.removeEventListener('orientationchange', onResize);
+  };
+}
 
 async function renderReader(id, kind, file) {
   setTopbar('');
@@ -1683,6 +2319,18 @@ async function renderReader(id, kind, file) {
     }
   }
   const frameSrc = restore ? restore.href : src;
+  // Pipeline decision. The engine only takes a fragment that passes the same
+  // validator the server scan and the exporter use; a file with the marker but
+  // invalid content stays on the iframe path (it is never half-rendered).
+  const raw = await fetchLessonText(src);
+  let engineHTML = null;
+  if (raw != null && detectLessonFormat(raw) === LESSON_FORMAT.LESSON_V1) {
+    const check = validateLessonFragment(raw);
+    if (check.ok) engineHTML = sanitizeLessonFragment(raw);
+    else console.warn(`[lesson] 新格式讲义校验失败，按旧格式渲染：${file}`, check.errors);
+  }
+  const usingEngine = engineHTML != null;
+  activeReaderKey = `${id}/${kind}/${file}`;
   const done = (state.progress[file] || {}).status === 'done';
   const prefs = readerPrefs();
   const pos = at >= 0 ? `${at + 1} / ${lessons.length}` : '';
@@ -1701,7 +2349,7 @@ async function renderReader(id, kind, file) {
     )
     .join('');
   app.innerHTML = `
-    <div class="reader">
+    <div class="reader" data-page-mode="scroll">
       <div class="rbar">
         <button class="back" id="r-back">‹ 返回</button>
         <div class="rt" title="${esc(file)}">
@@ -1719,7 +2367,11 @@ async function renderReader(id, kind, file) {
         ${themeButtonHTML()}
       </div>
       <div class="rprog" id="r-prog"><span></span></div>
-      <iframe id="r-frame" src="${esc(frameSrc)}" referrerpolicy="no-referrer"></iframe>
+      ${
+        usingEngine
+          ? '<div class="lc-scroll" id="lc-scroll"><article class="lc-content" id="lc-content" data-paper="auto"></article></div>'
+          : `<iframe id="r-frame" src="${esc(frameSrc)}" referrerpolicy="no-referrer"></iframe>`
+      }
       <div class="rfoot">
         <button class="navbtn" id="r-prev" title="上一讲" aria-label="上一讲" ${prev ? '' : 'disabled'}>${chevron('left')}</button>
         <button class="fbtn done ${done ? 'on' : ''}" id="r-done" title="标记完成">${done ? '已完成' : '✓ 完成'}</button>
@@ -1764,79 +2416,100 @@ async function renderReader(id, kind, file) {
   };
   rememberY(restore ? restore.y : 0, true);
 
-  // Cover the iframe until the lesson paints, so there's no white flash.
-  const frame = document.getElementById('r-frame');
   let pendingScroll = restore ? restore.y : 0;
-  frame.addEventListener('load', () => {
-    syncReaderTheme(); // in-page links re-load the iframe; re-apply the choice
-    hideLessonChrome(); // before scroll restore: the doc shrinks 0-64px
-    applyReaderPrefs(readerPrefs());
-    document.getElementById('r-load').hidden = true;
-    if (pendingScroll) {
-      const y = pendingScroll;
-      pendingScroll = 0;
+  if (usingEngine) {
+    // New pipeline: the fragment is already validated + sanitized and goes into
+    // the parent-page container. No iframe, no cross-document patching.
+    wireEngineContent({ html: engineHTML, restoreY: pendingScroll, rememberY, baseUrl: new URL(src, location.href).href });
+  } else {
+    // Legacy pipeline: unchanged full-document iframe. Its own styles, theme
+    // injection and chrome hiding stay exactly as before.
+    // Cover the frame until the lesson paints, so there's no white flash.
+    const frame = document.getElementById('r-frame');
+    activeReaderY = () => {
       try {
-        frame.contentWindow.scrollTo(0, y);
+        return frame.contentWindow.scrollY || 0;
       } catch {
-        // cross-origin — nothing to restore
-      }
-    }
-    // An in-lesson link navigates the iframe without touching the parent, so
-    // the title, prev/next, done button and rememberY would stay bound to the
-    // old lesson (and progress would be recorded against it). Mirror the
-    // frame's real location into the hash — the single navigation source —
-    // then let render() rebuild the reader from it. No polling: `load` is the
-    // only signal we need.
-    let frameRoute = null;
-    try {
-      frameRoute = routeFromFilePath(frame.contentWindow.location.pathname);
-    } catch {
-      frameRoute = null; // cross-origin — can't see where it went
-    }
-    if (frameRoute && !sameRoute(frameRoute, { courseId: id, kind, file })) {
-      if (frameRoute.kind === 'lessons') {
-        // Attribute the reading position to the page actually on screen before
-        // render() flushes the outgoing reader.
-        const title = routeLabel(frameRoute);
-        activeReader = { id: frameRoute.courseId, file: frameRoute.file, title };
-        saveLastRead({
-          id: frameRoute.courseId,
-          file: frameRoute.file,
-          title,
-          y: 0,
-          at: Date.now(),
-        });
-      }
-      go(readerHash(frameRoute.courseId, frameRoute.kind, frameRoute.file));
-      return;
-    }
-    // Track reading progress + position. Same-origin in both modes (the files
-    // are served alongside the app), so this normally attaches fine.
-    let win;
-    try {
-      win = frame.contentWindow;
-    } catch {
-      return;
-    }
-    if (!win || !win.document) return;
-    const prog = document.getElementById('r-prog');
-    const update = () => {
-      try {
-        const doc = win.document;
-        const root = doc.documentElement;
-        const max = (root.scrollHeight || doc.body.scrollHeight) - win.innerHeight;
-        if (prog) {
-          const pct = max > 0 ? Math.min(100, Math.round((win.scrollY / max) * 100)) : 0;
-          prog.firstElementChild.style.width = `${pct}%`;
-        }
-        rememberY(win.scrollY);
-      } catch {
-        // cross-origin navigated away — stop tracking
+        return 0;
       }
     };
-    win.addEventListener('scroll', update, { passive: true });
-    update();
-  });
+    let legacyChrome = null;
+    frame.addEventListener('load', () => {
+      syncReaderTheme(); // in-page links re-load the iframe; re-apply the choice
+      hideLessonChrome(); // before scroll restore: the doc shrinks 0-64px
+      applyReaderPrefs(readerPrefs());
+      document.getElementById('r-load').hidden = true;
+      if (pendingScroll) {
+        const y = pendingScroll;
+        pendingScroll = 0;
+        try {
+          frame.contentWindow.scrollTo(0, y);
+        } catch {
+          // cross-origin — nothing to restore
+        }
+      }
+      // An in-lesson link navigates the iframe without touching the parent, so
+      // the title, prev/next, done button and rememberY would stay bound to the
+      // old lesson (and progress would be recorded against it). Mirror the
+      // frame's real location into the hash — the single navigation source —
+      // then let render() rebuild the reader from it. No polling: `load` is the
+      // only signal we need.
+      let frameRoute = null;
+      try {
+        frameRoute = routeFromFilePath(frame.contentWindow.location.pathname);
+      } catch {
+        frameRoute = null; // cross-origin — can't see where it went
+      }
+      if (frameRoute && !sameRoute(frameRoute, { courseId: id, kind, file })) {
+        if (frameRoute.kind === 'lessons') {
+          // Attribute the reading position to the page actually on screen before
+          // render() flushes the outgoing reader.
+          const title = routeLabel(frameRoute);
+          activeReader = { id: frameRoute.courseId, file: frameRoute.file, title };
+          saveLastRead({
+            id: frameRoute.courseId,
+            file: frameRoute.file,
+            title,
+            y: 0,
+            at: Date.now(),
+          });
+        }
+        go(readerHash(frameRoute.courseId, frameRoute.kind, frameRoute.file));
+        return;
+      }
+      // Track reading progress + position. Same-origin in both modes (the files
+      // are served alongside the app), so this normally attaches fine.
+      let win;
+      try {
+        win = frame.contentWindow;
+      } catch {
+        return;
+      }
+      if (!win || !win.document) return;
+      const prog = document.getElementById('r-prog');
+      const update = () => {
+        try {
+          const doc = win.document;
+          const root = doc.documentElement;
+          const max = (root.scrollHeight || doc.body.scrollHeight) - win.innerHeight;
+          if (prog) {
+            const pct = max > 0 ? Math.min(100, Math.round((win.scrollY / max) * 100)) : 0;
+            prog.firstElementChild.style.width = `${pct}%`;
+          }
+          rememberY(win.scrollY);
+        } catch {
+          // cross-origin navigated away — stop tracking
+        }
+      };
+      win.addEventListener('scroll', update, { passive: true });
+      update();
+      if (!legacyChrome) {
+        legacyChrome = wireReaderChrome(document.querySelector('.reader'), { frame });
+        win.addEventListener('scroll', legacyChrome.onScroll, { passive: true });
+        readerChromeDestroy = () => legacyChrome.destroy();
+      }
+    });
+  }
 
   // "Back" in the reader means the course index, not the previous lesson.
   // history.back() would land on the last lesson read via the ‹ / › buttons.
@@ -1896,7 +2569,7 @@ async function renderReader(id, kind, file) {
     seg.onclick = () => {
       const next = writeReaderPrefs({
         ...readerPrefs(),
-        [seg.dataset.pref]: seg.dataset.value === '' ? null : Number(seg.dataset.value),
+        [seg.dataset.pref]: prefValueFromSeg(seg.dataset.pref, seg.dataset.value),
       });
       applyReaderPrefs(next);
       paintPrefSegs(next);

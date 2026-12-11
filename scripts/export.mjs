@@ -246,6 +246,7 @@ async function writeShell() {
     .update(await fs.readFile(path.join(publicRoot, 'styles.css')))
     .update(await fs.readFile(path.join(publicRoot, 'app.js')))
     .update(await fs.readFile(path.join(publicRoot, 'route-logic.js')))
+    .update(await fs.readFile(path.join(publicRoot, 'content-contract.js')))
     .digest('hex')
     .slice(0, 8);
   html = html
@@ -256,6 +257,7 @@ async function writeShell() {
   for (const name of [
     'app.js',
     'route-logic.js',
+    'content-contract.js',
     'styles.css',
     'favicon.svg',
     'apple-touch-icon.png',

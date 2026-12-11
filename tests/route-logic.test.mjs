@@ -11,6 +11,8 @@ import {
   encodeSegment,
   loadLocalProgress,
   readerHash,
+  resolveLessonSrcset,
+  resolveLessonUrl,
   routeFromFilePath,
   routeFromIndexUrl,
   sameRoute,
@@ -219,6 +221,39 @@ test('index loader caches success and resets the failure count', async () => {
   // Subsequent searches are served from the cache, not the network.
   assert.deepEqual(await loader.get(), [{ text: 'hello' }]);
   assert.equal(calls, 2);
+});
+
+// Engine fragments keep the lesson's own relative URLs; the reader rebases
+// them so images load and in-lesson links stay inside the SPA.
+test('resolveLessonUrl rebases relative URLs against the lesson file', () => {
+  const base = 'http://h/files/photography/lessons/0001-exposure-triangle.html';
+  assert.equal(
+    resolveLessonUrl('../assets/img/opt/a-640.webp', base),
+    'http://h/files/photography/assets/img/opt/a-640.webp',
+  );
+  assert.equal(
+    resolveLessonUrl('../reference/0003-glossary.html', base),
+    'http://h/files/photography/reference/0003-glossary.html',
+  );
+  assert.equal(resolveLessonUrl('0002-aperture.html', base), 'http://h/files/photography/lessons/0002-aperture.html');
+  assert.equal(resolveLessonUrl('/files/photography/assets/x.md', base), 'http://h/files/photography/assets/x.md');
+});
+
+test('resolveLessonUrl leaves anchors, schemes and protocol-relative URLs alone', () => {
+  const base = 'http://h/files/photography/lessons/0001.html';
+  for (const value of ['#sm-walker', 'https://example.com/a', 'mailto:a@b.c', '//cdn.example.com/x.png', 'data:image/png;base64,AA']) {
+    assert.equal(resolveLessonUrl(value, base), value, value);
+  }
+  assert.equal(resolveLessonUrl('', base), '');
+});
+
+test('resolveLessonSrcset rebases every candidate and keeps descriptors', () => {
+  const base = 'http://h/files/photography/lessons/0001.html';
+  assert.equal(
+    resolveLessonSrcset('../assets/img/a-640.webp 640w, ../assets/img/a-1000.webp 1000w', base),
+    'http://h/files/photography/assets/img/a-640.webp 640w, http://h/files/photography/assets/img/a-1000.webp 1000w',
+  );
+  assert.equal(resolveLessonSrcset('../assets/img/a.webp', base), 'http://h/files/photography/assets/img/a.webp');
 });
 
 test('concurrent index loads share one request', async () => {
