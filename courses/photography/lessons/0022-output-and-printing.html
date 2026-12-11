@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 22 讲 · 输出与打印</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+<p class="kicker">日常摄影实践 · 第 22 讲</p>
+<h1>印出来：从屏幕到纸上的那张</h1>
+<p class="lede">屏幕上看「刚好」的一张，印出来常常偏暗、发灰、颜色发散。这一讲把「发给别人看」变成「交到别人手里」：算清像素、先裁比例、挑对纸，然后把一张照片真的印出来。</p>
+
+<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+  <a href="0021-street-and-humanity.html">← 上一讲 · 第 21 讲 · 街拍与人文</a>
+  &nbsp;·&nbsp; <a href="0023-single-light-fill.html">下一讲 · 第 23 讲 · 单灯补光 →</a>
+  &nbsp;·&nbsp; <a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a>
+  &nbsp;·&nbsp; <a href="../reference/0003-glossary.html">词汇表</a>
+</p>
+
+<p>这一讲该在你手上<strong>已经有东西可交</strong>的时候读：有几张照片被挑出来了
+（<a href="0008-review-sorting-and-tone.html">第 8 讲</a>），也按顺序调过一遍
+（<a href="0012-post-processing-dng.html">第 12 讲</a>），而且它们已经安全地待在电脑和另一个地方
+（<a href="0017-backup-and-organize.html">第 17 讲</a>）。备份解决的是「不丢」，这一讲解决的是「出去」——
+当头像、寄给父母、挂在墙上。</p>
+
+<p>很多人对打印的想象是「点一下那个按钮」。实际发生的是一次<strong>跨介质的搬运</strong>：
+从一块自己会发光的玻璃，搬到一张只能反射光的纸。凡是跨介质，就有换算；有换算，就有先手。
+先算清楚的人和「交给机器自动处理」的人，最后拿到的是两张不同的照片。</p>
+
+<p>所以这一讲只做四件事：<strong>算一次像素、先裁比例、挑一次纸、把屏幕校准一次</strong>。
+最后给你一条能从头走到尾的路——给家里人打一张。</p>
+
+<h2>一次换算：纸上的毫米，屏幕上的像素</h2>
+
+<p>冲印和打印都用 <strong>dpi</strong>（每英寸点数）描述精细程度。常用的标准是 300 dpi：
+这个密度下，一张 6 寸照片拿在手里、离眼睛二三十厘米看，看不出颗粒。
+它不是自然规律，而是一条<strong>「这个距离看不出问题」</strong>的线——观看距离一变，它也跟着变。</p>
+
+<p>换算只有一条公式，记住它比背下任何一张表都值：</p>
+
+<p><strong>像素 = 毫米 ÷ 25.4 × 300</strong>；反过来，<strong>能印多大（毫米）= 像素 ÷ 300 × 25.4</strong>。
+25.4 是一英寸的毫米数，300 是你想要的那个密度。两个数换一下位置，正算反算都成立。</p>
+
+<dl>
+  <dt>dpi（每英寸点数） <span class="pill">输出</span></dt>
+  <dd>描述输出精细度的单位：一英寸里放多少个点。300 dpi 相当于 1 毫米里 11.8 个点。
+  dpi 说的是<strong>纸上的密度</strong>，不是相机传感器的大小——同一个文件，印得越小，dpi 越高。</dd>
+
+  <dt>有效像素 <span class="pill">判断够不够</span></dt>
+  <dd>不是相机标称的「多少万」，而是<strong>你这一个文件、裁完之后</strong>还剩多少像素。
+  数码变焦、裁切、社交软件转存，都会让它变小，而画质是按最后剩下的那点像素算的。</dd>
+
+  <dt>出血 <span class="pill">安全边</span></dt>
+  <dd>冲印时会被机器吃掉的一圈边缘。留一点余量，主体才不会贴着刀口；
+  想要白边，就在自己的文件里把画布放大、留出边，而不是指望店里替你留。</dd>
+</dl>
+
+<table>
+  <thead>
+    <tr><th>名义尺寸</th><th>实际毫米</th><th>300 dpi 需要的像素</th><th>约合像素数</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>5 寸（3.5 × 5 英寸）</td><td>89 × 127</td><td>1051 × 1500</td><td>1.6 MP</td></tr>
+    <tr><td><strong>6 寸</strong>（4R，4 × 6 英寸）</td><td><strong>102 × 152</strong></td><td><strong>1205 × 1795</strong></td><td>2.2 MP</td></tr>
+    <tr><td>A4</td><td>210 × 297</td><td>2480 × 3508</td><td>8.7 MP</td></tr>
+    <tr><td>A3</td><td>297 × 420</td><td>3508 × 4961</td><td>17.4 MP</td></tr>
+    <tr><td>A2</td><td>420 × 594</td><td>4961 × 7016</td><td>34.8 MP</td></tr>
+  </tbody>
+</table>
+
+<p>读这张表只要看最后两列：<strong>印多大，是像素数说了算，不是「几寸」这个叫法说了算。</strong>
+6 寸的长边 152 ÷ 25.4 × 300 ≈ 1795，短边 102 ÷ 25.4 × 300 ≈ 1204.7（按整数记作 1205）；
+A4 的 210 ÷ 25.4 × 300 ≈ 2480，297 ÷ 25.4 × 300 ≈ 3508。你可以拿计算器验一遍，
+以后遇到任何奇怪的尺寸，都能自己算出来，不用查表。</p>
+
+<figure class="figure">
+  <svg viewBox="0 0 420 250" role="img" aria-labelledby="fig-dpi-t">
+    <title id="fig-dpi-t">300 dpi 下，5 寸、6 寸、A4 三种纸的尺寸与所需像素</title>
+
+    <text x="8" y="18" font-size="11" class="t-muted">纸张越大，需要的像素越多（形状按比例示意，不是实际大小）</text>
+
+    <rect x="10" y="138" width="36" height="52" class="f-surface s-rule" />
+    <rect x="56" y="128" width="42" height="62" class="f-surface s-rule" />
+    <rect x="108" y="69" width="86" height="121" class="f-surface s-rule" />
+
+    <text x="28" y="206" text-anchor="middle" font-size="11.5" font-weight="600">5 寸</text>
+    <text x="77" y="206" text-anchor="middle" font-size="11.5" font-weight="600">6 寸</text>
+    <text x="151" y="206" text-anchor="middle" font-size="11.5" font-weight="600">A4</text>
+
+    <text x="200" y="50" font-size="11.5" font-weight="600">换算</text>
+    <text x="200" y="70" font-size="9.5">毫米 ÷ 25.4 × 300 = 像素</text>
+    <text x="200" y="92" font-size="9.5">5 寸</text>
+    <text x="240" y="92" font-size="9.5" class="t-accent">1051 × 1500</text>
+    <text x="200" y="110" font-size="9.5">6 寸</text>
+    <text x="240" y="110" font-size="9.5" class="t-accent">1205 × 1795</text>
+    <text x="200" y="128" font-size="9.5">A4</text>
+    <text x="240" y="128" font-size="9.5" class="t-accent">2480 × 3508</text>
+    <text x="200" y="152" font-size="9.5" class="t-muted">152 ÷ 25.4 × 300 ≈ 1795</text>
+    <text x="200" y="168" font-size="9.5" class="t-muted">102 ÷ 25.4 × 300 ≈ 1204.7</text>
+
+    <text x="8" y="238" font-size="10.5" class="t-accent">边长放大 1.41 倍，像素数就翻一倍：24 MP 够 A3，48 MP 才够 A2。</text>
+  </svg>
+  <figcaption>
+    <b>怎么读：</b>左边三个方块是三种纸的形状，用的是同一个比例尺，所以 A4 明显高一截；下面只标了名字。
+    右边才是这张图要看的重点：<b>同样是 300 dpi，纸越大，需要的像素越多</b>——
+    5 寸 1051 × 1500，6 寸 1205 × 1795，A4 2480 × 3508。再往下两行是 6 寸的验算：
+    152 ÷ 25.4 × 300 ≈ 1795，102 ÷ 25.4 × 300 ≈ 1204.7（记作 1205）。
+    最下面那句是本讲最该记住的一条：<b>A 系列纸的长边每放大一档（约 1.41 倍），像素数就翻一倍</b>，
+    这也是为什么大一号的纸，对文件的要求一下就高那么多。
+  </figcaption>
+</figure>
+
+<p>接下来是真正会被问到的那个问题：<strong>我手上这张，够不够？</strong></p>
+
+<p>判断只有一步：<strong>不要看相机的标称像素，去看你要导出的那个文件的长边有多少像素。</strong>
+iPhone Air 的 2 倍是切中间一块，出来约 1200 万（4:3 约 4000 × 3000）；
+再裁掉四分之三只剩 300 万（约 2000 × 1500），打 6 寸刚好卡在线上。
+Pocket 4 的 2 倍无损同理：裁得越狠，能给纸的像素越少。</p>
+
+<p>把 Air 的默认输出放进来算一遍：2400 万像素、4:3，约 5657 × 4243。
+裁成 A4 的比例（1 : 1.414）后是 3000 × 4243，长边 4243 ÷ 11.69 英寸 ≈ 363 dpi——
+比 300 还高，也就是说 A4 对 2400 万根本没有压力。印 A3 时，同一份文件约 257 dpi，
+比 300 略低一档，但 A3 不会拿在 20 厘米处看，所以够用。
+<strong>真正需要开 4800 万的只有两种情况</strong>：要印 A2 这样的大幅面，或者这一张要裁掉一大半。
+日常的 6 寸和 A4，2400 万根本用不完。</p>
+
+<p>反过来也要知道：<strong>300 dpi 不是铁律。</strong>挂墙的 A2，人站在一米外看，200 dpi 也不觉得糊，
+因为观看距离替你补了那点密度（这是经验做法，不是标准）。像素不够时先问
+<strong>「这张会被挂多远看」</strong>，再决定是降尺寸、换一张，还是接受它。</p>
+
+<h3>裁切与比例：别让机器替你决定裁哪儿</h3>
+
+<p>像素算完，第二个坑立刻出现：<strong>比例对不上。</strong>你的两台机拍出来是 4:3 或 16:9，
+纸却是另一套比例：6 寸是 3:2（1 : 1.5），A4 是 1 : 1.414，5 寸接近 5 : 7。
+比例不同，机器只有两条路——<strong>裁掉一部分，或者留白边</strong>。它不知道谁是主体，
+所以它按中心裁，人脸的半边、猫的耳朵、伸出去的手，就是这么没的。</p>
+
+<p>算一下就知道差多少：4:3 的文件（4000 × 3000）铺满 3:2 的 6 寸纸，要变成 4000 × 2667，
+短边被切掉 333 像素，也就是<strong>短边的 11%</strong>，上下各 5.5%。
+Pocket 4 常见的 16:9（7680 × 4320）打 6 寸更狠：3:2 只要 6480 × 4320，
+左右各切 600 像素，<strong>每边约 8%</strong>。这些数字不是吓人，是在告诉你：
+<strong>该在导出前自己决定切哪儿。</strong></p>
+
+<ul>
+  <li><strong>先按目标比例裁，再调图。</strong>在手机相册里选裁剪比例（3:2、4:5、1:1），
+  把主体挪到安全位置，然后才动亮度与颜色。顺序反了，你会在一张马上要被裁掉的画面上白调半天。</li>
+  <li><strong>主体别贴边。</strong>四周留一点余量，既躲开机器吃的边，也躲开相框压住的那一条。</li>
+  <li><strong>竖构图打横纸，不等于会被裁。</strong>机器通常只是把画面转 90° 打印，比例不变就不裁。
+  真正的麻烦是比例：竖的 4:3 放进横的 3:2，照样要切掉一条。</li>
+  <li><strong>要白边就自己做。</strong>在文件里把画布放大一圈，留出边；不然你会在成品上看到
+  四边宽窄不一的「白边」，那是机器没对准，不是设计。</li>
+</ul>
+
+<p>一句话：<strong>裁切是构图的一部分，不能交给打印兜底。</strong>
+第 5 讲说取景是「决定什么进画面」，导出前的这一次裁剪，是同一个决定的最后一次执行。</p>
+
+<h2>纸种：同一张照片，三种纸三种命</h2>
+
+<p>纸不是背景，它同时决定两件事：<strong>光怎么从它身上弹回来</strong>，和<strong>最暗的地方能暗到哪</strong>。
+前者决定你站在什么角度看得清，后者决定画面的骨架立不立得住。
+至于「颜色艳不艳」，一部分来自纸和墨，另一部分其实是反光把你的眼睛带跑了。</p>
+
+<ul>
+  <li><strong>光面纸。</strong>表面像一层薄漆，黑位最深、颜色最艳、细节最锐，第一眼最讨喜。
+  代价是它会像镜子一样反射光源：斜着看、或者背后有窗，画面就被一块白斑压住。
+  它适合放进相框（玻璃已经把反光挡在外面了）、也适合小尺寸人像。</li>
+  <li><strong>绒面 / 哑光纸。</strong>表面有细微的颗粒，把光打散，从任何角度看都不刺眼。
+  代价是黑位被抬起一档、反差略小、颜色收一点，画面「柔」但不「亮」。
+  它适合挂墙、适合有灯直射的位置、适合整组一起看。</li>
+  <li><strong>艺术纸。</strong>更厚、带明显纹理（棉质、纤维感），质感最强，黑白和静物印上去很像「作品」。
+  它通常是哑光的，黑位不如光面深，而且纹理在小尺寸上会吃掉细节——
+  所以别拿它印 5 寸的笑脸，拿它印 A4 以上的黑白或静物。</li>
+</ul>
+
+<figure class="figure">
+  <svg viewBox="0 0 420 226" role="img" aria-labelledby="fig-paper-t">
+    <title id="fig-paper-t">同一张照片印在光面纸与绒面纸上：反光与黑位的差别</title>
+
+    <text x="14" y="18" font-size="11.5" font-weight="600">光面纸</text>
+    <text x="228" y="18" font-size="11.5" font-weight="600">绒面 / 哑光纸</text>
+
+    <rect x="14" y="26" width="160" height="100" class="f-surface s-rule" />
+    <rect x="15" y="27" width="158" height="46" class="f-bg" />
+    <rect x="15" y="73" width="158" height="52" class="f-muted" />
+    <rect x="86" y="56" width="12" height="36" class="f-ink" />
+    <ellipse cx="74" cy="96" rx="56" ry="14" class="f-surface" opacity="0.72" />
+
+    <rect x="228" y="26" width="160" height="100" class="f-surface s-rule" />
+    <rect x="229" y="27" width="158" height="46" class="f-bg" />
+    <rect x="229" y="73" width="158" height="52" class="f-rule" />
+    <rect x="300" y="56" width="12" height="36" class="f-muted" />
+
+    <rect x="14" y="134" width="40" height="14" class="f-ink" />
+    <rect x="54" y="134" width="40" height="14" class="f-muted" />
+    <rect x="94" y="134" width="40" height="14" class="f-rule" />
+    <rect x="134" y="134" width="40" height="14" class="f-surface s-rule" />
+
+    <rect x="228" y="134" width="40" height="14" class="f-muted" />
+    <rect x="268" y="134" width="40" height="14" class="f-rule" />
+    <rect x="308" y="134" width="40" height="14" class="f-bg" />
+    <rect x="348" y="134" width="40" height="14" class="f-surface s-rule" />
+
+    <text x="14" y="164" font-size="10" class="t-muted">反光：一块白斑，斜看像镜子</text>
+    <text x="14" y="180" font-size="10" class="t-muted">黑位：能到纯黑，暗部有层次</text>
+
+    <text x="228" y="164" font-size="10" class="t-muted">反光：一层柔光，不刺眼</text>
+    <text x="228" y="180" font-size="10" class="t-muted">黑位：最深停在深灰</text>
+
+    <text x="8" y="202" font-size="10.5" class="t-accent">同一张文件、同一台机器：光面黑更深、颜色更艳，绒面黑被抬一档。</text>
+    <text x="8" y="217" font-size="10.5" class="t-muted">代价是光面会反光——斜着看，它变成一面镜子，暗部最先被吃掉。</text>
+  </svg>
+  <figcaption>
+    <b>怎么读：</b>左右是同一张画面，上面的方块是画面本身，下面四条方条是这张纸的「黑位阶梯」——
+    从最暗一级排到纸白。左边光面的阶梯起点是<b>纯黑</b>，所以暗部能分出层次；
+    右边绒面的起点直接是<b>深灰</b>，最暗的那一档根本没有。再看左边的画面：底部的
+    <b>浅色椭圆</b>就是光源在光面上留下的反光——它盖住的正是暗部，所以光面斜看时最先丢细节。
+    <b>这不是哪张纸「更好」，而是两套取舍：</b>要黑、要艳、放相框里，选光面；
+    要挂在有光的地方、从任何角度都看得清，选绒面。</figcaption>
+  </figure>
+
+<p>怎么选？先想这张照片<strong>会被放在哪儿、被谁看</strong>，答案基本就出来了：</p>
+
+<table>
+  <thead>
+    <tr><th>这张照片要</th><th>选</th><th>为什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>放进桌上相框，给家里人</td><td>光面，6 寸</td><td>玻璃挡掉反光，光面的黑与颜色在相框里最好看</td></tr>
+    <tr><td>挂墙，旁边有窗或灯</td><td>绒面 / 哑光</td><td>不反光，从沙发上看、从门口看，都不刺眼</td></tr>
+    <tr><td>黑白、静物、送人</td><td>艺术纸（店里能打的话）</td><td>纹理撑得住大幅面，质感比「艳」更耐看</td></tr>
+    <tr><td>一次印一叠随手送人</td><td>光面，6 寸</td><td>通用、便宜、颜色讨喜，坏了也不心疼</td></tr>
+  </tbody>
+</table>
+
+<p>还有一句实话：<strong>普通冲印店通常只有光面和绒面两种可选</strong>，艺术纸属于喷墨打印那一路，
+有的店能打、有的不能。所以下单前问三句话就够了：「有哪些纸」「能不能按我给的尺寸出」
+「能不能不要自动优化」。第三句最要紧——见下一节。</p>
+
+<h2>为什么会「印出来发灰」</h2>
+
+<p>这是打印最经典的一次失望：屏幕上通透、有层次，纸上却像蒙了一层雾，或者整体暗了一档。
+原因不在打印机不努力，而在<strong>两种介质发光的原理根本不同</strong>。</p>
+
+<figure class="figure">
+  <svg viewBox="0 0 420 242" role="img" aria-labelledby="fig-emit-t">
+    <title id="fig-emit-t">屏幕自己发光、纸面只能反射环境光：同一张图亮度的来源不同</title>
+    <defs>
+      <marker id="emit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" class="f-muted" />
+      </marker>
+    </defs>
+
+    <text x="14" y="18" font-size="11.5" font-weight="600">屏幕：自己发光</text>
+    <ellipse cx="95" cy="44" rx="14" ry="7" class="f-bg s-muted" />
+    <circle cx="95" cy="44" r="4" class="f-ink" />
+
+    <line x1="62" y1="84" x2="62" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
+    <line x1="95" y1="84" x2="95" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
+    <line x1="128" y1="84" x2="128" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
+
+    <rect x="28" y="86" width="134" height="84" rx="6" class="f-bg s-rule" />
+    <rect x="38" y="96" width="114" height="64" class="f-wash" />
+
+    <text x="14" y="188" font-size="10" class="t-muted">亮度由屏幕自己决定</text>
+    <text x="14" y="204" font-size="10" class="t-muted">房间再暗，它也是亮的</text>
+
+    <text x="226" y="18" font-size="11.5" font-weight="600">纸面：只能反射</text>
+    <circle cx="252" cy="46" r="8" class="f-accent" />
+    <line x1="252" y1="32" x2="252" y2="26" class="s-muted" stroke-width="1.2" />
+    <line x1="237" y1="38" x2="232" y2="33" class="s-muted" stroke-width="1.2" />
+    <line x1="267" y1="38" x2="272" y2="33" class="s-muted" stroke-width="1.2" />
+    <text x="196" y="44" font-size="10" class="t-muted">环境光</text>
+
+    <ellipse cx="392" cy="44" rx="13" ry="6.5" class="f-bg s-muted" />
+    <circle cx="392" cy="44" r="4" class="f-ink" />
+
+    <path d="M284 148 L326 112 L392 112 L350 148 Z" class="f-surface s-rule" />
+    <line x1="259" y1="54" x2="330" y2="120" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
+    <line x1="354" y1="122" x2="386" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
+    <text x="326" y="82" font-size="10" class="t-muted">反射光</text>
+
+    <text x="226" y="188" font-size="10" class="t-muted">亮度由房间里的光决定</text>
+    <text x="226" y="204" font-size="10" class="t-muted">灯一关，纸就暗了</text>
+
+    <text x="8" y="224" font-size="10.5" class="t-accent">屏幕的亮度是「发出来」的，纸的亮度是「借环境光」的。</text>
+    <text x="8" y="239" font-size="10.5" class="t-muted">同一张图：屏幕上刚好，纸上常常偏暗——这就是发灰的第一层原因。</text>
+  </svg>
+  <figcaption>
+    <b>怎么读：</b>左右两边是同一个白色，来源完全不同。左边屏幕<b>自己发光</b>，箭头从屏幕射向眼睛，
+    亮度由像素和背光决定，关掉房间灯它也不变暗。
+    右边纸面<b>不会发光</b>，只能把环境光反射回来，箭头从灯到纸、再从纸到眼睛——
+    房间暗一半，纸就暗一半，而那部分亮度你并没有在文件里写过。
+    <b>结论：屏幕上的「刚好」是一个没有参照的判断，纸上的亮度却由房间决定。</b>
+  </figcaption>
+</figure>
+
+<p>由此长出三个特别常见的错误，几乎人人都会踩一个：</p>
+
+<ol>
+  <li><strong>在太亮的屏幕上调图。</strong>晚上关灯、屏幕开到七八成亮，屏幕在房间里就是一盏灯。
+  你的眼睛被它照着，会把「暗」当成「刚好」，于是把照片一点点压暗；纸上没有灯，结果就是整体偏暗。</li>
+  <li><strong>屏幕的色温和你家灯不一样。</strong>手机默认偏冷（接近日光），家里多是暖光。
+  你在冷屏上补的那一点蓝，等纸挂到暖光下看，会明显发蓝；反过来，暖屏上修掉的黄，
+  到了冷光下就变成脸色发青。手机上的「原彩显示」和「夜览」还会随时间偷偷改这个色温——
+  判断颜色之前先把它们关掉。</li>
+  <li><strong>对比拉得太猛。</strong>屏幕能显示接近纯黑，纸面最暗不过是「比较深的灰」。
+  你把阴影一路压到没有细节，屏幕上看着利落，纸上就是糊成一块死黑；
+  反过来把高光推到顶，纸上就是一片没有纹理的白。</li>
+</ol>
+
+<p>还有一层是文件层面：<strong>色彩空间。</strong>手机拍的是广色域，但冲印机和大多数网页、聊天软件
+默认按 <strong>sRGB</strong> 读文件。宽色域被当成 sRGB 读，颜色会偏艳、发红；
+没写色彩配置的文件，也会被默认当成 sRGB。所以<strong>导出时选 sRGB 最稳</strong>——
+放弃一点更艳的红和绿，换来「别人那边看到的和你这边差不多」。打印要的是准，不是炫。</p>
+
+<p>把这些变成一条能照着做的顺序，只要五步：</p>
+
+<ol>
+  <li><strong>白天、在正常亮度的房间里看屏幕。</strong>不要在全黑的房间，也不要坐在窗边直射光下。</li>
+  <li><strong>关掉「原彩显示」和「夜览」，把屏幕亮度调到你旁边一张白纸的程度。</strong>
+  把白纸贴在屏幕边上比一下，两者差不多亮，屏幕就大致可信了。这一步一次做好，能管很久。</li>
+  <li><strong>看两端，而不是看整体。</strong>最暗处要还能看出一点层次，最亮处不要一片死白。
+  两侧都留一点，纸上才有东西可印。</li>
+  <li><strong>导出 sRGB、8 位 JPEG、质量拉到最高。</strong>长边不小于前面算出来的那个数。</li>
+  <li><strong>拿到纸以后，在窗边的自然光下看</strong>（不直射），不要在暖灯下判断颜色。
+  先看第一眼的感觉，再看暗部——这两件事经常给出不同的答案。</li>
+</ol>
+
+<div class="card">
+  <p><strong>一句能省很多钱的话：</strong>屏幕是你和纸之间的翻译。翻译不准的时候，
+  你在屏幕上改得越多，纸上错得越多。<strong>所以「先校准屏幕，再调图」，顺序不能反。</strong></p>
+</div>
+
+<h2>两台机各自的输出路径</h2>
+
+<p>前面讲的是通用规律，落地时两台机走的路不一样——因为它们的文件格式根本不是一回事。</p>
+
+<h3>iPhone Air：先把 HEIF 变成别人认得的文件</h3>
+
+<p>Air 默认存 HEIF，好格式，但很多冲印店的上传页、以及一部分网页工具不认它。
+两条路，选一条就行：<strong>一是把相机格式改成「兼容性最佳」</strong>，
+以后直接拍 JPEG，省掉每次转换；<strong>二是只在导出时转</strong>，在相册里选中照片，
+分享 → 存储到文件/导出，选 JPEG 那一项（不同系统版本措辞不同，认「兼容」两个字）。
+无论哪条，<strong>导出的才是交给店里的那一份</strong>，原片留着不动。</p>
+
+<p>Air 没有 ProRAW，这一点链条要接上：<strong>它的片子按下快门就基本定稿了</strong>，
+后期能动的只有亮度、白平衡、裁切这类整体动作，爆掉的高光拉不回来
+（<a href="0012-post-processing-dng.html">第 12 讲</a>那张「能改的窗口」图说的就是它）。
+所以 Air 的打印路径短、也简单：<strong>拍对 → 裁到目标比例 → 整体微调 → 导出 sRGB JPEG</strong>。</p>
+
+<p>2400 万够不够？前面算过：够到 A3，A4 还有富余。
+<strong>4800 万只在两种情况下开</strong>：要印 A2 以上，或者这张要裁掉一大半。
+别为了「更清楚」每张都开 48MP——文件大、处理慢，暗光下也不一定更干净，而 6 寸的纸根本吃不下那些像素。</p>
+
+<h3>Osmo Pocket 4：用 DNG 修完，再导 JPEG</h3>
+
+<p>要印的、要认真调的，<strong>拍 DNG</strong>（JPEG + DNG 同存也行）。理由很直接：
+印大尺寸时，暗部和色彩的余地比什么都重要，而 DNG 让你在白平衡和影调上还有第二次机会；
+JPEG 的窗口在按下快门时就关上了。流程接<a href="0012-post-processing-dng.html">第 12 讲</a>：
+<strong>DNG → 四步调完 → 导出 sRGB JPEG（质量最高，长边按目标尺寸给足）→ DNG 原片归档</strong>，
+原片按<a href="0017-backup-and-organize.html">第 17 讲</a>放进 <code>raw\</code>，永远不覆盖。</p>
+
+<p>有一件事必须在按快门前就想：<strong>Pocket 4 常见的画幅是 16:9 和 1:1</strong>。
+16:9 打 6 寸（3:2）要左右各裁约 8%；1:1 适合方片和小尺寸。
+所以更省事的做法是反过来的——<strong>先想好要印什么纸，再选画幅</strong>，
+而不是拍完回家才发现构图的两边都要被切掉。</p>
+
+<p>最后一条，两台机都适用：<strong>不要用截屏、也不要经聊天软件转存去打印。</strong>
+截屏会掉分辨率，聊天软件会二次压缩、顺手丢掉色彩配置——你精心算好的像素和 sRGB，
+在这一步就白算了。要发，就走「文件」或「原图」。</p>
+
+<h2>给家人打一张：一条能走完的路</h2>
+
+<p>把上面的东西连起来，就是一次真实的输出。假设你要给妈妈打一张她抱着猫的照片——
+iPhone Air 拍的，窗边，4:3，2400 万。七步，每一步都有一个「为什么」：</p>
+
+<ol>
+  <li><strong>选片。</strong>从这一组里只挑一张，用<a href="0008-review-sorting-and-tone.html">第 8 讲</a>那三秒法。
+  为什么要挑：一张才有分量，也才好决定尺寸和纸。</li>
+  <li><strong>定尺寸。</strong>放桌上相框 → 6 寸；要寄给老人单独拿着看 → A4；挂墙 → A3。
+  为什么要先定：尺寸决定需要多少像素，也决定观看距离，后面所有判断都挂在它上面。</li>
+  <li><strong>按比例裁。</strong>6 寸是 3:2，先把 4:3 的文件裁成 3:2，人脸和猫耳朵离边远一点，四周留余量。
+  为什么要自己裁：你不裁，机器就按中心裁，它不知道谁是主体。</li>
+  <li><strong>导出。</strong>sRGB、8 位 JPEG、质量最高，长边至少 1795；建议给到 3000 以上。
+  为什么多给：多出来的像素是留给机器的余量，不是浪费——它做锐化和排版时要用。</li>
+  <li><strong>检查边缘。</strong>四角放大看一遍：有没有杂物、手指、被裁掉半个的耳朵；再看有没有奇怪的色块。
+  为什么：纸上的瑕疵比屏幕上明显得多，因为纸不会被你一眼划过去。</li>
+  <li><strong>下单或到店。</strong>说清三件事：尺寸、纸种、<strong>不要自动优化</strong>。
+  为什么要说第三句：默认的「自动优化」等于让系统替你重新调一遍亮度与颜色，
+  你前面四步的判断会被它盖掉。</li>
+  <li><strong>拿到以后。</strong>在窗边的自然光下看，不在暖灯下判断颜色；先看第一眼，再看暗部。
+  为什么：纸是反射介质，光源决定你看到什么——同一张纸，灯下和窗边是两个颜色。</li>
+</ol>
+
+<p>这七步里，最容易被跳过的是第 5 步和第 6 步，而它们恰好是「屏幕上看着没问题、纸上却不对」的
+主要来源。第 5 步是你最后一次还能发现问题的机会；第 6 步是唯一一次你能阻止别人改的机会。</p>
+
+<div class="card">
+  <p><strong>练习（四十五分钟，一次做完）：</strong>用你自己的一张照片，把上面七步走完，真的印出来。</p>
+  <ol>
+    <li><strong>五分钟：</strong>挑一张，写下三个数字——目标纸的毫米、300 dpi 需要的像素、
+    你文件的像素。不够就先改尺寸，别急着导出。</li>
+    <li><strong>五分钟：</strong>把文件裁成纸的比例，四周各留约 2% 的余量，检查四个角。</li>
+    <li><strong>十分钟：</strong>按「印出来发灰」那五步校准一次屏幕（白纸对比法），再决定要不要动亮度。</li>
+    <li><strong>五分钟：</strong>导出 sRGB、最高质量，记下文件大小和长边像素。</li>
+    <li><strong>五分钟：</strong>下单或去店里，写清尺寸、纸种、「不要自动优化」。</li>
+    <li><strong>十五分钟（取件后）：</strong>在窗边看它。写下一句话：<strong>「这张纸上，我最担心丢掉的是
+    暗部 / 边缘 / 肤色，实际丢了吗？」</strong></li>
+  </ol>
+  <p>这句话就是下一次的修正方向。第一次印出来大概率会让你失望一次——这很正常，
+  因为屏幕可以撤销，纸不能。第二次开始，你就知道该在哪一步留手了。</p>
+</div>
+
+<p>打印最值钱的地方，其实不是得到一张纸。是它逼你把「大概好看」变成「确定」：
+像素够不够、比例对不对、黑位撑不撑得住、颜色是不是被灯骗了——四个问题都得有答案。
+课程使命里写的那条成功标准——「愿意当头像、或者打印出来」——到这一步才算真的兑现。</p>
+
+<h2>回顾：三个自测</h2>
+<div class="quiz">
+  <h3>先合上讲义，自己回答，再看核对</h3>
+
+  <p class="prompt">1. 你想印一张 A4，手上只有一张用 2 倍变焦拍的 1200 万像素照片（4:3）。够不够？怎么算的？</p>
+  <details><summary>看答案</summary>
+    <p>基本够，但只到约 257 dpi。算法：1200 万、4:3 约 4000 × 3000；A4 是 1 : 1.414，
+    按高度 3000 去适配，宽度只能留 3000 × 0.707 ≈ 2121，长边 3000 ÷ 11.69 英寸 ≈ 257 dpi，
+    低于 300 约 14%。这个差距在看 A4 的距离（三四十厘米）上几乎看不出来，所以可以印；
+    但如果你还要再裁一刀，像素会掉到 6 寸的水平，那就该换一张、或者改印 A5。
+    <b>判断的顺序永远是：先算文件的长边，再决定纸，而不是反过来。</b></p>
+  </details>
+
+  <p class="prompt">2. 为什么在关灯房间里调到「刚好」的照片，印出来总是偏暗、发灰？</p>
+  <details><summary>看答案</summary>
+    <p>因为屏幕自己发光、纸只能反射环境光，两者的亮度来源不同。全黑的房间里屏幕像一盏灯，
+    眼睛被它照着，会把偏暗的画面当成「刚好」，你于是把照片越调越暗；而纸的亮度由房间里的光决定，
+    你并没有在文件里写过那部分亮度。再加上屏幕能显示接近纯黑、纸最暗只是深灰，
+    你把阴影压得越狠，纸上糊成一块的面积就越大——这就是「发灰」和「偏暗」同时出现的原因。
+    解法是固定的：白天、正常室内光下调图，关掉原彩与夜览，用白纸对一下屏幕亮度，两端各留一点细节。</p>
+  </details>
+
+  <p class="prompt">3. 一张 4:3 的照片要印 6 寸，为什么会被裁掉东西？正确做法是什么？</p>
+  <details><summary>看答案</summary>
+    <p>因为 6 寸是 3:2（1 : 1.5），4:3 是 1 : 1.333，比例不同。铺满纸就必须切掉短边的 11%
+    （上下各约 5.5%），而机器只会按中心切，它不知道主体在哪，于是人脸边缘、耳朵、手就先没了。
+    正确做法是导出前自己裁：在相册里选 3:2，把主体挪到安全位置、四周留余量；或者干脆换一个
+    4:3 的尺寸去印（比如 4.5 × 6 英寸），让比例本来就对得上。
+    记住一句话：裁切是构图的一部分，不能靠打印兜底。</p>
+  </details>
+</div>
+
+<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
+的 agent）——它的笔记里记着你手上是 <strong>iPhone Air</strong> 和 <strong>Osmo Pocket 4</strong>，
+所以可以按你的机器把步骤再具体化：比如「我这台 Air 怎么把 HEIF 导成 sRGB 的 JPEG」，
+或者「Pocket 4 的 16:9 片要印 6 寸，该从哪边裁」。</p>
+
+<p class="foot">
+  <strong>推荐一手资料：</strong>
+  <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
+  的「后期与输出」部分 —— 本课程的骨干教材，它讲放大与印相的那几页，配合本讲读一遍最省力。
+  色彩与色彩空间的标准讲法，读
+  <a href="https://www.cambridgeincolour.com/tutorials/color-management1.htm" target="_blank" rel="noopener">Cambridge in Colour：色彩管理</a>。
+  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>（本讲的图全部为手绘内联 SVG，不含照片）。
+  <br />上一讲：<a href="0021-street-and-humanity.html">第 21 讲 · 街拍与人文</a> ·
+  下一讲：<a href="0023-single-light-fill.html">第 23 讲 · 单灯补光</a> ·
+  速查：<a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a> ·
+  <a href="../reference/0004-30-day-practice.html">30 天练习清单</a> ·
+  词汇表：<a href="../reference/0003-glossary.html">摄影词汇表</a>
+</p>
+<p class="refs">本讲新引入的术语：dpi（每英寸点数） · 有效像素 · 出血（bleed） · 黑位（最暗能到多黑） ·
+sRGB 与广色域 · 光面 / 绒面（哑光）/ 艺术纸 · 屏幕校色的「白纸对比法」</p>
+
+</body>
+</html>
