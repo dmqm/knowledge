@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 11 讲 · 谁能用这张图：版权、授权与平台规则</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0012-detection-and-ethics.html">第 12 讲 · 鉴别与伦理 →</a>
-    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
-    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
-    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
-  </nav>
-
-  <p class="kicker">AI 图片生成 · 第 11 讲</p>
+<!-- lc-lesson v1 -->
   <h1>谁能用这张图：版权、授权与平台规则</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把「谁拥有、能不能商用、要不要标识」拆成可核实的问题，找到对应的法规与条款原文，并把核实过程留成记录；而不是背一条「AI 图有没有版权」的结论。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0010-commercial-workflows.html">← 上一讲 · 第 10 讲 · 商业交付</a>
-    &nbsp;·&nbsp; <a href="0012-detection-and-ethics.html">下一讲 · 第 12 讲 · 鉴别与伦理 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把「谁拥有、能不能商用、要不要标识」拆成可核实的问题，找到对应的法规与条款原文，并把核实过程留成记录；而不是背一条「AI 图有没有版权」的结论。</p>
 
   <blockquote>
     <p><strong>本讲是教育信息，不构成法律意见。</strong>版权归属、侵权认定与平台处罚取决于具体事实、合同与适用法域；有争议时请咨询执业律师。本讲也不提供规避审核、伪造身份或绕过检测的方法。</p>
@@ -61,52 +38,52 @@
 
   <p>面向欧盟受众时，还有《人工智能法案》第 50 条的透明度义务：深度伪造内容的部署者应披露内容为人工生成或操纵，艺术/创作类内容可以以不破坏观赏的方式披露；该条自 2026-08-02 起适用（<a href="https://artificialintelligenceact.eu/article/50/" target="_blank" rel="noopener">条文</a>）。这不是中国法的替代，而是「受众所在法域」的额外要求。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l11-svg-title">
       <title id="l11-svg-title">发布前的五道门：模型许可、真人肖像、平台条款、标识义务、留档</title>
       <defs>
         <marker id="l11-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-wash s-accent" x="10" y="10" width="400" height="32" rx="6" />
-      <text class="t-accent" x="24" y="30" font-size="11">作品：用途 + 受众法域 + 是否商用 + 是否含真人</text>
+      <rect x="10" y="10" width="400" height="32" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="30" font-size="11" fill="currentColor" class="lc-svg-accent">作品：用途 + 受众法域 + 是否商用 + 是否含真人</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 42 L210 56" marker-end="url(#l11-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 42 L210 56" marker-end="url(#l11-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="60" width="120" height="54" rx="6" />
-      <text x="20" y="78" font-size="10">① 模型许可</text>
-      <text class="t-muted" x="20" y="93" font-size="8">权重 LICENSE</text>
-      <text class="t-muted" x="20" y="106" font-size="8">服务条款</text>
+      <rect x="10" y="60" width="120" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="20" y="78" font-size="10" fill="currentColor">① 模型许可</text>
+      <text x="20" y="93" font-size="8" fill="currentColor" class="lc-svg-muted">权重 LICENSE</text>
+      <text x="20" y="106" font-size="8" fill="currentColor" class="lc-svg-muted">服务条款</text>
 
-      <rect class="f-bg s-rule" x="150" y="60" width="120" height="54" rx="6" />
-      <text x="160" y="78" font-size="10">② 真人肖像</text>
-      <text class="t-muted" x="160" y="93" font-size="8">可识别？同意范围？</text>
-      <text class="t-muted" x="160" y="106" font-size="8">声音/未成年人</text>
+      <rect x="150" y="60" width="120" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="160" y="78" font-size="10" fill="currentColor">② 真人肖像</text>
+      <text x="160" y="93" font-size="8" fill="currentColor" class="lc-svg-muted">可识别？同意范围？</text>
+      <text x="160" y="106" font-size="8" fill="currentColor" class="lc-svg-muted">声音/未成年人</text>
 
-      <rect class="f-bg s-rule" x="290" y="60" width="120" height="54" rx="6" />
-      <text x="300" y="78" font-size="10">③ 平台条款</text>
-      <text class="t-muted" x="300" y="93" font-size="8">允许用途</text>
-      <text class="t-muted" x="300" y="106" font-size="8">类目与广告规则</text>
+      <rect x="290" y="60" width="120" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="300" y="78" font-size="10" fill="currentColor">③ 平台条款</text>
+      <text x="300" y="93" font-size="8" fill="currentColor" class="lc-svg-muted">允许用途</text>
+      <text x="300" y="106" font-size="8" fill="currentColor" class="lc-svg-muted">类目与广告规则</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M70 114 L70 128" marker-end="url(#l11-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 114 L210 128" marker-end="url(#l11-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M350 114 L350 128" marker-end="url(#l11-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M70 114 L70 128" marker-end="url(#l11-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M210 114 L210 128" marker-end="url(#l11-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M350 114 L350 128" marker-end="url(#l11-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="132" width="190" height="54" rx="6" />
-      <text x="20" y="150" font-size="10">④ 标识义务</text>
-      <text class="t-muted" x="20" y="165" font-size="8">显式 / 隐式 / 主动声明</text>
-      <text class="t-muted" x="20" y="178" font-size="8">不得删除或篡改</text>
+      <rect x="10" y="132" width="190" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="20" y="150" font-size="10" fill="currentColor">④ 标识义务</text>
+      <text x="20" y="165" font-size="8" fill="currentColor" class="lc-svg-muted">显式 / 隐式 / 主动声明</text>
+      <text x="20" y="178" font-size="8" fill="currentColor" class="lc-svg-muted">不得删除或篡改</text>
 
-      <rect class="f-surface s-rule" x="220" y="132" width="190" height="54" rx="6" />
-      <text x="230" y="150" font-size="10">⑤ 留档</text>
-      <text class="t-muted" x="230" y="165" font-size="8">条款截图 / 同意书 / 参数</text>
-      <text class="t-muted" x="230" y="178" font-size="8">发布版本 / 下架预案</text>
+      <rect x="220" y="132" width="190" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="230" y="150" font-size="10" fill="currentColor">⑤ 留档</text>
+      <text x="230" y="165" font-size="8" fill="currentColor" class="lc-svg-muted">条款截图 / 同意书 / 参数</text>
+      <text x="230" y="178" font-size="8" fill="currentColor" class="lc-svg-muted">发布版本 / 下架预案</text>
 
-      <text class="t-muted" x="12" y="216" font-size="10">顺序不能反：先排除「明显不能用」，再谈「怎么用得更稳」。</text>
-      <text class="t-muted" x="12" y="234" font-size="10">三条常见误判：开源=可商用；平台没删=合规；改元数据=没事。</text>
-      <text class="t-muted" x="12" y="252" font-size="10">本图是核实顺序，不是法律意见；具体结论请问专业人士。</text>
+      <text x="12" y="216" font-size="10" fill="currentColor" class="lc-svg-muted">顺序不能反：先排除「明显不能用」，再谈「怎么用得更稳」。</text>
+      <text x="12" y="234" font-size="10" fill="currentColor" class="lc-svg-muted">三条常见误判：开源=可商用；平台没删=合规；改元数据=没事。</text>
+      <text x="12" y="252" font-size="10" fill="currentColor" class="lc-svg-muted">本图是核实顺序，不是法律意见；具体结论请问专业人士。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>五道门里，①②决定「素材本身能不能用」，③④决定「在这个渠道怎么用」，⑤是「用完留下什么」。任何一道答不上来，就回到素材或方案，而不是找绕过办法。图下方三条误判，是这一讲要拆掉的主要错误。</figcaption>
   </figure>
@@ -121,7 +98,7 @@
 
   <h2>决策链：发布前的五步核实</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>写清用途与法域。</strong>图用在哪里、给谁看、是否商用、受众在哪个国家或地区。用途决定适用哪套规则，法域决定要不要额外披露。</li>
     <li><strong>核模型与素材许可。</strong>找 LICENSE 与服务条款原文，确认你的用途被允许；要求署名、使用追踪或单独授权的，确认你能履行。</li>
     <li><strong>核真人肖像与声音。</strong>是否可识别、是否取得同意、同意是否覆盖当前用途与修改方式；未成年人、逝者、公众人物要额外谨慎。</li>
@@ -131,18 +108,18 @@
 
   <p>这五步与 <a href="../reference/0004-rights-checklist.html">授权清单速查</a> 一一对应。清单不是形式：它让你在客户或平台追问时，能拿出「我核实了什么、依据是哪一版」，而不是凭印象回答。</p>
 
-  <div class="card">
-    <p class="card-title">练习 11：给一个交付写 rights 记录</p>
+  <aside class="lc-card">
+    <p><b>练习 11：给一个交付写 rights 记录</b></p>
     <p><strong>输入：</strong>选一个你做过或想做的交付（例如「用 AI 生成的咖啡店开业海报，含店主肖像，投放在本地社交平台」）。</p>
     <p><strong>步骤：</strong></p>
-    <ol class="flow">
+    <ol>
       <li>列出三个问题：谁拥有、能不能商用、要不要标识；每个问题写出你的初步答案与依据来源。</li>
       <li>按五道门逐项写「已核实 / 未核实 / 不适用」，未核实的写出下一步去哪里核。</li>
       <li>写出至少三类风险（例如肖像同意范围不足、模型许可禁止商用、平台要求标注），并各给一句缓解措施。</li>
       <li>做一张记录表：文件、来源、日期、核实人、下次复核时间。</li>
     </ol>
     <p><strong>完成判据：</strong>记录表里每个「已核实」都有可点开的来源或可查的条款位置；三类风险各有一个具体动作（换素材、补授权、加标识、改渠道），而不是「注意一下」。</p>
-  </div>
+  </aside>
 
   <h2>常见误区</h2>
 
@@ -156,8 +133,7 @@
 
   <p><strong>误区五：拿到「商用授权」就万事大吉。</strong>授权可能只覆盖模型输出，不覆盖你用的参考图、字体、真人肖像与音乐；交付前要把所有素材的来源串起来看。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 为什么「AI 图有没有版权」不能一句话回答？</summary>
@@ -173,21 +149,17 @@
       <summary>3. 平台条款与法律冲突时，按哪个？</summary>
       <p>两者都要满足：法律是底线，平台条款是合同约束。取交集执行；如果平台条款更严，就按平台条款；如果平台条款更松，也不能突破法律。拿不准时先停下核实。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的具体用途、受众法域与素材来源告诉它，它可以帮你把五道门逐项过一遍，指出哪些是需要补授权的、哪些是可以用替代素材绕开的——但它不会替你下法律结论。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的具体用途、受众法域与素材来源告诉它，它可以帮你把五道门逐项过一遍，指出哪些是需要补授权的、哪些是可以用替代素材绕开的——但它不会替你下法律结论。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.gov.cn/guoqing/2021-10/29/content_5647633.htm" target="_blank" rel="noopener">《中华人民共和国著作权法》（2020 年修正）</a>
-    —— 读第三条（作品定义）与第十一条（作者），再看第二十四条（合理使用）。这三处是判断 AI 生成物时最常被引用的条文；先读原文，再看解读。<br />
-    对照阅读：<a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">美国版权局 AI 报告 Part 2：Copyrightability</a>——看它如何分析「人类作者身份」，理解不同法域的问题结构差异。<br />
+    —— 读第三条（作品定义）与第十一条（作者），再看第二十四条（合理使用）。这三处是判断 AI 生成物时最常被引用的条文；先读原文，再看解读。
+    对照阅读：<a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">美国版权局 AI 报告 Part 2：Copyrightability</a>——看它如何分析「人类作者身份」，理解不同法域的问题结构差异。
     上一讲：<a href="0010-commercial-workflows.html">第 10 讲 · 商业交付</a> · 下一讲：<a href="0012-detection-and-ethics.html">第 12 讲 · 鉴别与伦理</a> ·
     速查：<a href="../reference/0004-rights-checklist.html">授权清单</a> ·
     <a href="../reference/0002-model-selection-matrix.html">选型矩阵</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

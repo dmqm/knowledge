@@ -1,28 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 1 讲 · 一次去噪，一次选择：扩散模型到底在做什么</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0002-models-and-selection.html">第 2 讲 · 模型与选型 →</a>
-    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
-    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
-    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
-  </nav>
-
-  <p class="kicker">AI 图片生成 · 第 1 讲</p>
+<!-- lc-lesson v1 -->
   <h1>一次去噪，一次选择：扩散模型到底在做什么</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把「AI 出图」解释成一串可指认的步骤——条件编码、初始噪声、多步去噪、解码——并说清同一提示词为什么会出不同结果、模型的能力边界又在哪里。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0002-models-and-selection.html">下一讲 · 第 2 讲 · 模型与产品格局及选型 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0003-workflow-map.html">工作流地图</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把「AI 出图」解释成一串可指认的步骤——条件编码、初始噪声、多步去噪、解码——并说清同一提示词为什么会出不同结果、模型的能力边界又在哪里。</p>
 
   <blockquote>
     <p>本讲是教育信息，不构成法律意见；涉及版权、肖像与平台发布，请按第 11 讲给出的渠道自行核实。</p>
@@ -48,48 +26,48 @@
 
   <p>还有一条常被忽略的路线：自回归。Parti 把图像切成离散 token，像语言模型一样逐个预测（<a href="https://arxiv.org/abs/2206.10789" target="_blank" rel="noopener">arXiv:2206.10789</a>）。这条路线在组合推理与文字排版上有自己的优势，但采样成本、延迟与「逐 token 出错」的失败模式也不同。2025 年之后，多模态模型把图像生成接进对话模型，走的是「原生多模态」路线——它未必是纯自回归，但共同点是：<strong>图像不再是单独一个模型的事，而是与语言理解共享上下文</strong>。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l1-svg-title">
       <title id="l1-svg-title">文生图流水线：条件编码、初始噪声、多步去噪、解码，以及随机性进入的位置</title>
       <defs>
         <marker id="l1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-wash" x="10" y="12" width="180" height="34" rx="7" />
-      <text class="t-accent" x="22" y="33" font-size="11">提示词 → 文本编码器</text>
-      <text class="t-muted" x="22" y="47" font-size="9">条件向量（可固定）</text>
+      <rect x="10" y="12" width="180" height="34" rx="7" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="22" y="33" font-size="11" fill="currentColor" class="lc-svg-accent">提示词 → 文本编码器</text>
+      <text x="22" y="47" font-size="9" fill="currentColor" class="lc-svg-muted">条件向量（可固定）</text>
 
-      <rect class="f-bg s-rule" x="230" y="12" width="180" height="34" rx="7" />
-      <text x="242" y="33" font-size="11">种子 → 初始噪声</text>
-      <text class="t-muted" x="242" y="47" font-size="9">随机性主要入口</text>
+      <rect x="230" y="12" width="180" height="34" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="242" y="33" font-size="11" fill="currentColor">种子 → 初始噪声</text>
+      <text x="242" y="47" font-size="9" fill="currentColor" class="lc-svg-muted">随机性主要入口</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M100 46 L100 66" marker-end="url(#l1-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M320 46 L320 66" marker-end="url(#l1-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M100 46 L100 66" marker-end="url(#l1-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M320 46 L320 66" marker-end="url(#l1-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="10" y="70" width="400" height="70" rx="8" />
-      <text x="24" y="90" font-size="11">去噪循环：每一步预测噪声 → 按采样器更新 → 减小噪声</text>
-      <text class="t-muted" x="24" y="107" font-size="9">可控项：步数、采样器、CFG、重绘幅度、条件图</text>
-      <text class="t-muted" x="24" y="123" font-size="9">随机项：初始噪声、部分采样器的每步扰动</text>
-      <text class="t-accent" x="24" y="136" font-size="9">条件越强，可能的结果集合越窄，但不会只剩一个</text>
+      <rect x="10" y="70" width="400" height="70" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="24" y="90" font-size="11" fill="currentColor">去噪循环：每一步预测噪声 → 按采样器更新 → 减小噪声</text>
+      <text x="24" y="107" font-size="9" fill="currentColor" class="lc-svg-muted">可控项：步数、采样器、CFG、重绘幅度、条件图</text>
+      <text x="24" y="123" font-size="9" fill="currentColor" class="lc-svg-muted">随机项：初始噪声、部分采样器的每步扰动</text>
+      <text x="24" y="136" font-size="9" fill="currentColor" class="lc-svg-accent">条件越强，可能的结果集合越窄，但不会只剩一个</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 140 L210 158" marker-end="url(#l1-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 140 L210 158" marker-end="url(#l1-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="162" width="190" height="34" rx="7" />
-      <text x="22" y="183" font-size="11">潜空间 → VAE 解码</text>
-      <text class="t-muted" x="22" y="196" font-size="9">细节在这里被补出</text>
+      <rect x="10" y="162" width="190" height="34" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="22" y="183" font-size="11" fill="currentColor">潜空间 → VAE 解码</text>
+      <text x="22" y="196" font-size="9" fill="currentColor" class="lc-svg-muted">细节在这里被补出</text>
 
-      <rect class="f-wash s-accent" x="220" y="162" width="190" height="34" rx="7" />
-      <text class="t-accent" x="232" y="183" font-size="11">像素图 + 元数据</text>
-      <text class="t-muted" x="232" y="196" font-size="9">种子/参数/工作流可留档</text>
+      <rect x="220" y="162" width="190" height="34" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="232" y="183" font-size="11" fill="currentColor" class="lc-svg-accent">像素图 + 元数据</text>
+      <text x="232" y="196" font-size="9" fill="currentColor" class="lc-svg-muted">种子/参数/工作流可留档</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 196 L210 214" marker-end="url(#l1-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 196 L210 214" marker-end="url(#l1-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="10" y="218" width="400" height="66" rx="8" />
-      <text x="24" y="238" font-size="11">同一提示词 → 不同结果，通常来自三处：</text>
-      <text class="t-muted" x="24" y="254" font-size="9">① 种子不同；② 采样器/步数/CFG 不同；③ 模型版本或精度不同</text>
-      <text class="t-muted" x="24" y="270" font-size="9">要复现，就把这三处一起固定；要做对比，就只改一处。</text>
+      <rect x="10" y="218" width="400" height="66" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="24" y="238" font-size="11" fill="currentColor">同一提示词 → 不同结果，通常来自三处：</text>
+      <text x="24" y="254" font-size="9" fill="currentColor" class="lc-svg-muted">① 种子不同；② 采样器/步数/CFG 不同；③ 模型版本或精度不同</text>
+      <text x="24" y="270" font-size="9" fill="currentColor" class="lc-svg-muted">要复现，就把这三处一起固定；要做对比，就只改一处。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>上半部分两条输入（条件与噪声）汇入去噪循环，下半部分是解码与留档。随机性主要在右上角的种子里；CFG 与条件图改变的是「哪些结果被保留」，不是「结果唯一」。所以「同提示不同图」不是 bug，而是这条流水线的默认行为。</figcaption>
   </figure>
@@ -116,7 +94,7 @@
 
   <p>下面这条链按「从便宜到贵」排序。每次只动一项，并记录结果；否则你无法知道是哪一项起了作用。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先确认提示词是否可画。</strong>主体是否可数、构图是否给了景别与位置、光线是否给了方向？如果提示词本身是抽象的，先改提示词，不要急着换模型。</li>
     <li><strong>再确认随机性是否被固定。</strong>同种子、同采样器、同步数、同 CFG、同分辨率，才谈得上对比。换一张卡或换一个模型版本，结果也会变。</li>
     <li><strong>然后看 CFG 与步数。</strong>提示词不生效，先适度提高 CFG；画面过硬、颜色过饱和，先降低 CFG。步数过低会有噪点，过高通常只增加时间，不一定增加细节。</li>
@@ -126,18 +104,18 @@
 
   <p>这条链也解释了为什么「多抽几张」有时有效、有时无效：如果问题在提示词抽象或条件不足，抽再多也只是在同一片分布里碰运气；如果问题只是种子不好，抽几张确实能解决。</p>
 
-  <div class="card">
-    <p class="card-title">练习 1：把随机性拆开</p>
+  <aside class="lc-card">
+    <p><b>练习 1：把随机性拆开</b></p>
     <p><strong>输入：</strong>一句包含主体、构图、光线的提示词，例如「中景，一只湿漉漉的橘猫从纸箱探头，左侧窗光，硬光，浅木地板，背景留白」。</p>
     <p><strong>步骤：</strong></p>
-    <ol class="flow">
+    <ol>
       <li>固定模型、采样器、步数、CFG、分辨率，用种子 A 生成 2 张，确认同种子下结果是否一致（一致说明可复现；不一致先检查是否有隐藏随机项）。</li>
       <li>只换种子为 B，再生成 2 张，记录「哪些特征稳定、哪些特征漂移」。</li>
       <li>回到种子 A，只把步数从低档调到中档，再生成 1 张，记录细节与耗时变化。</li>
       <li>仍用种子 A，只把 CFG 提高一档，再生成 1 张，记录颜色、对比与「贴合度」的变化。</li>
     </ol>
     <p><strong>完成判据：</strong>你能写出三行记录，每行只包含一个变量与一个可观察差异（例如「CFG 6.5→9：橘猫毛色更饱和，背景留白变少」）；并能指出这张图里「种子决定、条件不决定」的一个特征。</p>
-  </div>
+  </aside>
 
   <h2>常见误区</h2>
 
@@ -151,8 +129,7 @@
 
   <p><strong>误区五：好看就等于对。</strong>对齐与审美是两条线。一张氛围很好但主体错误、数量不对、文字乱码的图，在交付里是废片；一张主体对但质感平的图，至少还有修的空间。评估时先把「对不对」与「好不好看」分开。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 为什么「同提示词同种子」仍可能出不同图？</summary>
@@ -168,21 +145,17 @@
       <summary>3. 「模型不理解数量」是能力问题还是提示词问题？</summary>
       <p>两者都可能有。文本编码器与去噪目标对精确计数本来就不擅长，这是能力边界；但把「三个杯子」写成「一些杯子」则是提示词问题。先用可数的具体写法测试，再判断是不是模型边界。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>（正在运行本工作区的 agent）。它可以拿你手头的一句提示词，陪你把「条件、种子、CFG、步数」逐项拆开，直到你能预测改哪一项会带来什么变化。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>（正在运行本工作区的 agent）。它可以拿你手头的一句提示词，陪你把「条件、种子、CFG、步数」逐项拆开，直到你能预测改哪一项会带来什么变化。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2112.10752" target="_blank" rel="noopener">High-Resolution Image Synthesis with Latent Diffusion Models（Rombach 等, CVPR 2022）</a>
-    —— 读第 3 节与图 2 即可，重点看「潜空间去噪 + 交叉注意力条件」这张结构图；它比任何「AI 画画原理」的短视频都更准确地解释了 Stable Diffusion 系模型在做什么。<br />
-    对照阅读：<a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models（Ho 等, 2020）</a>——看前向/反向过程的定义，理解「去噪」到底在预测什么。<br />
+    —— 读第 3 节与图 2 即可，重点看「潜空间去噪 + 交叉注意力条件」这张结构图；它比任何「AI 画画原理」的短视频都更准确地解释了 Stable Diffusion 系模型在做什么。
+    对照阅读：<a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models（Ho 等, 2020）</a>——看前向/反向过程的定义，理解「去噪」到底在预测什么。
     下一讲：<a href="0002-models-and-selection.html">第 2 讲 · 模型与产品格局及选型</a> ·
     速查：<a href="../reference/0001-prompt-template.html">提示词模板</a> ·
     <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

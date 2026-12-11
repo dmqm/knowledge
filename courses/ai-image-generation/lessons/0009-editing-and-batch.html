@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 改一张与出一批：局部重绘、扩图、超分与筛选</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0010-commercial-workflows.html">第 10 讲 · 商业交付 →</a>
-    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
-    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
-    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
-  </nav>
-
-  <p class="kicker">AI 图片生成 · 第 9 讲</p>
+<!-- lc-lesson v1 -->
   <h1>改一张与出一批：局部重绘、扩图、超分与筛选</h1>
-  <p class="lede">一句话目标：读完这一讲，你能判断一个问题该「局部改」还是「整张重抽」，能用蒙版与重绘幅度控制改动范围，并用接触表与失败分类把批量出图变成可验收的流程。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0008-structural-control.html">← 上一讲 · 第 8 讲 · 结构控制</a>
-    &nbsp;·&nbsp; <a href="0010-commercial-workflows.html">下一讲 · 第 10 讲 · 商业交付 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0003-workflow-map.html">工作流地图</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能判断一个问题该「局部改」还是「整张重抽」，能用蒙版与重绘幅度控制改动范围，并用接触表与失败分类把批量出图变成可验收的流程。</p>
 
   <blockquote>
     <p>本讲是操作方法，不构成法律意见；修改他人作品、真人肖像或平台内容前，请按第 11 讲核实授权与平台规则。</p>
@@ -55,57 +32,57 @@
 
   <p>工程上还有分块（tiled）超分：把大图切块分别放大再拼接，降低显存；代价是块与块之间可能出现接缝或纹理重复。验收时要看接缝、纹理重复、文字边缘与整体锐度，而不是只看「变清楚了」。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l9-svg-title">
       <title id="l9-svg-title">局部重绘的闭环：蒙版、加噪、带上下文去噪、融合与验收；以及批量筛选漏斗</title>
       <defs>
         <marker id="l9-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="10" y="12" width="190" height="42" rx="6" />
-      <text x="20" y="30" font-size="10">原图 + 蒙版</text>
-      <text class="t-muted" x="20" y="44" font-size="8">蒙版略大于问题，边缘羽化</text>
+      <rect x="10" y="12" width="190" height="42" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="20" y="30" font-size="10" fill="currentColor">原图 + 蒙版</text>
+      <text x="20" y="44" font-size="8" fill="currentColor" class="lc-svg-muted">蒙版略大于问题，边缘羽化</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 54 L105 70" marker-end="url(#l9-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M105 54 L105 70" marker-end="url(#l9-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash" x="10" y="74" width="190" height="42" rx="6" />
-      <text class="t-accent" x="20" y="92" font-size="10">蒙版区域加噪</text>
-      <text class="t-muted" x="20" y="106" font-size="8">幅度决定改动力度</text>
+      <rect x="10" y="74" width="190" height="42" rx="6" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="20" y="92" font-size="10" fill="currentColor" class="lc-svg-accent">蒙版区域加噪</text>
+      <text x="20" y="106" font-size="8" fill="currentColor" class="lc-svg-muted">幅度决定改动力度</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 116 L105 132" marker-end="url(#l9-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M105 116 L105 132" marker-end="url(#l9-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="10" y="136" width="190" height="46" rx="6" />
-      <text x="20" y="154" font-size="10">带上下文去噪</text>
-      <text class="t-muted" x="20" y="168" font-size="8">蒙版外信息用于衔接</text>
-      <text class="t-muted" x="20" y="180" font-size="8">边界不一致是主要失败</text>
+      <rect x="10" y="136" width="190" height="46" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="20" y="154" font-size="10" fill="currentColor">带上下文去噪</text>
+      <text x="20" y="168" font-size="8" fill="currentColor" class="lc-svg-muted">蒙版外信息用于衔接</text>
+      <text x="20" y="180" font-size="8" fill="currentColor" class="lc-svg-muted">边界不一致是主要失败</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 182 L105 198" marker-end="url(#l9-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M105 182 L105 198" marker-end="url(#l9-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="202" width="190" height="38" rx="6" />
-      <text x="20" y="220" font-size="10">融合与验收</text>
-      <text class="t-muted" x="20" y="234" font-size="8">边缘、颜色、纹理、身份</text>
+      <rect x="10" y="202" width="190" height="38" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="20" y="220" font-size="10" fill="currentColor">融合与验收</text>
+      <text x="20" y="234" font-size="8" fill="currentColor" class="lc-svg-muted">边缘、颜色、纹理、身份</text>
 
-      <rect class="f-surface s-rule" x="220" y="12" width="190" height="52" rx="7" />
-      <text x="232" y="30" font-size="10">批量漏斗</text>
-      <text class="t-muted" x="232" y="44" font-size="8">生成 N 张 → 接触表粗筛</text>
-      <text class="t-muted" x="232" y="56" font-size="8">→ 清单细评 → 定稿 1–2 张</text>
+      <rect x="220" y="12" width="190" height="52" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="232" y="30" font-size="10" fill="currentColor">批量漏斗</text>
+      <text x="232" y="44" font-size="8" fill="currentColor" class="lc-svg-muted">生成 N 张 → 接触表粗筛</text>
+      <text x="232" y="56" font-size="8" fill="currentColor" class="lc-svg-muted">→ 清单细评 → 定稿 1–2 张</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M315 64 L315 80" marker-end="url(#l9-arrow)" />
-      <rect class="f-bg s-rule" x="220" y="84" width="190" height="44" rx="7" />
-      <text x="232" y="102" font-size="10">失败分类</text>
-      <text class="t-muted" x="232" y="116" font-size="8">主体错 / 文字错 / 伪影 / 风格偏</text>
-      <text class="t-muted" x="232" y="126" font-size="8">每类计数，决定下一轮改什么</text>
+      <path fill="none" stroke-width="1.2" d="M315 64 L315 80" marker-end="url(#l9-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <rect x="220" y="84" width="190" height="44" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="232" y="102" font-size="10" fill="currentColor">失败分类</text>
+      <text x="232" y="116" font-size="8" fill="currentColor" class="lc-svg-muted">主体错 / 文字错 / 伪影 / 风格偏</text>
+      <text x="232" y="126" font-size="8" fill="currentColor" class="lc-svg-muted">每类计数，决定下一轮改什么</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M315 128 L315 144" marker-end="url(#l9-arrow)" />
-      <rect class="f-bg s-rule" x="220" y="148" width="190" height="44" rx="7" />
-      <text x="232" y="166" font-size="10">命名与元数据</text>
-      <text class="t-muted" x="232" y="180" font-size="8">日期/版本/种子/参数/用途</text>
-      <text class="t-muted" x="232" y="190" font-size="8">没有命名的批次等于没有发生</text>
+      <path fill="none" stroke-width="1.2" d="M315 128 L315 144" marker-end="url(#l9-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <rect x="220" y="148" width="190" height="44" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="232" y="166" font-size="10" fill="currentColor">命名与元数据</text>
+      <text x="232" y="180" font-size="8" fill="currentColor" class="lc-svg-muted">日期/版本/种子/参数/用途</text>
+      <text x="232" y="190" font-size="8" fill="currentColor" class="lc-svg-muted">没有命名的批次等于没有发生</text>
 
-      <text class="t-muted" x="10" y="262" font-size="10">判断顺序：能局部改就不整张重抽；能改条件就不加步数。</text>
-      <text class="t-muted" x="10" y="280" font-size="10">超分与修复只改「看起来怎样」，不改「事实是什么」。</text>
+      <text x="10" y="262" font-size="10" fill="currentColor" class="lc-svg-muted">判断顺序：能局部改就不整张重抽；能改条件就不加步数。</text>
+      <text x="10" y="280" font-size="10" fill="currentColor" class="lc-svg-muted">超分与修复只改「看起来怎样」，不改「事实是什么」。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>左边是局部重绘闭环：蒙版 → 加噪 → 带上下文去噪 → 融合验收；右边是批量漏斗：先粗筛再细评，失败要分类计数，最后必须命名留档。两边共同的验收点是「边缘与身份有没有被改坏」，而不是「整体是否更清楚」。</figcaption>
   </figure>
@@ -128,7 +105,7 @@
 
   <h2>决策链：先诊断，再决定改哪里</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先分类问题。</strong>主体错、结构错、文字错、伪影、风格偏——不同类型对应不同修法。主体错通常要重抽或换条件；局部伪影才适合重绘。</li>
     <li><strong>能局部改就不整张重抽。</strong>框选问题区域，蒙版略大于问题，边缘羽化；先低幅度试，逐步加。</li>
     <li><strong>要扩画布，先想新增区域放什么。</strong>扩图不是「自动补边」，是「生成新内容」；提示词要描述新增区域，画幅比例要一次定好。</li>
@@ -137,18 +114,18 @@
     <li><strong>定稿留三样：</strong>成片、工作流 JSON、参数与种子。没有这三样，下一批无法复用经验。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">练习 9：十二张批量与一张接触表</p>
+  <aside class="lc-card">
+    <p><b>练习 9：十二张批量与一张接触表</b></p>
     <p><strong>输入：</strong>一条固定提示词，固定模型与参数，只变种子，生成 12 张。</p>
     <p><strong>步骤：</strong></p>
-    <ol class="flow">
+    <ol>
       <li>把 12 张缩略图拼成一张接触表（3×4），按顺序编号。</li>
       <li>按「主体正确、构图成立、无明显伪影、可用于目标用途」四项做通过/不通过标记。</li>
       <li>统计通过率，并把不通过的原因归入五类（主体/结构/文字/伪影/风格）。</li>
       <li>选 2 张进入下一轮：一张直接可用，一张需要局部修；写出各自的下一步动作。</li>
     </ol>
     <p><strong>完成判据：</strong>你能给出 12 张的通过率与失败分类计数，并说明「下一轮该改提示词、改条件还是只换种子」；两张入选图各有明确的下一步，而不是「再抽抽看」。</p>
-  </div>
+  </aside>
 
   <h2>常见误区</h2>
 
@@ -162,8 +139,7 @@
 
   <p><strong>误区五：文件名随手起。</strong>「final_final(3).png」无法追溯参数与版本；下一批想复用经验时，你找不到它对应的工作流。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 局部重绘为什么要在蒙版边缘留余量？</summary>
@@ -179,21 +155,17 @@
       <summary>3. 批量筛选为什么要做失败分类？</summary>
       <p>分类能把「废片多」变成「哪一环出了问题」：主体错多说明提示词/条件不足，文字错多说明模型不擅长，伪影多说明参数或模型版本有问题。没有分类，下一轮只能盲目重抽。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你那张「九成满意」的图和问题区域发给它，它可以帮你判断该用局部重绘、扩图还是重抽，并给出蒙版范围与重绘幅度的起始值。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你那张「九成满意」的图和问题区域发给它，它可以帮你判断该用局部重绘、扩图还是重抽，并给出蒙版范围与重绘幅度的起始值。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2201.09865" target="_blank" rel="noopener">RePaint: Inpainting using Denoising Diffusion Probabilistic Models（Lugmayr 等, CVPR 2022）</a>
-    —— 读它关于蒙版边界与重采样的部分。理解「为什么边缘会不一致」，你就不会再把蒙版贴着问题画。<br />
-    对照阅读：<a href="https://github.com/black-forest-labs/flux/blob/main/docs/fill.md" target="_blank" rel="noopener">FLUX Fill 文档</a>——看 inpaint / outpaint 的输入约定，理解「扩图也是局部生成」。<br />
+    —— 读它关于蒙版边界与重采样的部分。理解「为什么边缘会不一致」，你就不会再把蒙版贴着问题画。
+    对照阅读：<a href="https://github.com/black-forest-labs/flux/blob/main/docs/fill.md" target="_blank" rel="noopener">FLUX Fill 文档</a>——看 inpaint / outpaint 的输入约定，理解「扩图也是局部生成」。
     上一讲：<a href="0008-structural-control.html">第 8 讲 · 结构控制</a> · 下一讲：<a href="0010-commercial-workflows.html">第 10 讲 · 商业交付</a> ·
     速查：<a href="../reference/0003-workflow-map.html">工作流地图</a> ·
     <a href="../reference/0001-prompt-template.html">提示词模板</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

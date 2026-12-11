@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 10 讲 · 从 brief 到交付：商业场景的验收标准</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0011-rights-and-platform-rules.html">第 11 讲 · 版权与平台规则 →</a>
-    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
-    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
-    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
-  </nav>
-
-  <p class="kicker">AI 图片生成 · 第 10 讲</p>
+<!-- lc-lesson v1 -->
   <h1>从 brief 到交付：商业场景的验收标准</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把一个模糊的商业需求写成可验收的 brief，按场景定交付规格，并在交付包里同时给出成片、工作流、参数、授权与标识记录。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0009-editing-and-batch.html">← 上一讲 · 第 9 讲 · 局部编辑与批量</a>
-    &nbsp;·&nbsp; <a href="0011-rights-and-platform-rules.html">下一讲 · 第 11 讲 · 版权与平台规则 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把一个模糊的商业需求写成可验收的 brief，按场景定交付规格，并在交付包里同时给出成片、工作流、参数、授权与标识记录。</p>
 
   <blockquote>
     <p>本讲是交付方法与流程参考，不构成法律意见。平台规范、广告规则与标识义务请以发布渠道当前文本为准；授权与合规核实见第 11 讲与授权清单。</p>
@@ -45,40 +22,40 @@
 
   <p>三类场景的共性是一条链：<strong>需求 → 方向 → 小样 → 定稿 → 规格导出 → 标识与授权 → 交付包</strong>。差别只在每一环的验收项。把这条链写成模板，下一次项目只需替换参数，而不是重新发明流程。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l10-svg-title">
       <title id="l10-svg-title">商业交付包的五件套，以及 brief 与验收之间的回环</title>
       <defs>
         <marker id="l10-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-wash s-accent" x="10" y="10" width="400" height="34" rx="6" />
-      <text class="t-accent" x="24" y="31" font-size="11">brief：用途 / 画幅 / 必须保留 / 不能出现 / 交付格式</text>
+      <rect x="10" y="10" width="400" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="31" font-size="11" fill="currentColor" class="lc-svg-accent">brief：用途 / 画幅 / 必须保留 / 不能出现 / 交付格式</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#l10-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#l10-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="62" width="400" height="34" rx="6" />
-      <text x="24" y="83" font-size="11">方向与小样：2–3 个方向，每个方向 2 张，先对齐再谈细节</text>
+      <rect x="10" y="62" width="400" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="83" font-size="11" fill="currentColor">方向与小样：2–3 个方向，每个方向 2 张，先对齐再谈细节</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 96 L210 110" marker-end="url(#l10-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 96 L210 110" marker-end="url(#l10-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="114" width="400" height="34" rx="6" />
-      <text x="24" y="135" font-size="11">定稿与规格：分辨率 / 色彩空间 / 格式 / 文字叠加 / 出血</text>
+      <rect x="10" y="114" width="400" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="135" font-size="11" fill="currentColor">定稿与规格：分辨率 / 色彩空间 / 格式 / 文字叠加 / 出血</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 148 L210 162" marker-end="url(#l10-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 148 L210 162" marker-end="url(#l10-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="10" y="166" width="400" height="56" rx="7" />
-      <text x="24" y="184" font-size="10">交付包五件套</text>
-      <text class="t-muted" x="24" y="199" font-size="9">① 成片 ② 工作流 JSON ③ 参数与种子 ④ 授权/素材来源 ⑤ 标识方式与版本说明</text>
-      <text class="t-muted" x="24" y="214" font-size="9">缺任何一件，下一次复现或回应质疑都会变慢</text>
+      <rect x="10" y="166" width="400" height="56" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="24" y="184" font-size="10" fill="currentColor">交付包五件套</text>
+      <text x="24" y="199" font-size="9" fill="currentColor" class="lc-svg-muted">① 成片 ② 工作流 JSON ③ 参数与种子 ④ 授权/素材来源 ⑤ 标识方式与版本说明</text>
+      <text x="24" y="214" font-size="9" fill="currentColor" class="lc-svg-muted">缺任何一件，下一次复现或回应质疑都会变慢</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M10 194 L4 194 L4 27 L8 27" marker-end="url(#l10-arrow)" />
-      <text class="t-muted" x="6" y="100" font-size="8" transform="rotate(-90 6 100)">验收不通过 → 回 brief</text>
+      <path fill="none" stroke-width="1.2" d="M10 194 L4 194 L4 27 L8 27" marker-end="url(#l10-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="6" y="100" font-size="8" transform="rotate(-90 6 100)" fill="currentColor" class="lc-svg-muted">验收不通过 → 回 brief</text>
 
-      <text class="t-muted" x="12" y="248" font-size="10">验收顺序：用途成立 → 主体/产品保真 → 文字可读 → 规格正确 → 权利与标识。</text>
-      <text class="t-muted" x="12" y="266" font-size="10">「好看」不是验收项；「能不能用」才是。</text>
+      <text x="12" y="248" font-size="10" fill="currentColor" class="lc-svg-muted">验收顺序：用途成立 → 主体/产品保真 → 文字可读 → 规格正确 → 权利与标识。</text>
+      <text x="12" y="266" font-size="10" fill="currentColor" class="lc-svg-muted">「好看」不是验收项；「能不能用」才是。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上到下是交付流程：brief 定义验收，方向与小样先对齐，定稿后做规格，最后打包五件套。左侧回环表示验收不通过时回到 brief，而不是在定稿上反复微调。右侧没有「再抽几张」这一格——商业交付靠流程收敛，不靠运气。</figcaption>
   </figure>
@@ -103,7 +80,7 @@
 
   <h2>决策链：把项目跑成一条可验收的线</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>写 brief，先写「不能出现什么」。</strong>用途、画幅、必须保留项（产品形状、包装文字、品牌色）、禁止项（竞品元素、错误文字、真人肖像）、交付格式与截止时间。</li>
     <li><strong>给 2–3 个方向，不给 10 个随机图。</strong>每个方向 2 张，附一句「这个方向解决什么」。让客户在方向上做选择，而不是在细节上反复。</li>
     <li><strong>定稿前先过用途测试。</strong>缩到手机尺寸、加上文字、裁成平台比例，是否仍成立？不成立就回到方向，不要硬修。</li>
@@ -115,8 +92,8 @@
 
   <h2>验收清单（按场景取用）</h2>
 
-  <table>
-    <caption>每项都要能回答「是/否」，而不是「还行」</caption>
+  <p class="lc-note">每项都要能回答「是/否」，而不是「还行」</p>
+<table>
     <thead>
       <tr><th>类别</th><th>检查项</th><th>常见失败</th></tr>
     </thead>
@@ -159,18 +136,18 @@
     </tbody>
   </table>
 
-  <div class="card">
-    <p class="card-title">练习 10：为一个场景写 brief 与验收单</p>
+  <aside class="lc-card">
+    <p><b>练习 10：为一个场景写 brief 与验收单</b></p>
     <p><strong>输入：</strong>选一个场景（电商主图 / 自媒体封面 / 活动海报 / 品牌头像），写一段 100–200 字的需求描述。</p>
     <p><strong>步骤：</strong></p>
-    <ol class="flow">
+    <ol>
       <li>把需求翻译成 brief：用途、画幅、必须保留、不能出现、交付格式、截止时间。</li>
       <li>按上面的验收清单，删掉不适用的项，补 2 条本场景特有的检查项。</li>
       <li>生成 1 张定稿（或 3 张候选选 1 张），按清单逐项打勾，记录不通过项。</li>
       <li>写出交付包清单：成片、工作流、参数、授权、标识，各写一句「本次怎么处理」。</li>
     </ol>
     <p><strong>完成判据：</strong>验收单里每一项都能用「是/否 + 证据」回答；交付包五件套齐全；至少有一项在自评中「不通过」，并写明下一轮怎么改——全过的自评通常说明清单太松。</p>
-  </div>
+  </aside>
 
   <h2>常见误区</h2>
 
@@ -184,8 +161,7 @@
 
   <p><strong>误区五：没有修订上限。</strong>「再改一版」没有边界，项目会无限延长。brief 里写清修订次数与范围，是专业的一部分。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 为什么电商主图的第一验收项是「产品保真」而不是「好看」？</summary>
@@ -201,21 +177,17 @@
       <summary>3. 厂商说「生成内容可商用」，我还需要做什么？</summary>
       <p>读当前条款，确认覆盖你的用途与法域；确认素材与真人肖像的授权；核对平台规则与标识义务；保留条款与核实记录。厂商承诺不能替代你自己的合规核实。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的场景与交付要求发给它，它可以帮你把 brief 改成可验收的清单，并指出哪些项应该在生成前确定、哪些可以留到后期。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的场景与交付要求发给它，它可以帮你把 brief 改成可验收的清单，并指出哪些项应该在生成前确定、哪些可以留到后期。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener">《人工智能生成合成内容标识办法》（2025-09-01 施行）</a>
-    —— 读第三条、第四条与第十条，弄清显式标识、隐式标识与用户主动声明分别是什么。它决定你交付后能不能直接发布。<br />
-    对照阅读：<a href="https://openai.com/policies/terms-of-use/" target="_blank" rel="noopener">OpenAI 服务条款</a>——看它对输出归属与「输出可能不唯一」的表述，理解平台条款在交付链路中的位置。<br />
+    —— 读第三条、第四条与第十条，弄清显式标识、隐式标识与用户主动声明分别是什么。它决定你交付后能不能直接发布。
+    对照阅读：<a href="https://openai.com/policies/terms-of-use/" target="_blank" rel="noopener">OpenAI 服务条款</a>——看它对输出归属与「输出可能不唯一」的表述，理解平台条款在交付链路中的位置。
     上一讲：<a href="0009-editing-and-batch.html">第 9 讲 · 局部编辑与批量</a> · 下一讲：<a href="0011-rights-and-platform-rules.html">第 11 讲 · 版权与平台规则</a> ·
     速查：<a href="../reference/0003-workflow-map.html">工作流地图</a> ·
     <a href="../reference/0004-rights-checklist.html">授权清单</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

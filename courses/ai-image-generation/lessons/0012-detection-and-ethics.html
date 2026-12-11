@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 12 讲 · 看出是 AI，然后呢：鉴别、伦理与个人工作流</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../MISSION.md">使命 · MISSION</a>
-    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
-    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
-    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
-  </nav>
-
-  <p class="kicker">AI 图片生成 · 第 12 讲</p>
+<!-- lc-lesson v1 -->
   <h1>看出是 AI，然后呢：鉴别、伦理与个人工作流</h1>
-  <p class="lede">一句话目标：读完这一讲，你能用「来源 → 线索 → 检测器 → 语境」四层判断一张图的可信度，知道每种手段的误判风险，并把前面十一讲收成一套可复用的个人工作流。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0011-rights-and-platform-rules.html">← 上一讲 · 第 11 讲 · 版权与平台规则</a>
-    &nbsp;·&nbsp; <a href="../MISSION.md">回到使命</a>
-    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能用「来源 → 线索 → 检测器 → 语境」四层判断一张图的可信度，知道每种手段的误判风险，并把前面十一讲收成一套可复用的个人工作流。</p>
 
   <blockquote>
     <p>本讲是教育信息，不构成法律意见；鉴别结论只用于判断信息可信度，不用于给人定性或指控。本讲不提供规避检测、伪造身份或生成违法内容的方法。</p>
@@ -47,47 +24,47 @@
 
   <p>人眼也有局限。人在低分辨率、快速浏览时，对合成人脸的判断并不稳定；训练与提示可以改善，但无法达到「一眼准」。所以本讲把「人眼线索」定位为初筛，而不是终审。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l12-svg-title">
       <title id="l12-svg-title">四层鉴别流程：来源与凭证、视觉线索、检测器、语境与置信度</title>
       <defs>
         <marker id="l12-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-wash s-accent" x="10" y="10" width="400" height="34" rx="6" />
-      <text class="t-accent" x="24" y="31" font-size="11">先问：这张图从哪来？有没有来源与编辑凭证？</text>
+      <rect x="10" y="10" width="400" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="31" font-size="11" fill="currentColor" class="lc-svg-accent">先问：这张图从哪来？有没有来源与编辑凭证？</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#l12-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#l12-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="62" width="196" height="52" rx="6" />
-      <text x="20" y="80" font-size="10">视觉线索（初筛）</text>
-      <text class="t-muted" x="20" y="95" font-size="8">光影 / 反射 / 解剖 / 文字</text>
-      <text class="t-muted" x="20" y="108" font-size="8">边缘 / 纹理重复 / 背景连续</text>
+      <rect x="10" y="62" width="196" height="52" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="20" y="80" font-size="10" fill="currentColor">视觉线索（初筛）</text>
+      <text x="20" y="95" font-size="8" fill="currentColor" class="lc-svg-muted">光影 / 反射 / 解剖 / 文字</text>
+      <text x="20" y="108" font-size="8" fill="currentColor" class="lc-svg-muted">边缘 / 纹理重复 / 背景连续</text>
 
-      <rect class="f-bg s-rule" x="214" y="62" width="196" height="52" rx="6" />
-      <text x="224" y="80" font-size="10">检测器（参考）</text>
-      <text class="t-muted" x="224" y="95" font-size="8">分类器 / 频域 / 水印读取</text>
-      <text class="t-muted" x="224" y="108" font-size="8">看版本与适用范围，不看单一分数</text>
+      <rect x="214" y="62" width="196" height="52" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="224" y="80" font-size="10" fill="currentColor">检测器（参考）</text>
+      <text x="224" y="95" font-size="8" fill="currentColor" class="lc-svg-muted">分类器 / 频域 / 水印读取</text>
+      <text x="224" y="108" font-size="8" fill="currentColor" class="lc-svg-muted">看版本与适用范围，不看单一分数</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M108 114 L108 128" marker-end="url(#l12-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M312 114 L312 128" marker-end="url(#l12-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M108 114 L108 128" marker-end="url(#l12-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M312 114 L312 128" marker-end="url(#l12-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="10" y="132" width="400" height="52" rx="7" />
-      <text x="24" y="150" font-size="10">语境：谁发布、为什么发布、有没有独立来源、是否与已知事实冲突</text>
-      <text class="t-muted" x="24" y="166" font-size="9">同一张图，出现在新闻机构与匿名账号，可信度不同</text>
-      <text class="t-muted" x="24" y="178" font-size="9">语境不能证明真假，但能决定你要不要继续核实</text>
+      <rect x="10" y="132" width="400" height="52" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="24" y="150" font-size="10" fill="currentColor">语境：谁发布、为什么发布、有没有独立来源、是否与已知事实冲突</text>
+      <text x="24" y="166" font-size="9" fill="currentColor" class="lc-svg-muted">同一张图，出现在新闻机构与匿名账号，可信度不同</text>
+      <text x="24" y="178" font-size="9" fill="currentColor" class="lc-svg-muted">语境不能证明真假，但能决定你要不要继续核实</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 184 L210 198" marker-end="url(#l12-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 184 L210 198" marker-end="url(#l12-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash" x="10" y="202" width="400" height="48" rx="7" />
-      <text class="t-accent" x="24" y="220" font-size="10">输出：置信度 + 理由 + 不确定性</text>
-      <text class="t-muted" x="24" y="235" font-size="9">「高置信度：有凭证且元数据完整」/「低置信度：仅凭一条视觉线索」</text>
-      <text class="t-muted" x="24" y="246" font-size="9">不要输出「这是假的」这种没有范围的断言</text>
+      <rect x="10" y="202" width="400" height="48" rx="7" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="220" font-size="10" fill="currentColor" class="lc-svg-accent">输出：置信度 + 理由 + 不确定性</text>
+      <text x="24" y="235" font-size="9" fill="currentColor" class="lc-svg-muted">「高置信度：有凭证且元数据完整」/「低置信度：仅凭一条视觉线索」</text>
+      <text x="24" y="246" font-size="9" fill="currentColor" class="lc-svg-muted">不要输出「这是假的」这种没有范围的断言</text>
 
-      <text class="t-muted" x="12" y="272" font-size="9">误判代价不对称：指控真实照片为 AI，与放过合成图，后果不同，要按场景选择阈值。</text>
-      <text class="t-muted" x="12" y="288" font-size="9">本流程用于判断信息可信度，不用于给人定性。</text>
+      <text x="12" y="272" font-size="9" fill="currentColor" class="lc-svg-muted">误判代价不对称：指控真实照片为 AI，与放过合成图，后果不同，要按场景选择阈值。</text>
+      <text x="12" y="288" font-size="9" fill="currentColor" class="lc-svg-muted">本流程用于判断信息可信度，不用于给人定性。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>四层从上到下：来源与凭证最硬，视觉线索最软，检测器居中但受版本与压缩影响，语境决定你要不要继续查。最后输出的是「置信度 + 理由」，不是一个二元结论。图的最后两行提醒：不同场景的误判代价不同，阈值也应不同。</figcaption>
   </figure>
@@ -110,7 +87,7 @@
 
   <h2>决策链：判断一张图的可信度</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先看来源。</strong>首发账号是谁、是否有历史记录、是否有原始文件与拍摄信息；转发链是否可追。来源不明时，先降低置信度，而不是先找破绽。</li>
     <li><strong>再看凭证。</strong>文件是否带 C2PA/Content Credentials，签名是否有效，编辑历史是否连续；截图与二次上传通常会丢失这些信息。</li>
     <li><strong>做视觉初筛。</strong>按光影、解剖、文字、边缘、背景五类找「不一致」，记录具体位置；不要只写「感觉不对」。</li>
@@ -131,8 +108,8 @@
 
   <h2>收口：一套可复用的个人工作流</h2>
 
-  <table>
-    <caption>把十二讲压缩成一张清单</caption>
+  <p class="lc-note">把十二讲压缩成一张清单</p>
+<table>
     <thead>
       <tr><th>环节</th><th>你要留下的东西</th><th>对应讲次</th></tr>
     </thead>
@@ -149,18 +126,18 @@
 
   <p>维护节奏建议：每月检查一次外链可达性；每季度复核模型版本与许可；每次平台规则变更后更新 brief 模板。课程里的「截至 2026-12」不是免责声明，而是提醒你：这些事实需要定期重测。</p>
 
-  <div class="card">
-    <p class="card-title">练习 12：三张图，两套检测，一份置信度记录</p>
+  <aside class="lc-card">
+    <p><b>练习 12：三张图，两套检测，一份置信度记录</b></p>
     <p><strong>输入：</strong>三张图：一张你确认由 AI 生成、一张你确认是真实照片、一张来源不明（可以是公开图片）。</p>
     <p><strong>步骤：</strong></p>
-    <ol class="flow">
+    <ol>
       <li>对每张图，按「光影、解剖、文字、边缘、背景」五类找线索，记录具体位置与你的判断。</li>
       <li>用两个检测工具各跑一次，记录分数/标签、工具版本与适用范围（如果找不到版本信息，就写「未知」）。</li>
       <li>给每张图写一个置信度（高/中/低）与理由，指出「还缺什么信息」。</li>
       <li>对比你的判断与检测结果：哪一张出现了分歧？分歧可能来自压缩、版本还是线索误读？</li>
     </ol>
     <p><strong>完成判据：</strong>三张图都有「线索 + 检测 + 置信度」三段记录；至少指出一次误判风险（例如真实照片被线索误伤，或合成图检测器漏判）；结论里没有「一定是 AI」这种无范围断言。</p>
-  </div>
+  </aside>
 
   <h2>常见误区</h2>
 
@@ -174,8 +151,7 @@
 
   <p><strong>误区五：学了鉴别就能免疫误导。</strong>鉴别是概率判断，不是护身符。更重要的是看来源、交叉验证、对需要证据的主张保持怀疑。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 为什么说「检测器在跨生成器时性能会下降」？</summary>
@@ -191,22 +167,17 @@
       <summary>3. 面对一张来源不明的图，最稳妥的第一步是什么？</summary>
       <p>先查来源与首发上下文，再找独立来源交叉验证；视觉线索与检测器放在后面。来源不明的图，即使看起来「很像真的」，也应降低置信度。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把一张你不确定的图与它的来源链接发给它，它可以陪你按四层流程走一遍，并帮你把结论写成「置信度 + 理由 + 还缺什么」，而不是一句断言。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把一张你不确定的图与它的来源链接发给它，它可以陪你按四层流程走一遍，并帮你把结论写成「置信度 + 理由 + 还缺什么」，而不是一句断言。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf" target="_blank" rel="noopener">Reducing Risks Posed by Synthetic Content（NIST AI 100-4, 2025）</a>
-    —— 读它对「来源、检测、水印、人工审核」的分层讨论。它不会给你一个「识别 AI 的公式」，但会告诉你为什么没有单一公式。<br />
-    对照阅读：<a href="https://arxiv.org/abs/2302.10174" target="_blank" rel="noopener">Towards Universal Fake Image Detectors that Generalize Across Generative Models</a>——看「泛化」为什么是检测的核心难题。<br />
+    —— 读它对「来源、检测、水印、人工审核」的分层讨论。它不会给你一个「识别 AI 的公式」，但会告诉你为什么没有单一公式。
+    对照阅读：<a href="https://arxiv.org/abs/2302.10174" target="_blank" rel="noopener">Towards Universal Fake Image Detectors that Generalize Across Generative Models</a>——看「泛化」为什么是检测的核心难题。
     上一讲：<a href="0011-rights-and-platform-rules.html">第 11 讲 · 版权与平台规则</a> ·
     回到：<a href="../MISSION.md">课程使命</a> ·
     速查：<a href="../reference/0004-rights-checklist.html">授权清单</a> ·
     <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>
-
