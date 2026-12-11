@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 4 讲 · 剧本结构：钩子、冲突升级与付费卡点</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0005-characters-and-dialogue.html">第 5 讲 · 人物、关系与台词 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查</a>
-    <a class="tag" href="../reference/0002-compliance-checklist.html">合规速查</a>
-  </nav>
-
-  <p class="kicker">短剧制作 · 第 4 讲</p>
+<!-- lc-lesson v1 -->
   <h1>剧本结构：钩子、冲突升级与付费卡点</h1>
-  <p class="lede">这一讲把「一集」拆成可验收的五个位置：钩子、立目标、冲突升级、反转、集末悬念。你会拿到一张能直接填的分集结构表，也会看到四种看着有用、其实在漏人的写法。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0003-ideation-and-compliance.html">← 上一讲 · 第 3 讲 · 选题与合规边界</a>
-    &nbsp;·&nbsp; <a href="0005-characters-and-dialogue.html">下一讲 · 第 5 讲 · 人物、关系与台词 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-compliance-checklist.html">合规速查</a>
-  </p>
+  <p class="lc-lede">这一讲把「一集」拆成可验收的五个位置：钩子、立目标、冲突升级、反转、集末悬念。你会拿到一张能直接填的分集结构表，也会看到四种看着有用、其实在漏人的写法。</p>
 
   <blockquote>
     <p>本讲是创作与制作教育信息，不提供规避平台审核或收益承诺。平台规则会变化，涉及备案、审核、分账与投流时以官方最新文档为准。</p>
@@ -55,35 +32,35 @@
 
   <p>四种推力要轮换。同一种连用两次，观众就适应了：第二个亲戚上门不会比第一个更紧张。检验一集有没有升级，只看一个数：结尾时人物的选择余地是变宽还是变窄。变窄才叫升级，变宽叫放松，那应该放在结局而不是中段。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 230" role="img" aria-labelledby="l4-svg2-title">
       <title id="l4-svg2-title">冲突升级的四种推力：加人、加时限、加代价、加信息</title>
 
-      <rect class="f-wash s-accent" x="12" y="8" width="396" height="30" rx="8" />
-      <text class="t-accent" x="24" y="28" font-size="11">升级靠换推力，不靠加音量：四种，轮着用</text>
+      <rect x="12" y="8" width="396" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="28" font-size="11" fill="currentColor" class="lc-svg-accent">升级靠换推力，不靠加音量：四种，轮着用</text>
 
-      <rect class="f-bg s-rule" x="12" y="48" width="192" height="64" rx="8" />
-      <text x="24" y="68" font-size="10">加人</text>
-      <text class="t-muted" x="24" y="86" font-size="9">新角色入场：帮手、对手、见证者</text>
-      <text class="t-muted" x="24" y="101" font-size="9">改变的是「谁能帮、谁能挡」</text>
+      <rect x="12" y="48" width="192" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="68" font-size="10" fill="currentColor">加人</text>
+      <text x="24" y="86" font-size="9" fill="currentColor" class="lc-svg-muted">新角色入场：帮手、对手、见证者</text>
+      <text x="24" y="101" font-size="9" fill="currentColor" class="lc-svg-muted">改变的是「谁能帮、谁能挡」</text>
 
-      <rect class="f-bg s-rule" x="216" y="48" width="192" height="64" rx="8" />
-      <text x="228" y="68" font-size="10">加时限</text>
-      <text class="t-muted" x="228" y="86" font-size="9">倒计时：今晚、这一小时、末班车</text>
-      <text class="t-muted" x="228" y="101" font-size="9">压缩的是「还能怎么选」</text>
+      <rect x="216" y="48" width="192" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="228" y="68" font-size="10" fill="currentColor">加时限</text>
+      <text x="228" y="86" font-size="9" fill="currentColor" class="lc-svg-muted">倒计时：今晚、这一小时、末班车</text>
+      <text x="228" y="101" font-size="9" fill="currentColor" class="lc-svg-muted">压缩的是「还能怎么选」</text>
 
-      <rect class="f-bg s-rule" x="12" y="120" width="192" height="64" rx="8" />
-      <text x="24" y="140" font-size="10">加代价</text>
-      <text class="t-muted" x="24" y="158" font-size="9">赌注变大：从面子到工作、住所</text>
-      <text class="t-muted" x="24" y="173" font-size="9">改变的是「输了会失去什么」</text>
+      <rect x="12" y="120" width="192" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="140" font-size="10" fill="currentColor">加代价</text>
+      <text x="24" y="158" font-size="9" fill="currentColor" class="lc-svg-muted">赌注变大：从面子到工作、住所</text>
+      <text x="24" y="173" font-size="9" fill="currentColor" class="lc-svg-muted">改变的是「输了会失去什么」</text>
 
-      <rect class="f-bg s-rule" x="216" y="120" width="192" height="64" rx="8" />
-      <text x="228" y="140" font-size="10">加信息</text>
-      <text class="t-muted" x="228" y="158" font-size="9">观众先知道，人物还不知道</text>
-      <text class="t-muted" x="228" y="173" font-size="9">焦虑由观众承担，戏就紧了</text>
+      <rect x="216" y="120" width="192" height="64" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="228" y="140" font-size="10" fill="currentColor">加信息</text>
+      <text x="228" y="158" font-size="9" fill="currentColor" class="lc-svg-muted">观众先知道，人物还不知道</text>
+      <text x="228" y="173" font-size="9" fill="currentColor" class="lc-svg-muted">焦虑由观众承担，戏就紧了</text>
 
-      <rect class="f-bg s-rule" x="12" y="194" width="396" height="28" rx="6" />
-      <text x="24" y="212" font-size="9">同一推力连用两次，观众就适应了；每十几秒换一次，才叫升级。</text>
+      <rect x="12" y="194" width="396" height="28" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="212" font-size="9" fill="currentColor">同一推力连用两次，观众就适应了；每十几秒换一次，才叫升级。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>四格是四种推力，没有先后，只看这一集用了哪两种。每格第二行才是作用机制——推力改的是「选择空间」，不是情绪强度。最后一行是轮换频率。</figcaption>
   </figure>
@@ -94,47 +71,47 @@
 
   <p>平台对免费集数、定价与分集的要求各不相同，而且会调整。具体参数以你所在平台的当期官方文档为准（本课核实日期 2026-12-11）。本讲只给结构判断，不给平台参数。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l4-svg1-title">
       <title id="l4-svg1-title">一集 60 到 90 秒的五个位置：钩子、立目标、冲突升级、反转、集末悬念</title>
       <defs>
         <marker id="l4arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-wash s-accent" x="12" y="10" width="396" height="32" rx="8" />
-      <text class="t-accent" x="24" y="31" font-size="11">一集 60–90 秒的五个位置（工作模板，不是平台规定）</text>
+      <rect x="12" y="10" width="396" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="31" font-size="11" fill="currentColor" class="lc-svg-accent">一集 60–90 秒的五个位置（工作模板，不是平台规定）</text>
 
-      <rect class="f-bg s-rule" x="12" y="52" width="104" height="34" rx="6" />
-      <text x="22" y="73" font-size="10">钩子 0–5 秒</text>
-      <text x="124" y="66" font-size="9">一个不对劲的画面，或一句冲突台词；不解释背景</text>
-      <text class="t-muted" x="124" y="80" font-size="9">验收：它提的问题，是不是这一集要回答的</text>
+      <rect x="12" y="52" width="104" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="22" y="73" font-size="10" fill="currentColor">钩子 0–5 秒</text>
+      <text x="124" y="66" font-size="9" fill="currentColor">一个不对劲的画面，或一句冲突台词；不解释背景</text>
+      <text x="124" y="80" font-size="9" fill="currentColor" class="lc-svg-muted">验收：它提的问题，是不是这一集要回答的</text>
 
-      <rect class="f-bg s-rule" x="12" y="90" width="104" height="34" rx="6" />
-      <text x="22" y="111" font-size="10">立目标 5–20 秒</text>
-      <text x="124" y="104" font-size="9">谁要什么、谁挡着，一句台词解决，不铺背景</text>
-      <text class="t-muted" x="124" y="118" font-size="9">验收：观众能不能复述主角此刻想要什么</text>
+      <rect x="12" y="90" width="104" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="22" y="111" font-size="10" fill="currentColor">立目标 5–20 秒</text>
+      <text x="124" y="104" font-size="9" fill="currentColor">谁要什么、谁挡着，一句台词解决，不铺背景</text>
+      <text x="124" y="118" font-size="9" fill="currentColor" class="lc-svg-muted">验收：观众能不能复述主角此刻想要什么</text>
 
-      <rect class="f-bg s-rule" x="12" y="128" width="104" height="34" rx="6" />
-      <text x="22" y="149" font-size="10">升级 20–50 秒</text>
-      <text x="124" y="142" font-size="9">至少换两种推力：加人、加时限、加代价、加信息</text>
-      <text class="t-muted" x="124" y="156" font-size="9">验收：结尾时选择余地比开始时更窄了吗</text>
+      <rect x="12" y="128" width="104" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="22" y="149" font-size="10" fill="currentColor">升级 20–50 秒</text>
+      <text x="124" y="142" font-size="9" fill="currentColor">至少换两种推力：加人、加时限、加代价、加信息</text>
+      <text x="124" y="156" font-size="9" fill="currentColor" class="lc-svg-muted">验收：结尾时选择余地比开始时更窄了吗</text>
 
-      <rect class="f-bg s-rule" x="12" y="166" width="104" height="34" rx="6" />
-      <text x="22" y="187" font-size="10">反转 50–70 秒</text>
-      <text x="124" y="180" font-size="9">局面反向：说谎的被揭穿，求助的反成威胁</text>
-      <text class="t-muted" x="124" y="194" font-size="9">验收：观众是否需要重算人物动机</text>
+      <rect x="12" y="166" width="104" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="22" y="187" font-size="10" fill="currentColor">反转 50–70 秒</text>
+      <text x="124" y="180" font-size="9" fill="currentColor">局面反向：说谎的被揭穿，求助的反成威胁</text>
+      <text x="124" y="194" font-size="9" fill="currentColor" class="lc-svg-muted">验收：观众是否需要重算人物动机</text>
 
-      <rect class="f-wash s-accent" x="12" y="204" width="104" height="34" rx="6" />
-      <text class="t-accent" x="22" y="225" font-size="10">悬念 70–90 秒</text>
-      <text class="t-accent" x="124" y="218" font-size="9">只留一个更大的问题；免费集此处即付费卡点</text>
-      <text class="t-muted" x="124" y="232" font-size="9">验收：能不能用一句话问出下集要看什么</text>
+      <rect x="12" y="204" width="104" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="22" y="225" font-size="10" fill="currentColor" class="lc-svg-accent">悬念 70–90 秒</text>
+      <text x="124" y="218" font-size="9" fill="currentColor" class="lc-svg-accent">只留一个更大的问题；免费集此处即付费卡点</text>
+      <text x="124" y="232" font-size="9" fill="currentColor" class="lc-svg-muted">验收：能不能用一句话问出下集要看什么</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 240 L210 252" marker-end="url(#l4arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 240 L210 252" marker-end="url(#l4arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="12" y="258" width="396" height="34" rx="8" />
-      <text x="24" y="279" font-size="9">把台词按这五段切开，哪一段没有信息变化就删掉——模板的用途是验收，不是填空。</text>
+      <rect x="12" y="258" width="396" height="34" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="279" font-size="9" fill="currentColor">把台词按这五段切开，哪一段没有信息变化就删掉——模板的用途是验收，不是填空。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>五行从上到下就是时间顺序，左列是时间预算，右列是这一段必须完成的任务，灰字是验收问题。先把脚本按段切开，再用验收问题逐段打勾；打不上勾的那一段，问题不在台词写得好不好，而在这一段没有承担功能。最后一行的 60–90 秒是工作模板，两分钟一集的戏按比例放大即可。</figcaption>
   </figure>
@@ -143,8 +120,8 @@
 
   <p>下面这张表是分集大纲的执行版。<strong>大纲</strong>（outline）管整部剧的骨架，这张表管一集内部的节拍；两者字段不同，不要合并成一份。</p>
 
-  <table>
-    <caption>单集结构表：先填「一句话事件」，再拆节拍；秒数按 90 秒一集给，按时长等比缩放</caption>
+  <p class="lc-note">单集结构表：先填「一句话事件」，再拆节拍；秒数按 90 秒一集给，按时长等比缩放</p>
+<table>
     <thead>
       <tr><th>格子</th><th>要填什么</th><th>写不出来时的信号</th></tr>
     </thead>
@@ -162,7 +139,7 @@
 
   <p>填表有固定顺序，顺序比内容重要：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先写一句话事件。</strong> 写不出「谁做了什么、导致什么不可逆的改变」，说明这一集还没设计，只是有一段情绪想拍。</li>
     <li><strong>把钩子前置。</strong> 从事件里挑出最反常的那一瞬间，挪到开头。不要为了「交代清楚」加一段背景说明。</li>
     <li><strong>排两种推力。</strong> 顺手拿起笔在四种推力上打勾，只勾一种就回去改。两种推力之间要有因果，不是并列的两件事。</li>
@@ -193,8 +170,7 @@
 
   <p><strong>误区四：用模板替代判断。</strong> 八个格子填满，不等于这一集成立。表是验收工具：它只能告诉你哪一格空着，不能替你决定格子里该放什么。填得漂亮却没有人物的集，一样没人看完。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 一集只有两句台词，能不能成立？</summary>
@@ -210,14 +186,13 @@
       <summary>3. 为什么说「加人」这种推力不能连用两次？</summary>
       <p>因为升级的本质是选择余地变窄，而观众对同一刺激会迅速适应。第二个亲戚上门带来的压力，不会比第一个更强，反而会让人觉得「又是这一套」。换推力（比如改成倒计时）才能让压力继续上升。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回到 OpenCode 直接问你的老师</strong>（正在运行本工作区的 agent）。你可以把手上的一集梗概贴给它，让它按「一句话事件 → 两种推力 → 卡点位置」逐项挑毛病；它不会替你写台词，但能指出这一集到底有没有发生事件。</p>
+  <p>这一讲哪里没说清？<strong>回到 OpenCode 直接问你的老师</strong>（正在运行本工作区的 agent）。你可以把手上的一集梗概贴给它，让它按「一句话事件 → 两种推力 → 卡点位置」逐项挑毛病；它不会替你写台词，但能指出这一集到底有没有发生事件。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://studiobinder.com/blog/script-outline-template" target="_blank" rel="noopener">How to Write a Script Outline for Film and TV（StudioBinder）</a>
-    —— 重点看它把大纲拆成 beat 的那一节，以及每集一页的写法。它给的是字段与顺序，不是内容；把字段抄下来，换成中文直接填本讲那张表，比读十篇「爆款拆解」有用。<br />
+    —— 重点看它把大纲拆成 beat 的那一节，以及每集一页的写法。它给的是字段与顺序，不是内容；把字段抄下来，换成中文直接填本讲那张表，比读十篇「爆款拆解」有用。
     上一讲：<a href="0003-ideation-and-compliance.html">第 3 讲 · 选题与合规边界</a> ·
     下一讲：<a href="0005-characters-and-dialogue.html">第 5 讲 · 人物、关系与台词</a> ·
     速查：<a href="../reference/0001-glossary.html">术语速查</a> ·
@@ -225,6 +200,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

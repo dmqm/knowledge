@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 分镜与竖屏镜头语言</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0007-production-planning.html">第 7 讲 · 制片流程、预算与排期 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查</a>
-    <a class="tag" href="../reference/0002-compliance-checklist.html">合规速查</a>
-  </nav>
-
-  <p class="kicker">短剧制作 · 第 6 讲</p>
+<!-- lc-lesson v1 -->
   <h1>分镜与竖屏镜头语言：先算画面预算，再画格子</h1>
-  <p class="lede">这一讲把剧本翻译成可以执行的画面：9:16 里信息怎么分配、景别怎么选、切点凭什么定，以及分镜表与镜头清单各写什么、一份镜头预算怎么算才不会拍不完。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0005-characters-and-dialogue.html">← 上一讲 · 第 5 讲 · 人物、关系与台词</a>
-    &nbsp;·&nbsp; <a href="0007-production-planning.html">下一讲 · 第 7 讲 · 制片流程、预算与排期 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-compliance-checklist.html">合规速查</a>
-  </p>
+  <p class="lc-lede">这一讲把剧本翻译成可以执行的画面：9:16 里信息怎么分配、景别怎么选、切点凭什么定，以及分镜表与镜头清单各写什么、一份镜头预算怎么算才不会拍不完。</p>
 
   <blockquote>
     <p>本讲是创作与制作教育信息，不提供规避平台审核或收益承诺。平台规则会变化，涉及备案、审核、分账与投流时以官方最新文档为准。</p>
@@ -53,42 +30,42 @@
 
   <p>景别不是「离得多近」，是「交代什么信息」：大远景交代地点，全景交代关系，中景交代动作，近景交代态度，特写交代情绪。竖屏里真正天天用的是后三档；前两档只在开场或转场用一次，用多了观众会觉得「看不清人」。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 320" role="img" aria-labelledby="l6-svg1-title">
       <title id="l6-svg1-title">竖屏画框的三条线：上方界面带、眼睛线、下方字幕带</title>
 
-      <rect class="f-wash s-accent" x="12" y="8" width="396" height="30" rx="8" />
-      <text class="t-accent" x="24" y="28" font-size="11">9:16 画框里能用的只有纵向层次：前、中、后三层</text>
+      <rect x="12" y="8" width="396" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="28" font-size="11" fill="currentColor" class="lc-svg-accent">9:16 画框里能用的只有纵向层次：前、中、后三层</text>
 
-      <rect class="f-surface s-ink" x="34" y="46" width="126" height="224" rx="6" />
-      <path class="s-rule" fill="none" stroke-width="1" stroke-dasharray="4 4" d="M34 121 L160 121" />
-      <path class="s-rule" fill="none" stroke-width="1" stroke-dasharray="4 4" d="M34 195 L160 195" />
+      <rect x="34" y="46" width="126" height="224" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" />
+      <path fill="none" stroke-width="1" stroke-dasharray="4 4" d="M34 121 L160 121" stroke="currentColor" class="lc-svg-line" />
+      <path fill="none" stroke-width="1" stroke-dasharray="4 4" d="M34 195 L160 195" stroke="currentColor" class="lc-svg-line" />
 
-      <rect class="f-rule" x="34" y="46" width="126" height="20" rx="4" />
-      <rect class="f-rule" x="34" y="246" width="126" height="24" rx="4" />
+      <rect x="34" y="46" width="126" height="20" rx="4" fill="currentColor" fill-opacity="0.35" />
+      <rect x="34" y="246" width="126" height="24" rx="4" fill="currentColor" fill-opacity="0.35" />
 
-      <circle class="f-bg s-accent" cx="97" cy="108" r="19" stroke-width="1.2" />
-      <path class="f-bg s-accent" fill-opacity=".12" d="M72 146 Q97 122 122 146 L122 160 L72 160 Z" stroke-width="1.2" />
-      <circle class="f-accent" cx="91" cy="105" r="1.8" />
-      <circle class="f-accent" cx="103" cy="105" r="1.8" />
+      <circle cx="97" cy="108" r="19" stroke-width="1.2" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-accent" />
+      <path fill-opacity=".12" d="M72 146 Q97 122 122 146 L122 160 L72 160 Z" stroke-width="1.2" stroke="currentColor" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="91" cy="105" r="1.8" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="103" cy="105" r="1.8" fill="currentColor" class="lc-svg-accent" />
 
-      <text class="t-muted" x="172" y="60" font-size="9">上带：平台界面与标题</text>
-      <text class="t-muted" x="172" y="73" font-size="9">不要把眼睛放进来</text>
+      <text x="172" y="60" font-size="9" fill="currentColor" class="lc-svg-muted">上带：平台界面与标题</text>
+      <text x="172" y="73" font-size="9" fill="currentColor" class="lc-svg-muted">不要把眼睛放进来</text>
 
-      <text x="172" y="103" font-size="9">眼睛落在上三分之一线附近</text>
-      <text class="t-muted" x="172" y="116" font-size="9">脸占画面宽度的一块，才叫近景</text>
+      <text x="172" y="103" font-size="9" fill="currentColor">眼睛落在上三分之一线附近</text>
+      <text x="172" y="116" font-size="9" fill="currentColor" class="lc-svg-muted">脸占画面宽度的一块，才叫近景</text>
 
-      <text x="172" y="152" font-size="9">中段：人物与动作</text>
-      <text class="t-muted" x="172" y="165" font-size="9">关键道具放这里，别贴边</text>
+      <text x="172" y="152" font-size="9" fill="currentColor">中段：人物与动作</text>
+      <text x="172" y="165" font-size="9" fill="currentColor" class="lc-svg-muted">关键道具放这里，别贴边</text>
 
-      <text class="t-muted" x="172" y="210" font-size="9">下带：字幕与按钮</text>
-      <text class="t-muted" x="172" y="223" font-size="9">台词、招牌、单据都别放</text>
+      <text x="172" y="210" font-size="9" fill="currentColor" class="lc-svg-muted">下带：字幕与按钮</text>
+      <text x="172" y="223" font-size="9" fill="currentColor" class="lc-svg-muted">台词、招牌、单据都别放</text>
 
-      <text x="172" y="262" font-size="9">三层：前景（肩、门框）、中景（脸）、后景（地点线索）</text>
-      <text class="t-muted" x="172" y="275" font-size="9">纵向叠，不横向并——这是竖屏的基本功</text>
+      <text x="172" y="262" font-size="9" fill="currentColor">三层：前景（肩、门框）、中景（脸）、后景（地点线索）</text>
+      <text x="172" y="275" font-size="9" fill="currentColor" class="lc-svg-muted">纵向叠，不横向并——这是竖屏的基本功</text>
 
-      <rect class="f-bg s-rule" x="12" y="284" width="396" height="26" rx="6" />
-      <text x="24" y="301" font-size="9">先拿自己的手机在真实播放器里确认遮挡高度，再决定字幕位置</text>
+      <rect x="12" y="284" width="396" height="26" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="301" font-size="9" fill="currentColor">先拿自己的手机在真实播放器里确认遮挡高度，再决定字幕位置</text>
     </svg>
     <figcaption><strong>怎么读：</strong>中间那个竖框就是 9:16 的画面，两个灰条是观看端会压住的区域，两条虚线是三分线。眼睛落在上虚线附近，脸要撑起画面宽度的一块；台词、单据、招牌这些「必须看清」的东西只在中间一带。右侧四行说明每一带放什么，最后一行是动作：用真实播放器确认遮挡，不要凭经验估。</figcaption>
   </figure>
@@ -103,7 +80,7 @@
 
   <p>分镜不是「画一遍剧本」，是一次翻译。按下面五步走，产出的两份文件能直接进现场。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先写「要看什么」，再定景别。</strong> 每场戏先用一句话写出观众必须看见的东西（他手上的诊断书、她身后的行李箱），再回头选景别。顺序反过来，会拍一堆漂亮的空镜。</li>
     <li><strong>定轴线与机位。</strong> 画一张俯视示意图：人在哪、机器在哪、轴线在哪一侧。这张图不进入分镜表，但它是分镜不越轴的前提。</li>
     <li><strong>填分镜表。</strong> 八个字段：镜号、场次、景别、角度、画面内容、运动、声音、预估时长。画面内容写「谁在做什么」，不写形容词。</li>
@@ -111,8 +88,8 @@
     <li><strong>按场景与光线排序。</strong> 同一场景集中拍，同一光位集中拍，儿童与动物戏放前面。排序的目标是减少转场与改灯次数。</li>
   </ol>
 
-  <table>
-    <caption>两份文件的字段分工：分镜管画面，清单管执行；同一镜号在两份文件里对应</caption>
+  <p class="lc-note">两份文件的字段分工：分镜管画面，清单管执行；同一镜号在两份文件里对应</p>
+<table>
     <thead>
       <tr><th>分镜表字段</th><th>填什么</th><th>镜头清单追加字段</th></tr>
     </thead>
@@ -137,35 +114,35 @@
 
   <p>一天的产能不能用计划校准，只能用前一天的实际完成量校准。第一天的计划通常会崩——这不是执行问题，是估算问题。把第一天当成校准数据，第二天重排，比硬撑着一张错表拍完更省时间。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 262" role="img" aria-labelledby="l6-svg2-title">
       <title id="l6-svg2-title">五个景别各自交代什么，以及竖屏里的使用频率</title>
 
-      <rect class="f-wash s-accent" x="12" y="8" width="396" height="30" rx="8" />
-      <text class="t-accent" x="24" y="28" font-size="11">景别不是远近，是「交代什么信息」</text>
+      <rect x="12" y="8" width="396" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="28" font-size="11" fill="currentColor" class="lc-svg-accent">景别不是远近，是「交代什么信息」</text>
 
-      <rect class="f-bg s-rule" x="12" y="46" width="396" height="30" rx="6" />
-      <text x="24" y="65" font-size="9">大远景：地点与规模</text>
-      <text class="t-muted" x="200" y="65" font-size="9">竖屏用得少，一次就够</text>
+      <rect x="12" y="46" width="396" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="65" font-size="9" fill="currentColor">大远景：地点与规模</text>
+      <text x="200" y="65" font-size="9" fill="currentColor" class="lc-svg-muted">竖屏用得少，一次就够</text>
 
-      <rect class="f-bg s-rule" x="12" y="82" width="396" height="30" rx="6" />
-      <text x="24" y="101" font-size="9">全景：人与人、人与空间的关系</text>
-      <text class="t-muted" x="200" y="101" font-size="9">竖屏慎用，超过两人就挤</text>
+      <rect x="12" y="82" width="396" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="101" font-size="9" fill="currentColor">全景：人与人、人与空间的关系</text>
+      <text x="200" y="101" font-size="9" fill="currentColor" class="lc-svg-muted">竖屏慎用，超过两人就挤</text>
 
-      <rect class="f-wash s-accent" x="12" y="118" width="396" height="30" rx="6" />
-      <text class="t-accent" x="24" y="137" font-size="9">中景：动作与手上在干什么</text>
-      <text class="t-accent" x="200" y="137" font-size="9">主力档，交代情节靠它</text>
+      <rect x="12" y="118" width="396" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="137" font-size="9" fill="currentColor" class="lc-svg-accent">中景：动作与手上在干什么</text>
+      <text x="200" y="137" font-size="9" fill="currentColor" class="lc-svg-accent">主力档，交代情节靠它</text>
 
-      <rect class="f-wash s-accent" x="12" y="154" width="396" height="30" rx="6" />
-      <text class="t-accent" x="24" y="173" font-size="9">近景：态度与表情</text>
-      <text class="t-accent" x="200" y="173" font-size="9">主力档，竖屏最稳的选择</text>
+      <rect x="12" y="154" width="396" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="173" font-size="9" fill="currentColor" class="lc-svg-accent">近景：态度与表情</text>
+      <text x="200" y="173" font-size="9" fill="currentColor" class="lc-svg-accent">主力档，竖屏最稳的选择</text>
 
-      <rect class="f-wash s-accent" x="12" y="190" width="396" height="30" rx="6" />
-      <text class="t-accent" x="24" y="209" font-size="9">特写：情绪与关键道具</text>
-      <text class="t-accent" x="200" y="209" font-size="9">每集三到五处，用在刀口上</text>
+      <rect x="12" y="190" width="396" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="209" font-size="9" fill="currentColor" class="lc-svg-accent">特写：情绪与关键道具</text>
+      <text x="200" y="209" font-size="9" fill="currentColor" class="lc-svg-accent">每集三到五处，用在刀口上</text>
 
-      <rect class="f-bg s-rule" x="12" y="226" width="396" height="28" rx="6" />
-      <text x="24" y="244" font-size="9">判断顺序：先问观众要看什么，再选景别；反过来会拍一堆漂亮的空镜。</text>
+      <rect x="12" y="226" width="396" height="28" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="244" font-size="9" fill="currentColor">判断顺序：先问观众要看什么，再选景别；反过来会拍一堆漂亮的空镜。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>五行从最远到最近，左列是这一档能交代的信息，右列是竖屏里的使用建议。「三到五处」是本课的工作假设，不是行业统计，按你每集的时长调。浅底色三行是竖屏的主力档，其余两档负责开场与转场；看到一场戏全是全景，基本可以判定这一集的信息投递出了问题。</figcaption>
   </figure>
@@ -182,8 +159,7 @@
 
   <p><strong>误区五：忽略遮挡与字幕。</strong> 拍完才发现关键台词被界面压住、道具上的字看不清。错在把画框当成最终成品；成片还要过一层播放器界面，安全区是拍摄阶段就要让出来的。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 为什么竖屏里要尽量避免三人以上同框？</summary>
@@ -199,14 +175,13 @@
       <summary>3. 怎样估算一集要拍多少镜头？</summary>
       <p>用单集时长除以你自己的平均镜头长度。平均镜头长度不要抄别人的，拿上一部成片的总时长除以镜头数，得到真实值。算出来之后再乘条数系数，才是现场的时间量。算完第一件事是砍，不是加。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回到 OpenCode 直接问你的老师</strong>（正在运行本工作区的 agent）。你可以把一场戏的剧本和拍摄条件（房间多大、有几盏灯、几个人）说给它，让它陪你把景别、机位与轴线排一遍，再算一次镜头预算；它不会替你看景，但能指出哪几个镜头在你的条件下根本拍不了。</p>
+  <p>这一讲哪里没说清？<strong>回到 OpenCode 直接问你的老师</strong>（正在运行本工作区的 agent）。你可以把一场戏的剧本和拍摄条件（房间多大、有几盏灯、几个人）说给它，让它陪你把景别、机位与轴线排一遍，再算一次镜头预算；它不会替你看景，但能指出哪几个镜头在你的条件下根本拍不了。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.studiobinder.com/blog/shot-list-vs-storyboard/" target="_blank" rel="noopener">Shot List vs Storyboard — And Why You Need Both（StudioBinder）</a>
-    —— 重点看它对两份文件字段的划分与举例。它把「画什么」和「排什么」讲得很干净，正好是本讲那张字段分工表的依据；读完直接照字段建两张表，比继续找模板快。<br />
+    —— 重点看它对两份文件字段的划分与举例。它把「画什么」和「排什么」讲得很干净，正好是本讲那张字段分工表的依据；读完直接照字段建两张表，比继续找模板快。
     上一讲：<a href="0005-characters-and-dialogue.html">第 5 讲 · 人物、关系与台词</a> ·
     下一讲：<a href="0007-production-planning.html">第 7 讲 · 制片流程、预算与排期</a> ·
     速查：<a href="../reference/0001-glossary.html">术语速查</a> ·
@@ -214,6 +189,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

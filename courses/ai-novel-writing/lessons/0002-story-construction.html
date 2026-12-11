@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 故事构件与故事引擎</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0001-model-limits-and-failure-modes.html">← 第 1 讲 · 模型能力边界与失败模式</a>
-    <a class="tag" href="../lessons/0003-setting-bible.html">第 3 讲 · 设定圣经 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 2 讲</p>
+<!-- lc-lesson v1 -->
   <h1>故事构件与故事引擎</h1>
-  <p class="lede">这一讲只交付一件东西：五行字的故事引擎。它短到能贴进每一次提示，硬到能替你砍掉整章不推进的稿子——后面的大纲、人物、场景都由它推出来。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0001-model-limits-and-failure-modes.html">← 上一讲 · 第 1 讲 · 模型能力边界与失败模式</a>
-    &nbsp;·&nbsp; <a href="0003-setting-bible.html">下一讲 · 第 3 讲 · 设定圣经 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲只交付一件东西：五行字的故事引擎。它短到能贴进每一次提示，硬到能替你砍掉整章不推进的稿子——后面的大纲、人物、场景都由它推出来。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -38,57 +14,57 @@
 
   <p>为什么是这五个，而不是十个？因为它们互相咬合：欲望决定阻力有没有意义（他不想去，路上的石头就不算障碍）；阻力决定代价的形状（对手是谁，失败就失去什么）；代价决定变化的方向（他愿意付的价，标出他最后信什么）。改一个字段，其余四个必须跟着改；改不动，说明你填的是标语，不是引擎。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 278" role="img" aria-labelledby="engine-title">
       <title id="engine-title">故事引擎五要素：主角、欲望、阻力、代价、变化自上而下咬合，每一场戏回问推进了哪一个</title>
 
-      <rect class="f-wash s-accent" x="16" y="14" width="150" height="36" rx="4" stroke-width="1.2" />
-      <text x="91" y="30" font-size="11" text-anchor="middle">主角：有具体处境的人</text>
-      <text class="t-muted" x="91" y="43" font-size="9" text-anchor="middle">职业、债务、正在失去什么</text>
+      <rect x="16" y="14" width="150" height="36" rx="4" stroke-width="1.2" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="91" y="30" font-size="11" text-anchor="middle" fill="currentColor">主角：有具体处境的人</text>
+      <text x="91" y="43" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">职业、债务、正在失去什么</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M91 50 L91 66" />
-      <text class="t-muted" x="98" y="62" font-size="9">要什么</text>
+      <path fill="none" stroke-width="1" d="M91 50 L91 66" stroke="currentColor" class="lc-svg-muted" />
+      <text x="98" y="62" font-size="9" fill="currentColor" class="lc-svg-muted">要什么</text>
 
-      <rect class="f-surface s-rule" x="16" y="68" width="150" height="34" rx="4" stroke-width="1" />
-      <text x="91" y="83" font-size="10" text-anchor="middle">欲望：可失败的外部目标</text>
-      <text class="t-muted" x="91" y="96" font-size="9" text-anchor="middle">写不成「想要被爱」</text>
+      <rect x="16" y="68" width="150" height="34" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="91" y="83" font-size="10" text-anchor="middle" fill="currentColor">欲望：可失败的外部目标</text>
+      <text x="91" y="96" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">写不成「想要被爱」</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M91 102 L91 118" />
-      <text class="t-muted" x="98" y="114" font-size="9">谁挡着</text>
+      <path fill="none" stroke-width="1" d="M91 102 L91 118" stroke="currentColor" class="lc-svg-muted" />
+      <text x="98" y="114" font-size="9" fill="currentColor" class="lc-svg-muted">谁挡着</text>
 
-      <rect class="f-surface s-rule" x="16" y="120" width="150" height="34" rx="4" stroke-width="1" />
-      <text x="91" y="135" font-size="10" text-anchor="middle">阻力：四类冲突之一</text>
-      <text class="t-muted" x="91" y="148" font-size="9" text-anchor="middle">人 / 自我 / 社会 / 自然技术</text>
+      <rect x="16" y="120" width="150" height="34" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="91" y="135" font-size="10" text-anchor="middle" fill="currentColor">阻力：四类冲突之一</text>
+      <text x="91" y="148" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">人 / 自我 / 社会 / 自然技术</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M91 154 L91 170" />
-      <text class="t-muted" x="98" y="166" font-size="9">失败呢</text>
+      <path fill="none" stroke-width="1" d="M91 154 L91 170" stroke="currentColor" class="lc-svg-muted" />
+      <text x="98" y="166" font-size="9" fill="currentColor" class="lc-svg-muted">失败呢</text>
 
-      <rect class="f-surface s-rule" x="16" y="172" width="150" height="34" rx="4" stroke-width="1" />
-      <text x="91" y="187" font-size="10" text-anchor="middle">代价：失去哪件具体东西</text>
-      <text class="t-muted" x="91" y="200" font-size="9" text-anchor="middle">不是「失去一切」</text>
+      <rect x="16" y="172" width="150" height="34" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="91" y="187" font-size="10" text-anchor="middle" fill="currentColor">代价：失去哪件具体东西</text>
+      <text x="91" y="200" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">不是「失去一切」</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M91 206 L91 222" />
-      <text class="t-muted" x="98" y="218" font-size="9">于是</text>
+      <path fill="none" stroke-width="1" d="M91 206 L91 222" stroke="currentColor" class="lc-svg-muted" />
+      <text x="98" y="218" font-size="9" fill="currentColor" class="lc-svg-muted">于是</text>
 
-      <rect class="f-wash s-accent" x="16" y="224" width="150" height="36" rx="4" stroke-width="1.2" />
-      <text x="91" y="240" font-size="11" text-anchor="middle">变化：他愿意放弃什么</text>
-      <text class="t-muted" x="91" y="253" font-size="9" text-anchor="middle">不是「他成长了」</text>
+      <rect x="16" y="224" width="150" height="36" rx="4" stroke-width="1.2" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="91" y="240" font-size="11" text-anchor="middle" fill="currentColor">变化：他愿意放弃什么</text>
+      <text x="91" y="253" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">不是「他成长了」</text>
 
-      <path class="s-rule" fill="none" stroke-width="1" d="M186 24 L186 256" />
+      <path fill="none" stroke-width="1" d="M186 24 L186 256" stroke="currentColor" class="lc-svg-line" />
 
-      <text class="t-accent" x="200" y="40" font-size="10">每一场戏的回问</text>
-      <text class="t-muted" x="200" y="62" font-size="9">这一场让主角离目标更近</text>
-      <text class="t-muted" x="200" y="78" font-size="9">还是更远？</text>
-      <text class="t-muted" x="200" y="102" font-size="9">它提高了哪一项代价？</text>
-      <text class="t-muted" x="200" y="126" font-size="9">它暴露了主角的什么</text>
-      <text class="t-muted" x="200" y="142" font-size="9">错误信念？</text>
-      <text class="t-muted" x="200" y="166" font-size="9">删掉它，后文哪一处</text>
-      <text class="t-muted" x="200" y="182" font-size="9">会塌？</text>
-      <text class="t-muted" x="200" y="206" font-size="9">三问都答不上 → 这一场</text>
-      <text class="t-muted" x="200" y="222" font-size="9">是气氛，不是场景。</text>
+      <text x="200" y="40" font-size="10" fill="currentColor" class="lc-svg-accent">每一场戏的回问</text>
+      <text x="200" y="62" font-size="9" fill="currentColor" class="lc-svg-muted">这一场让主角离目标更近</text>
+      <text x="200" y="78" font-size="9" fill="currentColor" class="lc-svg-muted">还是更远？</text>
+      <text x="200" y="102" font-size="9" fill="currentColor" class="lc-svg-muted">它提高了哪一项代价？</text>
+      <text x="200" y="126" font-size="9" fill="currentColor" class="lc-svg-muted">它暴露了主角的什么</text>
+      <text x="200" y="142" font-size="9" fill="currentColor" class="lc-svg-muted">错误信念？</text>
+      <text x="200" y="166" font-size="9" fill="currentColor" class="lc-svg-muted">删掉它，后文哪一处</text>
+      <text x="200" y="182" font-size="9" fill="currentColor" class="lc-svg-muted">会塌？</text>
+      <text x="200" y="206" font-size="9" fill="currentColor" class="lc-svg-muted">三问都答不上 → 这一场</text>
+      <text x="200" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">是气氛，不是场景。</text>
 
-      <path class="s-rule" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M16 264 L404 264" />
-      <text class="t-muted" x="16" y="270" font-size="8">五个字段互相咬合：改一个，其余四个必须跟着改。</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="3 3" d="M16 264 L404 264" stroke="currentColor" class="lc-svg-line" />
+      <text x="16" y="270" font-size="8" fill="currentColor" class="lc-svg-muted">五个字段互相咬合：改一个，其余四个必须跟着改。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>左边一列自上而下读，是引擎的装配顺序——先有人，再有人要的东西，才有阻力与代价；最底下的「变化」不是附加项，它是代价累积之后的结果。右边是对每一场戏的三个回问：答不上第三问（删掉它后文会不会塌），这一场就该合并或删掉。</figcaption>
   </figure>
@@ -101,49 +77,49 @@
 
   <p>顺带把最容易混的一对概念分清：<strong>事件清单</strong>与<strong>因果链</strong>。清单是「然后……然后……然后」，每件事都可以被替换成另一件而不影响后文；因果链是「因为……所以……」，抽掉一环，后面就塌。一个可操作的测试：<strong>把中间任意一件事换成另一件同类事件，故事还成不成立？</strong> 成立，你写的是清单；不成立，才是链。清单能靠模型批量生成，链只能由你决定，这正是第 1 讲那条切分线在故事层面的样子。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 234" role="img" aria-labelledby="chain-title">
       <title id="chain-title">事件清单与因果链的对比：左侧四件事可互换，右侧每一环抽掉后文就塌</title>
 
-      <text class="t-muted" x="12" y="18" font-size="10">事件清单：然后、然后、然后</text>
-      <circle class="f-rule s-muted" cx="26" cy="40" r="7" stroke-width="1" />
-      <circle class="f-rule s-muted" cx="26" cy="74" r="7" stroke-width="1" />
-      <circle class="f-rule s-muted" cx="26" cy="108" r="7" stroke-width="1" />
-      <circle class="f-rule s-muted" cx="26" cy="142" r="7" stroke-width="1" />
-      <text x="42" y="44" font-size="9">他失业了</text>
-      <text x="42" y="78" font-size="9">他遇到旧友</text>
-      <text x="42" y="112" font-size="9">他搬了家</text>
-      <text x="42" y="146" font-size="9">他决定去海边</text>
-      <text class="t-muted" x="12" y="172" font-size="9">四件事任意对调，故事仍然成立</text>
-      <text class="t-muted" x="12" y="188" font-size="9">→ 这是清单，删一件只少一段</text>
-      <text class="t-muted" x="12" y="204" font-size="9">模型很擅长生成这种清单</text>
+      <text x="12" y="18" font-size="10" fill="currentColor" class="lc-svg-muted">事件清单：然后、然后、然后</text>
+      <circle cx="26" cy="40" r="7" stroke-width="1" stroke="currentColor" fill="currentColor" class="lc-svg-muted" />
+      <circle cx="26" cy="74" r="7" stroke-width="1" stroke="currentColor" fill="currentColor" class="lc-svg-muted" />
+      <circle cx="26" cy="108" r="7" stroke-width="1" stroke="currentColor" fill="currentColor" class="lc-svg-muted" />
+      <circle cx="26" cy="142" r="7" stroke-width="1" stroke="currentColor" fill="currentColor" class="lc-svg-muted" />
+      <text x="42" y="44" font-size="9" fill="currentColor">他失业了</text>
+      <text x="42" y="78" font-size="9" fill="currentColor">他遇到旧友</text>
+      <text x="42" y="112" font-size="9" fill="currentColor">他搬了家</text>
+      <text x="42" y="146" font-size="9" fill="currentColor">他决定去海边</text>
+      <text x="12" y="172" font-size="9" fill="currentColor" class="lc-svg-muted">四件事任意对调，故事仍然成立</text>
+      <text x="12" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">→ 这是清单，删一件只少一段</text>
+      <text x="12" y="204" font-size="9" fill="currentColor" class="lc-svg-muted">模型很擅长生成这种清单</text>
 
-      <path class="s-rule" fill="none" stroke-width="1" d="M212 26 L212 212" />
+      <path fill="none" stroke-width="1" d="M212 26 L212 212" stroke="currentColor" class="lc-svg-line" />
 
-      <text class="t-muted" x="226" y="18" font-size="10">因果链：因为、所以、所以</text>
-      <rect class="f-surface s-rule" x="226" y="28" width="172" height="28" rx="3" stroke-width="1" />
-      <text x="312" y="46" font-size="9" text-anchor="middle">他替弟弟签了担保</text>
+      <text x="226" y="18" font-size="10" fill="currentColor" class="lc-svg-muted">因果链：因为、所以、所以</text>
+      <rect x="226" y="28" width="172" height="28" rx="3" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="312" y="46" font-size="9" text-anchor="middle" fill="currentColor">他替弟弟签了担保</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M312 56 L312 68" />
-      <text class="t-muted" x="318" y="66" font-size="8">所以</text>
+      <path fill="none" stroke-width="1" d="M312 56 L312 68" stroke="currentColor" class="lc-svg-muted" />
+      <text x="318" y="66" font-size="8" fill="currentColor" class="lc-svg-muted">所以</text>
 
-      <rect class="f-surface s-rule" x="226" y="70" width="172" height="28" rx="3" stroke-width="1" />
-      <text x="312" y="88" font-size="9" text-anchor="middle">弟弟跑路，债落到他头上</text>
+      <rect x="226" y="70" width="172" height="28" rx="3" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="312" y="88" font-size="9" text-anchor="middle" fill="currentColor">弟弟跑路，债落到他头上</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M312 98 L312 110" />
-      <text class="t-muted" x="318" y="108" font-size="8">所以</text>
+      <path fill="none" stroke-width="1" d="M312 98 L312 110" stroke="currentColor" class="lc-svg-muted" />
+      <text x="318" y="108" font-size="8" fill="currentColor" class="lc-svg-muted">所以</text>
 
-      <rect class="f-surface s-rule" x="226" y="112" width="172" height="28" rx="3" stroke-width="1" />
-      <text x="312" y="130" font-size="9" text-anchor="middle">他必须动那笔公款</text>
+      <rect x="226" y="112" width="172" height="28" rx="3" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="312" y="130" font-size="9" text-anchor="middle" fill="currentColor">他必须动那笔公款</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M312 140 L312 152" />
-      <text class="t-muted" x="318" y="150" font-size="8">所以</text>
+      <path fill="none" stroke-width="1" d="M312 140 L312 152" stroke="currentColor" class="lc-svg-muted" />
+      <text x="318" y="150" font-size="8" fill="currentColor" class="lc-svg-muted">所以</text>
 
-      <rect class="f-wash s-accent" x="226" y="154" width="172" height="28" rx="3" stroke-width="1" />
-      <text x="312" y="172" font-size="9" text-anchor="middle">他被妹妹发现了</text>
+      <rect x="226" y="154" width="172" height="28" rx="3" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="312" y="172" font-size="9" text-anchor="middle" fill="currentColor">他被妹妹发现了</text>
 
-      <text class="t-muted" x="226" y="200" font-size="9">抽掉第二环，第三环就没有理由发生</text>
-      <text class="t-muted" x="226" y="216" font-size="9">→ 这才叫链，链只能由你定</text>
+      <text x="226" y="200" font-size="9" fill="currentColor" class="lc-svg-muted">抽掉第二环，第三环就没有理由发生</text>
+      <text x="226" y="216" font-size="9" fill="currentColor" class="lc-svg-muted">→ 这才叫链，链只能由你定</text>
     </svg>
     <figcaption><strong>怎么读：</strong>先看左列：圆点之间没有箭头，只有顺序，所以可以随意对调。再看右列：每一格都由上一格的后果逼出来，箭头旁写着「所以」；把中间任何一格拿掉，下面那格就失去理由。你要交付的不是左列的长版本，而是右列的五到七个环节。</figcaption>
   </figure>
@@ -162,7 +138,7 @@
 
   <p>顺序是固定的，因为后一步的输入就是前一步的产物。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先写一句话版。</strong> 二十字以内：谁、要什么、被什么挡住。写不出来，说明欲望或阻力还停在形容词上，别急着往下填。</li>
     <li><strong>五个字段各写一句。</strong> 每句都必须具体到能被别人复述：把引擎念给一个没听过这个故事的人，他能不能用自己的话讲回来？讲不回来，就是还有标语。</li>
     <li><strong>做因果链检验。</strong> 把现有大纲逐章写成「因为 A，所以 B，但 C」。写「然后」的地方全部标红；标红超过三处，说明大纲是事件清单，需要重排而不是润色。</li>
@@ -209,20 +185,17 @@
 
   <p><strong>四、代价抽象。</strong>「失去一切」「身败名裂」「万劫不复」都是音量，不是代价。具体化只需要三样：一件可指认的东西（那盘录音带）、一段具体关系（妹妹不再接他电话）、一个身份（他不能再以医生的身份出现）。这三样写出来，结局才有地方落。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.gutenberg.org/ebooks/1974" target="_blank" rel="noopener">The Poetics of Aristotle（Project Gutenberg 全文）</a>
-    —— 读论情节的第 6–11 章，重点看「突转」与「发现」如何被安排在因果序列里；这是「结构先于辞藻」最早的文本依据，注意它是转译本。<br />
+    —— 读论情节的第 6–11 章，重点看「突转」与「发现」如何被安排在因果序列里；这是「结构先于辞藻」最早的文本依据，注意它是转译本。
     <a href="https://www.scribophile.com/academy/the-parts-of-a-story-10-critical-elements-of-a-story-explained" target="_blank" rel="noopener">The Parts of a Story: 10 Critical Elements（Scribophile Academy，社区经验）</a>
-    —— 读主角、目标、冲突、赌注、弧光五节，对照本讲模板看哪些字段被合并了、为什么。<br />
+    —— 读主角、目标、冲突、赌注、弧光五节，对照本讲模板看哪些字段被合并了、为什么。
     <a href="https://www.scribophile.com/academy/what-is-plot" target="_blank" rel="noopener">What is Plot?（Scribophile Academy，社区经验）</a>
-    —— 读「因果链而非事件清单」那一节，它是本讲对调测试的直接来源。<br />
+    —— 读「因果链而非事件清单」那一节，它是本讲对调测试的直接来源。
     上一讲：<a href="../lessons/0001-model-limits-and-failure-modes.html">第 1 讲 · 模型能力边界与失败模式</a> · 下一讲：<a href="../lessons/0003-setting-bible.html">第 3 讲 · 设定圣经</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

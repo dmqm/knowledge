@@ -1,60 +1,44 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>犬猫急诊信号速查卡 · 养猫养狗</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="导航">
-    <a class="tag" href="../lessons/0001-dogs-and-cats-differences.html">第 1 讲 · 猫狗差异</a>
-    <a class="tag" href="../lessons/0003-dog-learning-principles.html">第 3 讲 · 犬的学习原理</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查</a>
-  </nav>
-
-  <p class="kicker">养猫养狗 · 速查卡 0002</p>
+<!-- lc-lesson v1 -->
   <h1>犬猫急诊信号速查卡</h1>
-  <p class="lede">这张卡只做一件事：帮你在几秒钟内判断「现在就该联系兽医 / 去急诊」。它不教你处置，也不替代分诊——真正的分诊必须由兽医做。</p>
+  <p class="lc-lede">这张卡只做一件事：帮你在几秒钟内判断「现在就该联系兽医 / 去急诊」。它不教你处置，也不替代分诊——真正的分诊必须由兽医做。</p>
 
   <blockquote>
     <p><strong>先打电话，再出门。</strong> 联系你的兽医或最近的 24 小时急诊，说明你看到的信号与持续时间；对方会告诉你能否等、路上要注意什么。本卡是教育信息，不构成诊断或处置建议。</p>
   </blockquote>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 286" role="img" aria-labelledby="e-svg-title">
       <title id="e-svg-title">急诊判断流程：观察到信号后先联系兽医，按指示前往；路上保持安静保温，不带未确认的药物</title>
       <defs>
         <marker id="earrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="10" y="14" width="400" height="42" rx="8" />
-      <text x="24" y="32" font-size="12">① 看到信号：呼吸、排尿、腹部、意识、出血</text>
-      <text class="t-muted" x="24" y="47" font-size="10">先看「能不能呼吸、能不能尿、清不清醒」，这三项最不能等</text>
+      <rect x="10" y="14" width="400" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="32" font-size="12" fill="currentColor">① 看到信号：呼吸、排尿、腹部、意识、出血</text>
+      <text x="24" y="47" font-size="10" fill="currentColor" class="lc-svg-muted">先看「能不能呼吸、能不能尿、清不清醒」，这三项最不能等</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 56 L210 72" marker-end="url(#earrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 56 L210 72" marker-end="url(#earrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="10" y="76" width="400" height="42" rx="8" />
-      <text class="t-accent" x="24" y="94" font-size="12">② 立即联系兽医 / 24 小时急诊</text>
-      <text class="t-muted" x="24" y="109" font-size="10">说清：信号是什么、从什么时候开始、动物年龄与品种、是否误食</text>
+      <rect x="10" y="76" width="400" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="94" font-size="12" fill="currentColor" class="lc-svg-accent">② 立即联系兽医 / 24 小时急诊</text>
+      <text x="24" y="109" font-size="10" fill="currentColor" class="lc-svg-muted">说清：信号是什么、从什么时候开始、动物年龄与品种、是否误食</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 118 L210 134" marker-end="url(#earrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 118 L210 134" marker-end="url(#earrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="138" width="400" height="42" rx="8" />
-      <text x="24" y="156" font-size="12">③ 按指示前往；路上保持安静、保温、限制活动</text>
-      <text class="t-muted" x="24" y="171" font-size="10">不要强行喂水喂食，不要自行喂药，不要挤压腹部</text>
+      <rect x="10" y="138" width="400" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="156" font-size="12" fill="currentColor">③ 按指示前往；路上保持安静、保温、限制活动</text>
+      <text x="24" y="171" font-size="10" fill="currentColor" class="lc-svg-muted">不要强行喂水喂食，不要自行喂药，不要挤压腹部</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 180 L210 196" marker-end="url(#earrow)" />
+      <path fill="none" stroke-width="1.2" d="M210 180 L210 196" marker-end="url(#earrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="10" y="200" width="400" height="42" rx="8" />
-      <text x="24" y="218" font-size="12">④ 带上包装与信息：误食物、药物、疫苗记录、既往病历</text>
-      <text class="t-muted" x="24" y="233" font-size="10">这些信息决定兽医能否在最短时间内做对选择</text>
+      <rect x="10" y="200" width="400" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="218" font-size="12" fill="currentColor">④ 带上包装与信息：误食物、药物、疫苗记录、既往病历</text>
+      <text x="24" y="233" font-size="10" fill="currentColor" class="lc-svg-muted">这些信息决定兽医能否在最短时间内做对选择</text>
 
-      <text class="t-muted" x="10" y="262" font-size="10">读法：这张图是一条单行道——没有任何一格是「先观察一晚再说」。</text>
-      <text class="t-muted" x="10" y="277" font-size="10">不确定是否急症时，按急症处理；多打一个电话的成本远低于延误。</text>
+      <text x="10" y="262" font-size="10" fill="currentColor" class="lc-svg-muted">读法：这张图是一条单行道——没有任何一格是「先观察一晚再说」。</text>
+      <text x="10" y="277" font-size="10" fill="currentColor" class="lc-svg-muted">不确定是否急症时，按急症处理；多打一个电话的成本远低于延误。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上往下走。第①格的三项（呼吸、排尿、意识）只要有一项不对，就直接进第②格打电话；打完电话按第③④格执行。卡上没有「自行处理」这一步，是有意为之。</figcaption>
   </figure>
@@ -135,18 +119,15 @@
     <li><strong>不要因为「现在好像好点了」就取消就诊</strong>：休克与中毒常有短暂的假性平稳。</li>
   </ul>
 
-  <p class="ask">这张卡没覆盖你遇到的情况？<strong>直接问你的老师</strong>（正在运行本工作区的 agent）。把动物的年龄、品种、信号、持续时间说清楚，它可以帮你把问题整理成给兽医的描述——但它不会、也不应该替你诊断。</p>
+  <p>这张卡没覆盖你遇到的情况？<strong>直接问你的老师</strong>（正在运行本工作区的 agent）。把动物的年龄、品种、信号、持续时间说清楚，它可以帮你把问题整理成给兽医的描述——但它不会、也不应该替你诊断。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.msdvetmanual.com/digestive-system/surgical-problems-of-the-gastrointestinal-tract-in-small-animals/gastric-dilation-and-volvulus-in-small-animals" target="_blank" rel="noopener">Gastric Dilation and Volvulus in Small Animals（Merck Veterinary Manual）</a>
-    —— 看「病因与病理生理」与「临床征象」两节，理解为什么「干呕无物 + 腹胀」必须按急症处理。<br />
+    —— 看「病因与病理生理」与「临床征象」两节，理解为什么「干呕无物 + 腹胀」必须按急症处理。
     相关：<a href="../reference/0001-glossary.html">术语速查</a> ·
     <a href="../lessons/0001-dogs-and-cats-differences.html">第 1 讲 · 猫狗差异</a> ·
     <a href="../lessons/0002-choosing-and-preparing.html">第 2 讲 · 选宠与准备</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

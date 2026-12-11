@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 设定圣经</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0002-story-construction.html">← 第 2 讲 · 故事构件与故事引擎</a>
-    <a class="tag" href="../lessons/0004-ideation-and-premise.html">第 4 讲 · 构思与前提变体 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 3 讲</p>
+<!-- lc-lesson v1 -->
   <h1>设定圣经</h1>
-  <p class="lede">这一讲交付一份能直接喂给模型的设定圣经（story bible）：十个字段、每条规则带代价、每个专名只有一种写法。它是你后面所有上下文的地基，也是模型唯一能「记住」你世界的方式。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0002-story-construction.html">← 上一讲 · 第 2 讲 · 故事构件与故事引擎</a>
-    &nbsp;·&nbsp; <a href="0004-ideation-and-premise.html">下一讲 · 第 4 讲 · 构思与前提变体 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付一份能直接喂给模型的设定圣经（story bible）：十个字段、每条规则带代价、每个专名只有一种写法。它是你后面所有上下文的地基，也是模型唯一能「记住」你世界的方式。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -40,26 +16,26 @@
 
   <p>第三件事是信息分级，也是最多人漏掉的一层。设作者已知为全集，角色已知是其中一角（通常是视角人物知道的），读者已知是更小的一角（已经写在正文里的）。<strong>角色已知减去读者已知，是悬念</strong>：读者知道有人在瞒，但不知道瞒什么。<strong>作者已知减去角色已知，是伏笔与反转</strong>：你早就埋好了，人物还不知道。写不下去的时候，先别改情节，去查这张分布图——很多「不知道该写什么」其实是「读者已经知道太多了」。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 226" role="img" aria-labelledby="info-title">
       <title id="info-title">信息分级三层：作者已知包含角色已知，角色已知包含读者已知；两层落差分别对应伏笔与悬念</title>
 
-      <rect class="f-surface s-rule" x="10" y="12" width="400" height="196" rx="5" stroke-width="1" />
-      <text class="t-muted" x="22" y="30" font-size="10">作者已知：全部设定，含没写进正文的</text>
+      <rect x="10" y="12" width="400" height="196" rx="5" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="22" y="30" font-size="10" fill="currentColor" class="lc-svg-muted">作者已知：全部设定，含没写进正文的</text>
 
-      <rect class="f-surface s-muted" x="66" y="44" width="288" height="132" rx="4" stroke-width="1" />
-      <text class="t-muted" x="78" y="62" font-size="10">角色已知：视角人物知道的</text>
+      <rect x="66" y="44" width="288" height="132" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-muted" />
+      <text x="78" y="62" font-size="10" fill="currentColor" class="lc-svg-muted">角色已知：视角人物知道的</text>
 
-      <rect class="f-wash s-accent" x="128" y="84" width="164" height="64" rx="4" stroke-width="1.2" />
-      <text class="t-accent" x="210" y="106" font-size="11" text-anchor="middle">读者已知</text>
-      <text class="t-muted" x="210" y="122" font-size="9" text-anchor="middle">已经写在正文里的</text>
-      <text class="t-muted" x="210" y="138" font-size="9" text-anchor="middle">越多，悬念越少</text>
+      <rect x="128" y="84" width="164" height="64" rx="4" stroke-width="1.2" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="210" y="106" font-size="11" text-anchor="middle" fill="currentColor" class="lc-svg-accent">读者已知</text>
+      <text x="210" y="122" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">已经写在正文里的</text>
+      <text x="210" y="138" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">越多，悬念越少</text>
 
-      <text class="t-muted" x="78" y="166" font-size="9">角色知、读者不知 → 悬念</text>
+      <text x="78" y="166" font-size="9" fill="currentColor" class="lc-svg-muted">角色知、读者不知 → 悬念</text>
 
-      <text class="t-muted" x="22" y="194" font-size="9">作者知、角色不知 → 伏笔与反转</text>
+      <text x="22" y="194" font-size="9" fill="currentColor" class="lc-svg-muted">作者知、角色不知 → 伏笔与反转</text>
 
-      <text class="t-muted" x="10" y="222" font-size="9">写不下去时，先查这张图，再改情节。</text>
+      <text x="10" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">写不下去时，先查这张图，再改情节。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从外往里读三层，每层都比外层小。两个环带就是两种叙事资源：外环带（作者与角色之间的落差）用来埋伏笔，内环带（角色与读者之间的落差）用来造悬念。内层扩张太快，故事就提前泄气。</figcaption>
   </figure>
@@ -80,7 +56,7 @@
 
   <h2>决策链：建库 → 填十条 → 互链 → 立改设定规矩</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先建索引，再建条目。</strong> 一个目录，根上放 <code>bible.md</code>（十条字段的总表），下面按类建条目文件：<code>rules/</code>、<code>people/</code>、<code>places/</code>、<code>names.md</code>。别一上来就写五十页，先让每条规则都有一个能点开的位置。</li>
     <li><strong>用模板填十条。</strong> 每条必须能被一句话判定真假：「借用记忆会遗忘自我片段」是可判定的，「记忆系统很神秘」不是。暂时定不下来的字段写「尚未决定」，等你写到那一章再补，别用模糊说法糊过去。</li>
     <li><strong>建条目互链。</strong> 每个出场人物至少链到：一个地点、一个规则、一个章节。链不出来的条目，通常是还没用上的设定，考虑先删。</li>
@@ -90,47 +66,47 @@
 
   <p>第三步值得多说一句。「链不出来就考虑删」不是洁癖，是成本控制：设定圣经越短，你每次贴给模型的上下文越准，它越不容易在无关条目上跑偏。一份三十条、条条有链接的设定表，胜过三百条没人引用的百科。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 232" role="img" aria-labelledby="loop-title">
       <title id="loop-title">改设定的闭环：改条目、扫旧值、改正文、记变更，四步循环，防止规则与正文脱节</title>
       <defs>
         <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path class="s-muted" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2 1L8 5L2 9" />
+          <path fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2 1L8 5L2 9" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <rect class="f-surface s-rule" x="20" y="18" width="150" height="34" rx="4" stroke-width="1" />
-      <text x="95" y="33" font-size="10" text-anchor="middle">① 改条目（先）</text>
-      <text class="t-muted" x="95" y="46" font-size="8" text-anchor="middle">规则、代价、称呼一起改</text>
+      <rect x="20" y="18" width="150" height="34" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="95" y="33" font-size="10" text-anchor="middle" fill="currentColor">① 改条目（先）</text>
+      <text x="95" y="46" font-size="8" text-anchor="middle" fill="currentColor" class="lc-svg-muted">规则、代价、称呼一起改</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M170 35 L246 35" marker-end="url(#a3)" />
+      <path fill="none" stroke-width="1" d="M170 35 L246 35" marker-end="url(#a3)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="250" y="18" width="150" height="34" rx="4" stroke-width="1" />
-      <text x="325" y="33" font-size="10" text-anchor="middle">② 扫旧值</text>
-      <text class="t-muted" x="325" y="46" font-size="8" text-anchor="middle">全文搜旧写法，列命中位置</text>
+      <rect x="250" y="18" width="150" height="34" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="325" y="33" font-size="10" text-anchor="middle" fill="currentColor">② 扫旧值</text>
+      <text x="325" y="46" font-size="8" text-anchor="middle" fill="currentColor" class="lc-svg-muted">全文搜旧写法，列命中位置</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M325 52 L325 74" marker-end="url(#a3)" />
+      <path fill="none" stroke-width="1" d="M325 52 L325 74" marker-end="url(#a3)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="250" y="78" width="150" height="34" rx="4" stroke-width="1" />
-      <text x="325" y="93" font-size="10" text-anchor="middle">③ 改正文</text>
-      <text class="t-muted" x="325" y="106" font-size="8" text-anchor="middle">只改命中的那几处</text>
+      <rect x="250" y="78" width="150" height="34" rx="4" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="325" y="93" font-size="10" text-anchor="middle" fill="currentColor">③ 改正文</text>
+      <text x="325" y="106" font-size="8" text-anchor="middle" fill="currentColor" class="lc-svg-muted">只改命中的那几处</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M325 112 L325 134" marker-end="url(#a3)" />
+      <path fill="none" stroke-width="1" d="M325 112 L325 134" marker-end="url(#a3)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="250" y="138" width="150" height="34" rx="4" stroke-width="1.2" />
-      <text x="325" y="153" font-size="10" text-anchor="middle">④ 记变更</text>
-      <text class="t-muted" x="325" y="166" font-size="8" text-anchor="middle">提交信息写清影响章节</text>
+      <rect x="250" y="138" width="150" height="34" rx="4" stroke-width="1.2" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="325" y="153" font-size="10" text-anchor="middle" fill="currentColor">④ 记变更</text>
+      <text x="325" y="166" font-size="8" text-anchor="middle" fill="currentColor" class="lc-svg-muted">提交信息写清影响章节</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M250 155 L226 155 L226 35 L170 35" marker-end="url(#a3)" />
+      <path fill="none" stroke-width="1" d="M250 155 L226 155 L226 35 L170 35" marker-end="url(#a3)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-muted" x="20" y="106" font-size="9">顺序不能反。</text>
-      <text class="t-muted" x="20" y="122" font-size="9">先改正文，条目就</text>
-      <text class="t-muted" x="20" y="138" font-size="9">变成了事后追认，</text>
-      <text class="t-muted" x="20" y="154" font-size="9">下一章又会按旧规则</text>
-      <text class="t-muted" x="20" y="170" font-size="9">写一遍。</text>
+      <text x="20" y="106" font-size="9" fill="currentColor" class="lc-svg-muted">顺序不能反。</text>
+      <text x="20" y="122" font-size="9" fill="currentColor" class="lc-svg-muted">先改正文，条目就</text>
+      <text x="20" y="138" font-size="9" fill="currentColor" class="lc-svg-muted">变成了事后追认，</text>
+      <text x="20" y="154" font-size="9" fill="currentColor" class="lc-svg-muted">下一章又会按旧规则</text>
+      <text x="20" y="170" font-size="9" fill="currentColor" class="lc-svg-muted">写一遍。</text>
 
-      <text class="t-muted" x="20" y="200" font-size="9">② 的「扫」不必用工具：全文搜索旧专名，命中数就是你要改的处数。</text>
-      <text class="t-muted" x="20" y="218" font-size="9">④ 的那行字，是你三个月后唯一能读懂的东西。</text>
+      <text x="20" y="200" font-size="9" fill="currentColor" class="lc-svg-muted">② 的「扫」不必用工具：全文搜索旧专名，命中数就是你要改的处数。</text>
+      <text x="20" y="218" font-size="9" fill="currentColor" class="lc-svg-muted">④ 的那行字，是你三个月后唯一能读懂的东西。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从①顺时针读一圈，箭头方向就是操作顺序。①改条目永远在③改正文之前；②是两者之间的桥，把「改了哪里」变成一张可执行的清单；④回到起点，为下一次改动留证据。左侧文字是顺序反了会发生的具体后果。</figcaption>
   </figure>
@@ -202,22 +178,19 @@
 
   <p><strong>四、信息一次倒给读者。</strong> 开篇就把三层信息全交代清楚，等于把悬念和伏笔一起用光。正确做法是让读者已知缓慢逼近角色已知：每一章只多给一条，且最好由角色付代价换来。信息分级表的作用，就是让你随时知道「现在读者到哪一层了」。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.scribophile.com/academy/what-is-worldbuilding" target="_blank" rel="noopener">Worldbuilding: The Ultimate Guide (Plus a Template)（Scribophile Academy，社区经验）</a>
-    —— 读「规则与限制」和「过度设定」两节，对照本讲模板看哪些字段被砍掉了以及为什么。<br />
+    —— 读「规则与限制」和「过度设定」两节，对照本讲模板看哪些字段被砍掉了以及为什么。
     <a href="https://www.scribophile.com/academy/what-is-verisimilitude-the-secret-ingredient-to-any-great-story" target="_blank" rel="noopener">What is Verisimilitude?（Scribophile Academy，社区经验）</a>
-    —— 读「具体细节与后果一致」那一节，它是本讲反驳「设定越多越真实」的依据。<br />
+    —— 读「具体细节与后果一致」那一节，它是本讲反驳「设定越多越真实」的依据。
     <a href="https://help.obsidian.md/links" target="_blank" rel="noopener">Internal links（Obsidian 官方帮助）</a>
-    —— 读双向链接与别名两节，照着把人物条目的三种称呼指向同一个人；不用 Obsidian 时，任何等价的双链笔记工具都行。<br />
+    —— 读双向链接与别名两节，照着把人物条目的三种称呼指向同一个人；不用 Obsidian 时，任何等价的双链笔记工具都行。
     <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories" target="_blank" rel="noopener">About repositories（GitHub 官方文档）</a>
-    —— 读「为什么用仓库」那一节，理解提交记录如何让「哪一章之前按旧规则写」可查；本地 Git 仓库即可，不必公开。<br />
+    —— 读「为什么用仓库」那一节，理解提交记录如何让「哪一章之前按旧规则写」可查；本地 Git 仓库即可，不必公开。
     上一讲：<a href="../lessons/0002-story-construction.html">第 2 讲 · 故事构件与故事引擎</a> · 下一讲：<a href="../lessons/0004-ideation-and-premise.html">第 4 讲 · 构思与前提变体</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

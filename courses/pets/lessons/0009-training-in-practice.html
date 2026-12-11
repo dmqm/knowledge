@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 训练实操：把原理变成一次会话</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0010-enrichment-and-welfare.html">第 10 讲 · 环境丰容与生活质量 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查</a>
-    <a class="tag" href="../reference/0002-emergency-signs.html">急诊信号速查</a>
-  </nav>
-
-  <p class="kicker">养猫养狗 · 第 9 讲</p>
+<!-- lc-lesson v1 -->
   <h1>训练实操：把原理变成一次会话</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把一个模糊的愿望（「别扑人」「进笼子别叫」）翻译成可观察的目标，按「定行为 → 拆步 → 标记 → 奖励 → 淡出」跑完一次三分钟训练，并说清卡住时该退回哪一步。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0008-behavior-problems.html">← 上一讲 · 第 8 讲 · 行为问题分级干预</a>
-    &nbsp;·&nbsp; <a href="0010-enrichment-and-welfare.html">下一讲 · 第 10 讲 · 环境丰容与生活质量 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-emergency-signs.html">急诊信号速查</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把一个模糊的愿望（「别扑人」「进笼子别叫」）翻译成可观察的目标，按「定行为 → 拆步 → 标记 → 奖励 → 淡出」跑完一次三分钟训练，并说清卡住时该退回哪一步。</p>
 
   <blockquote>
     <p>本讲是教育信息，不替代兽医诊断或行为学评估。训练中若出现僵住、躲藏、拒食、低吼或攻击，说明强度已经超过阈值，请停止并降低难度；行为突然改变、伴随疼痛或进食排泄异常时，先联系兽医。</p>
@@ -49,54 +26,54 @@
 
   <p>五关之外还有一个常被漏掉的元素：<strong>口令（cue）</strong>。口令是行为的前因，不是命令。它的加入时机在行为稳定之后——先有动作，再把口令放到动作之前，成功才标记奖励。口令要短、全家统一、一次只喊一次；在生气时喊口令，会让口令与威胁配对，之后这个口令就废了（行为学术语叫「毒化口令」，属于实践共识）。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l9-svg-title">
       <title id="l9-svg-title">训练会话的五道关口及各自的典型失败点：定行为、拆步、标记、奖励、淡出</title>
       <defs>
         <marker id="l9arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">五道关口：任何一关卡住，先退回上一关</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">五道关口：任何一关卡住，先退回上一关</text>
 
-      <rect class="f-wash s-accent" x="12" y="24" width="230" height="42" rx="8" />
-      <text class="t-accent" x="24" y="42" font-size="11">① 定行为：可观察、可计数</text>
-      <text class="t-muted" x="24" y="58" font-size="9">「臀部触地 2 秒」而不是「听话」</text>
+      <rect x="12" y="24" width="230" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="42" font-size="11" fill="currentColor" class="lc-svg-accent">① 定行为：可观察、可计数</text>
+      <text x="24" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">「臀部触地 2 秒」而不是「听话」</text>
 
-      <rect class="f-bg s-rule" x="12" y="72" width="230" height="42" rx="8" />
-      <text x="24" y="90" font-size="11">② 拆步：连续近似</text>
-      <text class="t-muted" x="24" y="106" font-size="9">成功率够高才进下一步</text>
+      <rect x="12" y="72" width="230" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="90" font-size="11" fill="currentColor">② 拆步：连续近似</text>
+      <text x="24" y="106" font-size="9" fill="currentColor" class="lc-svg-muted">成功率够高才进下一步</text>
 
-      <rect class="f-bg s-rule" x="12" y="120" width="230" height="42" rx="8" />
-      <text x="24" y="138" font-size="11">③ 标记：响片或短词</text>
-      <text class="t-muted" x="24" y="154" font-size="9">钉住动作发生的那一秒</text>
+      <rect x="12" y="120" width="230" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="138" font-size="11" fill="currentColor">③ 标记：响片或短词</text>
+      <text x="24" y="154" font-size="9" fill="currentColor" class="lc-svg-muted">钉住动作发生的那一秒</text>
 
-      <rect class="f-bg s-rule" x="12" y="168" width="230" height="42" rx="8" />
-      <text x="24" y="186" font-size="11">④ 奖励：高价值、即时</text>
-      <text class="t-muted" x="24" y="202" font-size="9">事后给是强化，事前给是贿赂</text>
+      <rect x="12" y="168" width="230" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="186" font-size="11" fill="currentColor">④ 奖励：高价值、即时</text>
+      <text x="24" y="202" font-size="9" fill="currentColor" class="lc-svg-muted">事后给是强化，事前给是贿赂</text>
 
-      <rect class="f-wash s-accent" x="12" y="216" width="230" height="42" rx="8" />
-      <text class="t-accent" x="24" y="234" font-size="11">⑤ 淡出：撤辅助、减奖励、加干扰</text>
-      <text class="t-muted" x="24" y="250" font-size="9">从「每次给」到「偶尔给」</text>
+      <rect x="12" y="216" width="230" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="234" font-size="11" fill="currentColor" class="lc-svg-accent">⑤ 淡出：撤辅助、减奖励、加干扰</text>
+      <text x="24" y="250" font-size="9" fill="currentColor" class="lc-svg-muted">从「每次给」到「偶尔给」</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M127 66 L127 70" marker-end="url(#l9arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M127 114 L127 118" marker-end="url(#l9arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M127 162 L127 166" marker-end="url(#l9arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M127 210 L127 214" marker-end="url(#l9arrow)" />
+      <path fill="none" stroke-width="1.1" d="M127 66 L127 70" marker-end="url(#l9arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M127 114 L127 118" marker-end="url(#l9arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M127 162 L127 166" marker-end="url(#l9arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M127 210 L127 214" marker-end="url(#l9arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-muted" x="258" y="40" font-size="9">失败点</text>
-      <text class="t-muted" x="258" y="56" font-size="9">目标含糊</text>
-      <text class="t-muted" x="258" y="88" font-size="9">步子太大</text>
-      <text class="t-muted" x="258" y="104" font-size="9">连续失败</text>
-      <text class="t-muted" x="258" y="136" font-size="9">标记太晚</text>
-      <text class="t-muted" x="258" y="152" font-size="9">奖励错位</text>
-      <text class="t-muted" x="258" y="184" font-size="9">奖励不值</text>
-      <text class="t-muted" x="258" y="200" font-size="9">或已吃饱</text>
-      <text class="t-muted" x="258" y="232" font-size="9">辅助不撤</text>
-      <text class="t-muted" x="258" y="248" font-size="9">只在训练场会</text>
+      <text x="258" y="40" font-size="9" fill="currentColor" class="lc-svg-muted">失败点</text>
+      <text x="258" y="56" font-size="9" fill="currentColor" class="lc-svg-muted">目标含糊</text>
+      <text x="258" y="88" font-size="9" fill="currentColor" class="lc-svg-muted">步子太大</text>
+      <text x="258" y="104" font-size="9" fill="currentColor" class="lc-svg-muted">连续失败</text>
+      <text x="258" y="136" font-size="9" fill="currentColor" class="lc-svg-muted">标记太晚</text>
+      <text x="258" y="152" font-size="9" fill="currentColor" class="lc-svg-muted">奖励错位</text>
+      <text x="258" y="184" font-size="9" fill="currentColor" class="lc-svg-muted">奖励不值</text>
+      <text x="258" y="200" font-size="9" fill="currentColor" class="lc-svg-muted">或已吃饱</text>
+      <text x="258" y="232" font-size="9" fill="currentColor" class="lc-svg-muted">辅助不撤</text>
+      <text x="258" y="248" font-size="9" fill="currentColor" class="lc-svg-muted">只在训练场会</text>
 
-      <text class="t-muted" x="12" y="282" font-size="9">读法：卡在哪一关，就在哪一关降难度；不要从第一关重来。</text>
+      <text x="12" y="282" font-size="9" fill="currentColor" class="lc-svg-muted">读法：卡在哪一关，就在哪一关降难度；不要从第一关重来。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上往下是顺序，右侧是每一关最常见的失败点。卡住时的动作是「退回上一关并降低要求」，不是「再练十遍」——重复失败只会让动物把训练与挫败配对。第⑤关最容易被跳过，也最能解释「在家会、出门不会」。</figcaption>
   </figure>
@@ -113,7 +90,7 @@
 
   <h2>决策链：一次三分钟会话</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>写目标。</strong> 一句话，可观察：谁、在什么条件下、做什么、做到什么程度。写完自问：别人能不能据此判断成功？不能就重写。</li>
     <li><strong>备强化物。</strong> 准备三种，做一次偏好测试，按价值排序。留出「大奖」只在难度提升时用——如果平时随便吃，关键时刻就没有加码空间。</li>
     <li><strong>热身三十秒。</strong> 先做一个它已经会的动作，成功两次再进新内容。热身同时是信号：这个时段开始工作了。</li>
@@ -126,37 +103,37 @@
 
   <p>会话长度按经验来：三到五分钟，一天两三次，比一次练半小时有效。原因是<strong>单位时间里的成功次数</strong>：短会话能每次都以成功结束，长会话后段常在重复失败。猫的会话再短些，一两次成功就收；猫对「被按住练」的容忍度很低，退出选项必须是真的。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 250" role="img" aria-labelledby="l9-svg-title2">
       <title id="l9-svg-title2">泛化阶梯：同一动作在五个逐级变难的条件里重练，每次只加一个变量，失败退回一级</title>
       <defs>
         <marker id="l9arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">泛化阶梯：同一动作，五个条件，一次只上一级</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">泛化阶梯：同一动作，五个条件，一次只上一级</text>
 
-      <rect class="f-bg s-rule" x="12" y="30" width="70" height="30" rx="6" />
-      <text x="22" y="50" font-size="9">客厅·无人</text>
-      <rect class="f-bg s-rule" x="92" y="64" width="70" height="30" rx="6" />
-      <text x="102" y="84" font-size="9">换房间</text>
-      <rect class="f-bg s-rule" x="172" y="98" width="70" height="30" rx="6" />
-      <text x="182" y="118" font-size="9">家里有人</text>
-      <rect class="f-wash s-accent" x="252" y="132" width="70" height="30" rx="6" />
-      <text class="t-accent" x="262" y="152" font-size="9">门口·声响</text>
-      <rect class="f-wash s-accent" x="332" y="166" width="70" height="30" rx="6" />
-      <text class="t-accent" x="342" y="186" font-size="9">户外·他犬</text>
+      <rect x="12" y="30" width="70" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="22" y="50" font-size="9" fill="currentColor">客厅·无人</text>
+      <rect x="92" y="64" width="70" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="102" y="84" font-size="9" fill="currentColor">换房间</text>
+      <rect x="172" y="98" width="70" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="182" y="118" font-size="9" fill="currentColor">家里有人</text>
+      <rect x="252" y="132" width="70" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="262" y="152" font-size="9" fill="currentColor" class="lc-svg-accent">门口·声响</text>
+      <rect x="332" y="166" width="70" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="342" y="186" font-size="9" fill="currentColor" class="lc-svg-accent">户外·他犬</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M82 48 L90 62" marker-end="url(#l9arrow2)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M162 82 L170 96" marker-end="url(#l9arrow2)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M242 116 L250 130" marker-end="url(#l9arrow2)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M322 150 L330 164" marker-end="url(#l9arrow2)" />
+      <path fill="none" stroke-width="1.1" d="M82 48 L90 62" marker-end="url(#l9arrow2)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M162 82 L170 96" marker-end="url(#l9arrow2)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M242 116 L250 130" marker-end="url(#l9arrow2)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M322 150 L330 164" marker-end="url(#l9arrow2)" stroke="currentColor" class="lc-svg-muted" />
 
-      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M368 196 L368 214 L48 214 L48 62" marker-end="url(#l9arrow2)" />
-      <text class="t-muted" x="120" y="230" font-size="9">失败就退回上一级，不是从头开始</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="3 3" d="M368 196 L368 214 L48 214 L48 62" marker-end="url(#l9arrow2)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="120" y="230" font-size="9" fill="currentColor" class="lc-svg-muted">失败就退回上一级，不是从头开始</text>
 
-      <text class="t-muted" x="12" y="248" font-size="9">读法：每上一级，奖励价值与次数都要临时加回去，稳定后再减。</text>
+      <text x="12" y="248" font-size="9" fill="currentColor" class="lc-svg-muted">读法：每上一级，奖励价值与次数都要临时加回去，稳定后再减。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从左下往右上看，每一级只比上一级多一个变量；越往上，环境越接近真实生活，难度也越高。虚线是返回路径：任何一级失败，退到上一级把成功率重新拉起来，再尝试。常见错误是把「户外」当第五级直接跳过去，结果狗在门口就失控。</figcaption>
   </figure>
@@ -189,8 +166,7 @@
 
   <p><strong>误区六：社会化就是多带出门、多见世面。</strong> 错在只算次数不算质量。十次被围住摸、被大狗冲撞的「见世面」，抵不上一次可控、能退出、结束得好的接触。脱敏要求低于阈值，「多见」经常正好相反。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 狗看到你拿零食才坐下，你按下响片再给零食。这一次强化了什么？</summary>
@@ -206,15 +182,14 @@
       <summary>3. 「在家会坐下，到楼下就不会」——下一步做什么？</summary>
       <p>走泛化阶梯，而不是重复练「坐下」。先换一个室内房间，再让另一个人下口令，再到门口有声响，最后才到户外；每级只加一个变量，成功率掉了就退回上一级，并把奖励价值临时加回去。户外一次成功，胜过客厅练二十次。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>（正在运行本工作区的 agent）。把「什么动作、在什么条件下、它具体做了什么、你怎么奖励或打断的」写清楚，它可以帮你把目标改成可观察的行为并排出阶梯——但涉及疼痛、用药或攻击行为，先联系兽医。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>（正在运行本工作区的 agent）。把「什么动作、在什么条件下、它具体做了什么、你怎么奖励或打断的」写清楚，它可以帮你把目标改成可观察的行为并排出阶梯——但涉及疼痛、用药或攻击行为，先联系兽医。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://avsab.org/wp-content/uploads/2024/12/AVSAB-Humane-Dog-Training-Position-Statement-2021.pdf" target="_blank" rel="noopener">AVSAB Humane Dog Training Position Statement（2021）</a>
-    —— 读它如何把「奖励导向」写成可执行的建议，以及它对厌恶性工具的具体清单；这是本讲方法边界的来源。<br />
-    延伸：<a href="https://avsab.org/wp-content/uploads/2026/08/How-to-Choose-a-Trainer-final-final.pdf" target="_blank" rel="noopener">How to Choose a Trainer（AVSAB）</a>——对照本讲的三个问题，看它列的绿旗与红旗分别是什么。<br />
+    —— 读它如何把「奖励导向」写成可执行的建议，以及它对厌恶性工具的具体清单；这是本讲方法边界的来源。
+    延伸：<a href="https://avsab.org/wp-content/uploads/2026/08/How-to-Choose-a-Trainer-final-final.pdf" target="_blank" rel="noopener">How to Choose a Trainer（AVSAB）</a>——对照本讲的三个问题，看它列的绿旗与红旗分别是什么。
     上一讲：<a href="0008-behavior-problems.html">第 8 讲 · 行为问题分级干预</a> ·
     下一讲：<a href="0010-enrichment-and-welfare.html">第 10 讲 · 环境丰容与生活质量</a> ·
     速查：<a href="../reference/0001-glossary.html">术语速查</a> ·
@@ -222,6 +197,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 4 讲 · 构思与前提变体</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0003-setting-bible.html">← 第 3 讲 · 设定圣经</a>
-    <a class="tag" href="../lessons/0005-outline-engineering.html">第 5 讲 · 大纲工程 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 4 讲</p>
+<!-- lc-lesson v1 -->
   <h1>构思与前提变体：把点子压成一句站得住的话</h1>
-  <p class="lede">这一讲交付两样东西：一段能让模型铺开十个前提变体的提示词，和一张把它们砍到两个的判据表。你负责判断，模型负责铺量——顺序反了，后面十一讲都在给一个站不住的前提补墙。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0003-setting-bible.html">← 上一讲 · 第 3 讲 · 设定圣经</a>
-    &nbsp;·&nbsp; <a href="0005-outline-engineering.html">下一讲 · 第 5 讲 · 大纲工程 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付两样东西：一段能让模型铺开十个前提变体的提示词，和一张把它们砍到两个的判据表。你负责判断，模型负责铺量——顺序反了，后面十一讲都在给一个站不住的前提补墙。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -40,8 +16,8 @@
 
   <p>把这句前提压成一句话前提（logline），用四个要素拆开。这四个要素出自本课资源清单里第 4 讲的社区教程，属<strong>社区经验</strong>层级：它不是实验结论，但它把「什么样的句子能让陌生人听懂你的书」这件事说清楚了。</p>
 
-  <table>
-    <caption>logline 四要素与自检句</caption>
+  <p class="lc-note">logline 四要素与自检句</p>
+<table>
     <thead>
       <tr><th>要素</th><th>写什么</th><th>不合格的样子</th></tr>
     </thead>
@@ -77,53 +53,53 @@
 
   <p>下面这条链的每一步都有交付物，上一步的输出就是下一步的输入。跳过第二步直接写，你会写出十个同义反复；跳过第五步直接选，你会在半年后说不清当初为什么选它。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="funnel-title">
       <title id="funnel-title">三层滤网：十个变体先压成一句 logline，再用四要素与三个压力测试问题过滤，最后留两个候选</title>
       <defs>
         <marker id="f-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">十个变体交给模型，三道判断留给你</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">十个变体交给模型，三道判断留给你</text>
 
-      <rect class="f-bg s-rule" x="12" y="26" width="396" height="32" rx="8" />
-      <text x="24" y="47" font-size="11">10 个前提变体：换障碍来源，不换人名</text>
+      <rect x="12" y="26" width="396" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="47" font-size="11" fill="currentColor">10 个前提变体：换障碍来源，不换人名</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 58 L210 72" marker-end="url(#f-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 58 L210 72" marker-end="url(#f-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="12" y="76" width="396" height="30" rx="8" />
-      <text x="24" y="96" font-size="11">每个压成一句 logline：超过 40 字就砍</text>
+      <rect x="12" y="76" width="396" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="96" font-size="11" fill="currentColor">每个压成一句 logline：超过 40 字就砍</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 106 L210 120" marker-end="url(#f-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 106 L210 120" marker-end="url(#f-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="12" y="124" width="94" height="28" rx="7" />
-      <text class="t-accent" x="22" y="142" font-size="10">主角</text>
-      <rect class="f-wash s-accent" x="112" y="124" width="94" height="28" rx="7" />
-      <text class="t-accent" x="122" y="142" font-size="10">目标</text>
-      <rect class="f-wash s-accent" x="212" y="124" width="94" height="28" rx="7" />
-      <text class="t-accent" x="222" y="142" font-size="10">障碍</text>
-      <rect class="f-wash s-accent" x="312" y="124" width="96" height="28" rx="7" />
-      <text class="t-accent" x="322" y="142" font-size="10">利害</text>
+      <rect x="12" y="124" width="94" height="28" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="22" y="142" font-size="10" fill="currentColor" class="lc-svg-accent">主角</text>
+      <rect x="112" y="124" width="94" height="28" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="122" y="142" font-size="10" fill="currentColor" class="lc-svg-accent">目标</text>
+      <rect x="212" y="124" width="94" height="28" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="222" y="142" font-size="10" fill="currentColor" class="lc-svg-accent">障碍</text>
+      <rect x="312" y="124" width="96" height="28" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="322" y="142" font-size="10" fill="currentColor" class="lc-svg-accent">利害</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 152 L210 166" marker-end="url(#f-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 152 L210 166" marker-end="url(#f-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="12" y="170" width="396" height="30" rx="8" />
-      <text x="24" y="190" font-size="11">三个压力测试：像谁 / 卖给谁 / 为什么现在写</text>
+      <rect x="12" y="170" width="396" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="190" font-size="11" fill="currentColor">三个压力测试：像谁 / 卖给谁 / 为什么现在写</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 200 L210 214" marker-end="url(#f-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 200 L210 214" marker-end="url(#f-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-accent" x="12" y="218" width="396" height="30" rx="8" />
-      <text class="t-accent" x="24" y="238" font-size="11">留 2 个：一个用来写，一个留作对照</text>
+      <rect x="12" y="218" width="396" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent" />
+      <text x="24" y="238" font-size="11" fill="currentColor" class="lc-svg-accent">留 2 个：一个用来写，一个留作对照</text>
 
-      <text class="t-muted" x="12" y="270" font-size="10">每一步都要写下一行理由；写不出理由的淘汰，等于没做判断。</text>
-      <text class="t-muted" x="12" y="286" font-size="10">任何一项得 0 分，直接出局。</text>
+      <text x="12" y="270" font-size="10" fill="currentColor" class="lc-svg-muted">每一步都要写下一行理由；写不出理由的淘汰，等于没做判断。</text>
+      <text x="12" y="286" font-size="10" fill="currentColor" class="lc-svg-muted">任何一项得 0 分，直接出局。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上往下看，第一层是模型的工作（数量），第二、三层是判断（过滤）。四个浅色格子对应四要素，任意一格空缺或凑数，这一条就不再往下走；越往下的箭头越不是自动的——它代表你要在纸上落一行判断，而不是看完觉得「差不多」。</figcaption>
   </figure>
 
-  <ol class="flow">
+  <ol>
     <li><strong>固定输入。</strong> 拿第 2 讲的故事引擎（主角、欲望、阻力、代价、变化）和第 3 讲设定圣经里的三条硬规则，抄进提示词的上下文段。输入不固定，十个变体就只是十种文风。</li>
     <li><strong>让模型铺十个变体。</strong> 用下面的提示词，要求每个变体换掉「障碍的来源」，而不是换人名。这一步只要多样性，不要质量判断。</li>
     <li><strong>每个压成一句 logline。</strong> 超过四十字就砍；砍不动说明这一句里有两个故事，先拆开再决定留哪个。</li>
@@ -131,8 +107,8 @@
     <li><strong>淘汰必须写明判据。</strong> 每个被删的变体写一行「违反了哪一条」。写不出判据的淘汰是凭感觉，凭感觉删掉的东西，三天后会回来找你。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">可复制：十个前提变体</p>
+  <aside class="lc-card">
+    <p><b>可复制：十个前提变体</b></p>
 <pre><code>角色：你是小说策划。你只负责产出可选前提，不负责判断哪个更好，也不替我决定写哪个。
 任务：基于下面的故事引擎，产出 10 个互不相同的故事前提，每个压成一句 logline。
 上下文：
@@ -149,10 +125,10 @@
 表格，列依次为：编号 | logline | 障碍来源 | 缺项 | 最容易被写坏的地方
 表格之后另起一段，列出你判断「最不像我风格」的两个变体，各说明理由。</code></pre>
     <p>换模型时改的是措辞，不是这五段结构；输出格式那段不要省，否则你还要手工整理一遍才能对照打分。</p>
-  </div>
+  </aside>
 
-  <table>
-    <caption>四要素评分：任一项 0 分即淘汰</caption>
+  <p class="lc-note">四要素评分：任一项 0 分即淘汰</p>
+<table>
     <thead>
       <tr><th>要素</th><th>0 分</th><th>1 分</th><th>2 分</th></tr>
     </thead>
@@ -181,18 +157,15 @@
 
   <p>这四种误区有一个共同点：它们都能写得很顺，而且模型很乐意帮你写得更顺。判断标准不在句子的漂亮程度，而在<strong>这句话里有没有一个人，为了一件具体的事，正在失去什么</strong>。有，就可以进第 5 讲；没有，回到故事引擎重来，比写到大纲再返工便宜得多。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.scribophile.com/academy/how-to-write-a-logline-for-a-book" target="_blank" rel="noopener">How to Write a Logline for a Book（Scribophile Academy，社区经验，核实 2026-12-11）</a>
-    —— 读它对四要素（主角、目标、障碍、利害）的定义与例句拆解，重点看它把散乱的一句话收成一个句子的顺序；本讲评分表的第一行就是从这里改写的。<br />
+    —— 读它对四要素（主角、目标、障碍、利害）的定义与例句拆解，重点看它把散乱的一句话收成一个句子的顺序；本讲评分表的第一行就是从这里改写的。
     配套：<a href="https://www.scribophile.com/academy/the-pitch" target="_blank" rel="noopener">How to Pitch a Book Idea to a Literary Agent</a>——读可比较作品（comps）与读者定位那一节，把「像谁、卖给谁」落到具体书名上；
-    <a href="https://www.scribophile.com/academy/what-makes-a-good-story" target="_blank" rel="noopener">What Makes a Good Story? 15 Elements Your Story Needs (and 3 to Avoid!)</a>——直接读要避免的三条（无代价、主角被动、主题先行），当淘汰判据用。<br />
+    <a href="https://www.scribophile.com/academy/what-makes-a-good-story" target="_blank" rel="noopener">What Makes a Good Story? 15 Elements Your Story Needs (and 3 to Avoid!)</a>——直接读要避免的三条（无代价、主角被动、主题先行），当淘汰判据用。
     上一讲：<a href="../lessons/0003-setting-bible.html">第 3 讲 · 设定圣经</a> · 下一讲：<a href="../lessons/0005-outline-engineering.html">第 5 讲 · 大纲工程</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

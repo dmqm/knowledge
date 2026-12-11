@@ -1,76 +1,61 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>提示词与流程速查卡 · AI 小说写作</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="导航">
-    <a class="tag" href="./0002-revision-checklist.html">改稿检查清单</a>
-    <a class="tag" href="../RESOURCES.md">资源清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 速查卡 0001</p>
+<!-- lc-lesson v1 -->
   <h1>提示词与流程速查卡</h1>
-  <p class="lede">这张卡把 12 讲压成两样东西：一个能反复套用的提示词结构，一条从构思到改稿的流水线。它给的是结构与约束，不是「神秘咒语」——换模型时要改的是措辞，不是这五段本身。</p>
+  <p class="lc-lede">这张卡把 12 讲压成两样东西：一个能反复套用的提示词结构，一条从构思到改稿的流水线。它给的是结构与约束，不是「神秘咒语」——换模型时要改的是措辞，不是这五段本身。</p>
 
   <blockquote>
     <p>使用前提：模型只对「这一轮你给它的上下文」负责。提示词不是命令它，而是把你脑子里的判断变成它唯一能读到的材料。缺哪一段，就会在对应的那一类故障上翻车——这张卡的后半部分就是按这个逻辑排的。</p>
   </blockquote>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="p-svg-title">
       <title id="p-svg-title">提示词五段结构：角色、任务、上下文、约束、输出格式共同构成一次生成，生成结果经人工自检后写回上下文与约束，再生成一次</title>
       <defs>
         <marker id="parrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="18" font-size="10">提示词 = 五段，缺哪段就出哪类故障</text>
+      <text x="12" y="18" font-size="10" fill="currentColor" class="lc-svg-muted">提示词 = 五段，缺哪段就出哪类故障</text>
 
-      <rect class="f-wash s-accent" x="12" y="26" width="76" height="44" rx="8" />
-      <text class="t-accent" x="20" y="44" font-size="11">角色</text>
-      <text class="t-muted" x="20" y="58" font-size="9">身份与口吻</text>
+      <rect x="12" y="26" width="76" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="20" y="44" font-size="11" fill="currentColor" class="lc-svg-accent">角色</text>
+      <text x="20" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">身份与口吻</text>
 
-      <rect class="f-bg s-rule" x="96" y="26" width="76" height="44" rx="8" />
-      <text x="104" y="44" font-size="11">任务</text>
-      <text class="t-muted" x="104" y="58" font-size="9">这一步做什么</text>
+      <rect x="96" y="26" width="76" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="104" y="44" font-size="11" fill="currentColor">任务</text>
+      <text x="104" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">这一步做什么</text>
 
-      <rect class="f-bg s-rule" x="180" y="26" width="76" height="44" rx="8" />
-      <text x="188" y="44" font-size="11">上下文</text>
-      <text class="t-muted" x="188" y="58" font-size="9">已有材料</text>
+      <rect x="180" y="26" width="76" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="188" y="44" font-size="11" fill="currentColor">上下文</text>
+      <text x="188" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">已有材料</text>
 
-      <rect class="f-bg s-rule" x="264" y="26" width="76" height="44" rx="8" />
-      <text x="272" y="44" font-size="11">约束</text>
-      <text class="t-muted" x="272" y="58" font-size="9">不许做什么</text>
+      <rect x="264" y="26" width="76" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="272" y="44" font-size="11" fill="currentColor">约束</text>
+      <text x="272" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">不许做什么</text>
 
-      <rect class="f-bg s-rule" x="348" y="26" width="60" height="44" rx="8" />
-      <text x="354" y="44" font-size="11">输出</text>
-      <text class="t-muted" x="354" y="58" font-size="9">交付格式</text>
+      <rect x="348" y="26" width="60" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="354" y="44" font-size="11" fill="currentColor">输出</text>
+      <text x="354" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">交付格式</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 70 L210 90" marker-end="url(#parrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 70 L210 90" marker-end="url(#parrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="12" y="94" width="396" height="40" rx="8" />
-      <text x="24" y="112" font-size="11">模型的一次生成：只做这一步，不判断好不好</text>
-      <text class="t-muted" x="24" y="126" font-size="9">生成的边界由「上下文 + 约束」决定，不由「请写得更好」决定</text>
+      <rect x="12" y="94" width="396" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="112" font-size="11" fill="currentColor">模型的一次生成：只做这一步，不判断好不好</text>
+      <text x="24" y="126" font-size="9" fill="currentColor" class="lc-svg-muted">生成的边界由「上下文 + 约束」决定，不由「请写得更好」决定</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 134 L210 154" marker-end="url(#parrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 134 L210 154" marker-end="url(#parrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="12" y="158" width="396" height="40" rx="8" />
-      <text class="t-accent" x="24" y="176" font-size="11">人工自检：结构 → 场景 → 句子 → 文字</text>
-      <text class="t-muted" x="24" y="190" font-size="9">一层只改一轮，改完把结论写回上下文与约束</text>
+      <rect x="12" y="158" width="396" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="176" font-size="11" fill="currentColor" class="lc-svg-accent">人工自检：结构 → 场景 → 句子 → 文字</text>
+      <text x="24" y="190" font-size="9" fill="currentColor" class="lc-svg-muted">一层只改一轮，改完把结论写回上下文与约束</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 198 L210 214" marker-end="url(#parrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 198 L210 214" marker-end="url(#parrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="12" y="218" width="396" height="34" rx="8" />
-      <text x="24" y="239" font-size="11">回流：把自检结论写进「上下文 / 约束」，再生成一次</text>
+      <rect x="12" y="218" width="396" height="34" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="239" font-size="11" fill="currentColor">回流：把自检结论写进「上下文 / 约束」，再生成一次</text>
 
-      <text class="t-muted" x="12" y="272" font-size="10">读法：五段是输入，生成是中间产物，自检与回流才是你做的事。</text>
-      <text class="t-muted" x="12" y="288" font-size="10">没有回流，第二轮只是在重复第一轮的错误。</text>
+      <text x="12" y="272" font-size="10" fill="currentColor" class="lc-svg-muted">读法：五段是输入，生成是中间产物，自检与回流才是你做的事。</text>
+      <text x="12" y="288" font-size="10" fill="currentColor" class="lc-svg-muted">没有回流，第二轮只是在重复第一轮的错误。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>先看第一排五个格子——任何一次提示都应当能拆进这五段。再看下面三步：生成、自检、回流。真正拉开差距的是最后一步：把「哪里不对」翻译成新的上下文或约束，而不是重写一遍「请写得更好」。</figcaption>
   </figure>
@@ -79,8 +64,8 @@
 
   <p>五段不是格式崇拜，每一段都对应一类可预测的失败。缺「角色」，口吻就漂移；缺「任务」，一次要求太多事就会东拉西扯；缺「上下文」，它只能靠套路补；缺「约束」，它会越界、说教、注水；缺「输出格式」，结果看着不错却没法粘回你的项目文件。</p>
 
-  <table>
-    <caption>五段的分工与自检句</caption>
+  <p class="lc-note">五段的分工与自检句</p>
+<table>
     <thead>
       <tr><th>段</th><th>写什么</th><th>常见错误</th><th>写完自查一句</th></tr>
     </thead>
@@ -144,7 +129,7 @@
 
   <p>流水线的顺序就是产物的顺序：每一步的交付物是下一步的输入。跳步的代价通常在第七步之后才暴露——正文写了两万字才发现故事引擎是空的。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>能力自测（0001）</strong>：用同一段材料跑三个不同提示，记录失败点（跑题、注水、忘设定）。产出：一页「这个模型在哪些环节需要人工接管」的清单。</li>
     <li><strong>故事引擎（0002）</strong>：定主角、欲望、阻力、代价、变化。产出：五行字段，每行一句话，能被别人复述。</li>
     <li><strong>设定圣经（0003）</strong>：写规则、代价、禁止项，并标注信息分级（作者已知 / 角色已知 / 读者已知）。产出：可直接检索的设定表。</li>
@@ -163,8 +148,8 @@
 
   <p>故障不是「模型不行」，多数是「某一层信息没给到」。下表按症状反查缺哪一段；改的是结构和约束，不是换更长的咒语。</p>
 
-  <table>
-    <caption>故障诊断表</caption>
+  <p class="lc-note">故障诊断表</p>
+<table>
     <thead>
       <tr><th>故障</th><th>典型信号</th><th>先怀疑</th><th>改写方向</th></tr>
     </thead>
@@ -204,23 +189,20 @@
 
   <h2>四、三条纪律</h2>
 
-  <div class="card">
-    <p class="card-title">让流水线不退回成「一键生成」</p>
+  <aside class="lc-card">
+    <p><b>让流水线不退回成「一键生成」</b></p>
     <p><strong>一次只改一层。</strong> 结构没定就改句子，等于给要拆的墙刷漆。改稿先问「这一层的问题是不是下一层造成的」，是就回到上一层。</p>
     <p><strong>缺信息就标【待确认】。</strong> 模型被允许编造时一定会编造；把「不知道」写成显式占位符，是你在流水线里保留判断权的最低成本方式。</p>
     <p><strong>每轮把结论写回文件。</strong> 自检发现的问题、改掉的设定、定下的口吻，都要落到设定表或人物卡里。只存在对话里的人，下一轮就失忆。</p>
-  </div>
+  </aside>
 
-  <p class="ask">想验证某条建议有没有依据？<strong>看资源清单里对应讲次的条目</strong>——速查卡给的是操作顺序，证据层级、出处与核实日期都在那边，两者冲突时以资源清单为准。</p>
+  <p>想验证某条建议有没有依据？<strong>看资源清单里对应讲次的条目</strong>——速查卡给的是操作顺序，证据层级、出处与核实日期都在那边，两者冲突时以资源清单为准。</p>
 
-  <p class="foot">
+  <p>
     <strong>延伸阅读（均来自本课资源清单）：</strong>
     <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering" target="_blank" rel="noopener">Prompt engineering techniques（微软官方文档）</a>——看 system 消息、few-shot 与 grounding 的官方定义；
     <a href="https://arxiv.org/abs/2210.06774" target="_blank" rel="noopener">Re3: Recursive Reprompting and Revision（arXiv 2210.06774，预印本）</a>——看「先计划、再扩写、后重写」为什么有效；
-    <a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine（arXiv 2303.17651，预印本）</a>——看自我反馈在什么条件下有用、什么条件下只是自我确认。<br />
+    <a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine（arXiv 2303.17651，预印本）</a>——看自我反馈在什么条件下有用、什么条件下只是自我确认。
     相关：<a href="./0002-revision-checklist.html">改稿检查清单</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

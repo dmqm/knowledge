@@ -1,29 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 8 讲 · 行为问题：先排查，再干预</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0009-training-in-practice.html">第 9 讲 · 训练实操与社会化 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查</a>
-    <a class="tag" href="../reference/0002-emergency-signs.html">急诊信号速查</a>
-  </nav>
-
-  <p class="kicker">养猫养狗 · 第 8 讲</p>
+<!-- lc-lesson v1 -->
   <h1>行为问题：先排查，再干预</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把分离焦虑、攻击、猫乱排泄、过度舔毛各自拆成「疾病 / 环境 / 学习」三层原因，按固定顺序处理，并说清哪一刻该转给兽医行为学专科。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0007-illness-and-emergency.html">← 上一讲 · 第 7 讲 · 常见疾病与急诊决策</a>
-    &nbsp;·&nbsp; <a href="0009-training-in-practice.html">下一讲 · 第 9 讲 · 训练实操与社会化 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-glossary.html">术语速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-emergency-signs.html">急诊信号速查</a>
-  </p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把分离焦虑、攻击、猫乱排泄、过度舔毛各自拆成「疾病 / 环境 / 学习」三层原因，按固定顺序处理，并说清哪一刻该转给兽医行为学专科。</p>
 
   <blockquote>
     <p>本讲是教育信息，不替代兽医诊断或行为学评估。行为突然改变、伴随疼痛、进食排泄异常，或出现咬伤与自伤时，请先联系兽医；涉及药物，必须由兽医评估后处方，本讲不给药名与剂量。</p>
@@ -47,45 +24,45 @@
 
   <p>四类问题共享一个结构：<strong>情绪唤醒 + 环境触发 + 学习历史</strong>。情绪决定强度，环境决定频率，学习决定形式（吠叫、喷尿还是舔秃）。三层都可改，但顺序不能反：先降唤醒，再改形式。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="l8-svg-title">
       <title id="l8-svg-title">行为问题的四级处理顺序：排除疾病、环境调整、行为干预、转诊，并标明可以提前转诊的红旗</title>
       <defs>
         <marker id="l8arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">顺序：能返回上一层，就不要往下跳</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">顺序：能返回上一层，就不要往下跳</text>
 
-      <rect class="f-wash s-accent" x="12" y="24" width="300" height="52" rx="8" />
-      <text class="t-accent" x="24" y="44" font-size="11">① 排除疾病</text>
-      <text class="t-muted" x="24" y="60" font-size="9">体检 · 血检 · 尿检 · 疼痛与甲状腺评估</text>
-      <text class="t-muted" x="24" y="72" font-size="9">突然改变 = 先假定医学原因</text>
+      <rect x="12" y="24" width="300" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="44" font-size="11" fill="currentColor" class="lc-svg-accent">① 排除疾病</text>
+      <text x="24" y="60" font-size="9" fill="currentColor" class="lc-svg-muted">体检 · 血检 · 尿检 · 疼痛与甲状腺评估</text>
+      <text x="24" y="72" font-size="9" fill="currentColor" class="lc-svg-muted">突然改变 = 先假定医学原因</text>
 
-      <rect class="f-bg s-rule" x="12" y="86" width="300" height="52" rx="8" />
-      <text x="24" y="106" font-size="11">② 环境调整</text>
-      <text class="t-muted" x="24" y="122" font-size="9">资源数量与分布 · 躲避点 · 可预测性</text>
-      <text class="t-muted" x="24" y="134" font-size="9">先让触发变少，再谈训练</text>
+      <rect x="12" y="86" width="300" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="106" font-size="11" fill="currentColor">② 环境调整</text>
+      <text x="24" y="122" font-size="9" fill="currentColor" class="lc-svg-muted">资源数量与分布 · 躲避点 · 可预测性</text>
+      <text x="24" y="134" font-size="9" fill="currentColor" class="lc-svg-muted">先让触发变少，再谈训练</text>
 
-      <rect class="f-bg s-rule" x="12" y="148" width="300" height="52" rx="8" />
-      <text x="24" y="168" font-size="11">③ 行为干预</text>
-      <text class="t-muted" x="24" y="184" font-size="9">管理触发 · 脱敏 + 反条件化</text>
-      <text class="t-muted" x="24" y="196" font-size="9">强化替代行为，不做惩罚</text>
+      <rect x="12" y="148" width="300" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="168" font-size="11" fill="currentColor">③ 行为干预</text>
+      <text x="24" y="184" font-size="9" fill="currentColor" class="lc-svg-muted">管理触发 · 脱敏 + 反条件化</text>
+      <text x="24" y="196" font-size="9" fill="currentColor" class="lc-svg-muted">强化替代行为，不做惩罚</text>
 
-      <rect class="f-wash s-accent" x="12" y="210" width="300" height="52" rx="8" />
-      <text class="t-accent" x="24" y="230" font-size="11">④ 转诊：兽医行为学专科</text>
-      <text class="t-muted" x="24" y="246" font-size="9">医学排除后仍持续 · 咬伤 · 自伤</text>
-      <text class="t-muted" x="24" y="258" font-size="9">药物只能由兽医处方与监测</text>
+      <rect x="12" y="210" width="300" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="230" font-size="11" fill="currentColor" class="lc-svg-accent">④ 转诊：兽医行为学专科</text>
+      <text x="24" y="246" font-size="9" fill="currentColor" class="lc-svg-muted">医学排除后仍持续 · 咬伤 · 自伤</text>
+      <text x="24" y="258" font-size="9" fill="currentColor" class="lc-svg-muted">药物只能由兽医处方与监测</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M318 110 L330 110" marker-end="url(#l8arrow)" />
-      <text class="t-muted" x="336" y="104" font-size="9">红旗：</text>
-      <text class="t-muted" x="336" y="120" font-size="9">咬伤破皮</text>
-      <text class="t-muted" x="336" y="134" font-size="9">自伤出血</text>
-      <text class="t-muted" x="336" y="148" font-size="9">无法独处</text>
-      <text class="t-muted" x="336" y="162" font-size="9">向儿童发难</text>
+      <path fill="none" stroke-width="1.2" d="M318 110 L330 110" marker-end="url(#l8arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="336" y="104" font-size="9" fill="currentColor" class="lc-svg-muted">红旗：</text>
+      <text x="336" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">咬伤破皮</text>
+      <text x="336" y="134" font-size="9" fill="currentColor" class="lc-svg-muted">自伤出血</text>
+      <text x="336" y="148" font-size="9" fill="currentColor" class="lc-svg-muted">无法独处</text>
+      <text x="336" y="162" font-size="9" fill="currentColor" class="lc-svg-muted">向儿童发难</text>
 
-      <text class="t-muted" x="12" y="286" font-size="9">读法：左侧四级是默认路径；红旗出现时，可从任意一级直接跳到第④级。</text>
+      <text x="12" y="286" font-size="9" fill="currentColor" class="lc-svg-muted">读法：左侧四级是默认路径；红旗出现时，可从任意一级直接跳到第④级。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上往下走，每一步都问「上一层还有没有没排除的可能」。右侧是例外：咬伤破皮、自伤出血、完全无法独处、对儿童发难，不必等前三级走完，直接转诊。第①格永远在最上面——跳过它做训练，是行为问题久治不愈最常见的解释。</figcaption>
   </figure>
@@ -98,15 +75,15 @@
 
   <h2>决策链：四级顺序，四类落点</h2>
 
-  <ol class="flow">
+  <ol>
     <li><strong>排除疾病。</strong> 任何「突然改变」先假定医学原因：体检、血检、尿检，猫加甲亢与血压评估，老年动物加认知与疼痛评估。乱排泄与过度舔毛必须查泌尿与皮肤；攻击要先排除疼痛与内分泌问题。</li>
     <li><strong>环境调整。</strong> 猫按经验口径给资源：常见做法是资源数比动物数多 1，但关键是分散与可及，不是数字本身——砂盆、水碗、休息点与抓挠柱分散放置、避开冲突通道；犬的独处空间固定、出门流程一致。先把「每天要面对几次超阈值情境」降下来，训练才有成功的机会。</li>
     <li><strong>行为干预。</strong> 管理触发 + 脱敏（从低于阈值的强度开始）+ 反条件化（触发与高价值奖励配对）+ 强化替代行为（坐下等待、去垫子、离开现场）。全程不用惩罚：惩罚压制的是表现，不是情绪。</li>
     <li><strong>转诊。</strong> 医学排除后仍持续、出现伤害、或家庭无法安全执行时，转兽医行为学专科——换一个能做医学诊断与处方的人接手。</li>
   </ol>
 
-  <table>
-    <caption>四类问题在每一层各查什么（具体项目由兽医与行为专业人员决定）</caption>
+  <p class="lc-note">四类问题在每一层各查什么（具体项目由兽医与行为专业人员决定）</p>
+<table>
     <thead>
       <tr><th>问题</th><th>① 排除疾病</th><th>② 环境</th><th>③ 行为</th><th>④ 转诊信号</th></tr>
     </thead>
@@ -152,46 +129,46 @@
 
   <p>转诊前准备好材料，能让一次会诊抵三次：独处时的视频、行为日志（何时发生、持续多久、之前发生了什么、你怎么处理、有无变化）、既往病历与检查结果、试过的方案与结果。也要如实说明「我用过惩罚」——这不是自首，而是必要信息，因为惩罚历史会改变动物的预警信号与风险评估。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 268" role="img" aria-labelledby="l8-svg-title2">
       <title id="l8-svg-title2">猫在砂盆外排尿的两种模式：蹲下平面排泄与站立喷尿标记，各自的排查路径不同</title>
       <defs>
         <marker id="l8arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">同样是「乱尿」，先看姿势与位置</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">同样是「乱尿」，先看姿势与位置</text>
 
-      <rect class="f-bg s-rule" x="12" y="24" width="186" height="44" rx="8" />
-      <text x="24" y="42" font-size="11">蹲下 · 在平面排尿或排便</text>
-      <text class="t-muted" x="24" y="58" font-size="9">模式一：排泄</text>
+      <rect x="12" y="24" width="186" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="24" y="42" font-size="11" fill="currentColor">蹲下 · 在平面排尿或排便</text>
+      <text x="24" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">模式一：排泄</text>
 
-      <rect class="f-bg s-rule" x="222" y="24" width="186" height="44" rx="8" />
-      <text x="234" y="42" font-size="11">站立 · 尾巴抖 · 喷向垂直面</text>
-      <text class="t-muted" x="234" y="58" font-size="9">模式二：标记</text>
+      <rect x="222" y="24" width="186" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="234" y="42" font-size="11" fill="currentColor">站立 · 尾巴抖 · 喷向垂直面</text>
+      <text x="234" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">模式二：标记</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 68 L105 82" marker-end="url(#l8arrow2)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M315 68 L315 82" marker-end="url(#l8arrow2)" />
+      <path fill="none" stroke-width="1.2" d="M105 68 L105 82" marker-end="url(#l8arrow2)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M315 68 L315 82" marker-end="url(#l8arrow2)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="12" y="86" width="186" height="112" rx="8" />
-      <text class="t-accent" x="24" y="106" font-size="10">先查医学</text>
-      <text class="t-muted" x="24" y="122" font-size="9">FLUTD · 结石 · 疼痛</text>
-      <text class="t-muted" x="24" y="136" font-size="9">甲亢 · 认知障碍</text>
-      <text class="t-accent" x="24" y="158" font-size="10">再查砂盆</text>
-      <text class="t-muted" x="24" y="174" font-size="9">数量 · 无盖 · 位置</text>
-      <text class="t-muted" x="24" y="188" font-size="9">清洁 · 出入口是否被堵</text>
+      <rect x="12" y="86" width="186" height="112" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="106" font-size="10" fill="currentColor" class="lc-svg-accent">先查医学</text>
+      <text x="24" y="122" font-size="9" fill="currentColor" class="lc-svg-muted">FLUTD · 结石 · 疼痛</text>
+      <text x="24" y="136" font-size="9" fill="currentColor" class="lc-svg-muted">甲亢 · 认知障碍</text>
+      <text x="24" y="158" font-size="10" fill="currentColor" class="lc-svg-accent">再查砂盆</text>
+      <text x="24" y="174" font-size="9" fill="currentColor" class="lc-svg-muted">数量 · 无盖 · 位置</text>
+      <text x="24" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">清洁 · 出入口是否被堵</text>
 
-      <rect class="f-bg s-rule" x="222" y="86" width="186" height="112" rx="8" />
-      <text x="234" y="106" font-size="10">先查冲突与应激</text>
-      <text class="t-muted" x="234" y="122" font-size="9">领地 · 新成员 · 窗外猫</text>
-      <text class="t-muted" x="234" y="136" font-size="9">环境变动 · 气味被改写</text>
-      <text x="234" y="158" font-size="10">再评估标记</text>
-      <text class="t-muted" x="234" y="174" font-size="9">绝育状态 · 资源分布</text>
-      <text class="t-muted" x="234" y="188" font-size="9">是否持续到需要转诊</text>
+      <rect x="222" y="86" width="186" height="112" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="234" y="106" font-size="10" fill="currentColor">先查冲突与应激</text>
+      <text x="234" y="122" font-size="9" fill="currentColor" class="lc-svg-muted">领地 · 新成员 · 窗外猫</text>
+      <text x="234" y="136" font-size="9" fill="currentColor" class="lc-svg-muted">环境变动 · 气味被改写</text>
+      <text x="234" y="158" font-size="10" fill="currentColor">再评估标记</text>
+      <text x="234" y="174" font-size="9" fill="currentColor" class="lc-svg-muted">绝育状态 · 资源分布</text>
+      <text x="234" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">是否持续到需要转诊</text>
 
-      <text class="t-muted" x="12" y="222" font-size="9">读法：模式决定第一步查什么；但两条路径的第①步都是医学排查，因为疼痛</text>
-      <text class="t-muted" x="12" y="238" font-size="9">会让猫把砂盆与疼配对。两种模式也可能同时存在，别只认一种。</text>
+      <text x="12" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">读法：模式决定第一步查什么；但两条路径的第①步都是医学排查，因为疼痛</text>
+      <text x="12" y="238" font-size="9" fill="currentColor" class="lc-svg-muted">会让猫把砂盆与疼配对。两种模式也可能同时存在，别只认一种。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>先看猫的姿势与尿的位置，再进对应分支。左边重点在膀胱与砂盆条件，右边重点在冲突与应激。两条路都从医学排查开始，不能因为「看起来像行为问题」就跳过。两种模式同时出现时，先按医学排查做。</figcaption>
   </figure>
@@ -208,8 +185,7 @@
 
   <p><strong>误区五：行为问题找训练师就够了。</strong> 错在跳过医学鉴别。训练师不做体检、不做化验、不能开药；如果底层是甲亢、疼痛或泌尿疾病，训练越认真，延误越久。两者是接力，不是替代。</p>
 
-  <div class="quiz">
-    <p class="card-title">自测：先自己想，再展开对照</p>
+    <p><b>自测：先自己想，再展开对照</b></p>
 
     <details>
       <summary>1. 猫开始在砂盆外排尿，第一步该做什么？</summary>
@@ -225,15 +201,14 @@
       <summary>3. 恐惧性攻击的狗，为什么「呵斥压住」反而更危险？</summary>
       <p>因为它压住的是预警，不是恐惧。低吼、后退、僵住是它在说「太近了」；惩罚这些信号会让它学到「预警没用」，于是下次跳过预警直接咬，同时把你与「不可预测的威胁」配对。正确方向是拉开距离、识别阈值、脱敏加反条件化，出现咬伤时转诊。</p>
     </details>
-  </div>
 
-  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>（正在运行本工作区的 agent）。把「什么场景、它具体做了什么、之前发生了什么、你怎么处理的」讲清楚，它可以帮你拆成可观察的行为与四级方案——但涉及疼痛、用药或咬伤，先联系兽医。</p>
+  <p>这一讲哪里没说清？<strong>回头直接问你的老师</strong>（正在运行本工作区的 agent）。把「什么场景、它具体做了什么、之前发生了什么、你怎么处理的」讲清楚，它可以帮你拆成可观察的行为与四级方案——但涉及疼痛、用药或咬伤，先联系兽医。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.msdvetmanual.com/dog-owners/behavior-of-dogs/behavior-problems-in-dogs" target="_blank" rel="noopener">Behavior Problems in Dogs（Merck Veterinary Manual, 饲主版）</a>
-    —— 看它如何把分离相关行为、排泄与攻击分级，注意每一节开头都在讲「先排除医学原因」，这正是本讲顺序的来源。<br />
-    延伸：<a href="https://avsab.org/wp-content/uploads/2024/12/Dominance_Position_Statement-download.pdf" target="_blank" rel="noopener">AVSAB Dominance Position Statement</a>——读它如何区分「资源关系」与「个体性格」，以及为什么压制式方法会增加风险。<br />
+    —— 看它如何把分离相关行为、排泄与攻击分级，注意每一节开头都在讲「先排除医学原因」，这正是本讲顺序的来源。
+    延伸：<a href="https://avsab.org/wp-content/uploads/2024/12/Dominance_Position_Statement-download.pdf" target="_blank" rel="noopener">AVSAB Dominance Position Statement</a>——读它如何区分「资源关系」与「个体性格」，以及为什么压制式方法会增加风险。
     上一讲：<a href="0007-illness-and-emergency.html">第 7 讲 · 常见疾病与急诊决策</a> ·
     下一讲：<a href="0009-training-in-practice.html">第 9 讲 · 训练实操与社会化</a> ·
     速查：<a href="../reference/0001-glossary.html">术语速查</a> ·
@@ -241,6 +216,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

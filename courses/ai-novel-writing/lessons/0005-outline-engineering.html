@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 5 讲 · 大纲工程</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0004-ideation-and-premise.html">← 第 4 讲 · 构思与前提变体</a>
-    <a class="tag" href="../lessons/0006-characters-and-dialogue.html">第 6 讲 · 人物与对话 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 5 讲</p>
+<!-- lc-lesson v1 -->
   <h1>大纲工程：把大纲当依赖图，不当摘要</h1>
-  <p class="lede">这一讲交付一张章节表、一段只扩一层的提示词和一份缺口检查清单。判断标准只有一条：删掉任何一章，后面有没有章节塌掉——塌掉的才叫情节，不塌的叫装饰。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0004-ideation-and-premise.html">← 上一讲 · 第 4 讲 · 构思与前提变体</a>
-    &nbsp;·&nbsp; <a href="0006-characters-and-dialogue.html">下一讲 · 第 6 讲 · 人物与对话 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付一张章节表、一段只扩一层的提示词和一份缺口检查清单。判断标准只有一条：删掉任何一章，后面有没有章节塌掉——塌掉的才叫情节，不塌的叫装饰。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -38,52 +14,52 @@
 
   <p>依赖图有两种边。一种是<strong>向前的因果边</strong>：这一章的选择改变了下一章的条件（他偷了钥匙，所以第 9 章才进得去地下室）。另一种是<strong>跨线的回收边</strong>：第 2 章埋下的东西，第 21 章才用上（伏笔与回收，setup 与 payoff）。两种边都要在表上写出来，否则你在第 15 章卡住时，只能凭记忆翻前文——而 AI 连记忆都没有，它只有你这一轮给它的上下文。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="graph-title">
       <title id="graph-title">大纲依赖图：主线五个节点由因果箭头相连，两条伏笔从第二章与第五章虚线连到第二幕转折与结局，表示回收</title>
       <defs>
         <marker id="g-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">实线 = 因果（因为前一章，才有后一章）；虚线 = 伏笔回收</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">实线 = 因果（因为前一章，才有后一章）；虚线 = 伏笔回收</text>
 
-      <rect class="f-wash s-accent" x="8" y="26" width="72" height="32" rx="8" />
-      <text class="t-accent" x="18" y="46" font-size="10">前提</text>
-      <rect class="f-bg s-rule" x="92" y="26" width="72" height="32" rx="8" />
-      <text x="100" y="46" font-size="10">激励事件</text>
-      <rect class="f-bg s-rule" x="176" y="26" width="72" height="32" rx="8" />
-      <text x="184" y="46" font-size="10">幕一转折</text>
-      <rect class="f-bg s-rule" x="260" y="26" width="72" height="32" rx="8" />
-      <text x="268" y="46" font-size="10">幕二转折</text>
-      <rect class="f-wash s-accent" x="344" y="26" width="68" height="32" rx="8" />
-      <text class="t-accent" x="352" y="46" font-size="10">结局</text>
+      <rect x="8" y="26" width="72" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="18" y="46" font-size="10" fill="currentColor" class="lc-svg-accent">前提</text>
+      <rect x="92" y="26" width="72" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="100" y="46" font-size="10" fill="currentColor">激励事件</text>
+      <rect x="176" y="26" width="72" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="184" y="46" font-size="10" fill="currentColor">幕一转折</text>
+      <rect x="260" y="26" width="72" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="268" y="46" font-size="10" fill="currentColor">幕二转折</text>
+      <rect x="344" y="26" width="68" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="352" y="46" font-size="10" fill="currentColor" class="lc-svg-accent">结局</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M80 42 L88 42" marker-end="url(#g-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M164 42 L172 42" marker-end="url(#g-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M248 42 L256 42" marker-end="url(#g-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M332 42 L340 42" marker-end="url(#g-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M80 42 L88 42" marker-end="url(#g-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M164 42 L172 42" marker-end="url(#g-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M248 42 L256 42" marker-end="url(#g-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M332 42 L340 42" marker-end="url(#g-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="8" y="104" width="150" height="34" rx="8" />
-      <text x="16" y="120" font-size="10">伏笔 A｜第 2 章：钥匙</text>
-      <text class="t-muted" x="16" y="132" font-size="9">先被看见，不被解释</text>
+      <rect x="8" y="104" width="150" height="34" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="16" y="120" font-size="10" fill="currentColor">伏笔 A｜第 2 章：钥匙</text>
+      <text x="16" y="132" font-size="9" fill="currentColor" class="lc-svg-muted">先被看见，不被解释</text>
 
-      <rect class="f-bg s-rule" x="170" y="104" width="150" height="34" rx="8" />
-      <text x="178" y="120" font-size="10">伏笔 B｜第 5 章：旧伤</text>
-      <text class="t-muted" x="178" y="132" font-size="9">读者记得，角色不提</text>
+      <rect x="170" y="104" width="150" height="34" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="178" y="120" font-size="10" fill="currentColor">伏笔 B｜第 5 章：旧伤</text>
+      <text x="178" y="132" font-size="9" fill="currentColor" class="lc-svg-muted">读者记得，角色不提</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="4 3" d="M150 104 C210 92 250 78 288 60" marker-end="url(#g-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="4 3" d="M310 104 C340 92 360 80 372 60" marker-end="url(#g-arrow)" />
-      <text class="t-muted" x="196" y="84" font-size="9">回收，改变局势</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="4 3" d="M150 104 C210 92 250 78 288 60" marker-end="url(#g-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" stroke-dasharray="4 3" d="M310 104 C340 92 360 80 372 60" marker-end="url(#g-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="196" y="84" font-size="9" fill="currentColor" class="lc-svg-muted">回收，改变局势</text>
 
-      <rect class="f-surface s-accent" x="8" y="168" width="404" height="46" rx="8" />
-      <text class="t-accent" x="18" y="186" font-size="10">每章一问：删掉它，后面哪一章会塌？</text>
-      <text class="t-muted" x="18" y="202" font-size="9">塌陷处必须有名字；答不出名字的章，就是可以删的章</text>
+      <rect x="8" y="168" width="404" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent" />
+      <text x="18" y="186" font-size="10" fill="currentColor" class="lc-svg-accent">每章一问：删掉它，后面哪一章会塌？</text>
+      <text x="18" y="202" font-size="9" fill="currentColor" class="lc-svg-muted">塌陷处必须有名字；答不出名字的章，就是可以删的章</text>
 
-      <text class="t-muted" x="12" y="240" font-size="10">上半排是主线，下面两个格子是跨线的账。</text>
-      <text class="t-muted" x="12" y="258" font-size="10">伏笔必须有回收章，回收必须改变局势——只做解释不算回收。</text>
-      <text class="t-muted" x="12" y="276" font-size="10">没有回收章的伏笔，在读者那里就是断线。</text>
+      <text x="12" y="240" font-size="10" fill="currentColor" class="lc-svg-muted">上半排是主线，下面两个格子是跨线的账。</text>
+      <text x="12" y="258" font-size="10" fill="currentColor" class="lc-svg-muted">伏笔必须有回收章，回收必须改变局势——只做解释不算回收。</text>
+      <text x="12" y="276" font-size="10" fill="currentColor" class="lc-svg-muted">没有回收章的伏笔，在读者那里就是断线。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>先看上一排五个格子，实线箭头表示「因为前一格，才有后一格」；再往下看两个伏笔格子，虚线斜着连回主线，落点就是回收章。要检查的只有两件事：每条实线能不能说出因果，每条虚线有没有落点。落点不在，这一笔就是白埋的。</figcaption>
   </figure>
@@ -112,14 +88,14 @@
 
   <p>三步的顺序不能换。先生成再删改，是因为空白页最难；先删改再检查，是因为模型会替你补上它以为你需要的东西，而缺口恰恰是它补得最顺的地方。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>生成：一次只扩一层。</strong> 先用一句话前提扩出三幕各三个节拍，人工选定后再扩成章节四行表。每层都新建一轮对话，把上层的成品贴进上下文，不要指望它记得上一轮。</li>
     <li><strong>删改：删掉不推动因果的节拍。</strong> 对每一章问「删掉它，后面哪一章塌」。塌不出名字的，合并或删除；两个章功能重复的，合成一章。这一步的产出是「章数变少、每章变重」。</li>
     <li><strong>检查：按清单逐条打勾。</strong> 用下面的清单过一遍，缺什么补什么，补不动就说明这一层还没到可以写正文的程度。清单不过关就往下写，问题会在第三十章一起爆出来。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">可复制：只扩一层的大纲提示词</p>
+  <aside class="lc-card">
+    <p><b>可复制：只扩一层的大纲提示词</b></p>
 <pre><code>角色：你是长篇小说大纲助手。你只扩展我指定的这一层，不越过它往下写正文，也不替我判断故事好不好。
 任务：把下面这一层内容扩展成【下一层：章节四行表】。如果上一层还不是节拍表，先在「先决条件」里给出三行节拍草稿，不要直接跳到章节表。本次只做这一层。
 上下文：
@@ -139,10 +115,10 @@
 表格，列依次为：章号 | 目标 | 阻力 | 转折 | 钩子 | 依赖 | 被依赖
 表格之后依次输出：伏笔表、「本层最薄弱的三个位置」及其理由。</code></pre>
     <p>第二层用完，把模型给出的章节表整份贴回下一轮，再要它扩到场景——这就是「把大纲当上下文反复注入」的具体做法。</p>
-  </div>
+  </aside>
 
-  <table>
-    <caption>缺口检查清单：每条都能当场判定有 / 没有</caption>
+  <p class="lc-note">缺口检查清单：每条都能当场判定有 / 没有</p>
+<table>
     <thead>
       <tr><th>检查项</th><th>判定方式</th><th>不过关时先改哪里</th></tr>
     </thead>
@@ -170,19 +146,16 @@
 
   <p>三种误区的共同点在于<strong>把「完成度」当成「有结构」</strong>。一份三十章的表可以完全没有依赖边，一份八章的表可以每条边都承重。你要的不是更长的表，是更少的章、更硬的边——这样第 6 讲的人物卡放进来时，每个人都知道自己在这一章里要干什么。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.scribophile.com/academy/how-to-outline-a-novel" target="_blank" rel="noopener">How to Outline a Novel: The Complete Guide（Scribophile Academy，社区经验，核实 2026-12-11）</a>
-    —— 读它列出的常见坑（章章平铺、钩子全堆在结尾、伏笔无回收）那一节；本讲的缺口检查表就是把这些坑逐条改成可判定的问句。<br />
+    —— 读它列出的常见坑（章章平铺、钩子全堆在结尾、伏笔无回收）那一节；本讲的缺口检查表就是把这些坑逐条改成可判定的问句。
     配套：<a href="https://www.scribophile.com/academy/how-to-plot-a-story-using-the-snowflake-method" target="_blank" rel="noopener">How to Plot a Story Using the Snowflake Method</a>——读一句话 → 一段 → 人物 → 场景的展开顺序，这正是「一次只扩一层」的来源；
     <a href="https://www.scribophile.com/academy/what-is-the-three-act-structure" target="_blank" rel="noopener">The Three-Act Structure</a>——只看转折点的位置参照，不当硬指标；
-    <a href="https://arxiv.org/abs/2210.06774" target="_blank" rel="noopener">Re3: Generating Longer Stories With Recursive Reprompting and Revision（arXiv 2210.06774，预印本）</a>——读它的计划—扩写—重写三阶段设计，理解为什么大纲要每轮重新注入。<br />
+    <a href="https://arxiv.org/abs/2210.06774" target="_blank" rel="noopener">Re3: Generating Longer Stories With Recursive Reprompting and Revision（arXiv 2210.06774，预印本）</a>——读它的计划—扩写—重写三阶段设计，理解为什么大纲要每轮重新注入。
     上一讲：<a href="../lessons/0004-ideation-and-premise.html">第 4 讲 · 构思与前提变体</a> · 下一讲：<a href="../lessons/0006-characters-and-dialogue.html">第 6 讲 · 人物与对话</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

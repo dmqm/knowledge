@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 11 讲 · 工具链与自动化</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0010-layered-revision.html">← 第 10 讲 · 分层改稿</a>
-    <a class="tag" href="../lessons/0012-ethics-and-authorship.html">第 12 讲 · 伦理与创作主权 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 11 讲</p>
+<!-- lc-lesson v1 -->
   <h1>工具链与自动化：把重复劳动交出去，把判断留下</h1>
-  <p class="lede">这一讲交付一套项目文件夹结构、一张任务到模型的选型表、一份隐私检查清单。目标不是找到最好的工具，而是让「今天该写什么、该问哪个模型、哪些东西不能上传」变成不需要每天重新决定的事。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0010-layered-revision.html">← 上一讲 · 第 10 讲 · 分层改稿</a>
-    &nbsp;·&nbsp; <a href="0012-ethics-and-authorship.html">下一讲 · 第 12 讲 · 伦理与创作主权 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付一套项目文件夹结构、一张任务到模型的选型表、一份隐私检查清单。目标不是找到最好的工具，而是让「今天该写什么、该问哪个模型、哪些东西不能上传」变成不需要每天重新决定的事。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -60,15 +36,15 @@
 
   <p>四步里最容易被跳过的是第一步和第四步：建目录觉得浪费时间，每周检查觉得没必要。结果是第三周开始，你在聊天记录里找「上次那个设定到底怎么写的」。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>建项目文件夹。</strong> 按下面那棵树建，一次建完，之后只往里放，不改结构。</li>
     <li><strong>做任务到模型的映射。</strong> 把本周要做的活列出来，按「错了会不会毁掉整章」分成判断档与执行档，各指定一个默认模型。写进项目根目录的 <code>README.md</code>，别记在脑子里。</li>
     <li><strong>每日循环：计划 → 生成 → 摘要 → 提交。</strong> 开工前写一句「今天写哪一场、这一场结束时要改变什么」；生成时只给必要的上下文；写完立刻写摘要；关电脑前提交一次。</li>
     <li><strong>每周一致性检查。</strong> 用第 9 讲的四类检查（人物、时间线、设定、伏笔）过一遍本周的 <code>diff</code>，更新设定圣经，清掉这周攒下的临时提示词文件。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">可复制：项目文件夹结构</p>
+  <aside class="lc-card">
+    <p><b>可复制：项目文件夹结构</b></p>
 <pre><code>my-novel/
   README.md              任务→模型映射、命名规则、本周目标
   story-bible/
@@ -89,10 +65,10 @@
   ai-use-log.md          哪一章哪一步用了 AI，给第 12 讲用
 </code></pre>
     <p>目录名用英文是为了少踩编码坑，正文照常用中文。故事 bible 里的每个文件都要能被单独贴进对话——超过两屏的设定文件，模型只会记住开头。</p>
-  </div>
+  </aside>
 
-  <table>
-    <caption>任务到模型的选型表：按错误代价分档，不按排行榜</caption>
+  <p class="lc-note">任务到模型的选型表：按错误代价分档，不按排行榜</p>
+<table>
     <thead>
       <tr><th>任务</th><th>选型</th><th>为什么</th></tr>
     </thead>
@@ -105,58 +81,58 @@
     </tbody>
   </table>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="wf-title">
       <title id="wf-title">每日循环与每周检查：计划、生成、写摘要、提交四步构成一天的闭环，第二天从上一章摘要开始；每周对一周的改动做一次人物、时间线、设定、伏笔四类一致性检查</title>
       <defs>
         <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">一天一圈，一圈只产出一场；摘要当场写，不攒</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">一天一圈，一圈只产出一场；摘要当场写，不攒</text>
 
-      <rect class="f-wash s-accent" x="12" y="28" width="88" height="42" rx="8" />
-      <text class="t-accent" x="22" y="46" font-size="10">① 计划</text>
-      <text class="t-muted" x="22" y="60" font-size="8">写哪一场</text>
+      <rect x="12" y="28" width="88" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="22" y="46" font-size="10" fill="currentColor" class="lc-svg-accent">① 计划</text>
+      <text x="22" y="60" font-size="8" fill="currentColor" class="lc-svg-muted">写哪一场</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M102 49 L114 49" marker-end="url(#wf-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M102 49 L114 49" marker-end="url(#wf-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="118" y="28" width="88" height="42" rx="8" />
-      <text x="128" y="46" font-size="10">② 生成</text>
-      <text class="t-muted" x="128" y="60" font-size="8">只给必要上下文</text>
+      <rect x="118" y="28" width="88" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="128" y="46" font-size="10" fill="currentColor">② 生成</text>
+      <text x="128" y="60" font-size="8" fill="currentColor" class="lc-svg-muted">只给必要上下文</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M208 49 L220 49" marker-end="url(#wf-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M208 49 L220 49" marker-end="url(#wf-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="224" y="28" width="88" height="42" rx="8" />
-      <text x="234" y="46" font-size="10">③ 写摘要</text>
-      <text class="t-muted" x="234" y="60" font-size="8">150 字以内</text>
+      <rect x="224" y="28" width="88" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="234" y="46" font-size="10" fill="currentColor">③ 写摘要</text>
+      <text x="234" y="60" font-size="8" fill="currentColor" class="lc-svg-muted">150 字以内</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M314 49 L326 49" marker-end="url(#wf-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M314 49 L326 49" marker-end="url(#wf-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="330" y="28" width="78" height="42" rx="8" />
-      <text x="340" y="46" font-size="10">④ 提交</text>
-      <text class="t-muted" x="340" y="60" font-size="8">写清改了什么</text>
+      <rect x="330" y="28" width="78" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="340" y="46" font-size="10" fill="currentColor">④ 提交</text>
+      <text x="340" y="60" font-size="8" fill="currentColor" class="lc-svg-muted">写清改了什么</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="4 3" d="M369 70 L369 86 L56 86 L56 70" marker-end="url(#wf-arrow)" />
-      <text class="t-muted" x="150" y="102" font-size="8">第二天：上一章摘要 + 本章细纲，进新的会话</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="4 3" d="M369 70 L369 86 L56 86 L56 70" marker-end="url(#wf-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="150" y="102" font-size="8" fill="currentColor" class="lc-svg-muted">第二天：上一章摘要 + 本章细纲，进新的会话</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" stroke-dasharray="4 3" d="M210 108 L210 138" marker-end="url(#wf-arrow)" />
+      <path fill="none" stroke-width="1.1" stroke-dasharray="4 3" d="M210 108 L210 138" marker-end="url(#wf-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="12" y="142" width="396" height="58" rx="8" />
-      <text class="t-accent" x="24" y="161" font-size="11">每周一次：对着本周的 diff 过四类检查</text>
-      <text class="t-muted" x="24" y="177" font-size="9">人物属性是否漂移 · 时间线是否闭合 · 设定是否被违反 · 伏笔埋了有没有回收</text>
-      <text class="t-muted" x="24" y="192" font-size="9">顺手更新设定圣经，清掉 prompts/ 里过期的临时文件</text>
+      <rect x="12" y="142" width="396" height="58" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="24" y="161" font-size="11" fill="currentColor" class="lc-svg-accent">每周一次：对着本周的 diff 过四类检查</text>
+      <text x="24" y="177" font-size="9" fill="currentColor" class="lc-svg-muted">人物属性是否漂移 · 时间线是否闭合 · 设定是否被违反 · 伏笔埋了有没有回收</text>
+      <text x="24" y="192" font-size="9" fill="currentColor" class="lc-svg-muted">顺手更新设定圣经，清掉 prompts/ 里过期的临时文件</text>
 
-      <text class="t-muted" x="12" y="228" font-size="9">检查发现的矛盾，回设定圣经改「事实」，不要在各章正文里各改一句。</text>
-      <text class="t-muted" x="12" y="248" font-size="9">摘要与提交记录是同一件事的两面：前者给模型，后者给三个月后的你。</text>
-      <text class="t-muted" x="12" y="268" font-size="9">脚本只做机械判断（字数、专名、空行），审美判断一律不进脚本。</text>
+      <text x="12" y="228" font-size="9" fill="currentColor" class="lc-svg-muted">检查发现的矛盾，回设定圣经改「事实」，不要在各章正文里各改一句。</text>
+      <text x="12" y="248" font-size="9" fill="currentColor" class="lc-svg-muted">摘要与提交记录是同一件事的两面：前者给模型，后者给三个月后的你。</text>
+      <text x="12" y="268" font-size="9" fill="currentColor" class="lc-svg-muted">脚本只做机械判断（字数、专名、空行），审美判断一律不进脚本。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>上半部分是一天的闭环，实线箭头是四步顺序，虚线箭头表示第二天从摘要重新开始——不是接着昨天的会话继续聊。下半部分是一周一次的检查，它对着 <code>diff</code> 看，而不是重读全稿。三条底注是本讲的边界：文件给模型看、提交给未来的自己看、脚本只做能判对错的事。</figcaption>
   </figure>
 
-  <div class="card">
-    <p class="card-title">可复制：隐私与素材检查清单（每次上传前过一遍）</p>
+  <aside class="lc-card">
+    <p><b>可复制：隐私与素材检查清单（每次上传前过一遍）</b></p>
     <ul>
       <li>这段内容如果明天出现在公开网页上，我能不能接受？不能，就不上传。</li>
       <li>未发表正文、合同条款、编辑来信、合作者稿件，默认只走本地模型。</li>
@@ -166,7 +142,7 @@
       <li>公开仓库之前检查忽略规则，别把草稿、密钥、编辑信件一起推上去。</li>
       <li>本地备份至少一份，且不与唯一的工作副本放在同一块盘上。</li>
     </ul>
-  </div>
+  </aside>
 
   <h2>常见误区：四种把工具当流程的幻觉</h2>
 
@@ -180,19 +156,16 @@
 
   <p>这一讲的工件看起来最不像「写作」，但它决定了你后面二十章能不能稳定产出。工具链的价值不在先进，在于<strong>不需要每天重新决定</strong>——把决策留给该做决策的地方：这一场要不要删、这句话是不是陈词、这个结局配不配得上前面的铺垫。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://api-docs.deepseek.com/quick_start/token_usage" target="_blank" rel="noopener">Token &amp; Token Usage（DeepSeek API 官方文档，官方文档，核实 2026-12-11）</a>
-    —— 读它对 token 计量与上下文占用的说明，这是「为什么不能把全书塞进上下文」的成本侧依据；接着读同站的 <a href="https://api-docs.deepseek.com/guides/multi_round_chat" target="_blank" rel="noopener">Multi-round Conversation</a>，看历史消息如何逐轮重发，理解「一章一会话 + 摘要续接」。<br />
+    —— 读它对 token 计量与上下文占用的说明，这是「为什么不能把全书塞进上下文」的成本侧依据；接着读同站的 <a href="https://api-docs.deepseek.com/guides/multi_round_chat" target="_blank" rel="noopener">Multi-round Conversation</a>，看历史消息如何逐轮重发，理解「一章一会话 + 摘要续接」。
     配套：<a href="https://api-docs.deepseek.com/quick_start/pricing" target="_blank" rel="noopener">Models &amp; Pricing（官方文档）</a>——只读计费口径与缓存价差，别看具体数字，价格会变；
     <a href="https://git-scm.com/book/en/v2" target="_blank" rel="noopener">Pro Git（第二版，官方文档）</a>——读「记录每次更新到仓库」与「撤销操作」两节，够用；
-    <a href="https://ollama.com/" target="_blank" rel="noopener">Ollama（官方项目页，官方文档）</a>——读它支持的模型与本地运行方式，当作隐私敏感素材的替代路径。<br />
+    <a href="https://ollama.com/" target="_blank" rel="noopener">Ollama（官方项目页，官方文档）</a>——读它支持的模型与本地运行方式，当作隐私敏感素材的替代路径。
     上一讲：<a href="../lessons/0010-layered-revision.html">第 10 讲 · 分层改稿</a> · 下一讲：<a href="../lessons/0012-ethics-and-authorship.html">第 12 讲 · 伦理与创作主权</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

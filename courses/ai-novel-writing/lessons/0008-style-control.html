@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 8 讲 · 文风控制与 AI 腔</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0007-scene-writing.html">← 第 7 讲 · 场景写作</a>
-    <a class="tag" href="../lessons/0009-continuity-and-consistency.html">第 9 讲 · 连续性与一致性 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 8 讲</p>
+<!-- lc-lesson v1 -->
   <h1>文风控制与 AI 腔：让句子按你的选择走</h1>
-  <p class="lede">这一讲交付一张八个字段的文风卡、一个带样本的生成提示词，和一张九条 AI 腔的对照表。判断标准只有一条：把你和模型的段落混在一起，能不能一眼分出哪段是谁写的——分不出，说明文风还没被控制，只是被运气撞上了。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0007-scene-writing.html">← 上一讲 · 第 7 讲 · 场景写作</a>
-    &nbsp;·&nbsp; <a href="0009-continuity-and-consistency.html">下一讲 · 第 9 讲 · 连续性与一致性 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付一张八个字段的文风卡、一个带样本的生成提示词，和一张九条 AI 腔的对照表。判断标准只有一条：把你和模型的段落混在一起，能不能一眼分出哪段是谁写的——分不出，说明文风还没被控制，只是被运气撞上了。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -40,42 +16,42 @@
 
   <p>叙述距离最值得单独练，因为它一次决定三件事：读者知道多少、什么时候知道、和谁站在一起。同一件事在五档上的写法完全不同（见图）。整章应稳定在其中一两档；跳档必须有理由，比如结尾突然贴近身体，让读者和人物同时被击中。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 300" role="img" aria-labelledby="dist-title">
       <title id="dist-title">叙述距离的五档：同一件事从「这一年冬天」的远景，逐级压到人物的身体与记忆，箭头表示距离变近</title>
       <defs>
         <marker id="dist-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">同一件事，五个距离；整章稳定在一两档，跳档要有理由</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">同一件事，五个距离；整章稳定在一两档，跳档要有理由</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M28 30 L28 270" marker-end="url(#dist-arrow)" />
-      <text class="t-muted" x="10" y="34" font-size="9">远</text>
-      <text class="t-muted" x="10" y="268" font-size="9">近</text>
+      <path fill="none" stroke-width="1.1" d="M28 30 L28 270" marker-end="url(#dist-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="10" y="34" font-size="9" fill="currentColor" class="lc-svg-muted">远</text>
+      <text x="10" y="268" font-size="9" fill="currentColor" class="lc-svg-muted">近</text>
 
-      <rect class="f-bg s-rule" x="46" y="26" width="366" height="42" rx="7" />
-      <text x="56" y="42" font-size="9.5">一、全景：这一年冬天，城里的雪比往年都大。</text>
-      <text class="t-muted" x="56" y="58" font-size="8.5">没有人称，只有时代与天气；读者站在城外</text>
+      <rect x="46" y="26" width="366" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="56" y="42" font-size="9.5" fill="currentColor">一、全景：这一年冬天，城里的雪比往年都大。</text>
+      <text x="56" y="58" font-size="8.5" fill="currentColor" class="lc-svg-muted">没有人称，只有时代与天气；读者站在城外</text>
 
-      <rect class="f-bg s-rule" x="46" y="74" width="366" height="42" rx="7" />
-      <text x="56" y="90" font-size="9.5">二、中景：十二月，他每天六点出门，赶那班去城郊的车。</text>
-      <text class="t-muted" x="56" y="106" font-size="8.5">有人称、有习惯，但看不到他的脸</text>
+      <rect x="46" y="74" width="366" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="56" y="90" font-size="9.5" fill="currentColor">二、中景：十二月，他每天六点出门，赶那班去城郊的车。</text>
+      <text x="56" y="106" font-size="8.5" fill="currentColor" class="lc-svg-muted">有人称、有习惯，但看不到他的脸</text>
 
-      <rect class="f-wash s-accent" x="46" y="122" width="366" height="42" rx="7" />
-      <text class="t-accent" x="56" y="138" font-size="9.5">三、近景：他站在站台上，把围巾往上拉了拉。车还没来。</text>
-      <text class="t-muted" x="56" y="154" font-size="8.5">镜头贴到身体；多数场景应该停在这一档</text>
+      <rect x="46" y="122" width="366" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="56" y="138" font-size="9.5" fill="currentColor" class="lc-svg-accent">三、近景：他站在站台上，把围巾往上拉了拉。车还没来。</text>
+      <text x="56" y="154" font-size="8.5" fill="currentColor" class="lc-svg-muted">镜头贴到身体；多数场景应该停在这一档</text>
 
-      <rect class="f-bg s-rule" x="46" y="170" width="366" height="42" rx="7" />
-      <text x="56" y="186" font-size="9.5">四、内景：他想，车再不来，他就走回去。</text>
-      <text class="t-muted" x="56" y="202" font-size="8.5">进入思想；用多了会变成解释</text>
+      <rect x="46" y="170" width="366" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="56" y="186" font-size="9.5" fill="currentColor">四、内景：他想，车再不来，他就走回去。</text>
+      <text x="56" y="202" font-size="8.5" fill="currentColor" class="lc-svg-muted">进入思想；用多了会变成解释</text>
 
-      <rect class="f-bg s-rule" x="46" y="218" width="366" height="42" rx="7" />
-      <text x="56" y="234" font-size="9.5">五、贴身：风灌进领口，他忽然想起母亲也这样替他系围巾。</text>
-      <text class="t-muted" x="56" y="250" font-size="8.5">身体与记忆同时在场；一章用一两次就够</text>
+      <rect x="46" y="218" width="366" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="56" y="234" font-size="9.5" fill="currentColor">五、贴身：风灌进领口，他忽然想起母亲也这样替他系围巾。</text>
+      <text x="56" y="250" font-size="8.5" fill="currentColor" class="lc-svg-muted">身体与记忆同时在场；一章用一两次就够</text>
 
-      <text class="t-muted" x="46" y="284" font-size="9">模型默认停在第一、二档：概括句最安全，也最不容易出错。</text>
+      <text x="46" y="284" font-size="9" fill="currentColor" class="lc-svg-muted">模型默认停在第一、二档：概括句最安全，也最不容易出错。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上到下，箭头指向「读者离人物越来越近」，同一件赶车的小事被写了五遍。先看第三档，它是场景的常驻位置；再看第五档，它是重音，用多了就不重。改稿时逐段标一个档位号，跳档处写上理由——没有理由的跳档，就是文风在漏气。</figcaption>
   </figure>
@@ -110,7 +86,7 @@
 
   <p>五步的顺序是先立标准，再让模型进来。跳过前两步，你会在一堆「还不错」的段落里挑最顺眼的那段，而那通常是 AI 腔最重的一段。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>收集样本。</strong> 三到五段自己写的文字，同一视角、同一场景类型，每段八十到一百五十字。选你愿意再写十年的那种句子，不选你最得意的句子。</li>
     <li><strong>做文风卡。</strong> 填八个字段（见下），把「感觉」换成数字与清单。填不出的字段，说明你还没形成稳定选择，先别让模型学。</li>
     <li><strong>带样本与约束生成。</strong> 提示词里同时给样本、硬约束与输出格式；约束控制在五条以内，多了会互相冲突。</li>
@@ -118,8 +94,8 @@
     <li><strong>用三把刀重写。</strong> 删（总结句、解释、多余修饰）、压（排比压成一句、三个形容词压成一个）、具体化（抽象名词换成一个能拍到的动作）。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">可复制：八字段文风卡</p>
+  <aside class="lc-card">
+    <p><b>可复制：八字段文风卡</b></p>
 <pre><code>【句法】句均长 __ 字；十字以内短句占 __%；最常用的两种句式：__
 【用词】每百字抽象名词 __ 个；动词偏好 __；方言/行业词：__
 【叙述距离】常驻第 __ 档（1 远 – 5 贴身）；允许跳到第 __ 档的场合：__
@@ -129,10 +105,10 @@
 【样本】三段，各 80–150 字，同一视角同一场景类型（贴在提示词里）
 【禁用】AI 腔黑名单八条 + 我自己的三个坏习惯：__</code></pre>
     <p>八个字段里，【样本】是唯一不可替代的；其余七项是让样本可被讨论、可被验收。数字不必精确，量级对就够。</p>
-  </div>
+  </aside>
 
-  <div class="card">
-    <p class="card-title">可复制：带样本的文风校准提示词</p>
+  <aside class="lc-card">
+    <p><b>可复制：带样本的文风校准提示词</b></p>
 <pre><code>角色：你是文风执行者，不是作者。你只按给定样本的句法与节奏写，不改故事内容。
 任务：写【场景】的正文，约【600】字。
 样本（只学句式、断句与节奏，不许抄用其中任何句子或比喻）：
@@ -145,10 +121,10 @@
 - 对话标签只用「说」，不许加副词
 输出：正文；末尾另起一段，标出三处最接近样本句法的句子，并说明依据。</code></pre>
     <p>最后那句自检是给你核对用的：模型指出的三处，如果你不认同，说明样本没选好，或约束写漏了——先修提示词，再修正文。</p>
-  </div>
+  </aside>
 
-  <table>
-    <caption>AI 腔特征表：九条识别信号与改写前后对照</caption>
+  <p class="lc-note">AI 腔特征表：九条识别信号与改写前后对照</p>
+<table>
     <thead>
       <tr><th>特征</th><th>识别信号</th><th>改写前</th><th>改写后</th></tr>
     </thead>
@@ -175,19 +151,16 @@
 
   <p><strong>四、一遍就能定文风。</strong>few-shot 只给一个分布，不给你声音；真正的声音是改出来的——删掉三十个总结句之后，剩下的才像你。指望一次生成就对，等于把判断权交回给模型。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把你写的三段样本、你的文风卡和一段模型输出贴出来，让老师帮你判断是样本选错了、约束互相冲突，还是 AI 腔出在结构层。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把你写的三段样本、你的文风卡和一段模型输出贴出来，让老师帮你判断是样本选错了、约束互相冲突，还是 AI 腔出在结构层。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.gutenberg.org/ebooks/37134" target="_blank" rel="noopener">The Elements of Style（Project Gutenberg 全文，写作手艺经典，核实 2026-12-11）</a>
-    —— 读讲删冗余与「具体优于抽象」的那几节；本讲的三把刀（删、压、具体化）就是它的操作版，注意这是 1918 年的规范，对被动语态的绝对禁令已不适用。<br />
+    —— 读讲删冗余与「具体优于抽象」的那几节；本讲的三把刀（删、压、具体化）就是它的操作版，注意这是 1918 年的规范，对被动语态的绝对禁令已不适用。
     配套：<a href="https://www.scribophile.com/academy/what-is-a-writers-voice" target="_blank" rel="noopener">What is a Writer's Voice &amp; Tips for Finding Your Writing Voice</a>——读它把声音拆成句长、视角、用词与节奏的部分，对照本讲文风卡的字段；
     <a href="https://www.scribophile.com/academy/he-said-she-said-dialog-tags-and-using-them-effectively" target="_blank" rel="noopener">Dialogue Tag Format: What are Speech Tags?</a>——读标签克制那一节，它解释了为什么副词标签是 AI 腔的高发区；
-    <a href="https://arxiv.org/abs/2309.14556" target="_blank" rel="noopener">Art or Artifice? Large Language Models and the False Promise of Creativity（arXiv 2309.14556，预印本）</a>——读它对创造力评测效度的批评与套路化观察，注意它的立场是批评评测方法，不是给模型打分。<br />
+    <a href="https://arxiv.org/abs/2309.14556" target="_blank" rel="noopener">Art or Artifice? Large Language Models and the False Promise of Creativity（arXiv 2309.14556，预印本）</a>——读它对创造力评测效度的批评与套路化观察，注意它的立场是批评评测方法，不是给模型打分。
     上一讲：<a href="../lessons/0007-scene-writing.html">第 7 讲 · 场景写作</a> · 下一讲：<a href="../lessons/0009-continuity-and-consistency.html">第 9 讲 · 连续性与一致性</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

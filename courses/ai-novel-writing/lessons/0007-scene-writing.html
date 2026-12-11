@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 7 讲 · 场景写作</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0006-characters-and-dialogue.html">← 第 6 讲 · 人物与对话</a>
-    <a class="tag" href="../lessons/0008-style-control.html">第 8 讲 · 文风控制与 AI 腔 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 7 讲</p>
+<!-- lc-lesson v1 -->
   <h1>场景写作：把细纲变成一段有人在场的时间</h1>
-  <p class="lede">这一讲交付一张四行的场景卡、一个能直接贴进对话的生成提示词，和一份「生成后先改什么」的四级优先级。判断标准只有一条：这一场结束时，有没有什么东西变了——如果只多了几条信息，那它不是场景，是简报。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0006-characters-and-dialogue.html">← 上一讲 · 第 6 讲 · 人物与对话</a>
-    &nbsp;·&nbsp; <a href="0008-style-control.html">下一讲 · 第 8 讲 · 文风控制与 AI 腔 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付一张四行的场景卡、一个能直接贴进对话的生成提示词，和一份「生成后先改什么」的四级优先级。判断标准只有一条：这一场结束时，有没有什么东西变了——如果只多了几条信息，那它不是场景，是简报。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -50,55 +26,55 @@
 
   <p>节奏（pacing）由两个开关控制：句长，以及场景与概述的比例。紧张处用短句、具体名词、少从句；松弛处让句子变长，或用概述跳过两小时。均匀是最贵的错误：每句都差不多长、每段都三句，读者就读不出哪里重要——重要与否是他从你的句子形状里学来的。概述是节奏的减法，位置要对：对话中途插一句「三个月前他们也这样吵过」，气就泄了；挪到开头才成为压力。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 320" role="img" aria-labelledby="scene-title">
       <title id="scene-title">从细纲一行到正文的转换：先用场景卡补齐目标、阻碍、转折与余波，再经视角过滤、细节经济与节奏三道处理，最后用「有没有发生改变」验收</title>
       <defs>
         <marker id="scene-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="12" y="16" font-size="10">细纲一行不是正文的缩写，是正文的待办</text>
+      <text x="12" y="16" font-size="10" fill="currentColor" class="lc-svg-muted">细纲一行不是正文的缩写，是正文的待办</text>
 
-      <rect class="f-bg s-rule" x="8" y="26" width="404" height="30" rx="8" />
-      <text x="18" y="45" font-size="10">细纲：他在雨里等到八点，对方没来，他发现自己被甩了</text>
+      <rect x="8" y="26" width="404" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="18" y="45" font-size="10" fill="currentColor">细纲：他在雨里等到八点，对方没来，他发现自己被甩了</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 56 L210 70" marker-end="url(#scene-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 56 L210 70" marker-end="url(#scene-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="8" y="74" width="404" height="74" rx="8" />
-      <text class="t-accent" x="18" y="90" font-size="10">场景卡四行：写不出这四行，先别生成</text>
-      <text x="18" y="106" font-size="9.5">目标：具体到能被拒绝　｜　阻碍：谁在挡，地点制造了什么麻烦</text>
-      <text x="18" y="121" font-size="9.5">转折：期待被推翻的那一下　｜　余波：离开时谁的位置变了</text>
-      <text class="t-muted" x="18" y="140" font-size="9">地点不是背景板：它限制行动、提供资源、暴露阶层</text>
+      <rect x="8" y="74" width="404" height="74" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="18" y="90" font-size="10" fill="currentColor" class="lc-svg-accent">场景卡四行：写不出这四行，先别生成</text>
+      <text x="18" y="106" font-size="9.5" fill="currentColor">目标：具体到能被拒绝　｜　阻碍：谁在挡，地点制造了什么麻烦</text>
+      <text x="18" y="121" font-size="9.5" fill="currentColor">转折：期待被推翻的那一下　｜　余波：离开时谁的位置变了</text>
+      <text x="18" y="140" font-size="9" fill="currentColor" class="lc-svg-muted">地点不是背景板：它限制行动、提供资源、暴露阶层</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 148 L210 162" marker-end="url(#scene-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 148 L210 162" marker-end="url(#scene-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="8" y="166" width="128" height="52" rx="8" />
-      <text x="16" y="182" font-size="9.5">① 视角过滤</text>
-      <text class="t-muted" x="16" y="196" font-size="8.5">只留他会注意到</text>
-      <text class="t-muted" x="16" y="208" font-size="8.5">的东西</text>
+      <rect x="8" y="166" width="128" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="16" y="182" font-size="9.5" fill="currentColor">① 视角过滤</text>
+      <text x="16" y="196" font-size="8.5" fill="currentColor" class="lc-svg-muted">只留他会注意到</text>
+      <text x="16" y="208" font-size="8.5" fill="currentColor" class="lc-svg-muted">的东西</text>
 
-      <rect class="f-bg s-rule" x="146" y="166" width="128" height="52" rx="8" />
-      <text x="154" y="182" font-size="9.5">② 细节经济</text>
-      <text class="t-muted" x="154" y="196" font-size="8.5">每个细节付两笔账：</text>
-      <text class="t-muted" x="154" y="208" font-size="8.5">字数与注意力</text>
+      <rect x="146" y="166" width="128" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="154" y="182" font-size="9.5" fill="currentColor">② 细节经济</text>
+      <text x="154" y="196" font-size="8.5" fill="currentColor" class="lc-svg-muted">每个细节付两笔账：</text>
+      <text x="154" y="208" font-size="8.5" fill="currentColor" class="lc-svg-muted">字数与注意力</text>
 
-      <rect class="f-bg s-rule" x="284" y="166" width="128" height="52" rx="8" />
-      <text x="292" y="182" font-size="9.5">③ 节奏</text>
-      <text class="t-muted" x="292" y="196" font-size="8.5">句长起伏；场景</text>
-      <text class="t-muted" x="292" y="208" font-size="8.5">与概述交替</text>
+      <rect x="284" y="166" width="128" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="292" y="182" font-size="9.5" fill="currentColor">③ 节奏</text>
+      <text x="292" y="196" font-size="8.5" fill="currentColor" class="lc-svg-muted">句长起伏；场景</text>
+      <text x="292" y="208" font-size="8.5" fill="currentColor" class="lc-svg-muted">与概述交替</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M138 192 L144 192" marker-end="url(#scene-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M276 192 L282 192" marker-end="url(#scene-arrow)" />
+      <path fill="none" stroke-width="1" d="M138 192 L144 192" marker-end="url(#scene-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M276 192 L282 192" marker-end="url(#scene-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 220 L210 234" marker-end="url(#scene-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M210 220 L210 234" marker-end="url(#scene-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-accent" x="8" y="238" width="404" height="34" rx="8" />
-      <text class="t-accent" x="18" y="253" font-size="10">验收只问一句：离开时的局势，和进来时不同吗？</text>
-      <text class="t-muted" x="18" y="266" font-size="9">不同在哪一行？答不出，回场景卡，不要改句子</text>
+      <rect x="8" y="238" width="404" height="34" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent" />
+      <text x="18" y="253" font-size="10" fill="currentColor" class="lc-svg-accent">验收只问一句：离开时的局势，和进来时不同吗？</text>
+      <text x="18" y="266" font-size="9" fill="currentColor" class="lc-svg-muted">不同在哪一行？答不出，回场景卡，不要改句子</text>
 
-      <text class="t-muted" x="12" y="292" font-size="9">变化可以是事实、关系、决定或物件的归属——但必须能指出来。</text>
+      <text x="12" y="292" font-size="9" fill="currentColor" class="lc-svg-muted">变化可以是事实、关系、决定或物件的归属——但必须能指出来。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从上往下是转换顺序：细纲先补成场景卡四行，才允许生成；生成后经过三道处理，最后落到验收问句。三个并排方框是工序，不是改稿顺序——改稿按四级优先级：改变 → 视角 → 细节 → 节奏。先看最下面那一行，它一票否决。</figcaption>
   </figure>
@@ -115,15 +91,15 @@
 
   <p>顺序不能乱：没有转折的场景，句子再漂亮也还是简报。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>写场景卡。</strong> 四行加两列：进（带着什么信息、情绪、资源）、出（什么变了，谁知道了什么）。任何一行写不出具体名词，就是还没想好。</li>
     <li><strong>带上下文生成。</strong> 给模型的不是「写一场雨夜戏」，而是目标、进出状态、POV 限制、只允许一个转折、句长要求、禁止总结句。下面这张卡可整段复制。</li>
     <li><strong>先判「有没有发生改变」。</strong> 生成完先别读句子，读结尾：离开时的局势与进来时不同吗？不同在哪一行？答不出就回第 1 步重建目标或阻力。</li>
     <li><strong>按优先级修。</strong> 顺序是<strong>改变 → 视角 → 细节 → 节奏</strong>。理由：改变决定这一场存不存在；视角错了，细节全错；细节删干净了，才看得清节奏。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">可复制：一场戏的生成提示词</p>
+  <aside class="lc-card">
+    <p><b>可复制：一场戏的生成提示词</b></p>
 <pre><code>角色：你是场景代笔。只写这一场，不写下一场，不总结主题。
 任务：写【场景名】，汉字【600–900】字（按汉字计，写完在末尾自报字数），第三人称限知，POV 是【人物】。
 上下文：
@@ -142,10 +118,10 @@
 - 输出前自检，并在末尾列出：十字以内短句数（≥3）/ 比喻数（≤1）/ 总结句（0）
 输出：正文；末尾另起一行，用一句话写「这一场改变了什么」。</code></pre>
     <p>最后那句是给你验收用的，成稿时删掉。它逼模型自己回答一遍「变没变」——它答不上来的场次，多数也确实没变。</p>
-  </div>
+  </aside>
 
-  <table>
-    <caption>生成后先改什么：四级优先级（从上往下改，不要跳级）</caption>
+  <p class="lc-note">生成后先改什么：四级优先级（从上往下改，不要跳级）</p>
+<table>
     <thead>
       <tr><th>级别</th><th>先改什么</th><th>判定问句</th><th>常见改法</th></tr>
     </thead>
@@ -157,8 +133,8 @@
     </tbody>
   </table>
 
-  <div class="card">
-    <p class="card-title">教学示例：一段生成文本的逐句修改（本讲自写，不是模型真实输出）</p>
+  <aside class="lc-card">
+    <p><b>教学示例：一段生成文本的逐句修改（本讲自写，不是模型真实输出）</b></p>
     <p>场景卡：目标——让王强出来签合同；阻碍——进不去写字楼，八点半清场；转折——电话占线，确认对方在躲；余波——他决定不再等。</p>
     <p><strong>问题版：</strong></p>
 <pre><code>雨下得很大，街道上空无一人。李明站在银行门口的台阶上，心里充满了焦虑与不安。他看了看手表，已经八点了，王强还没有来。他感到很失望，同时也开始思考，也许王强真的不会来了。雨声渐渐变大，仿佛在诉说着他内心的孤独。</code></pre>
@@ -177,7 +153,7 @@
     <p><strong>改后：</strong></p>
 <pre><code>雨点砸在银行门廊的铁皮檐上，声音大得要侧过身说话。李明把手机翻过来又翻过去，屏幕上还是七点五十二分那条没被读的消息。卷帘门在他身后落下一半，保安说八点半要清场。他给王强的公司打了个电话，占线。他听完了整段忙音，然后走到雨里，往王强公司的方向走。</code></pre>
     <p>改后仍不是好小说，只是通过了四级检查：有位移（从等到走）、视角一致、细节付账（铁皮檐的响声与「清场」一起把他推到街上，否则他站着不动也说得通）、节奏有起伏。它缺余波——要更硬，可以让他走进雨里时手机震了一下，他没有拿出来看。</p>
-  </div>
+  </aside>
 
   <h2>常见误区：四种把场景写成信息栏的写法</h2>
 
@@ -189,19 +165,16 @@
 
   <p><strong>四、把对话当场景的全部。</strong>只有台词的场景会浮在空中：没有身体、没有空间、没有可摆弄的物件，人物就只能互相说话，然后开始解释设定。给每个人一件手上的事（收拾桌子、找零钱、系鞋带），对话立刻有了阻力和停顿。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的场景卡贴出来，让老师帮你判断是目标不够具体、视角越权，还是这一场本来就该合并掉。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的场景卡贴出来，让老师帮你判断是目标不够具体、视角越权，还是这一场本来就该合并掉。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.scribophile.com/academy/formula-and-the-3-minute-scene" target="_blank" rel="noopener">Formula and the 3-Minute Scene（Scribophile Academy，社区经验，核实 2026-12-11）</a>
-    —— 读它把场景拆成目标、冲突、转折的那几节；本讲场景卡的四行就是从这里改写成的字段，注意它谈的是短场景公式，不是长篇章法。<br />
+    —— 读它把场景拆成目标、冲突、转折的那几节；本讲场景卡的四行就是从这里改写成的字段，注意它谈的是短场景公式，不是长篇章法。
     配套：<a href="https://www.scribophile.com/academy/place-in-fiction" target="_blank" rel="noopener">Place in Fiction: The Power of Setting as Character</a>——读地点如何限制行动、提供资源、暴露阶层，用来填场景卡里「地点制造了什么麻烦」那一行；
     <a href="https://www.scribophile.com/academy/using-the-subtext-of-body-language-in-storytelling" target="_blank" rel="noopener">Using the Subtext of Body Language in Storytelling</a>——读它用动作替代直述情绪的例子，对照本讲第三级修改；
-    <a href="https://arxiv.org/abs/2209.14958" target="_blank" rel="noopener">Co-Writing Screenplays and Theatre Scripts with Language Models（arXiv 2209.14958，预印本）</a>——读它的层级化生成设置与作者自己写的局限，理解「一次只扩展一层」为什么比一口气生成可控。<br />
+    <a href="https://arxiv.org/abs/2209.14958" target="_blank" rel="noopener">Co-Writing Screenplays and Theatre Scripts with Language Models（arXiv 2209.14958，预印本）</a>——读它的层级化生成设置与作者自己写的局限，理解「一次只扩展一层」为什么比一口气生成可控。
     上一讲：<a href="../lessons/0006-characters-and-dialogue.html">第 6 讲 · 人物与对话</a> · 下一讲：<a href="../lessons/0008-style-control.html">第 8 讲 · 文风控制与 AI 腔</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>

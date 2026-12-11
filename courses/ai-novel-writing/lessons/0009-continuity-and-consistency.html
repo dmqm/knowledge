@@ -1,30 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 连续性与一致性</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0008-style-control.html">← 第 8 讲 · 文风控制与 AI 腔</a>
-    <a class="tag" href="../lessons/0010-layered-revision.html">第 10 讲 · 分层改稿 →</a>
-    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </nav>
-
-  <p class="kicker">AI 小说写作 · 第 9 讲</p>
+<!-- lc-lesson v1 -->
   <h1>连续性与一致性：故事世界是一组会变的状态</h1>
-  <p class="lede">这一讲交付一份章节摘要模板、一张覆盖人物、时间线、设定、伏笔四类的检查清单，和一个只判断「一致 / 矛盾 / 未提及」的校对提示词。判断标准只有一条：读者随手翻回第 4 章，能不能抓到你在第 12 章改过的设定——能抓到，说明你是在补，不是在管。</p>
-
-  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-    <a href="0008-style-control.html">← 上一讲 · 第 8 讲 · 文风控制与 AI 腔</a>
-    &nbsp;·&nbsp; <a href="0010-layered-revision.html">下一讲 · 第 10 讲 · 分层改稿 →</a>
-    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
-    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
-  </p>
+  <p class="lc-lede">这一讲交付一份章节摘要模板、一张覆盖人物、时间线、设定、伏笔四类的检查清单，和一个只判断「一致 / 矛盾 / 未提及」的校对提示词。判断标准只有一条：读者随手翻回第 4 章，能不能抓到你在第 12 章改过的设定——能抓到，说明你是在补，不是在管。</p>
 
   <blockquote>
     <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
@@ -50,66 +26,66 @@
 
   <p>落到一次请求上，结构是固定的：开头放人物关键三项与当前状态（锚定），中段放本章目标与检索到的三到五条设定，结尾把硬约束与「不许改变的事实」再说一遍。全书正文不进来——它既贵，又稀释注意力。这不是省钱的技巧，是让模型把注意力花在少数几件必须对的事情上。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 420 320" role="img" aria-labelledby="chain-title">
       <title id="chain-title">章节摘要链与一次请求的上下文结构：左边每章三到五行摘要串成链，右边写第 N 章时只放开头锚定、中段目标与相关设定、结尾硬约束，全书正文不进上下文</title>
       <defs>
         <marker id="chain-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" class="lc-svg-muted" />
         </marker>
       </defs>
 
-      <text class="t-muted" x="8" y="16" font-size="9.5">每章 3–5 行，串成链</text>
+      <text x="8" y="16" font-size="9.5" fill="currentColor" class="lc-svg-muted">每章 3–5 行，串成链</text>
 
-      <rect class="f-bg s-rule" x="8" y="24" width="146" height="54" rx="7" />
-      <text x="16" y="40" font-size="9.5">第 1 章</text>
-      <text class="t-muted" x="16" y="54" font-size="8.5">摘要 3 行</text>
-      <text class="t-muted" x="16" y="67" font-size="8.5">状态差量 1 行</text>
+      <rect x="8" y="24" width="146" height="54" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="16" y="40" font-size="9.5" fill="currentColor">第 1 章</text>
+      <text x="16" y="54" font-size="8.5" fill="currentColor" class="lc-svg-muted">摘要 3 行</text>
+      <text x="16" y="67" font-size="8.5" fill="currentColor" class="lc-svg-muted">状态差量 1 行</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M81 78 L81 90" marker-end="url(#chain-arrow)" />
+      <path fill="none" stroke-width="1" d="M81 78 L81 90" marker-end="url(#chain-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="8" y="92" width="146" height="54" rx="7" />
-      <text x="16" y="108" font-size="9.5">第 2 章</text>
-      <text class="t-muted" x="16" y="122" font-size="8.5">摘要 3 行</text>
-      <text class="t-muted" x="16" y="135" font-size="8.5">状态差量 1 行</text>
+      <rect x="8" y="92" width="146" height="54" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="16" y="108" font-size="9.5" fill="currentColor">第 2 章</text>
+      <text x="16" y="122" font-size="8.5" fill="currentColor" class="lc-svg-muted">摘要 3 行</text>
+      <text x="16" y="135" font-size="8.5" fill="currentColor" class="lc-svg-muted">状态差量 1 行</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M81 146 L81 158" marker-end="url(#chain-arrow)" />
+      <path fill="none" stroke-width="1" d="M81 146 L81 158" marker-end="url(#chain-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-bg s-rule" x="8" y="160" width="146" height="54" rx="7" />
-      <text x="16" y="176" font-size="9.5">第 N−1 章</text>
-      <text class="t-muted" x="16" y="190" font-size="8.5">摘要 3 行</text>
-      <text class="t-muted" x="16" y="203" font-size="8.5">状态差量 1 行</text>
+      <rect x="8" y="160" width="146" height="54" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="16" y="176" font-size="9.5" fill="currentColor">第 N−1 章</text>
+      <text x="16" y="190" font-size="8.5" fill="currentColor" class="lc-svg-muted">摘要 3 行</text>
+      <text x="16" y="203" font-size="8.5" fill="currentColor" class="lc-svg-muted">状态差量 1 行</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M81 214 L81 226" marker-end="url(#chain-arrow)" />
+      <path fill="none" stroke-width="1" d="M81 214 L81 226" marker-end="url(#chain-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="8" y="228" width="146" height="54" rx="7" />
-      <text class="t-accent" x="16" y="244" font-size="9.5">第 N 章（待写）</text>
-      <text class="t-muted" x="16" y="258" font-size="8.5">只带前情，不带全文</text>
-      <text class="t-muted" x="16" y="271" font-size="8.5">写完补回链里</text>
+      <rect x="8" y="228" width="146" height="54" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="16" y="244" font-size="9.5" fill="currentColor" class="lc-svg-accent">第 N 章（待写）</text>
+      <text x="16" y="258" font-size="8.5" fill="currentColor" class="lc-svg-muted">只带前情，不带全文</text>
+      <text x="16" y="271" font-size="8.5" fill="currentColor" class="lc-svg-muted">写完补回链里</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M156 255 L166 255" marker-end="url(#chain-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M156 255 L166 255" marker-end="url(#chain-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-surface s-rule" x="170" y="24" width="242" height="258" rx="8" />
-      <text x="180" y="42" font-size="10">一次请求里放什么</text>
+      <rect x="170" y="24" width="242" height="258" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="180" y="42" font-size="10" fill="currentColor">一次请求里放什么</text>
 
-      <rect class="f-bg s-rule" x="180" y="54" width="222" height="50" rx="6" />
-      <text x="188" y="70" font-size="9">① 开头：人物关键三项</text>
-      <text class="t-muted" x="188" y="84" font-size="8.5">加当前状态（锚定位置）</text>
-      <text class="t-muted" x="188" y="97" font-size="8.5">最不能错的事实放这里</text>
+      <rect x="180" y="54" width="222" height="50" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="188" y="70" font-size="9" fill="currentColor">① 开头：人物关键三项</text>
+      <text x="188" y="84" font-size="8.5" fill="currentColor" class="lc-svg-muted">加当前状态（锚定位置）</text>
+      <text x="188" y="97" font-size="8.5" fill="currentColor" class="lc-svg-muted">最不能错的事实放这里</text>
 
-      <rect class="f-bg s-rule" x="180" y="114" width="222" height="50" rx="6" />
-      <text x="188" y="130" font-size="9">② 中段：本章目标</text>
-      <text class="t-muted" x="188" y="144" font-size="8.5">加检索到的设定 3–5 条</text>
-      <text class="t-muted" x="188" y="157" font-size="8.5">写到谁才贴谁，不整本倒</text>
+      <rect x="180" y="114" width="222" height="50" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="188" y="130" font-size="9" fill="currentColor">② 中段：本章目标</text>
+      <text x="188" y="144" font-size="8.5" fill="currentColor" class="lc-svg-muted">加检索到的设定 3–5 条</text>
+      <text x="188" y="157" font-size="8.5" fill="currentColor" class="lc-svg-muted">写到谁才贴谁，不整本倒</text>
 
-      <rect class="f-bg s-rule" x="180" y="174" width="222" height="50" rx="6" />
-      <text x="188" y="190" font-size="9">③ 结尾：硬约束</text>
-      <text class="t-muted" x="188" y="204" font-size="8.5">「不许改变的事实」再写一遍</text>
-      <text class="t-muted" x="188" y="217" font-size="8.5">首尾各一次，对抗位置衰减</text>
+      <rect x="180" y="174" width="222" height="50" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="188" y="190" font-size="9" fill="currentColor">③ 结尾：硬约束</text>
+      <text x="188" y="204" font-size="8.5" fill="currentColor" class="lc-svg-muted">「不许改变的事实」再写一遍</text>
+      <text x="188" y="217" font-size="8.5" fill="currentColor" class="lc-svg-muted">首尾各一次，对抗位置衰减</text>
 
-      <text class="t-muted" x="180" y="242" font-size="9">全书正文不进来：</text>
-      <text class="t-muted" x="180" y="256" font-size="9">十几万字换不来注意力，只换来稀释。</text>
-      <text class="t-muted" x="180" y="270" font-size="9">摘要链 + 相关设定 ≈ 两千字。</text>
+      <text x="180" y="242" font-size="9" fill="currentColor" class="lc-svg-muted">全书正文不进来：</text>
+      <text x="180" y="256" font-size="9" fill="currentColor" class="lc-svg-muted">十几万字换不来注意力，只换来稀释。</text>
+      <text x="180" y="270" font-size="9" fill="currentColor" class="lc-svg-muted">摘要链 + 相关设定 ≈ 两千字。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>先看左边：箭头向下，表示每章写完后把摘要与状态差量补回链里，这是一条只增不改的时间线。再看右边：写第 N 章时，上下文只由三块组成，全书正文不进入。最后看两边之间的那根箭头——它表示「前情」以摘要形式进入请求，而不是以原文形式。左边越长，右边的优势越明显。</figcaption>
   </figure>
@@ -126,15 +102,15 @@
 
   <p>四步里最重要的是第三步的顺序：先查再改。同时查同时改，你会不自觉地用一句解释把矛盾糊过去，而糊过去的那句会留在正文里，成为下一轮矛盾的源头。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>每章写完，写摘要与状态差量。</strong> 三到五行，只写因果与变化，不写气氛。写完立刻补进链里，不要攒到改稿时回忆。</li>
     <li><strong>下一章带前情。</strong> 最近三章给完整摘要，更早的压成一段；设定按需检索，三到五条。开头与结尾各锚定一次硬事实。</li>
     <li><strong>用四类清单过一遍。</strong> 人物、时间线、设定、伏笔，逐条问判定问句。清单的价值在于它不依赖你的记忆，只依赖你愿不愿意查。</li>
     <li><strong>在源头修。</strong> 矛盾出在第 12 章，就改第 12 章或改第 4 章的状态记录；不要在第 12 章加一句「其实那天他戴了手套」。补丁句会把错误变成设定，还会让读者回头怀疑前面所有细节。唯一例外是它本来就该是伏笔——那就把它埋回第 3 章，而不是在第 12 章临时说明。</li>
   </ol>
 
-  <div class="card">
-    <p class="card-title">可复制：章节摘要模板（每章五行以内）</p>
+  <aside class="lc-card">
+    <p><b>可复制：章节摘要模板（每章五行以内）</b></p>
 <pre><code>【第 N 章】标题
 发生了什么：三句以内，只写因果，不写气氛
 谁变了：【人物】从【位置/知识/关系】变成【新状态】
@@ -143,10 +119,10 @@
 伏笔：埋【】；收【】；尚未回收【】
 未解问题：【下一章必须接住的钩子】</code></pre>
     <p>「两者不同步处」这一行最容易被跳过，而它恰好是后面所有「人物知道了他不该知道的事」的源头。</p>
-  </div>
+  </aside>
 
-  <table>
-    <caption>连续性检查清单：四类，逐章过，先标不改</caption>
+  <p class="lc-note">连续性检查清单：四类，逐章过，先标不改</p>
+<table>
     <thead>
       <tr><th>类别</th><th>查什么</th><th>判定问句</th></tr>
     </thead>
@@ -163,8 +139,8 @@
     </tbody>
   </table>
 
-  <div class="card">
-    <p class="card-title">可复制：一致性校对提示词（只判断，不改写）</p>
+  <aside class="lc-card">
+    <p><b>可复制：一致性校对提示词（只判断，不改写）</b></p>
 <pre><code>角色：你是校对人，不是编辑。只判断事实是否一致，不评价文笔，不改写正文。
 输入：【第 N 章正文】+【前情摘要链】+【相关设定条目 3–5 条】
 任务：把我给出的每条断言判为「一致 / 矛盾 / 未提及」，并各引一句原文作证据。
@@ -175,7 +151,7 @@
 禁止：给建议、补设定、替我圆场、输出「可以这样改」。
 输出：表格三列——断言 | 判定 | 证据原文一句。</code></pre>
     <p>「未提及」这一档必须留着：把「没写」判成「矛盾」，你会得到一堆假警报，最后干脆不查了。</p>
-  </div>
+  </aside>
 
   <h2>常见误区：四个关于「记忆」的错觉</h2>
 
@@ -187,19 +163,16 @@
 
   <p><strong>四、矛盾靠加一句解释就能过去。</strong>「其实他早就知道」「其实那天下雨所以没人看见」——补丁句把偶然变成设定，而你并没有为此付过任何铺垫。更糟的是，它训练读者不再相信你的细节。宁可改前一章，也不要解释这一章。</p>
 
-  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把你的摘要链、四类清单里标红的条目和那一段冲突的正文贴出来，让老师帮你判断是状态记录漏了、检索没带上，还是这一章本来就不该发生。</p>
+  <p>这一讲哪里没说清？回到 OpenCode 直接问你的老师：把你的摘要链、四类清单里标红的条目和那一段冲突的正文贴出来，让老师帮你判断是状态记录漏了、检索没带上，还是这一章本来就不该发生。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle: How Language Models Use Long Contexts（arXiv 2307.03172，预印本，核实 2026-12-11）</a>
-    —— 读它报告位置效应的实验与 U 形曲线那几节；这是本讲「首尾各锚定一次」的直接依据，注意它的任务是问答与检索，不是小说。<br />
+    —— 读它报告位置效应的实验与 U 形曲线那几节；这是本讲「首尾各锚定一次」的直接依据，注意它的任务是问答与检索，不是小说。
     配套：<a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER: What's the Real Context Size of Your Long-Context Language Models?</a>——读它区分标称窗口与有效长度的设置，理解摘要链为什么省的不只是钱；
     <a href="https://arxiv.org/abs/2308.14508" target="_blank" rel="noopener">LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding</a>——读任务设计部分，照着做一个「同一人物五问」的小测；
-    <a href="https://arxiv.org/abs/2403.18802" target="_blank" rel="noopener">Long-form factuality in large language models</a>——读它把长篇输出拆成原子声明逐条判定的方法，本讲校对提示词的三档判定就是从这来的。<br />
+    <a href="https://arxiv.org/abs/2403.18802" target="_blank" rel="noopener">Long-form factuality in large language models</a>——读它把长篇输出拆成原子声明逐条判定的方法，本讲校对提示词的三档判定就是从这来的。
     上一讲：<a href="../lessons/0008-style-control.html">第 8 讲 · 文风控制与 AI 腔</a> · 下一讲：<a href="../lessons/0010-layered-revision.html">第 10 讲 · 分层改稿</a> ·
     速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
     <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
   </p>
-
-</body>
-</html>
