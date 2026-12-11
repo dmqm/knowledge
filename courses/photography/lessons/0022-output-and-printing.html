@@ -1,23 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 22 讲 · 输出与打印</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 第 22 讲</p>
+<!-- lc-lesson v1 -->
 <h1>印出来：从屏幕到纸上的那张</h1>
-<p class="lede">屏幕上看「刚好」的一张，印出来常常偏暗、发灰、颜色发散。这一讲把「发给别人看」变成「交到别人手里」：算清像素、先裁比例、挑对纸，然后把一张照片真的印出来。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  <a href="0021-street-and-humanity.html">← 上一讲 · 第 21 讲 · 街拍与人文</a>
-  &nbsp;·&nbsp; <a href="0023-single-light-fill.html">下一讲 · 第 23 讲 · 单灯补光 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a>
-  &nbsp;·&nbsp; <a href="../reference/0003-glossary.html">词汇表</a>
-</p>
+<p class="lc-lede">屏幕上看「刚好」的一张，印出来常常偏暗、发灰、颜色发散。这一讲把「发给别人看」变成「交到别人手里」：算清像素、先裁比例、挑对纸，然后把一张照片真的印出来。</p>
 
 <p>这一讲该在你手上<strong>已经有东西可交</strong>的时候读：有几张照片被挑出来了
 （<a href="0008-review-sorting-and-tone.html">第 8 讲</a>），也按顺序调过一遍
@@ -44,15 +27,15 @@
 25.4 是一英寸的毫米数，300 是你想要的那个密度。两个数换一下位置，正算反算都成立。</p>
 
 <dl>
-  <dt>dpi（每英寸点数） <span class="pill">输出</span></dt>
+  <dt>dpi（每英寸点数） <mark class="lc-pill">输出</mark></dt>
   <dd>描述输出精细度的单位：一英寸里放多少个点。300 dpi 相当于 1 毫米里 11.8 个点。
   dpi 说的是<strong>纸上的密度</strong>，不是相机传感器的大小——同一个文件，印得越小，dpi 越高。</dd>
 
-  <dt>有效像素 <span class="pill">判断够不够</span></dt>
+  <dt>有效像素 <mark class="lc-pill">判断够不够</mark></dt>
   <dd>不是相机标称的「多少万」，而是<strong>你这一个文件、裁完之后</strong>还剩多少像素。
   数码变焦、裁切、社交软件转存，都会让它变小，而画质是按最后剩下的那点像素算的。</dd>
 
-  <dt>出血 <span class="pill">安全边</span></dt>
+  <dt>出血 <mark class="lc-pill">安全边</mark></dt>
   <dd>冲印时会被机器吃掉的一圈边缘。留一点余量，主体才不会贴着刀口；
   想要白边，就在自己的文件里把画布放大、留出边，而不是指望店里替你留。</dd>
 </dl>
@@ -75,32 +58,32 @@
 A4 的 210 ÷ 25.4 × 300 ≈ 2480，297 ÷ 25.4 × 300 ≈ 3508。你可以拿计算器验一遍，
 以后遇到任何奇怪的尺寸，都能自己算出来，不用查表。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 250" role="img" aria-labelledby="fig-dpi-t">
     <title id="fig-dpi-t">300 dpi 下，5 寸、6 寸、A4 三种纸的尺寸与所需像素</title>
 
-    <text x="8" y="18" font-size="11" class="t-muted">纸张越大，需要的像素越多（形状按比例示意，不是实际大小）</text>
+    <text x="8" y="18" font-size="11" fill="currentColor" class="lc-svg-muted">纸张越大，需要的像素越多（形状按比例示意，不是实际大小）</text>
 
-    <rect x="10" y="138" width="36" height="52" class="f-surface s-rule" />
-    <rect x="56" y="128" width="42" height="62" class="f-surface s-rule" />
-    <rect x="108" y="69" width="86" height="121" class="f-surface s-rule" />
+    <rect x="10" y="138" width="36" height="52" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="56" y="128" width="42" height="62" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="108" y="69" width="86" height="121" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
 
-    <text x="28" y="206" text-anchor="middle" font-size="11.5" font-weight="600">5 寸</text>
-    <text x="77" y="206" text-anchor="middle" font-size="11.5" font-weight="600">6 寸</text>
-    <text x="151" y="206" text-anchor="middle" font-size="11.5" font-weight="600">A4</text>
+    <text x="28" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">5 寸</text>
+    <text x="77" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">6 寸</text>
+    <text x="151" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">A4</text>
 
-    <text x="200" y="50" font-size="11.5" font-weight="600">换算</text>
-    <text x="200" y="70" font-size="9.5">毫米 ÷ 25.4 × 300 = 像素</text>
-    <text x="200" y="92" font-size="9.5">5 寸</text>
-    <text x="240" y="92" font-size="9.5" class="t-accent">1051 × 1500</text>
-    <text x="200" y="110" font-size="9.5">6 寸</text>
-    <text x="240" y="110" font-size="9.5" class="t-accent">1205 × 1795</text>
-    <text x="200" y="128" font-size="9.5">A4</text>
-    <text x="240" y="128" font-size="9.5" class="t-accent">2480 × 3508</text>
-    <text x="200" y="152" font-size="9.5" class="t-muted">152 ÷ 25.4 × 300 ≈ 1795</text>
-    <text x="200" y="168" font-size="9.5" class="t-muted">102 ÷ 25.4 × 300 ≈ 1204.7</text>
+    <text x="200" y="50" font-size="11.5" font-weight="600" fill="currentColor">换算</text>
+    <text x="200" y="70" font-size="9.5" fill="currentColor">毫米 ÷ 25.4 × 300 = 像素</text>
+    <text x="200" y="92" font-size="9.5" fill="currentColor">5 寸</text>
+    <text x="240" y="92" font-size="9.5" fill="currentColor" class="lc-svg-accent">1051 × 1500</text>
+    <text x="200" y="110" font-size="9.5" fill="currentColor">6 寸</text>
+    <text x="240" y="110" font-size="9.5" fill="currentColor" class="lc-svg-accent">1205 × 1795</text>
+    <text x="200" y="128" font-size="9.5" fill="currentColor">A4</text>
+    <text x="240" y="128" font-size="9.5" fill="currentColor" class="lc-svg-accent">2480 × 3508</text>
+    <text x="200" y="152" font-size="9.5" fill="currentColor" class="lc-svg-muted">152 ÷ 25.4 × 300 ≈ 1795</text>
+    <text x="200" y="168" font-size="9.5" fill="currentColor" class="lc-svg-muted">102 ÷ 25.4 × 300 ≈ 1204.7</text>
 
-    <text x="8" y="238" font-size="10.5" class="t-accent">边长放大 1.41 倍，像素数就翻一倍：24 MP 够 A3，48 MP 才够 A2。</text>
+    <text x="8" y="238" font-size="10.5" fill="currentColor" class="lc-svg-accent">边长放大 1.41 倍，像素数就翻一倍：24 MP 够 A3，48 MP 才够 A2。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>左边三个方块是三种纸的形状，用的是同一个比例尺，所以 A4 明显高一截；下面只标了名字。
@@ -174,42 +157,42 @@ Pocket 4 常见的 16:9（7680 × 4320）打 6 寸更狠：3:2 只要 6480 × 43
   所以别拿它印 5 寸的笑脸，拿它印 A4 以上的黑白或静物。</li>
 </ul>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 226" role="img" aria-labelledby="fig-paper-t">
     <title id="fig-paper-t">同一张照片印在光面纸与绒面纸上：反光与黑位的差别</title>
 
-    <text x="14" y="18" font-size="11.5" font-weight="600">光面纸</text>
-    <text x="228" y="18" font-size="11.5" font-weight="600">绒面 / 哑光纸</text>
+    <text x="14" y="18" font-size="11.5" font-weight="600" fill="currentColor">光面纸</text>
+    <text x="228" y="18" font-size="11.5" font-weight="600" fill="currentColor">绒面 / 哑光纸</text>
 
-    <rect x="14" y="26" width="160" height="100" class="f-surface s-rule" />
-    <rect x="15" y="27" width="158" height="46" class="f-bg" />
-    <rect x="15" y="73" width="158" height="52" class="f-muted" />
-    <rect x="86" y="56" width="12" height="36" class="f-ink" />
-    <ellipse cx="74" cy="96" rx="56" ry="14" class="f-surface" opacity="0.72" />
+    <rect x="14" y="26" width="160" height="100" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="15" y="27" width="158" height="46" fill="currentColor" class="lc-svg-fill" />
+    <rect x="15" y="73" width="158" height="52" fill="currentColor" class="lc-svg-muted" />
+    <rect x="86" y="56" width="12" height="36" fill="currentColor" />
+    <ellipse cx="74" cy="96" rx="56" ry="14" opacity="0.72" fill="currentColor" class="lc-svg-fill" />
 
-    <rect x="228" y="26" width="160" height="100" class="f-surface s-rule" />
-    <rect x="229" y="27" width="158" height="46" class="f-bg" />
-    <rect x="229" y="73" width="158" height="52" class="f-rule" />
-    <rect x="300" y="56" width="12" height="36" class="f-muted" />
+    <rect x="228" y="26" width="160" height="100" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="229" y="27" width="158" height="46" fill="currentColor" class="lc-svg-fill" />
+    <rect x="229" y="73" width="158" height="52" fill="currentColor" fill-opacity="0.35" />
+    <rect x="300" y="56" width="12" height="36" fill="currentColor" class="lc-svg-muted" />
 
-    <rect x="14" y="134" width="40" height="14" class="f-ink" />
-    <rect x="54" y="134" width="40" height="14" class="f-muted" />
-    <rect x="94" y="134" width="40" height="14" class="f-rule" />
-    <rect x="134" y="134" width="40" height="14" class="f-surface s-rule" />
+    <rect x="14" y="134" width="40" height="14" fill="currentColor" />
+    <rect x="54" y="134" width="40" height="14" fill="currentColor" class="lc-svg-muted" />
+    <rect x="94" y="134" width="40" height="14" fill="currentColor" fill-opacity="0.35" />
+    <rect x="134" y="134" width="40" height="14" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
 
-    <rect x="228" y="134" width="40" height="14" class="f-muted" />
-    <rect x="268" y="134" width="40" height="14" class="f-rule" />
-    <rect x="308" y="134" width="40" height="14" class="f-bg" />
-    <rect x="348" y="134" width="40" height="14" class="f-surface s-rule" />
+    <rect x="228" y="134" width="40" height="14" fill="currentColor" class="lc-svg-muted" />
+    <rect x="268" y="134" width="40" height="14" fill="currentColor" fill-opacity="0.35" />
+    <rect x="308" y="134" width="40" height="14" fill="currentColor" class="lc-svg-fill" />
+    <rect x="348" y="134" width="40" height="14" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
 
-    <text x="14" y="164" font-size="10" class="t-muted">反光：一块白斑，斜看像镜子</text>
-    <text x="14" y="180" font-size="10" class="t-muted">黑位：能到纯黑，暗部有层次</text>
+    <text x="14" y="164" font-size="10" fill="currentColor" class="lc-svg-muted">反光：一块白斑，斜看像镜子</text>
+    <text x="14" y="180" font-size="10" fill="currentColor" class="lc-svg-muted">黑位：能到纯黑，暗部有层次</text>
 
-    <text x="228" y="164" font-size="10" class="t-muted">反光：一层柔光，不刺眼</text>
-    <text x="228" y="180" font-size="10" class="t-muted">黑位：最深停在深灰</text>
+    <text x="228" y="164" font-size="10" fill="currentColor" class="lc-svg-muted">反光：一层柔光，不刺眼</text>
+    <text x="228" y="180" font-size="10" fill="currentColor" class="lc-svg-muted">黑位：最深停在深灰</text>
 
-    <text x="8" y="202" font-size="10.5" class="t-accent">同一张文件、同一台机器：光面黑更深、颜色更艳，绒面黑被抬一档。</text>
-    <text x="8" y="217" font-size="10.5" class="t-muted">代价是光面会反光——斜着看，它变成一面镜子，暗部最先被吃掉。</text>
+    <text x="8" y="202" font-size="10.5" fill="currentColor" class="lc-svg-accent">同一张文件、同一台机器：光面黑更深、颜色更艳，绒面黑被抬一档。</text>
+    <text x="8" y="217" font-size="10.5" fill="currentColor" class="lc-svg-muted">代价是光面会反光——斜着看，它变成一面镜子，暗部最先被吃掉。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>左右是同一张画面，上面的方块是画面本身，下面四条方条是这张纸的「黑位阶梯」——
@@ -238,7 +221,7 @@ Pocket 4 常见的 16:9（7680 × 4320）打 6 寸更狠：3:2 只要 6480 × 43
 有的店能打、有的不能。所以下单前问三句话就够了：「有哪些纸」「能不能按我给的尺寸出」
 「能不能不要自动优化」。第三句最要紧——见下一节。</p>
 
-<figure class="figure photo">
+<figure class="lc-fig">
   <picture>
     <source type="image/webp" srcset="../assets/img/opt/emerson-water-lilies-640.webp 640w, ../assets/img/opt/emerson-water-lilies-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
     <img src="../assets/img/opt/emerson-water-lilies.jpg" width="1280" height="869" loading="lazy" decoding="async" alt="黑白照片：一条小船停在铺满睡莲叶的水面，一个人握着长桨、另一个人俯身采花，身后是密密的芦苇和很淡的天" />
@@ -253,7 +236,7 @@ Pocket 4 常见的 16:9（7680 × 4320）打 6 寸更狠：3:2 只要 6480 × 43
     这就是「纸不是背景」的具体后果：这样的照片要选一张撑得住长灰阶的纸，
     而不是回去再加一档对比度——<strong>加对比度会把这段本来就窄的灰直接切断</strong>，
     芦苇就只剩一片糊的暗色，水面的反光也保不住。
-    <span class="exif">Peter Henry Emerson · 1886 · 诺福克 · 高调</span>
+    Peter Henry Emerson · 1886 · 诺福克 · 高调
   </figcaption>
 </figure>
 
@@ -262,49 +245,49 @@ Pocket 4 常见的 16:9（7680 × 4320）打 6 寸更狠：3:2 只要 6480 × 43
 <p>这是打印最经典的一次失望：屏幕上通透、有层次，纸上却像蒙了一层雾，或者整体暗了一档。
 原因不在打印机不努力，而在<strong>两种介质发光的原理根本不同</strong>。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 242" role="img" aria-labelledby="fig-emit-t">
     <title id="fig-emit-t">屏幕自己发光、纸面只能反射环境光：同一张图亮度的来源不同</title>
     <defs>
       <marker id="emit-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-muted" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-muted" />
       </marker>
     </defs>
 
-    <text x="14" y="18" font-size="11.5" font-weight="600">屏幕：自己发光</text>
-    <ellipse cx="95" cy="44" rx="14" ry="7" class="f-bg s-muted" />
-    <circle cx="95" cy="44" r="4" class="f-ink" />
+    <text x="14" y="18" font-size="11.5" font-weight="600" fill="currentColor">屏幕：自己发光</text>
+    <ellipse cx="95" cy="44" rx="14" ry="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-muted" />
+    <circle cx="95" cy="44" r="4" fill="currentColor" />
 
-    <line x1="62" y1="84" x2="62" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
-    <line x1="95" y1="84" x2="95" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
-    <line x1="128" y1="84" x2="128" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
+    <line x1="62" y1="84" x2="62" y2="58" stroke-width="1.3" marker-end="url(#emit-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="95" y1="84" x2="95" y2="58" stroke-width="1.3" marker-end="url(#emit-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="128" y1="84" x2="128" y2="58" stroke-width="1.3" marker-end="url(#emit-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-    <rect x="28" y="86" width="134" height="84" rx="6" class="f-bg s-rule" />
-    <rect x="38" y="96" width="114" height="64" class="f-wash" />
+    <rect x="28" y="86" width="134" height="84" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="38" y="96" width="114" height="64" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
 
-    <text x="14" y="188" font-size="10" class="t-muted">亮度由屏幕自己决定</text>
-    <text x="14" y="204" font-size="10" class="t-muted">房间再暗，它也是亮的</text>
+    <text x="14" y="188" font-size="10" fill="currentColor" class="lc-svg-muted">亮度由屏幕自己决定</text>
+    <text x="14" y="204" font-size="10" fill="currentColor" class="lc-svg-muted">房间再暗，它也是亮的</text>
 
-    <text x="226" y="18" font-size="11.5" font-weight="600">纸面：只能反射</text>
-    <circle cx="252" cy="46" r="8" class="f-accent" />
-    <line x1="252" y1="32" x2="252" y2="26" class="s-muted" stroke-width="1.2" />
-    <line x1="237" y1="38" x2="232" y2="33" class="s-muted" stroke-width="1.2" />
-    <line x1="267" y1="38" x2="272" y2="33" class="s-muted" stroke-width="1.2" />
-    <text x="196" y="44" font-size="10" class="t-muted">环境光</text>
+    <text x="226" y="18" font-size="11.5" font-weight="600" fill="currentColor">纸面：只能反射</text>
+    <circle cx="252" cy="46" r="8" fill="currentColor" class="lc-svg-accent" />
+    <line x1="252" y1="32" x2="252" y2="26" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="237" y1="38" x2="232" y2="33" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="267" y1="38" x2="272" y2="33" stroke-width="1.2" stroke="currentColor" class="lc-svg-muted" />
+    <text x="196" y="44" font-size="10" fill="currentColor" class="lc-svg-muted">环境光</text>
 
-    <ellipse cx="392" cy="44" rx="13" ry="6.5" class="f-bg s-muted" />
-    <circle cx="392" cy="44" r="4" class="f-ink" />
+    <ellipse cx="392" cy="44" rx="13" ry="6.5" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-muted" />
+    <circle cx="392" cy="44" r="4" fill="currentColor" />
 
-    <path d="M284 148 L326 112 L392 112 L350 148 Z" class="f-surface s-rule" />
-    <line x1="259" y1="54" x2="330" y2="120" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
-    <line x1="354" y1="122" x2="386" y2="58" class="s-muted" stroke-width="1.3" marker-end="url(#emit-arrow)" />
-    <text x="326" y="82" font-size="10" class="t-muted">反射光</text>
+    <path d="M284 148 L326 112 L392 112 L350 148 Z" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <line x1="259" y1="54" x2="330" y2="120" stroke-width="1.3" marker-end="url(#emit-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="354" y1="122" x2="386" y2="58" stroke-width="1.3" marker-end="url(#emit-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <text x="326" y="82" font-size="10" fill="currentColor" class="lc-svg-muted">反射光</text>
 
-    <text x="226" y="188" font-size="10" class="t-muted">亮度由房间里的光决定</text>
-    <text x="226" y="204" font-size="10" class="t-muted">灯一关，纸就暗了</text>
+    <text x="226" y="188" font-size="10" fill="currentColor" class="lc-svg-muted">亮度由房间里的光决定</text>
+    <text x="226" y="204" font-size="10" fill="currentColor" class="lc-svg-muted">灯一关，纸就暗了</text>
 
-    <text x="8" y="224" font-size="10.5" class="t-accent">屏幕的亮度是「发出来」的，纸的亮度是「借环境光」的。</text>
-    <text x="8" y="239" font-size="10.5" class="t-muted">同一张图：屏幕上刚好，纸上常常偏暗——这就是发灰的第一层原因。</text>
+    <text x="8" y="224" font-size="10.5" fill="currentColor" class="lc-svg-accent">屏幕的亮度是「发出来」的，纸的亮度是「借环境光」的。</text>
+    <text x="8" y="239" font-size="10.5" fill="currentColor" class="lc-svg-muted">同一张图：屏幕上刚好，纸上常常偏暗——这就是发灰的第一层原因。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>左右两边是同一个白色，来源完全不同。左边屏幕<b>自己发光</b>，箭头从屏幕射向眼睛，
@@ -347,10 +330,10 @@ Pocket 4 常见的 16:9（7680 × 4320）打 6 寸更狠：3:2 只要 6480 × 43
   先看第一眼的感觉，再看暗部——这两件事经常给出不同的答案。</li>
 </ol>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>一句能省很多钱的话：</strong>屏幕是你和纸之间的翻译。翻译不准的时候，
   你在屏幕上改得越多，纸上错得越多。<strong>所以「先校准屏幕，再调图」，顺序不能反。</strong></p>
-</div>
+</aside>
 
 <h2>两台机各自的输出路径</h2>
 
@@ -416,7 +399,7 @@ iPhone Air 拍的，窗边，4:3，2400 万。七步，每一步都有一个「�
 <p>这七步里，最容易被跳过的是第 5 步和第 6 步，而它们恰好是「屏幕上看着没问题、纸上却不对」的
 主要来源。第 5 步是你最后一次还能发现问题的机会；第 6 步是唯一一次你能阻止别人改的机会。</p>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>练习（四十五分钟，一次做完）：</strong>用你自己的一张照片，把上面七步走完，真的印出来。</p>
   <ol>
     <li><strong>五分钟：</strong>挑一张，写下三个数字——目标纸的毫米、300 dpi 需要的像素、
@@ -430,17 +413,17 @@ iPhone Air 拍的，窗边，4:3，2400 万。七步，每一步都有一个「�
   </ol>
   <p>这句话就是下一次的修正方向。第一次印出来大概率会让你失望一次——这很正常，
   因为屏幕可以撤销，纸不能。第二次开始，你就知道该在哪一步留手了。</p>
-</div>
+</aside>
 
 <p>打印最值钱的地方，其实不是得到一张纸。是它逼你把「大概好看」变成「确定」：
 像素够不够、比例对不对、黑位撑不撑得住、颜色是不是被灯骗了——四个问题都得有答案。
 课程使命里写的那条成功标准——「愿意当头像、或者打印出来」——到这一步才算真的兑现。</p>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 你想印一张 A4，手上只有一张用 2 倍变焦拍的 1200 万像素照片（4:3）。够不够？怎么算的？</p>
+  <p>1. 你想印一张 A4，手上只有一张用 2 倍变焦拍的 1200 万像素照片（4:3）。够不够？怎么算的？</p>
   <details><summary>看答案</summary>
     <p>基本够，但只到约 257 dpi。算法：1200 万、4:3 约 4000 × 3000；A4 是 1 : 1.414，
     按高度 3000 去适配，宽度只能留 3000 × 0.707 ≈ 2121，长边 3000 ÷ 11.69 英寸 ≈ 257 dpi，
@@ -449,7 +432,7 @@ iPhone Air 拍的，窗边，4:3，2400 万。七步，每一步都有一个「�
     <b>判断的顺序永远是：先算文件的长边，再决定纸，而不是反过来。</b></p>
   </details>
 
-  <p class="prompt">2. 为什么在关灯房间里调到「刚好」的照片，印出来总是偏暗、发灰？</p>
+  <p>2. 为什么在关灯房间里调到「刚好」的照片，印出来总是偏暗、发灰？</p>
   <details><summary>看答案</summary>
     <p>因为屏幕自己发光、纸只能反射环境光，两者的亮度来源不同。全黑的房间里屏幕像一盏灯，
     眼睛被它照着，会把偏暗的画面当成「刚好」，你于是把照片越调越暗；而纸的亮度由房间里的光决定，
@@ -458,7 +441,7 @@ iPhone Air 拍的，窗边，4:3，2400 万。七步，每一步都有一个「�
     解法是固定的：白天、正常室内光下调图，关掉原彩与夜览，用白纸对一下屏幕亮度，两端各留一点细节。</p>
   </details>
 
-  <p class="prompt">3. 一张 4:3 的照片要印 6 寸，为什么会被裁掉东西？正确做法是什么？</p>
+  <p>3. 一张 4:3 的照片要印 6 寸，为什么会被裁掉东西？正确做法是什么？</p>
   <details><summary>看答案</summary>
     <p>因为 6 寸是 3:2（1 : 1.5），4:3 是 1 : 1.333，比例不同。铺满纸就必须切掉短边的 11%
     （上下各约 5.5%），而机器只会按中心切，它不知道主体在哪，于是人脸边缘、耳朵、手就先没了。
@@ -466,28 +449,24 @@ iPhone Air 拍的，窗边，4:3，2400 万。七步，每一步都有一个「�
     4:3 的尺寸去印（比如 4.5 × 6 英寸），让比例本来就对得上。
     记住一句话：裁切是构图的一部分，不能靠打印兜底。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
 的 agent）——它的笔记里记着你手上是 <strong>iPhone Air</strong> 和 <strong>Osmo Pocket 4</strong>，
 所以可以按你的机器把步骤再具体化：比如「我这台 Air 怎么把 HEIF 导成 sRGB 的 JPEG」，
 或者「Pocket 4 的 16:9 片要印 6 寸，该从哪边裁」。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的「后期与输出」部分 —— 本课程的骨干教材，它讲放大与印相的那几页，配合本讲读一遍最省力。
   色彩与色彩空间的标准讲法，读
   <a href="https://www.cambridgeincolour.com/tutorials/color-management1.htm" target="_blank" rel="noopener">Cambridge in Colour：色彩管理</a>。
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>（本讲的图全部为手绘内联 SVG，不含照片）。
-  <br />上一讲：<a href="0021-street-and-humanity.html">第 21 讲 · 街拍与人文</a> ·
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>（本讲的图全部为手绘内联 SVG，不含照片）。
+   上一讲：<a href="0021-street-and-humanity.html">第 21 讲 · 街拍与人文</a> ·
   下一讲：<a href="0023-single-light-fill.html">第 23 讲 · 单灯补光</a> ·
   速查：<a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a> ·
   <a href="../reference/0004-30-day-practice.html">30 天练习清单</a> ·
   词汇表：<a href="../reference/0003-glossary.html">摄影词汇表</a>
 </p>
-<p class="refs">本讲新引入的术语：dpi（每英寸点数） · 有效像素 · 出血（bleed） · 黑位（最暗能到多黑） ·
+<p>本讲新引入的术语：dpi（每英寸点数） · 有效像素 · 出血（bleed） · 黑位（最暗能到多黑） ·
 sRGB 与广色域 · 光面 / 绒面（哑光）/ 艺术纸 · 屏幕校色的「白纸对比法」</p>
-
-</body>
-</html>

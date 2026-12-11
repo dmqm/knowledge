@@ -1,26 +1,10 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 1 讲 · 曝光三角</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 第 1 讲</p>
+<!-- lc-lesson v1 -->
 <h1>曝光三角：光的三条闸门</h1>
-<p class="lede">画面有多亮，从来不是相机替你决定的事——它只是替你<strong>猜</strong>。这一讲把那三个旋钮从黑箱里取出来，交到你手上。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  课程起点
-  &nbsp;·&nbsp; <a href="0002-aperture-and-depth-of-field.html">下一讲 · 光圈与景深 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a>
-</p>
+<p class="lc-lede">画面有多亮，从来不是相机替你决定的事——它只是替你<strong>猜</strong>。这一讲把那三个旋钮从黑箱里取出来，交到你手上。</p>
 
 <p>先看一张照片。</p>
 
-<figure class="figure photo">
+<figure class="lc-fig">
   <picture>
     <source type="image/webp" srcset="../assets/img/opt/niepce-le-gras-640.webp 640w, ../assets/img/opt/niepce-le-gras-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
     <img src="../assets/img/opt/niepce-le-gras.jpg" width="1280" height="890" loading="lazy" decoding="async" alt="一张灰暗模糊的窗外屋顶照片，是人类现存最早的照片" />
@@ -28,7 +12,7 @@
   <figcaption>
     <b>《勒格拉窗外的景色》</b>——人类现存最早的一张照片。1826 年前后，法国人 Joseph Nicéphore Niépce
     把一块涂了沥青的锡板放进暗箱，对着自家窗外曝了很长时间，才有了屋脊和烟囱的轮廓。
-    <span class="exif">Joseph Nicéphore Niépce · 约 1826 · 曝光约 8 小时</span>
+    Joseph Nicéphore Niépce · 约 1826 · 曝光约 8 小时
   </figcaption>
 </figure>
 
@@ -45,40 +29,40 @@
 <p>把相机想成一段水管：光从镜头进来，经过三个可以调节的地方，最后落在传感器上。
 这三个地方各管一件事，各自负责把进光量乘以一个倍数。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 400 300" role="img" aria-labelledby="fig-tri-t">
     <title id="fig-tri-t">曝光三角：三个旋钮指向同一个结果——画面亮度</title>
     <defs>
       <marker id="tri-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-muted" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-muted" />
       </marker>
     </defs>
 
-    <line x1="200" y1="60" x2="64" y2="228" class="s-rule" stroke-dasharray="4 5" />
-    <line x1="200" y1="60" x2="336" y2="228" class="s-rule" stroke-dasharray="4 5" />
-    <line x1="64" y1="228" x2="336" y2="228" class="s-rule" stroke-dasharray="4 5" />
+    <line x1="200" y1="60" x2="64" y2="228" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
+    <line x1="200" y1="60" x2="336" y2="228" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
+    <line x1="64" y1="228" x2="336" y2="228" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
 
-    <line x1="200" y1="62" x2="200" y2="110" class="s-muted" stroke-width="1.6" marker-end="url(#tri-arrow)" />
-    <line x1="88" y1="226" x2="168" y2="186" class="s-muted" stroke-width="1.6" marker-end="url(#tri-arrow)" />
-    <line x1="312" y1="226" x2="232" y2="186" class="s-muted" stroke-width="1.6" marker-end="url(#tri-arrow)" />
+    <line x1="200" y1="62" x2="200" y2="110" stroke-width="1.6" marker-end="url(#tri-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="88" y1="226" x2="168" y2="186" stroke-width="1.6" marker-end="url(#tri-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="312" y1="226" x2="232" y2="186" stroke-width="1.6" marker-end="url(#tri-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-    <circle cx="200" cy="152" r="44" class="f-wash s-accent" />
-    <text x="200" y="147" text-anchor="middle" font-size="15" font-weight="600" class="t-accent">画面</text>
-    <text x="200" y="167" text-anchor="middle" font-size="15" font-weight="600" class="t-accent">亮度</text>
+    <circle cx="200" cy="152" r="44" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="200" y="147" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor" class="lc-svg-accent">画面</text>
+    <text x="200" y="167" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor" class="lc-svg-accent">亮度</text>
 
-    <rect x="140" y="12" width="120" height="48" rx="10" class="f-surface s-rule" />
-    <text x="200" y="34" text-anchor="middle" font-size="14" font-weight="600">光圈</text>
-    <text x="200" y="51" text-anchor="middle" font-size="12" class="t-muted">孔开多大</text>
+    <rect x="140" y="12" width="120" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="200" y="34" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">光圈</text>
+    <text x="200" y="51" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">孔开多大</text>
 
-    <rect x="4" y="228" width="120" height="48" rx="10" class="f-surface s-rule" />
-    <text x="64" y="250" text-anchor="middle" font-size="14" font-weight="600">快门</text>
-    <text x="64" y="267" text-anchor="middle" font-size="12" class="t-muted">开多久</text>
+    <rect x="4" y="228" width="120" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="64" y="250" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">快门</text>
+    <text x="64" y="267" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">开多久</text>
 
-    <rect x="276" y="228" width="120" height="48" rx="10" class="f-surface s-rule" />
-    <text x="336" y="250" text-anchor="middle" font-size="14" font-weight="600">ISO</text>
-    <text x="336" y="267" text-anchor="middle" font-size="12" class="t-muted">放大多少倍</text>
+    <rect x="276" y="228" width="120" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="336" y="250" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">ISO</text>
+    <text x="336" y="267" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">放大多少倍</text>
 
-    <text x="200" y="221" text-anchor="middle" font-size="12" class="t-muted">三档联动，亮度不变</text>
+    <text x="200" y="221" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">三档联动，亮度不变</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>三个旋钮都指向同一个结果——<b>画面亮度</b>。每个旋钮动「一整档」，
@@ -90,16 +74,16 @@
 </figure>
 
 <dl>
-  <dt>光圈 <span class="pill">孔的大小</span></dt>
+  <dt>光圈 <mark class="lc-pill">孔的大小</mark></dt>
   <dd>镜头里那个可以放大缩小的孔，用 <code>f/2.8</code>、<code>f/8</code> 这样的数字表示。
   <strong>数字越小，孔越大，进光越多</strong>——这一点最容易记反。每开大一整档（f/8 → f/5.6），进光量翻倍。
   <em>副作用</em>：孔越大，清楚的范围（景深）越窄。</dd>
 
-  <dt>快门 <span class="pill">孔开多久</span></dt>
+  <dt>快门 <mark class="lc-pill">孔开多久</mark></dt>
   <dd>快门帘幕打开的时间，<strong>时间越长，进光越多</strong>。1/125 秒 → 1/60 秒，
   曝光时间翻倍，进光也翻倍。<em>副作用</em>：时间越长，走路的人会拖出虚影，你的手抖也会被记下来。</dd>
 
-  <dt>ISO <span class="pill">放大倍数</span></dt>
+  <dt>ISO <mark class="lc-pill">放大倍数</mark></dt>
   <dd>传感器把光变成电信号之后，整体<strong>放大</strong>多少倍。ISO 100 → ISO 400 是放大四倍，画面亮四倍。
   <em>副作用</em>：放大的是「信号 + 噪声」，所以 ISO 越高，颗粒和色斑（噪点）越明显。</dd>
 </dl>
@@ -118,7 +102,7 @@
   </tbody>
 </table>
 
-<p class="refs">
+<p>
   整档序列（每相邻一格，进光量差一倍）：光圈 <code>f/1.4 · 2 · 2.8 · 4 · 5.6 · 8 · 11 · 16</code>；
   快门 <code>1/1000 · 1/500 · 1/250 · 1/125 · 1/60 · 1/30 · 1/15 · 1/8 · 1/4 · 1/2 · 1"</code>；
   ISO <code>100 · 200 · 400 · 800 · 1600 · 3200 · 6400</code>。
@@ -160,11 +144,11 @@
 判断就要反过来，以主体为准测光，让窗外白成一片也没关系。
 <strong>看直方图右端有没有顶边，比凭感觉判断「画面亮不亮」可靠。</strong></p>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>一句话记住三档的关系：</strong>
   孔开大一档，就等于时间少一半；时间多一倍，就等于 ISO 低一半。
   三者此消彼长，决定亮度；而各自的副作用，才是你真正在选的东西。</p>
-</div>
+</aside>
 
 <h2>相机为什么会「算错」</h2>
 
@@ -181,67 +165,67 @@
 <p>对策叫<strong>曝光补偿</strong>，写在相机上就是 <code>±EV</code>，手机上就是那个能拖动的小太阳。
 记住老摄影师的口诀：<strong>白加黑减</strong>——拍白的要往上加，拍黑的要往下减。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 200" role="img" aria-labelledby="fig-hist-t">
     <title id="fig-hist-t">欠曝、正常、过曝三种画面与各自的直方图</title>
 
-    <rect x="6" y="6" width="128" height="74" fill="#262c31" />
-    <rect x="6" y="54" width="128" height="26" fill="#1b2024" />
-    <circle cx="100" cy="28" r="10" fill="#3d454c" />
-    <rect x="146" y="6" width="128" height="74" fill="#909aa2" />
-    <rect x="146" y="54" width="128" height="26" fill="#7c868e" />
-    <circle cx="240" cy="28" r="10" fill="#b9c2c9" />
-    <rect x="286" y="6" width="128" height="74" fill="#eef1f2" />
-    <rect x="286" y="54" width="128" height="26" fill="#dde3e7" />
-    <circle cx="380" cy="28" r="10" fill="#ffffff" />
+    <rect x="6" y="6" width="128" height="74" fill="currentColor" class="lc-svg-tone-dark" />
+    <rect x="6" y="54" width="128" height="26" fill="currentColor" class="lc-svg-tone-dark" />
+    <circle cx="100" cy="28" r="10" fill="currentColor" class="lc-svg-tone-dark" />
+    <rect x="146" y="6" width="128" height="74" fill="currentColor" class="lc-svg-tone-mid" />
+    <rect x="146" y="54" width="128" height="26" fill="currentColor" class="lc-svg-tone-mid" />
+    <circle cx="240" cy="28" r="10" fill="currentColor" class="lc-svg-tone-mid" />
+    <rect x="286" y="6" width="128" height="74" fill="currentColor" class="lc-svg-tone-light" />
+    <rect x="286" y="54" width="128" height="26" fill="currentColor" class="lc-svg-tone-light" />
+    <circle cx="380" cy="28" r="10" fill="currentColor" class="lc-svg-tone-light" />
 
-    <line x1="6" y1="156" x2="414" y2="156" class="s-rule" />
+    <line x1="6" y1="156" x2="414" y2="156" stroke="currentColor" class="lc-svg-line" />
 
-    <rect x="8" y="110" width="8" height="46" class="f-muted" />
-    <rect x="18" y="112" width="8" height="44" class="f-muted" />
-    <rect x="28" y="116" width="8" height="40" class="f-muted" />
-    <rect x="38" y="122" width="8" height="34" class="f-muted" />
-    <rect x="48" y="130" width="8" height="26" class="f-muted" />
-    <rect x="58" y="138" width="8" height="18" class="f-muted" />
-    <rect x="68" y="144" width="8" height="12" class="f-muted" />
-    <rect x="78" y="148" width="8" height="8" class="f-muted" />
-    <rect x="88" y="151" width="8" height="5" class="f-muted" />
-    <rect x="98" y="153" width="8" height="3" class="f-muted" />
-    <rect x="108" y="154" width="8" height="2" class="f-muted" />
-    <rect x="118" y="155" width="8" height="1" class="f-muted" />
+    <rect x="8" y="110" width="8" height="46" fill="currentColor" class="lc-svg-muted" />
+    <rect x="18" y="112" width="8" height="44" fill="currentColor" class="lc-svg-muted" />
+    <rect x="28" y="116" width="8" height="40" fill="currentColor" class="lc-svg-muted" />
+    <rect x="38" y="122" width="8" height="34" fill="currentColor" class="lc-svg-muted" />
+    <rect x="48" y="130" width="8" height="26" fill="currentColor" class="lc-svg-muted" />
+    <rect x="58" y="138" width="8" height="18" fill="currentColor" class="lc-svg-muted" />
+    <rect x="68" y="144" width="8" height="12" fill="currentColor" class="lc-svg-muted" />
+    <rect x="78" y="148" width="8" height="8" fill="currentColor" class="lc-svg-muted" />
+    <rect x="88" y="151" width="8" height="5" fill="currentColor" class="lc-svg-muted" />
+    <rect x="98" y="153" width="8" height="3" fill="currentColor" class="lc-svg-muted" />
+    <rect x="108" y="154" width="8" height="2" fill="currentColor" class="lc-svg-muted" />
+    <rect x="118" y="155" width="8" height="1" fill="currentColor" class="lc-svg-muted" />
 
-    <rect x="148" y="154" width="8" height="2" class="f-muted" />
-    <rect x="158" y="151" width="8" height="5" class="f-muted" />
-    <rect x="168" y="144" width="8" height="12" class="f-muted" />
-    <rect x="178" y="134" width="8" height="22" class="f-muted" />
-    <rect x="188" y="120" width="8" height="36" class="f-muted" />
-    <rect x="198" y="110" width="8" height="46" class="f-muted" />
-    <rect x="208" y="110" width="8" height="46" class="f-muted" />
-    <rect x="218" y="120" width="8" height="36" class="f-muted" />
-    <rect x="228" y="134" width="8" height="22" class="f-muted" />
-    <rect x="238" y="144" width="8" height="12" class="f-muted" />
-    <rect x="248" y="151" width="8" height="5" class="f-muted" />
-    <rect x="258" y="154" width="8" height="2" class="f-muted" />
+    <rect x="148" y="154" width="8" height="2" fill="currentColor" class="lc-svg-muted" />
+    <rect x="158" y="151" width="8" height="5" fill="currentColor" class="lc-svg-muted" />
+    <rect x="168" y="144" width="8" height="12" fill="currentColor" class="lc-svg-muted" />
+    <rect x="178" y="134" width="8" height="22" fill="currentColor" class="lc-svg-muted" />
+    <rect x="188" y="120" width="8" height="36" fill="currentColor" class="lc-svg-muted" />
+    <rect x="198" y="110" width="8" height="46" fill="currentColor" class="lc-svg-muted" />
+    <rect x="208" y="110" width="8" height="46" fill="currentColor" class="lc-svg-muted" />
+    <rect x="218" y="120" width="8" height="36" fill="currentColor" class="lc-svg-muted" />
+    <rect x="228" y="134" width="8" height="22" fill="currentColor" class="lc-svg-muted" />
+    <rect x="238" y="144" width="8" height="12" fill="currentColor" class="lc-svg-muted" />
+    <rect x="248" y="151" width="8" height="5" fill="currentColor" class="lc-svg-muted" />
+    <rect x="258" y="154" width="8" height="2" fill="currentColor" class="lc-svg-muted" />
 
-    <rect x="288" y="155" width="8" height="1" class="f-muted" />
-    <rect x="298" y="154" width="8" height="2" class="f-muted" />
-    <rect x="308" y="153" width="8" height="3" class="f-muted" />
-    <rect x="318" y="151" width="8" height="5" class="f-muted" />
-    <rect x="328" y="148" width="8" height="8" class="f-muted" />
-    <rect x="338" y="144" width="8" height="12" class="f-muted" />
-    <rect x="348" y="138" width="8" height="18" class="f-muted" />
-    <rect x="358" y="130" width="8" height="26" class="f-muted" />
-    <rect x="368" y="122" width="8" height="34" class="f-muted" />
-    <rect x="378" y="116" width="8" height="40" class="f-muted" />
-    <rect x="388" y="112" width="8" height="44" class="f-muted" />
-    <rect x="398" y="110" width="8" height="46" class="f-muted" />
+    <rect x="288" y="155" width="8" height="1" fill="currentColor" class="lc-svg-muted" />
+    <rect x="298" y="154" width="8" height="2" fill="currentColor" class="lc-svg-muted" />
+    <rect x="308" y="153" width="8" height="3" fill="currentColor" class="lc-svg-muted" />
+    <rect x="318" y="151" width="8" height="5" fill="currentColor" class="lc-svg-muted" />
+    <rect x="328" y="148" width="8" height="8" fill="currentColor" class="lc-svg-muted" />
+    <rect x="338" y="144" width="8" height="12" fill="currentColor" class="lc-svg-muted" />
+    <rect x="348" y="138" width="8" height="18" fill="currentColor" class="lc-svg-muted" />
+    <rect x="358" y="130" width="8" height="26" fill="currentColor" class="lc-svg-muted" />
+    <rect x="368" y="122" width="8" height="34" fill="currentColor" class="lc-svg-muted" />
+    <rect x="378" y="116" width="8" height="40" fill="currentColor" class="lc-svg-muted" />
+    <rect x="388" y="112" width="8" height="44" fill="currentColor" class="lc-svg-muted" />
+    <rect x="398" y="110" width="8" height="46" fill="currentColor" class="lc-svg-muted" />
 
-    <text x="70" y="176" text-anchor="middle" font-size="13" font-weight="600">欠曝</text>
-    <text x="210" y="176" text-anchor="middle" font-size="13" font-weight="600">正常</text>
-    <text x="350" y="176" text-anchor="middle" font-size="13" font-weight="600">过曝</text>
-    <text x="70" y="192" text-anchor="middle" font-size="11" class="t-muted">直方图挤在左边</text>
-    <text x="210" y="192" text-anchor="middle" font-size="11" class="t-muted">直方图散在中间</text>
-    <text x="350" y="192" text-anchor="middle" font-size="11" class="t-muted">直方图挤在右边</text>
+    <text x="70" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">欠曝</text>
+    <text x="210" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">正常</text>
+    <text x="350" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">过曝</text>
+    <text x="70" y="192" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">直方图挤在左边</text>
+    <text x="210" y="192" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">直方图散在中间</text>
+    <text x="350" y="192" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">直方图挤在右边</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>上面三格是同一场景在三种亮度下的样子，下面是各自对应的<b>直方图</b>——
@@ -263,42 +247,42 @@
 只留给你一个最好用的旋钮——<strong>曝光补偿</strong>。它能解决上面九成的问题。
 不过 iPhone Air 和 Osmo Pocket 4 在这件事上差别很大，分开说：</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 400 250" role="img" aria-labelledby="fig-phone-t">
     <title id="fig-phone-t">iPhone Air 相机 App 上调整曝光的三步操作</title>
 
-    <rect x="14" y="10" width="170" height="230" rx="16" class="f-surface s-ink" stroke-width="2" />
-    <rect x="24" y="20" width="150" height="210" rx="9" fill="#7f8b95" />
-    <rect x="24" y="130" width="150" height="100" fill="#4a545b" />
+    <rect x="14" y="10" width="170" height="230" rx="16" stroke-width="2" stroke="currentColor" fill="currentColor" fill-opacity="0.06" />
+    <rect x="24" y="20" width="150" height="210" rx="9" fill="currentColor" class="lc-svg-tone-mid" />
+    <rect x="24" y="130" width="150" height="100" fill="currentColor" class="lc-svg-tone-dark" />
 
-    <rect x="112" y="78" width="56" height="56" rx="4" class="s-accent" fill="none" stroke-width="2" />
-    <text x="140" y="152" text-anchor="middle" font-size="11" class="t-muted">对焦框</text>
+    <rect x="112" y="78" width="56" height="56" rx="4" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+    <text x="140" y="152" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">对焦框</text>
 
-    <line x1="164" y1="52" x2="164" y2="176" class="s-ink" stroke-width="1.4" />
-    <circle cx="164" cy="114" r="9" class="f-accent" />
-    <line x1="164" y1="98" x2="164" y2="92" class="s-ink" stroke-width="1.6" />
-    <line x1="164" y1="130" x2="164" y2="136" class="s-ink" stroke-width="1.6" />
-    <line x1="148" y1="114" x2="142" y2="114" class="s-ink" stroke-width="1.6" />
-    <line x1="180" y1="114" x2="186" y2="114" class="s-ink" stroke-width="1.6" />
+    <line x1="164" y1="52" x2="164" y2="176" stroke-width="1.4" stroke="currentColor" />
+    <circle cx="164" cy="114" r="9" fill="currentColor" class="lc-svg-accent" />
+    <line x1="164" y1="98" x2="164" y2="92" stroke-width="1.6" stroke="currentColor" />
+    <line x1="164" y1="130" x2="164" y2="136" stroke-width="1.6" stroke="currentColor" />
+    <line x1="148" y1="114" x2="142" y2="114" stroke-width="1.6" stroke="currentColor" />
+    <line x1="180" y1="114" x2="186" y2="114" stroke-width="1.6" stroke="currentColor" />
 
-    <text x="186" y="118" font-size="11" class="t-accent">小太阳</text>
+    <text x="186" y="118" font-size="11" fill="currentColor" class="lc-svg-accent">小太阳</text>
 
-    <circle cx="220" cy="52" r="11" class="f-wash s-accent" />
-    <text x="220" y="56" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">1</text>
-    <text x="240" y="48" font-size="12.5" font-weight="600">轻点要拍的东西</text>
-    <text x="240" y="64" font-size="12" class="t-muted">出现对焦框，主体才对得上</text>
+    <circle cx="220" cy="52" r="11" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="56" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="240" y="48" font-size="12.5" font-weight="600" fill="currentColor">轻点要拍的东西</text>
+    <text x="240" y="64" font-size="12" fill="currentColor" class="lc-svg-muted">出现对焦框，主体才对得上</text>
 
-    <circle cx="220" cy="118" r="11" class="f-wash s-accent" />
-    <text x="220" y="122" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">2</text>
-    <text x="240" y="114" font-size="12.5" font-weight="600">上下拖小太阳</text>
-    <text x="240" y="130" font-size="12" class="t-muted">上 = 更亮，下 = 更暗</text>
+    <circle cx="220" cy="118" r="11" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="240" y="114" font-size="12.5" font-weight="600" fill="currentColor">上下拖小太阳</text>
+    <text x="240" y="130" font-size="12" fill="currentColor" class="lc-svg-muted">上 = 更亮，下 = 更暗</text>
 
-    <circle cx="220" cy="184" r="11" class="f-wash s-accent" />
-    <text x="220" y="188" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">3</text>
-    <text x="240" y="180" font-size="12.5" font-weight="600">长按 2 秒</text>
-    <text x="240" y="196" font-size="12" class="t-muted">锁定 AE/AF，再自由构图</text>
+    <circle cx="220" cy="184" r="11" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="220" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="240" y="180" font-size="12.5" font-weight="600" fill="currentColor">长按 2 秒</text>
+    <text x="240" y="196" font-size="12" fill="currentColor" class="lc-svg-muted">锁定 AE/AF，再自由构图</text>
 
-    <text x="20" y="234" font-size="11" class="t-muted">示意图，以 iPhone Air 的相机 App 为例</text>
+    <text x="20" y="234" font-size="11" fill="currentColor" class="lc-svg-muted">示意图，以 iPhone Air 的相机 App 为例</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>在 iPhone Air 的相机 App 里，三档由它自己分配，你只握着一个旋钮——<b>曝光补偿</b>（那个小太阳）。
@@ -331,7 +315,7 @@ ISO <code>50–12800</code>。于是本讲开头那句话，第一次能在真�
 
 <h2>今天就能用：拍一组「同亮不同味」</h2>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>练习（十分钟）：</strong>找一朵花、一个水果或一个人，在同一个位置拍四张，亮度刻意保持接近，但设置全不一样。</p>
   <ol>
     <li>第 1 张：用 iPhone Air 默认，点一下主体，不动小太阳。</li>
@@ -341,43 +325,39 @@ ISO <code>50–12800</code>。于是本讲开头那句话，第一次能在真�
   </ol>
   <p>然后在手机相册里放大四张对比：<strong>哪一张的细节最多？哪一张最接近你眼睛看到的样子？</strong>
   把这个答案记住，比背下所有档位有用得多。</p>
-</div>
+</aside>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 画面亮度由哪三样决定？它们各自的「副作用」是什么？</p>
+  <p>1. 画面亮度由哪三样决定？它们各自的「副作用」是什么？</p>
   <details><summary>看答案</summary>
     <p>光圈（孔的大小）、快门（开多久）、ISO（电信号放大多少倍）。光圈影响景深，快门影响动作被凝固还是被拖影/手抖，ISO 影响噪点多少。三样一起决定亮度，副作用则是它们真正互相区别的地方。</p>
   </details>
 
-  <p class="prompt">2. 为什么 <code>f/4 · 1/250 s</code> 和 <code>f/5.6 · 1/125 s</code> 拍出来一样亮？</p>
+  <p>2. 为什么 <code>f/4 · 1/250 s</code> 和 <code>f/5.6 · 1/125 s</code> 拍出来一样亮？</p>
   <details><summary>看答案</summary>
     <p>因为光圈从 f/4 收到 f/5.6 是少进一半光，而快门从 1/250 秒放慢到 1/125 秒是多进一倍光，两者正好抵消。这就是「互换」：亮度不变，但景深和凝固能力被交换了。</p>
   </details>
 
-  <p class="prompt">3. 拍雪景时相机把雪拍成了脏灰色，为什么？你该动哪个旋钮、往哪边动？</p>
+  <p>3. 拍雪景时相机把雪拍成了脏灰色，为什么？你该动哪个旋钮、往哪边动？</p>
   <details><summary>看答案</summary>
     <p>因为相机默认把整个画面平均成中等亮度（约 18% 灰），大片白雪让它以为过亮了，于是自动压暗。对策是加曝光补偿（白加），往上推小太阳一到两档，雪才回到白色。反过来拍夜景、拍黑背景要往下减。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。
 它的笔记里已经记着你的两台机器（<strong>iPhone Air</strong> 与 <strong>Osmo Pocket 4</strong>），
 随时可以让它把任何一讲改写成你设备上的具体操作。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的「相机与曝光」部分 —— 本课程的骨干教材，配合本讲读一遍，概念会扎实很多。
   想看图解版，读 <a href="https://www.cambridgeincolour.com/tutorials/camera-exposure.htm" target="_blank" rel="noopener">Cambridge in Colour：曝光</a>。
   想核对你手上这台机器的确切参数，读 Apple 官方 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">iPhone Air 技术规格</a>。
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
-  <br />下一讲：<a href="0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a> ·
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
+   下一讲：<a href="0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a> ·
   速查：<a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a>
 </p>
-
-</body>
-</html>

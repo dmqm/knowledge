@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 光线的方向与质感</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 第 6 讲</p>
+<!-- lc-lesson v1 -->
 <h1>光从哪里来，比什么光更重要</h1>
-<p class="lede">同一张脸，站在窗口左边和窗口右边，会是两个人。这一讲只教你两件事：怎么判断光从哪个方向来，以及这束光是硬的还是软的。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  &nbsp;上一讲 <a href="0005-framing-the-four-decisions.html">第 5 讲 · 取景的四个决定</a>
-  &nbsp;·&nbsp; 下一讲 <a href="0007-photographing-people.html">第 7 讲 · 怎样拍人 →</a>
-  &nbsp;·&nbsp; 参考 <a href="../reference/0002-composition-and-light.html">构图与用光</a>
-</p>
+<p class="lc-lede">同一张脸，站在窗口左边和窗口右边，会是两个人。这一讲只教你两件事：怎么判断光从哪个方向来，以及这束光是硬的还是软的。</p>
 
 <p>前面几讲我们一直在跟<strong>相机</strong>打交道：光圈、快门、ISO、景深、取景。
 那些都是「怎么把已经在那里的光收进来」。这一讲不一样——我们开始动<strong>光本身</strong>。</p>
@@ -40,40 +24,40 @@
 <p>把相机、主体、光源摆在桌面上看，就只有这三种关系。下面的图是俯视图：
 上北下南，相机在下方，主体在中间，三个光源分别站在三个位置——注意每个光源对应的<strong>影子落在哪一边</strong>。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 330" role="img" aria-labelledby="fig-dir-t">
     <title id="fig-dir-t">俯视图：顺光、侧光、逆光三个位置的光源，以及阴影各自落向哪边</title>
     <defs>
       <marker id="dir-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-muted" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-muted" />
       </marker>
     </defs>
 
-    <ellipse cx="140" cy="72" rx="40" ry="16" class="f-muted" opacity="0.28" transform="rotate(48 140 72)" />
-    <ellipse cx="292" cy="140" rx="46" ry="16" class="f-muted" opacity="0.28" />
-    <ellipse cx="210" cy="214" rx="16" ry="44" class="f-muted" opacity="0.28" />
+    <ellipse cx="140" cy="72" rx="40" ry="16" opacity="0.28" transform="rotate(48 140 72)" fill="currentColor" class="lc-svg-muted" />
+    <ellipse cx="292" cy="140" rx="46" ry="16" opacity="0.28" fill="currentColor" class="lc-svg-muted" />
+    <ellipse cx="210" cy="214" rx="16" ry="44" opacity="0.28" fill="currentColor" class="lc-svg-muted" />
 
-    <line x1="336" y1="288" x2="234" y2="158" class="s-accent" stroke-width="1.8" marker-end="url(#dir-arrow)" />
-    <line x1="52" y1="140" x2="178" y2="140" class="s-accent" stroke-width="1.8" marker-end="url(#dir-arrow)" />
-    <line x1="210" y1="34" x2="210" y2="108" class="s-accent" stroke-width="1.8" marker-end="url(#dir-arrow)" />
+    <line x1="336" y1="288" x2="234" y2="158" stroke-width="1.8" marker-end="url(#dir-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <line x1="52" y1="140" x2="178" y2="140" stroke-width="1.8" marker-end="url(#dir-arrow)" stroke="currentColor" class="lc-svg-accent" />
+    <line x1="210" y1="34" x2="210" y2="108" stroke-width="1.8" marker-end="url(#dir-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
-    <circle cx="356" cy="300" r="8" class="f-accent" />
-    <text x="356" y="326" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">① 顺光</text>
+    <circle cx="356" cy="300" r="8" fill="currentColor" class="lc-svg-accent" />
+    <text x="356" y="326" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">① 顺光</text>
 
-    <circle cx="34" cy="140" r="8" class="f-accent" />
-    <text x="34" y="170" text-anchor="middle" font-size="12" font-weight="600" class="t-accent">② 侧光</text>
+    <circle cx="34" cy="140" r="8" fill="currentColor" class="lc-svg-accent" />
+    <text x="34" y="170" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">② 侧光</text>
 
-    <circle cx="210" cy="18" r="8" class="f-accent" />
-    <text x="242" y="22" font-size="12" font-weight="600" class="t-accent">③ 逆光</text>
+    <circle cx="210" cy="18" r="8" fill="currentColor" class="lc-svg-accent" />
+    <text x="242" y="22" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">③ 逆光</text>
 
-    <circle cx="210" cy="140" r="26" class="f-surface s-ink" stroke-width="2" />
-    <text x="210" y="145" text-anchor="middle" font-size="13">主体</text>
+    <circle cx="210" cy="140" r="26" stroke-width="2" stroke="currentColor" fill="currentColor" fill-opacity="0.06" />
+    <text x="210" y="145" text-anchor="middle" font-size="13" fill="currentColor">主体</text>
 
-    <rect x="182" y="266" width="56" height="34" rx="8" class="f-surface s-ink" stroke-width="2" />
-    <circle cx="210" cy="266" r="5" class="f-muted" />
-    <text x="210" y="288" text-anchor="middle" font-size="12">相机</text>
+    <rect x="182" y="266" width="56" height="34" rx="8" stroke-width="2" stroke="currentColor" fill="currentColor" fill-opacity="0.06" />
+    <circle cx="210" cy="266" r="5" fill="currentColor" class="lc-svg-muted" />
+    <text x="210" y="288" text-anchor="middle" font-size="12" fill="currentColor">相机</text>
 
-    <text x="14" y="322" font-size="11" class="t-muted">灰色椭圆 = 影子落在哪边</text>
+    <text x="14" y="322" font-size="11" fill="currentColor" class="lc-svg-muted">灰色椭圆 = 影子落在哪边</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>相机固定在下方不动，光源换位置，画面的性格就全变了。
@@ -85,17 +69,17 @@
 </figure>
 
 <dl>
-  <dt>顺光 <span class="pill">光从相机背后打向主体</span></dt>
+  <dt>顺光 <mark class="lc-pill">光从相机背后打向主体</mark></dt>
   <dd>最安全的一档。影子全部藏在主体背后，颜色最容易还原，皮肤上的瑕疵也被顺手抹平。
   <em>代价</em>：平。没有明暗交界，就没有立体感和质感，很容易拍出「证件照感」——
   不是丑，是像一张登记表。机内默认的小闪光灯、正午顶着太阳拍正面，都是顺光。</dd>
 
-  <dt>侧光 <span class="pill">光从侧面来，45°~90°</span></dt>
+  <dt>侧光 <mark class="lc-pill">光从侧面来，45°~90°</mark></dt>
   <dd><strong>最有用的一档</strong>。明暗交界把形状、纹理、立体感一次交代清楚：
   人脸被切成亮的一半和暗的一半，颧骨就出来了；老墙的坑洼、食物的油光、布料的褶皱也是一样。
   前侧光（约 45°）拍人最讨喜，正侧光（90°）拍肌理最狠。<strong>拿不准的时候，用侧光。</strong></dd>
 
-  <dt>逆光 <span class="pill">光从主体背后打向相机</span></dt>
+  <dt>逆光 <mark class="lc-pill">光从主体背后打向相机</mark></dt>
   <dd>最容易出彩、也最容易翻车的一档。它只给你两条路，两条都要你自己选，相机不会替你选——
   而且它两条都可能选错。下面单独讲。</dd>
 </dl>
@@ -123,31 +107,31 @@
 而决定软硬的只有一件事：<strong>光源相对于主体有多大</strong>。大，就软；小，就硬。
 注意这里的关键词是「相对」——同一盏灯，贴着人脸就是个大光源，退到房间另一头就变成小光点。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 230" role="img" aria-labelledby="fig-hard-t">
     <title id="fig-hard-t">同一个球体在点光源与大面积光源下，阴影边缘一个锋利、一个柔和</title>
 
-    <line x1="14" y1="152" x2="196" y2="152" class="s-rule" />
-    <circle cx="100" cy="32" r="7" class="f-accent" />
-    <text x="118" y="36" font-size="11" class="t-muted">点光源（小）</text>
-    <line x1="95" y1="40" x2="74" y2="102" class="s-faint" stroke-width="1.3" />
-    <line x1="108" y1="42" x2="148" y2="142" class="s-faint" stroke-width="1.3" />
-    <ellipse cx="160" cy="152" rx="42" ry="12" class="f-muted" opacity="0.5" />
-    <circle cx="100" cy="122" r="30" class="f-surface s-ink" stroke-width="1.8" />
-    <text x="100" y="188" text-anchor="middle" font-size="13.5" font-weight="600">硬光</text>
-    <text x="100" y="206" text-anchor="middle" font-size="11.5" class="t-muted">阴影边缘锋利，明暗一刀切开</text>
+    <line x1="14" y1="152" x2="196" y2="152" stroke="currentColor" class="lc-svg-line" />
+    <circle cx="100" cy="32" r="7" fill="currentColor" class="lc-svg-accent" />
+    <text x="118" y="36" font-size="11" fill="currentColor" class="lc-svg-muted">点光源（小）</text>
+    <line x1="95" y1="40" x2="74" y2="102" stroke-width="1.3" stroke="currentColor" stroke-opacity="0.45" />
+    <line x1="108" y1="42" x2="148" y2="142" stroke-width="1.3" stroke="currentColor" stroke-opacity="0.45" />
+    <ellipse cx="160" cy="152" rx="42" ry="12" opacity="0.5" fill="currentColor" class="lc-svg-muted" />
+    <circle cx="100" cy="122" r="30" stroke-width="1.8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" />
+    <text x="100" y="188" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">硬光</text>
+    <text x="100" y="206" text-anchor="middle" font-size="11.5" fill="currentColor" class="lc-svg-muted">阴影边缘锋利，明暗一刀切开</text>
 
-    <line x1="224" y1="152" x2="406" y2="152" class="s-rule" />
-    <rect x="270" y="22" width="96" height="22" rx="11" class="f-wash s-accent" stroke-width="1.6" />
-    <text x="318" y="37" text-anchor="middle" font-size="10.5" class="t-accent">大面积光源</text>
-    <line x1="278" y1="46" x2="268" y2="100" class="s-faint" stroke-width="1.3" />
-    <line x1="356" y1="46" x2="368" y2="128" class="s-faint" stroke-width="1.3" />
-    <ellipse cx="366" cy="152" rx="46" ry="16" class="f-muted" opacity="0.11" />
-    <ellipse cx="366" cy="152" rx="36" ry="12" class="f-muted" opacity="0.2" />
-    <ellipse cx="366" cy="152" rx="26" ry="8" class="f-muted" opacity="0.34" />
-    <circle cx="315" cy="122" r="30" class="f-surface s-ink" stroke-width="1.8" />
-    <text x="315" y="188" text-anchor="middle" font-size="13.5" font-weight="600">软光</text>
-    <text x="315" y="206" text-anchor="middle" font-size="11.5" class="t-muted">阴影边缘化开，明暗慢慢过渡</text>
+    <line x1="224" y1="152" x2="406" y2="152" stroke="currentColor" class="lc-svg-line" />
+    <rect x="270" y="22" width="96" height="22" rx="11" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="318" y="37" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">大面积光源</text>
+    <line x1="278" y1="46" x2="268" y2="100" stroke-width="1.3" stroke="currentColor" stroke-opacity="0.45" />
+    <line x1="356" y1="46" x2="368" y2="128" stroke-width="1.3" stroke="currentColor" stroke-opacity="0.45" />
+    <ellipse cx="366" cy="152" rx="46" ry="16" opacity="0.11" fill="currentColor" class="lc-svg-muted" />
+    <ellipse cx="366" cy="152" rx="36" ry="12" opacity="0.2" fill="currentColor" class="lc-svg-muted" />
+    <ellipse cx="366" cy="152" rx="26" ry="8" opacity="0.34" fill="currentColor" class="lc-svg-muted" />
+    <circle cx="315" cy="122" r="30" stroke-width="1.8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" />
+    <text x="315" y="188" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">软光</text>
+    <text x="315" y="206" text-anchor="middle" font-size="11.5" fill="currentColor" class="lc-svg-muted">阴影边缘化开，明暗慢慢过渡</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>同一个球、同一面地，只换了光源的大小。
@@ -250,7 +234,7 @@
 <p>看照片的时候，除了「好不好看」之外，多加一句「他当时在跟哪一种光打交道」。
 下面三张，恰好是三种完全不同的处境。</p>
 
-<figure class="figure photo">
+<figure class="lc-fig">
   <picture>
     <source type="image/webp" srcset="../assets/img/opt/cameron-darwin-640.webp 640w, ../assets/img/opt/cameron-darwin-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
     <img src="../assets/img/opt/cameron-darwin.jpg" width="1280" height="1590" loading="lazy" decoding="async" alt="查尔斯·达尔文的侧面肖像，面部柔和、没有硬阴影" />
@@ -261,11 +245,11 @@
     但需要的曝光时间也越长。她没有别的选择，只能把人物安排在<strong>窗边</strong>，
     让一整面窗当柔光箱——光必须又大又软，脸才不会在漫长的曝光里出现硬影，
     人也必须一动不动地待住。整张照片的柔和不是滤镜，是<strong>那时唯一可行的用光方式</strong>。
-    <span class="exif">Julia Margaret Cameron · 约 1868 · 柔光 · 大画幅长曝光</span>
+    Julia Margaret Cameron · 约 1868 · 柔光 · 大画幅长曝光
   </figcaption>
 </figure>
 
-<figure class="figure photo">
+<figure class="lc-fig">
   <picture>
     <source type="image/webp" srcset="../assets/img/opt/curtis-inupiat-family-640.webp 640w, ../assets/img/opt/curtis-inupiat-family-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
     <img src="../assets/img/opt/curtis-inupiat-family.jpg" width="1280" height="980" loading="lazy" decoding="async" alt="一位因纽皮亚特人与孩子的肖像，侧光勾出面部与衣物的结构" />
@@ -275,11 +259,11 @@
     他不躲在正面的平光里：光从一侧来，把颧骨、鼻梁和皮衣的褶皱一档一档地交代出来。
     这是<strong>侧光</strong>的典型用处——它不美化，也不掩饰，而是说清楚「这个人长什么样、
     穿什么、从哪里来」。他要拍的是正在消失的生活方式，所以照片需要有分量，而不是好看。
-    <span class="exif">Edward S. Curtis · 1929 · 侧光</span>
+    Edward S. Curtis · 1929 · 侧光
   </figcaption>
 </figure>
 
-<figure class="figure photo">
+<figure class="lc-fig">
   <picture>
     <source type="image/webp" srcset="../assets/img/opt/adams-mt-williamson-640.webp 640w, ../assets/img/opt/adams-mt-williamson-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
     <img src="../assets/img/opt/adams-mt-williamson.jpg" width="1280" height="960" loading="lazy" decoding="async" alt="农场工人与远处的威廉森山，天空明亮、人物与衣物仍有层次" />
@@ -291,7 +275,7 @@
     Adams 的本事是在这两头之间做<strong>影调管理</strong>：让最黑的地方仍有布料的褶皱，
     让最白的地方仍有雪的纹理，从最暗到最亮全都留住。这是第 8 讲（影调）的正题，
     这里先记住一件事：<strong>看到「亮得没法拍、暗得没法拍」，那是影调问题，不是器材问题。</strong>
-    <span class="exif">Ansel Adams · 1943 · Manzanar · 大光比</span>
+    Ansel Adams · 1943 · Manzanar · 大光比
   </figcaption>
 </figure>
 
@@ -340,7 +324,7 @@
 与其事后在修图里把暗掉的脸提亮（提亮的同时噪声和色斑也跟着起来），
 不如拍之前先把它吸上、选一档，让光真的落在人脸上。逆光或暗光拍人时，这是最省事的一步。</p>
 
-<p class="refs">
+<p>
   规格来源：Apple 官方
   <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">iPhone Air 技术规格</a>、
   <a href="https://www.apple.com.cn/iphone-air/" target="_blank" rel="noopener">iPhone Air 页面</a>，
@@ -349,7 +333,7 @@
   <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">规格页</a>。
 </p>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>练习（十五分钟）：绕着一件东西走一圈</strong></p>
   <ol>
     <li>挑一个不动的对象：一只杯子、一个水果、或者请一个人坐着别动。</li>
@@ -360,20 +344,20 @@
     （晴天站到墙的阴影边缘，或把薄窗帘拉上），对比同一个对象在两种光下的影子边缘。</li>
   </ol>
   <p>做完你会得到一个比公式更好用的东西——<strong>身体记住了「光在哪」和「我该站哪」之间的关系</strong>。</p>
-</div>
+</aside>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 顺光、侧光、逆光，影子分别落在哪一边？哪一种最平，哪一种最有用？</p>
+  <p>1. 顺光、侧光、逆光，影子分别落在哪一边？哪一种最平，哪一种最有用？</p>
   <details><summary>看答案</summary>
     <p>顺光的影子落在主体<strong>背后</strong>，被主体自己挡住，所以画面最干净也最平（容易有证件照感）；
     侧光的影子横向拖到主体<strong>一侧</strong>，中间那条明暗交界把形状和纹理交代出来，是最有用的一档；
     逆光的影子朝<strong>相机的方向</strong>铺过来，主体压成暗块、只留边缘亮光，出彩也最容易翻车。</p>
   </details>
 
-  <p class="prompt">2. 为什么阴天的光很软，正午的太阳很硬？「软硬」到底由什么决定？</p>
+  <p>2. 为什么阴天的光很软，正午的太阳很硬？「软硬」到底由什么决定？</p>
   <details><summary>看答案</summary>
     <p>由<strong>光源相对于主体的大小</strong>决定：光源越大越软，越小越硬。
     阴天时整片天空都是光源，等于一个巨大的柔光箱，无数个小影子叠在一起，阴影边界被摊成渐变；
@@ -381,32 +365,28 @@
     室内同理——窗帘、薄纱、把灯挪近，都是在「把光源变大」。</p>
   </details>
 
-  <p class="prompt">3. 逆光拍人、想让脸是亮的，在 iPhone Air 上要做什么？代价是什么？</p>
+  <p>3. 逆光拍人、想让脸是亮的，在 iPhone Air 上要做什么？代价是什么？</p>
   <details><summary>看答案</summary>
     <p>两步：先<strong>点住人脸对焦测光</strong>，再把小太阳<strong>往上拖一到两档</strong>
     （约 <code>+0.7</code>~<code>+2 EV</code>）。代价是背景过曝——天空、树叶、远处的灯会丢掉细节，
     可能变成一整片白。如果不接受这个代价，就走另一条路：曝光对着亮处，干脆拍成剪影，只保留形状。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
 的 agent）——它比你更懂你的目标，可以为你重新举例、加练，或跳到你想深入的部分。
 告诉它你常拍什么（家人、食物、街景），它就能把「先找光，再取景」那一节换成你真实场景里的走位路线。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的「用光」部分 —— 顺光、侧光、逆光与软硬光那一章，配合本讲读一遍，方向感会稳得多。
   想再往深走一步，可以找《Light: Science and Magic》读：它讲的是光为什么会这样跑，是本讲的延伸
   （书目见课程 <a href="../RESOURCES.md">资料清单</a>）。
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>
   （Cameron、Curtis、Adams 三张均为公有领域，署名见该文件）。
-  <br />上一讲：<a href="0005-framing-the-four-decisions.html">第 5 讲 · 取景的四个决定</a> ·
+   上一讲：<a href="0005-framing-the-four-decisions.html">第 5 讲 · 取景的四个决定</a> ·
   下一讲：<a href="0007-photographing-people.html">第 7 讲 · 怎样拍人</a> ·
   机型分工：<a href="0009-two-cameras.html">第 9 讲 · 两台相机</a>
-  <br />参考：<a href="../reference/0002-composition-and-light.html">构图与用光</a> ·
+   参考：<a href="../reference/0002-composition-and-light.html">构图与用光</a> ·
   <a href="../reference/0003-glossary.html">术语表</a>
 </p>
-
-</body>
-</html>

@@ -1,26 +1,10 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 快门</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 第 3 讲</p>
+<!-- lc-lesson v1 -->
 <h1>快门：凝固，还是留痕</h1>
-<p class="lede">光圈决定光有多少，快门决定光来多久。而「多久」这两个字，直接决定了一件事：画面里的动作，是被<b>切下来</b>，还是<b>流过去</b>。这一讲只教你选这一个数。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  曝光三角 · 第二只旋钮
-  &nbsp;·&nbsp; <a href="0002-aperture-and-depth-of-field.html">← 上一讲 · 光圈与景深</a>
-  &nbsp;·&nbsp; <a href="0004-iso-and-noise.html">下一讲 · ISO 与噪点 →</a>
-</p>
+<p class="lc-lede">光圈决定光有多少，快门决定光来多久。而「多久」这两个字，直接决定了一件事：画面里的动作，是被<b>切下来</b>，还是<b>流过去</b>。这一讲只教你选这一个数。</p>
 
 <p>先看一张照片。</p>
 
-<figure class="figure photo">
+<figure class="lc-fig">
   <picture>
     <source type="image/webp" srcset="../assets/img/opt/muybridge-horse-in-motion-640.webp 640w, ../assets/img/opt/muybridge-horse-in-motion-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
     <img src="../assets/img/opt/muybridge-horse-in-motion.jpg" width="1280" height="789" loading="lazy" decoding="async" alt="一匹奔跑的马的连续动作分解：一排连续拍摄的画面，马在其中的一格四蹄同时离地" />
@@ -30,7 +14,7 @@
     用细线牵着快门，马跑过时依次触发。他要回答一个当时吵得很凶的问题：<b>马奔跑时，四蹄会不会同时离地？</b>
     照片给出的答案是：会。当时的人们<b>不相信</b>——不是因为他们没见过马跑，
     而是因为眼睛看不过来。快门替他们看见了眼睛漏掉的东西。
-    <span class="exif">Eadweard Muybridge · 1878 · Public domain</span>
+    Eadweard Muybridge · 1878 · Public domain
   </figcaption>
 </figure>
 
@@ -50,7 +34,7 @@
 比一次眨眼（大约 100 毫秒）短五十倍；而 <code>1/4 s</code> 比一次眨眼还长两倍多。
 你在照片上看到的，是这段时间里<strong>发生的全部事情的叠加</strong>——包括你不想要的那些。</p>
 
-<p class="refs">
+<p>
   快门时间序列（<strong>每相邻一格，进光量正好差一倍</strong>，和第 1 讲那张表完全一样）：
   <code>1/1000 · 1/500 · 1/250 · 1/125 · 1/60 · 1/30 · 1/15 · 1/8 · 1/4 · 1/2 · 1"</code>。
   往左一格，时间减半、画面暗一半；往右一格，时间翻倍、画面亮一倍。
@@ -59,51 +43,51 @@
   你不是在调亮度，而是在<strong>拿亮度换运动的样子</strong>。
 </p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-shutter-t">
     <title id="fig-shutter-t">快门时间轴：不同速度的主体在哪一段被凝固、在哪一段被拖成影子</title>
 
-    <text x="40" y="13" font-size="10.5" class="t-muted">越往左越快（时间更短）</text>
-    <rect x="286" y="6" width="10" height="8" rx="2" class="f-ok" />
-    <text x="300" y="13.5" font-size="10" class="t-muted">凝固</text>
-    <rect x="340" y="6" width="10" height="8" rx="2" class="f-muted" opacity="0.4" />
-    <text x="354" y="13.5" font-size="10" class="t-muted">半糊</text>
-    <rect x="394" y="6" width="10" height="8" rx="2" class="f-bad" opacity="0.35" />
-    <text x="408" y="13.5" font-size="10" class="t-muted">拖影</text>
+    <text x="40" y="13" font-size="10.5" fill="currentColor" class="lc-svg-muted">越往左越快（时间更短）</text>
+    <rect x="286" y="6" width="10" height="8" rx="2" fill="currentColor" class="lc-svg-muted" />
+    <text x="300" y="13.5" font-size="10" fill="currentColor" class="lc-svg-muted">凝固</text>
+    <rect x="340" y="6" width="10" height="8" rx="2" opacity="0.4" fill="currentColor" class="lc-svg-muted" />
+    <text x="354" y="13.5" font-size="10" fill="currentColor" class="lc-svg-muted">半糊</text>
+    <rect x="394" y="6" width="10" height="8" rx="2" opacity="0.35" fill="currentColor" class="lc-svg-danger" />
+    <text x="408" y="13.5" font-size="10" fill="currentColor" class="lc-svg-muted">拖影</text>
 
-    <text x="40" y="42" font-size="11">走路的人</text>
-    <rect x="40" y="48" width="76" height="12" rx="3" class="f-ok" />
-    <rect x="116" y="48" width="76" height="12" rx="3" class="f-muted" opacity="0.38" />
-    <rect x="192" y="48" width="228" height="12" rx="3" class="f-bad" opacity="0.3" />
+    <text x="40" y="42" font-size="11" fill="currentColor">走路的人</text>
+    <rect x="40" y="48" width="76" height="12" rx="3" fill="currentColor" class="lc-svg-muted" />
+    <rect x="116" y="48" width="76" height="12" rx="3" opacity="0.38" fill="currentColor" class="lc-svg-muted" />
+    <rect x="192" y="48" width="228" height="12" rx="3" opacity="0.3" fill="currentColor" class="lc-svg-danger" />
 
-    <text x="40" y="82" font-size="11">跑步的人</text>
-    <rect x="40" y="88" width="38" height="12" rx="3" class="f-ok" />
-    <rect x="78" y="88" width="76" height="12" rx="3" class="f-muted" opacity="0.38" />
-    <rect x="154" y="88" width="266" height="12" rx="3" class="f-bad" opacity="0.3" />
+    <text x="40" y="82" font-size="11" fill="currentColor">跑步的人</text>
+    <rect x="40" y="88" width="38" height="12" rx="3" fill="currentColor" class="lc-svg-muted" />
+    <rect x="78" y="88" width="76" height="12" rx="3" opacity="0.38" fill="currentColor" class="lc-svg-muted" />
+    <rect x="154" y="88" width="266" height="12" rx="3" opacity="0.3" fill="currentColor" class="lc-svg-danger" />
 
-    <text x="40" y="122" font-size="11">行驶的汽车（横穿画面）</text>
-    <rect x="40" y="128" width="38" height="12" rx="3" class="f-muted" opacity="0.38" />
-    <rect x="78" y="128" width="342" height="12" rx="3" class="f-bad" opacity="0.3" />
+    <text x="40" y="122" font-size="11" fill="currentColor">行驶的汽车（横穿画面）</text>
+    <rect x="40" y="128" width="38" height="12" rx="3" opacity="0.38" fill="currentColor" class="lc-svg-muted" />
+    <rect x="78" y="128" width="342" height="12" rx="3" opacity="0.3" fill="currentColor" class="lc-svg-danger" />
 
-    <text x="40" y="162" font-size="11">你的手（拍不动的静物）</text>
-    <rect x="40" y="168" width="152" height="12" rx="3" class="f-ok" />
-    <rect x="192" y="168" width="38" height="12" rx="3" class="f-muted" opacity="0.38" />
-    <rect x="230" y="168" width="190" height="12" rx="3" class="f-bad" opacity="0.3" />
+    <text x="40" y="162" font-size="11" fill="currentColor">你的手（拍不动的静物）</text>
+    <rect x="40" y="168" width="152" height="12" rx="3" fill="currentColor" class="lc-svg-muted" />
+    <rect x="192" y="168" width="38" height="12" rx="3" opacity="0.38" fill="currentColor" class="lc-svg-muted" />
+    <rect x="230" y="168" width="190" height="12" rx="3" opacity="0.3" fill="currentColor" class="lc-svg-danger" />
 
-    <line x1="40" y1="205" x2="420" y2="205" class="s-rule" stroke-width="1.2" />
-    <path d="M40 205 V211 M78 205 V211 M116 205 V211 M154 205 V211 M192 205 V211 M230 205 V211 M268 205 V211 M306 205 V211 M344 205 V211 M382 205 V211 M420 205 V211" class="s-rule" stroke-width="1.2" />
+    <line x1="40" y1="205" x2="420" y2="205" stroke-width="1.2" stroke="currentColor" class="lc-svg-line" />
+    <path d="M40 205 V211 M78 205 V211 M116 205 V211 M154 205 V211 M192 205 V211 M230 205 V211 M268 205 V211 M306 205 V211 M344 205 V211 M382 205 V211 M420 205 V211" stroke-width="1.2" stroke="currentColor" class="lc-svg-line" />
 
-    <text x="40" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 40 222)">1/1000</text>
-    <text x="78" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 78 222)">1/500</text>
-    <text x="116" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 116 222)">1/250</text>
-    <text x="154" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 154 222)">1/125</text>
-    <text x="192" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 192 222)">1/60</text>
-    <text x="230" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 230 222)">1/30</text>
-    <text x="268" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 268 222)">1/15</text>
-    <text x="306" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 306 222)">1/8</text>
-    <text x="344" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 344 222)">1/4</text>
-    <text x="382" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 382 222)">1/2</text>
-    <text x="420" y="222" text-anchor="end" font-size="10.5" class="t-muted" transform="rotate(-55 420 222)">1"</text>
+    <text x="40" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 40 222)" fill="currentColor" class="lc-svg-muted">1/1000</text>
+    <text x="78" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 78 222)" fill="currentColor" class="lc-svg-muted">1/500</text>
+    <text x="116" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 116 222)" fill="currentColor" class="lc-svg-muted">1/250</text>
+    <text x="154" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 154 222)" fill="currentColor" class="lc-svg-muted">1/125</text>
+    <text x="192" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 192 222)" fill="currentColor" class="lc-svg-muted">1/60</text>
+    <text x="230" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 230 222)" fill="currentColor" class="lc-svg-muted">1/30</text>
+    <text x="268" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 268 222)" fill="currentColor" class="lc-svg-muted">1/15</text>
+    <text x="306" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 306 222)" fill="currentColor" class="lc-svg-muted">1/8</text>
+    <text x="344" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 344 222)" fill="currentColor" class="lc-svg-muted">1/4</text>
+    <text x="382" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 382 222)" fill="currentColor" class="lc-svg-muted">1/2</text>
+    <text x="420" y="222" text-anchor="end" font-size="10.5" transform="rotate(-55 420 222)" fill="currentColor" class="lc-svg-muted">1"</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>横轴就是你在相机里能拧到的那些数字，<b>每一格差一倍光量</b>。
@@ -121,17 +105,17 @@
 剩下全是细节。</p>
 
 <dl>
-  <dt>凝固 <span class="pill">时间短</span></dt>
+  <dt>凝固 <mark class="lc-pill">时间短</mark></dt>
   <dd>快门时间短到主体在曝光期间几乎没移动，于是它的样子被<strong>切</strong>了下来：飞溅的水花、
   腾空的脚、头发甩到一半。<em>代价</em>：进光少，画面容易暗；暗了就要开大光圈或抬高 ISO，
   而这两者又各自带副作用。参考快门：<code>1/500 – 1/1000 s</code>。</dd>
 
-  <dt>留痕 <span class="pill">时间长</span></dt>
+  <dt>留痕 <mark class="lc-pill">时间长</mark></dt>
   <dd>快门时间长得足以让主体<strong>走完一段路</strong>，它在传感器上留下的就不是一个点，
   而是一条线、一片影子。车灯变光带、瀑布变丝绸、人群变幽灵，都是这个。<em>代价</em>：
   你必须把相机彻底架稳，否则连不动的背景都会一起糊。参考快门：<code>1/2 s – 15 s</code>。</dd>
 
-  <dt>追随 <span class="pill">相机跟着动</span></dt>
+  <dt>追随 <mark class="lc-pill">相机跟着动</mark></dt>
   <dd>第三种走法：让相机跟着主体一起转，背景就会拉成横向的线，而主体保持相对清楚。
   它其实是用「留痕」拍「凝固」——背景在流，人在停。在 Pocket 4 上最顺手：
   旋开屏幕、用五向摇杆转云台跟着人走就行。练起来不便宜，但效果一眼认得出。</dd>
@@ -141,32 +125,32 @@
 以及<strong>你的相机要怎么走</strong>（站住不动、跟着主体转，还是干脆架起来让它自己曝）。
 第一条决定「多快才够」，第二条决定「能不能慢」。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 400 186" role="img" aria-labelledby="fig-smear-t">
     <title id="fig-smear-t">同一段时间下，凝固与留痕的两种结果</title>
     <defs>
       <g id="sm-walker">
-        <circle cx="0" cy="-27" r="6" class="f-ink" />
-        <line x1="0" y1="-20" x2="0" y2="0" class="s-ink" stroke-width="3" stroke-linecap="round" />
-        <path d="M0 0 L-8 14 M0 0 L8 14" class="s-ink" stroke-width="3" stroke-linecap="round" />
-        <path d="M0 -15 L-9 -4 M0 -15 L9 -4" class="s-ink" stroke-width="2.6" stroke-linecap="round" />
+        <circle cx="0" cy="-27" r="6" fill="currentColor" />
+        <line x1="0" y1="-20" x2="0" y2="0" stroke-width="3" stroke-linecap="round" stroke="currentColor" />
+        <path d="M0 0 L-8 14 M0 0 L8 14" stroke-width="3" stroke-linecap="round" stroke="currentColor" />
+        <path d="M0 -15 L-9 -4 M0 -15 L9 -4" stroke-width="2.6" stroke-linecap="round" stroke="currentColor" />
       </g>
       <marker id="sm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-muted" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-muted" />
       </marker>
     </defs>
 
-    <rect x="4" y="6" width="190" height="152" rx="10" class="f-surface s-rule" />
-    <rect x="206" y="6" width="190" height="152" rx="10" class="f-surface s-rule" />
+    <rect x="4" y="6" width="190" height="152" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="206" y="6" width="190" height="152" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
 
-    <text x="18" y="30" font-size="12.5" font-weight="600" class="t-accent">凝固 · 1/500 s</text>
-    <text x="18" y="47" font-size="10.5" class="t-muted">快门只开 2 毫秒，动作被切成薄片</text>
-    <line x1="16" y1="128" x2="182" y2="128" class="s-rule" />
+    <text x="18" y="30" font-size="12.5" font-weight="600" fill="currentColor" class="lc-svg-accent">凝固 · 1/500 s</text>
+    <text x="18" y="47" font-size="10.5" fill="currentColor" class="lc-svg-muted">快门只开 2 毫秒，动作被切成薄片</text>
+    <line x1="16" y1="128" x2="182" y2="128" stroke="currentColor" class="lc-svg-line" />
     <use href="#sm-walker" x="100" y="128" />
 
-    <text x="220" y="30" font-size="12.5" font-weight="600" class="t-accent">留痕 · 1/4 s</text>
-    <text x="220" y="47" font-size="10.5" class="t-muted">快门一直开着，身影叠在一起</text>
-    <line x1="218" y1="128" x2="384" y2="128" class="s-rule" />
+    <text x="220" y="30" font-size="12.5" font-weight="600" fill="currentColor" class="lc-svg-accent">留痕 · 1/4 s</text>
+    <text x="220" y="47" font-size="10.5" fill="currentColor" class="lc-svg-muted">快门一直开着，身影叠在一起</text>
+    <line x1="218" y1="128" x2="384" y2="128" stroke="currentColor" class="lc-svg-line" />
     <use href="#sm-walker" x="232" y="128" opacity="0.12" />
     <use href="#sm-walker" x="252" y="128" opacity="0.17" />
     <use href="#sm-walker" x="272" y="128" opacity="0.24" />
@@ -176,10 +160,10 @@
     <use href="#sm-walker" x="352" y="128" opacity="0.8" />
     <use href="#sm-walker" x="372" y="128" />
 
-    <line x1="222" y1="64" x2="382" y2="64" class="s-muted" stroke-width="1.3" stroke-dasharray="3 4" marker-end="url(#sm-arrow)" />
+    <line x1="222" y1="64" x2="382" y2="64" stroke-width="1.3" stroke-dasharray="3 4" marker-end="url(#sm-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-    <text x="100" y="176" text-anchor="middle" font-size="11" class="t-ok">每一张都清楚，但你看不出他在动</text>
-    <text x="301" y="176" text-anchor="middle" font-size="11" class="t-bad">他去了哪里，全写在这一张里</text>
+    <text x="100" y="176" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">每一张都清楚，但你看不出他在动</text>
+    <text x="301" y="176" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-danger">他去了哪里，全写在这一张里</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>同样是一个人走过同样一段路，左边拍出来是「他在走路」，右边拍出来是「他走过来了」。
@@ -239,20 +223,20 @@
 关于长曝光的各类拍法，<a href="https://www.photographylife.com/" target="_blank" rel="noopener">Photography Life</a>
 上有不少成体系的实例，值得对着看。</p>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>Air「夜景模式」的真相，一句话：</strong>它<b>不是</b>一次长曝光，而是<b>快速拍很多张、
   再对齐叠加</b>成一张。所以能手持拍，因为每张都很短；但也因为每张里主体都要对齐，
   <b>主体一动就会糊</b>——你端得再稳，走过的路人还是虚的。想拍会动的东西，
   换到 Pocket 4，在拍照设置里把快门拉长、把相机架稳。Air 的人像、夜景、HDR 都走这种<b>算法合成</b>的路子。</p>
-</div>
+</aside>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>两台机各能做的「动作」：</strong></p>
   <ul>
     <li><strong>Air</strong>：慢动作 <code>1080p 120/240 fps</code>；人像与夜景靠算法合成，一键就出。但它不能手选快门，凝固与留痕之间那个旋钮，在你手里是空的。</li>
     <li><strong>Pocket 4</strong>：视频最高 <code>4K/240fps</code> 慢动作；还有<strong>静止延时</strong>（官方规格：拍摄间隔 0.5–60 秒，输出 4K/1080p@25/30fps），能把很慢的变化压成几十秒；旋开屏幕、用五向摇杆转云台，就能跟住一个在动的人。</li>
   </ul>
-</div>
+</aside>
 
 <h2>反直觉：模糊不一定是失败</h2>
 
@@ -283,17 +267,17 @@
   </tbody>
 </table>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>一句可带走的规则：</strong>按快门之前先问自己——
   <strong>这张照片里，我要凝固谁，又要留下谁的痕迹？</strong>
   问完再拿快门去换：要<strong>凝固</strong>，就把时间往短里买，用光圈和 ISO 付钱；
   要<strong>留痕</strong>，就把时间往长里买，用支撑和耐心付钱。
   快门只回答这一个问题，也只需要你回答这一个问题。</p>
-</div>
+</aside>
 
 <h2>今天就能用：同一个人，五档快门</h2>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>练习（十五分钟）：</strong>找一个会规律移动的东西——走路的家人、跑过的小孩、
   阳台上被风吹的叶子、水龙头下的水流都行。其余设置尽量不变，只改快门，拍五张。</p>
   <ol>
@@ -305,46 +289,42 @@
   </ol>
   <p>然后把五张并排看，回答一个问题：<strong>哪一张最接近你当时眼睛看到的感觉？</strong>
   通常不是你猜的那一张。把这个答案记住，比背下所有档位有用得多。</p>
-</div>
+</aside>
 
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 什么叫「安全快门」？为什么它对 Pocket 4 基本不适用，对 iPhone Air 却仍要画在 <code>1/60 s</code>？</p>
+  <p>1. 什么叫「安全快门」？为什么它对 Pocket 4 基本不适用，对 iPhone Air 却仍要画在 <code>1/60 s</code>？</p>
   <details><summary>看答案</summary>
     <p>安全快门是手持时的经验下限：快门不要慢于 <code>1/焦距</code>，焦距越长，同样的手抖被放得越大。Pocket 4 的镜头由三轴机械云台架着，走路拍也稳，所以这条基本不适用；但云台只消抖动、不消移动，快门拉到几秒时同样救不了，仍要把机器架在扶手或桌面上。Air 主摄 26 毫米，按公式 <code>1/26 s</code> 就该稳，可它伸着手臂、单手拿，支点差，只有电子防抖加算法，所以线画在 <code>1/60 s</code>；而且防抖只抵消相机抖动，救不了移动的主体。</p>
   </details>
 
-  <p class="prompt">2. 傍晚站在天桥上，想拍车灯拉成的光带。快门往哪边调？代价是什么，怎么补？</p>
+  <p>2. 傍晚站在天桥上，想拍车灯拉成的光带。快门往哪边调？代价是什么，怎么补？</p>
   <details><summary>看答案</summary>
     <p>往长里调：<code>2 – 15 s</code>。代价有三个：进光量涨得很快（画面会过曝，要把 ISO 压到最低，白天甚至需要减光镜）、时间越长越必须把相机架稳（栏杆、桌面或三脚架）、以及这段曝光的全部时间都会被叠进画面（有东西走过就留痕）。光带的长度也正是这么来的——车在这几秒里走了多远，光带就有多长。这件事只有 Pocket 4 能做：它快门能到 <code>4 s</code>，Air 没有手选快门。</p>
   </details>
 
-  <p class="prompt">3. iPhone Air 的「夜景模式」是一次长时间曝光吗？为什么手持也能用，又为什么主体一动就糊？</p>
+  <p>3. iPhone Air 的「夜景模式」是一次长时间曝光吗？为什么手持也能用，又为什么主体一动就糊？</p>
   <details><summary>看答案</summary>
     <p>不是。夜景模式是快速拍很多张短曝光，再把它们对齐叠加起来。每张都很短，所以手持也站得住——它把「一次长曝光」拆成了许多次短曝光，抖动的部分被对齐平均掉了。但也正因为对齐的前提是「每张里同一物体还在原来的位置」，主体一移动，叠加时就会错位，结果就是糊。想让会动的东西也清楚，得换到 Pocket 4，在拍照设置里把快门真正拉长、把相机架稳——Air 没有这个开关。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code>
 的 agent）——你的两台机（iPhone Air 与 Osmo Pocket 4）已经记在它的笔记里，它比你更懂你的目标，
 可以为你重新举例、加练，或把「长曝光」那一节改成你在 Pocket 4 上立刻能照做的步骤。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的「快门与运动」部分——本课程的骨干教材，它把「多快才够」讲得比本讲细。
   想看图解和实例，读 <a href="https://www.photographylife.com/" target="_blank" rel="noopener">Photography Life</a>
   与 <a href="https://www.kenrockwell.com/tech.htm" target="_blank" rel="noopener">Ken Rockwell：Tech</a>。
-  <br />参数核对：<a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格页</a> ·
+   参数核对：<a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格页</a> ·
   <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">iPhone Air 技术规格</a>（Apple）。
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
-  <br />上一讲：<a href="0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a> ·
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
+   上一讲：<a href="0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a> ·
   下一讲：<a href="0004-iso-and-noise.html">第 4 讲 · ISO 与噪点</a>
-  <br />速查：<a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a> ·
+   速查：<a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a> ·
   词汇：<a href="../reference/0003-glossary.html">术语表</a>
 </p>
-
-</body>
-</html>

@@ -1,23 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 13 讲 · 白平衡与色温</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 第 13 讲</p>
+<!-- lc-lesson v1 -->
 <h1>白平衡与色温：把颜色拍对</h1>
-<p class="lede">构图、亮度都还行，可颜色就是<strong>不对</strong>——人脸发橙、窗外发蓝、整张像蒙了一层滤镜。这一讲解决的就是这件小事：<strong>颜色为什么总不对，以及你要拧哪个旋钮把它拧回来</strong>。</p>
-
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  <a href="0012-post-processing-dng.html">← 上一讲 · 第 12 讲 · 后期入门</a>
-  &nbsp;·&nbsp; <a href="0014-histogram-and-metering.html">下一讲 · 直方图与测光 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a>
-  &nbsp;·&nbsp; <a href="../reference/0003-glossary.html">词汇表</a>
-</p>
+<p class="lc-lede">构图、亮度都还行，可颜色就是<strong>不对</strong>——人脸发橙、窗外发蓝、整张像蒙了一层滤镜。这一讲解决的就是这件小事：<strong>颜色为什么总不对，以及你要拧哪个旋钮把它拧回来</strong>。</p>
 
 <p>第 8 讲和第 12 讲都提过同一句话：<strong>先白平衡，再谈冷暖</strong>。这一讲把它讲透，
 并补上一件前面没细说的事：<strong>你的两台机在颜色这件事上，一个能锁、一个不能锁</strong>。
@@ -29,18 +12,18 @@
 问题在于，同样一组三通道数值，在不同照明下代表的世界并不相同。</p>
 
 <dl>
-  <dt>白平衡 <span class="pill">拍得白的东西是白的</span></dt>
+  <dt>白平衡 <mark class="lc-pill">拍得白的东西是白的</mark></dt>
   <dd>一种换算规则：告诉相机，画面里<strong>应该是白的东西（白墙、白纸、白衬衫）</strong>，
   你希望它被还原成真正的白。规则错了，<strong>整张画面所有颜色会一起偏</strong>——
   偏黄、偏蓝、偏绿，没有哪一种颜色是单独的。</dd>
 
-  <dt>色温 <span class="pill">光的颜色，用开尔文说</span></dt>
+  <dt>色温 <mark class="lc-pill">光的颜色，用开尔文说</mark></dt>
   <dd>衡量光源颜色的一把尺，单位是<strong>开尔文（K）</strong>。
   数字越低越偏<strong>暖</strong>（黄橙），越高越偏<strong>冷</strong>（蓝）。
   家里白炽灯大约 2700–3000 K，阴天天光 6000 K 以上，正午直射日光大致 5000–5500 K 附近。
   这些是常用参照区间，不是硬规定。</dd>
 
-  <dt>自动白平衡（AWB） <span class="pill">让相机自己猜</span></dt>
+  <dt>自动白平衡（AWB） <mark class="lc-pill">让相机自己猜</mark></dt>
   <dd>相机自己判断画面里的光是什么颜色，再据此换算。猜对了颜色就准，猜错了整张图就偏。
   <strong>AWB 不是「更好的白平衡」，只是「更省事的白平衡」</strong>，
   而且它的猜测对象是<strong>整张画面的平均色</strong>，不是你以为的那个人。</dd>
@@ -48,46 +31,46 @@
 
 <p>这条请记牢：<strong>AWB 是按整个画面在猜，不是按你的主体在猜。</strong></p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 250" role="img" aria-labelledby="fig-kelvin-t">
     <title id="fig-kelvin-t">色温轴：从暖黄到冷蓝，以及设定错时的两种偏色</title>
 
-    <text x="10" y="18" font-size="12" font-weight="600">光源的色温轴</text>
+    <text x="10" y="18" font-size="12" font-weight="600" fill="currentColor">光源的色温轴</text>
 
-    <rect x="24" y="30" width="86" height="26" rx="5" class="f-bad s-bad" />
-    <rect x="114" y="30" width="86" height="26" rx="5" class="f-wash s-accent" />
-    <rect x="204" y="30" width="86" height="26" rx="5" class="f-wash s-accent" />
-    <rect x="294" y="30" width="104" height="26" rx="5" class="f-accent s-accent" />
-    <text x="67" y="47" text-anchor="middle" font-size="11" class="t-bad">暖 · 黄橙</text>
-    <text x="157" y="47" text-anchor="middle" font-size="11">室内灯</text>
-    <text x="247" y="47" text-anchor="middle" font-size="11">日光</text>
-    <text x="346" y="47" text-anchor="middle" font-size="11" class="t-accent">冷 · 蓝</text>
+    <rect x="24" y="30" width="86" height="26" rx="5" stroke="currentColor" fill="currentColor" class="lc-svg-danger" />
+    <rect x="114" y="30" width="86" height="26" rx="5" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <rect x="204" y="30" width="86" height="26" rx="5" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <rect x="294" y="30" width="104" height="26" rx="5" stroke="currentColor" fill="currentColor" class="lc-svg-accent" />
+    <text x="67" y="47" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-danger">暖 · 黄橙</text>
+    <text x="157" y="47" text-anchor="middle" font-size="11" fill="currentColor">室内灯</text>
+    <text x="247" y="47" text-anchor="middle" font-size="11" fill="currentColor">日光</text>
+    <text x="346" y="47" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-accent">冷 · 蓝</text>
 
-    <line x1="24" y1="78" x2="398" y2="78" class="s-rule" />
-    <line x1="24" y1="74" x2="24" y2="82" class="s-muted" />
-    <line x1="114" y1="74" x2="114" y2="82" class="s-muted" />
-    <line x1="204" y1="74" x2="204" y2="82" class="s-muted" />
-    <line x1="294" y1="74" x2="294" y2="82" class="s-muted" />
-    <line x1="398" y1="74" x2="398" y2="82" class="s-muted" />
-    <text x="24" y="96" text-anchor="middle" font-size="10" class="t-muted">2700K</text>
-    <text x="114" y="96" text-anchor="middle" font-size="10" class="t-muted">4000K</text>
-    <text x="204" y="96" text-anchor="middle" font-size="10" class="t-muted">5500K</text>
-    <text x="294" y="96" text-anchor="middle" font-size="10" class="t-muted">6500K</text>
-    <text x="398" y="96" text-anchor="middle" font-size="10" class="t-muted">8000K+</text>
+    <line x1="24" y1="78" x2="398" y2="78" stroke="currentColor" class="lc-svg-line" />
+    <line x1="24" y1="74" x2="24" y2="82" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="114" y1="74" x2="114" y2="82" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="204" y1="74" x2="204" y2="82" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="294" y1="74" x2="294" y2="82" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="398" y1="74" x2="398" y2="82" stroke="currentColor" class="lc-svg-muted" />
+    <text x="24" y="96" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">2700K</text>
+    <text x="114" y="96" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">4000K</text>
+    <text x="204" y="96" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">5500K</text>
+    <text x="294" y="96" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">6500K</text>
+    <text x="398" y="96" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">8000K+</text>
 
-    <text x="10" y="130" font-size="12" font-weight="600">如果你把白平衡一律设成 5500K</text>
+    <text x="10" y="130" font-size="12" font-weight="600" fill="currentColor">如果你把白平衡一律设成 5500K</text>
 
-    <rect x="24" y="142" width="180" height="60" rx="8" class="f-surface s-rule" />
-    <text x="114" y="166" text-anchor="middle" font-size="11.5" font-weight="600" class="t-bad">拍到暖光时</text>
-    <text x="114" y="185" text-anchor="middle" font-size="11">画面偏黄、偏橙</text>
-    <text x="24" y="216" font-size="10" class="t-muted">灯光的 2700K 被当成 5500K 记录</text>
+    <rect x="24" y="142" width="180" height="60" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="114" y="166" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor" class="lc-svg-danger">拍到暖光时</text>
+    <text x="114" y="185" text-anchor="middle" font-size="11" fill="currentColor">画面偏黄、偏橙</text>
+    <text x="24" y="216" font-size="10" fill="currentColor" class="lc-svg-muted">灯光的 2700K 被当成 5500K 记录</text>
 
-    <rect x="218" y="142" width="180" height="60" rx="8" class="f-surface s-rule" />
-    <text x="308" y="166" text-anchor="middle" font-size="11.5" font-weight="600" class="t-accent">拍到天光时</text>
-    <text x="308" y="185" text-anchor="middle" font-size="11">画面偏蓝、偏青</text>
-    <text x="218" y="216" font-size="10" class="t-muted">天光的 6500K 被当成 5500K 记录</text>
+    <rect x="218" y="142" width="180" height="60" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="308" y="166" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor" class="lc-svg-accent">拍到天光时</text>
+    <text x="308" y="185" text-anchor="middle" font-size="11" fill="currentColor">画面偏蓝、偏青</text>
+    <text x="218" y="216" font-size="10" fill="currentColor" class="lc-svg-muted">天光的 6500K 被当成 5500K 记录</text>
 
-    <text x="10" y="240" font-size="10.5" class="t-muted">方向别记反：设得越高（越冷），画面越蓝；设得越低（越暖），画面越黄。</text>
+    <text x="10" y="240" font-size="10.5" fill="currentColor" class="lc-svg-muted">方向别记反：设得越高（越冷），画面越蓝；设得越低（越暖），画面越黄。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>上面一条是从暖到冷的光源轴，标的是常见参照色温区间（不是硬标准）。
@@ -152,32 +135,32 @@
 它能在室内制造一个更统一的色调环境——<strong>用光去迁就白平衡，往往比用白平衡去迁就光更省事</strong>。
 另外 Pocket 4 能存 <strong>DNG</strong>，为什么这个格式让「拍不准颜色」变得可容忍，最后一节会说。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 260" role="img" aria-labelledby="fig-lock-t">
     <title id="fig-lock-t">两台机在白平衡这件事上的不同路径与共同终点</title>
 
-    <rect x="8" y="8" width="200" height="150" rx="10" class="f-surface s-rule" />
-    <text x="24" y="32" font-size="12.5" font-weight="600" class="t-accent">iPhone Air</text>
-    <text x="24" y="54" font-size="11">① 摄影风格：拍摄前定基调</text>
-    <text x="24" y="76" font-size="11">② 拍摄时：交给机器</text>
-    <text x="24" y="98" font-size="11">③ 拍后：编辑里拖色温/色调</text>
-    <line x1="24" y1="112" x2="192" y2="112" class="s-rule" />
-    <text x="24" y="132" font-size="10.5" class="t-muted">锁不住，但可修</text>
-    <text x="24" y="150" font-size="10.5" class="t-muted">适合：随手拍、拍完就发</text>
+    <rect x="8" y="8" width="200" height="150" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="24" y="32" font-size="12.5" font-weight="600" fill="currentColor" class="lc-svg-accent">iPhone Air</text>
+    <text x="24" y="54" font-size="11" fill="currentColor">① 摄影风格：拍摄前定基调</text>
+    <text x="24" y="76" font-size="11" fill="currentColor">② 拍摄时：交给机器</text>
+    <text x="24" y="98" font-size="11" fill="currentColor">③ 拍后：编辑里拖色温/色调</text>
+    <line x1="24" y1="112" x2="192" y2="112" stroke="currentColor" class="lc-svg-line" />
+    <text x="24" y="132" font-size="10.5" fill="currentColor" class="lc-svg-muted">锁不住，但可修</text>
+    <text x="24" y="150" font-size="10.5" fill="currentColor" class="lc-svg-muted">适合：随手拍、拍完就发</text>
 
-    <rect x="212" y="8" width="200" height="150" rx="10" class="f-surface s-rule" />
-    <text x="228" y="32" font-size="12.5" font-weight="600" class="t-accent">Osmo Pocket 4</text>
-    <text x="228" y="54" font-size="11">① 拍照设置：固定白平衡档</text>
-    <text x="228" y="76" font-size="11">② 补光灯：改造现场光</text>
-    <text x="228" y="98" font-size="11">③ 存 DNG：颜色从头再来</text>
-    <line x1="228" y1="112" x2="396" y2="112" class="s-rule" />
-    <text x="228" y="132" font-size="10.5" class="t-muted">能锁住，也能修</text>
-    <text x="228" y="150" font-size="10.5" class="t-muted">适合：认真拍、一组画面</text>
+    <rect x="212" y="8" width="200" height="150" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="228" y="32" font-size="12.5" font-weight="600" fill="currentColor" class="lc-svg-accent">Osmo Pocket 4</text>
+    <text x="228" y="54" font-size="11" fill="currentColor">① 拍照设置：固定白平衡档</text>
+    <text x="228" y="76" font-size="11" fill="currentColor">② 补光灯：改造现场光</text>
+    <text x="228" y="98" font-size="11" fill="currentColor">③ 存 DNG：颜色从头再来</text>
+    <line x1="228" y1="112" x2="396" y2="112" stroke="currentColor" class="lc-svg-line" />
+    <text x="228" y="132" font-size="10.5" fill="currentColor" class="lc-svg-muted">能锁住，也能修</text>
+    <text x="228" y="150" font-size="10.5" fill="currentColor" class="lc-svg-muted">适合：认真拍、一组画面</text>
 
-    <rect x="8" y="168" width="404" height="76" rx="10" class="f-wash s-accent" />
-    <text x="24" y="192" font-size="12" font-weight="600">两条路径的共同点</text>
-    <text x="24" y="214" font-size="11">目标一样：让画面里「应该是白的东西」真的是白的。</text>
-    <text x="24" y="234" font-size="11">核对标准也一样——不要靠「感觉」，靠白色物体去核对。</text>
+    <rect x="8" y="168" width="404" height="76" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="24" y="192" font-size="12" font-weight="600" fill="currentColor">两条路径的共同点</text>
+    <text x="24" y="214" font-size="11" fill="currentColor">目标一样：让画面里「应该是白的东西」真的是白的。</text>
+    <text x="24" y="234" font-size="11" fill="currentColor">核对标准也一样——不要靠「感觉」，靠白色物体去核对。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>左右是两条不同的路线，但终点相同。<b>iPhone Air</b> 是在机内定基调、事后修回来；
@@ -193,43 +176,43 @@
 一张照片不可能既让灯下的皮肤对，又让窗外的天对——除非你放弃其中一边。
 所以先做判断，不是先做调整：<strong>问自己，这张照片里谁才是主体？</strong></p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 280" role="img" aria-labelledby="fig-mix-t">
     <title id="fig-mix-t">混合光源下按主体决定取舍的三条路</title>
 
-    <rect x="130" y="6" width="160" height="30" rx="8" class="f-surface s-rule" />
-    <text x="210" y="26" text-anchor="middle" font-size="11.5" font-weight="600">主体是谁？</text>
-    <line x1="170" y1="36" x2="80" y2="60" class="s-muted" stroke-width="1.4" />
-    <line x1="210" y1="36" x2="210" y2="60" class="s-muted" stroke-width="1.4" />
-    <line x1="250" y1="36" x2="340" y2="60" class="s-muted" stroke-width="1.4" />
+    <rect x="130" y="6" width="160" height="30" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="210" y="26" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">主体是谁？</text>
+    <line x1="170" y1="36" x2="80" y2="60" stroke-width="1.4" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="210" y1="36" x2="210" y2="60" stroke-width="1.4" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="250" y1="36" x2="340" y2="60" stroke-width="1.4" stroke="currentColor" class="lc-svg-muted" />
 
-    <rect x="8" y="60" width="140" height="150" rx="10" class="f-surface s-rule" />
-    <text x="20" y="84" font-size="12" font-weight="600" class="t-accent">人是主体</text>
-    <text x="20" y="108" font-size="11">跟灯走</text>
-    <text x="20" y="128" font-size="10.5" class="t-muted">皮肤自然最重要</text>
-    <text x="20" y="150" font-size="11">窗外偏蓝就让它偏蓝</text>
-    <text x="20" y="170" font-size="10.5" class="t-muted">蓝背景反而像「冷调」</text>
-    <text x="20" y="192" font-size="10.5" class="t-bad">代价：窗边白墙发蓝</text>
+    <rect x="8" y="60" width="140" height="150" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="20" y="84" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">人是主体</text>
+    <text x="20" y="108" font-size="11" fill="currentColor">跟灯走</text>
+    <text x="20" y="128" font-size="10.5" fill="currentColor" class="lc-svg-muted">皮肤自然最重要</text>
+    <text x="20" y="150" font-size="11" fill="currentColor">窗外偏蓝就让它偏蓝</text>
+    <text x="20" y="170" font-size="10.5" fill="currentColor" class="lc-svg-muted">蓝背景反而像「冷调」</text>
+    <text x="20" y="192" font-size="10.5" fill="currentColor" class="lc-svg-danger">代价：窗边白墙发蓝</text>
 
-    <rect x="152" y="60" width="116" height="150" rx="10" class="f-surface s-rule" />
-    <text x="164" y="84" font-size="12" font-weight="600" class="t-accent">两者都不让</text>
-    <text x="164" y="108" font-size="11">折中取值</text>
-    <text x="164" y="128" font-size="10.5" class="t-muted">皮肤偏黄一点</text>
-    <text x="164" y="150" font-size="11">天空偏蓝一点</text>
-    <text x="164" y="170" font-size="10.5" class="t-muted">两边都不纯净</text>
-    <text x="164" y="192" font-size="10.5" class="t-bad">代价：两边都不对</text>
+    <rect x="152" y="60" width="116" height="150" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="164" y="84" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">两者都不让</text>
+    <text x="164" y="108" font-size="11" fill="currentColor">折中取值</text>
+    <text x="164" y="128" font-size="10.5" fill="currentColor" class="lc-svg-muted">皮肤偏黄一点</text>
+    <text x="164" y="150" font-size="11" fill="currentColor">天空偏蓝一点</text>
+    <text x="164" y="170" font-size="10.5" fill="currentColor" class="lc-svg-muted">两边都不纯净</text>
+    <text x="164" y="192" font-size="10.5" fill="currentColor" class="lc-svg-danger">代价：两边都不对</text>
 
-    <rect x="272" y="60" width="140" height="150" rx="10" class="f-surface s-rule" />
-    <text x="284" y="84" font-size="12" font-weight="600" class="t-accent">环境是主体</text>
-    <text x="284" y="108" font-size="11">跟窗外走</text>
-    <text x="284" y="128" font-size="10.5" class="t-muted">天色正确最重要</text>
-    <text x="284" y="150" font-size="11">人被暖光染成橙</text>
-    <text x="284" y="170" font-size="10.5" class="t-muted">有时反而好看</text>
-    <text x="284" y="192" font-size="10.5" class="t-bad">代价：人脸发橙</text>
+    <rect x="272" y="60" width="140" height="150" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="284" y="84" font-size="12" font-weight="600" fill="currentColor" class="lc-svg-accent">环境是主体</text>
+    <text x="284" y="108" font-size="11" fill="currentColor">跟窗外走</text>
+    <text x="284" y="128" font-size="10.5" fill="currentColor" class="lc-svg-muted">天色正确最重要</text>
+    <text x="284" y="150" font-size="11" fill="currentColor">人被暖光染成橙</text>
+    <text x="284" y="170" font-size="10.5" fill="currentColor" class="lc-svg-muted">有时反而好看</text>
+    <text x="284" y="192" font-size="10.5" fill="currentColor" class="lc-svg-danger">代价：人脸发橙</text>
 
-    <rect x="8" y="222" width="404" height="48" rx="10" class="f-wash s-accent" />
-    <text x="24" y="244" font-size="11" font-weight="600">还有第三条路：改变现场</text>
-    <text x="24" y="262" font-size="10.5">拉上窗帘、关掉一盏灯、开补光灯——环境变了，就不必做取舍。</text>
+    <rect x="8" y="222" width="404" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="24" y="244" font-size="11" font-weight="600" fill="currentColor">还有第三条路：改变现场</text>
+    <text x="24" y="262" font-size="10.5" fill="currentColor">拉上窗帘、关掉一盏灯、开补光灯——环境变了，就不必做取舍。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>先问「主体是谁」，再走对应的一条路。
@@ -280,17 +263,17 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
   说明这个场景本来就没有「正确答案」</strong>——要么换构图，要么换光线。</li>
 </ol>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>一句话记住取舍的顺序：</strong>
   先问「画面里该是白的东西，是白的吗」→ 是，就别乱调；不是，先修；
   修不了，就问「主体是谁」，替主体做决定，另一边放弃。
   <strong>校色是为了让画面更真，不是为了让画面更准。</strong>
   很多好照片本来就不是「真」的。</p>
-</div>
+</aside>
 
 <h2>今天就能用：同一场景四种颜色</h2>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>练习（十五分钟）：</strong>找一个<strong>只有一种光</strong>的地方——靠窗的桌子、白墙前，
   或只有一盏灯的房间。同一画面，拍四张。</p>
   <ol>
@@ -305,12 +288,12 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
   放大看它偏不偏；<strong>（二）</strong>在第 4 张的后期里<strong>重新定一次白平衡</strong>，
   体会 DNG 的「可以从头再来」；<strong>（三）</strong>把四张放在一起，
   写下你到底想要哪一种颜色——<strong>这一条才是这一讲真正的作业</strong>。</p>
-</div>
+</aside>
 <h2>回顾：三个自测</h2>
-<div class="quiz">
+
   <h3>先合上讲义，自己回答，再看核对</h3>
 
-  <p class="prompt">1. 自动白平衡是怎么猜的？它在什么场景里最容易猜错？</p>
+  <p>1. 自动白平衡是怎么猜的？它在什么场景里最容易猜错？</p>
   <details><summary>看答案</summary>
     <p>AWB 取画面的平均颜色，当作「白的东西」，反推光源的颜色，再把整张画面换算成中性。
     所以它错在<strong>把大面积的偏色当成了正常</strong>：户外逆光时天空占了大半，
@@ -319,7 +302,7 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
     麻烦的来源不是光本身，而是光和被摄物的颜色打架。</p>
   </details>
 
-  <p class="prompt">2. 色温调高和调低，画面分别往哪个方向偏？室内黄光 + 窗外蓝光时怎么取舍？</p>
+  <p>2. 色温调高和调低，画面分别往哪个方向偏？室内黄光 + 窗外蓝光时怎么取舍？</p>
   <details><summary>看答案</summary>
     <p>色温调高（往冷调）画面变蓝，调低（往暖调）画面变黄。
     混合光的取舍不能两头都要：<strong>先问主体是谁</strong>。人是主体就跟灯走，让皮肤自然，
@@ -329,7 +312,7 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
     环境统一了就不必取舍。</p>
   </details>
 
-  <p class="prompt">3. iPhone Air 和 Osmo Pocket 4 在白平衡上分别怎么处理？DNG 到底宽容在哪？</p>
+  <p>3. iPhone Air 和 Osmo Pocket 4 在白平衡上分别怎么处理？DNG 到底宽容在哪？</p>
   <details><summary>看答案</summary>
     <p>iPhone Air 拍照时不给你手选色温的滑杆，路径是<strong>拍摄前用「摄影风格」定基调</strong>，
     <strong>拍后在相册编辑里拖色温与色调滑杆</strong>修回来（往冷拖变蓝、往暖拖变黄）；
@@ -339,9 +322,8 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
     DNG 的宽容<strong>不是照片更好看，而是错了还有得改</strong>：它记录原始三通道数据，
     白平衡换算留到后期，所以你可以先「跟灯走」出片，后期再改成「跟窗走」，而不用重拍。</p>
   </details>
-</div>
 
-<p class="ask">这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）。
+<p>这一讲哪里没说清？回到 OpenCode 里直接问你的老师（那个正在运行 <code>teach</code> 的 agent）。
 它记得你手上是 <strong>iPhone Air</strong> 与 <strong>Osmo Pocket 4</strong>，
 两台机的光圈都不可调，颜色问题也各有各的路子——
 比如让它把「混合光下怎么摆位子」写成一份可以照着走的清单，
@@ -349,9 +331,9 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
 下一讲 <a href="0014-histogram-and-metering.html">第 14 讲 · 直方图与测光</a>接着讲「亮度怎么判断」，
 两讲合起来，就是画面最基础的两件事。</p>
 
-<p class="refs"><b>本讲新术语：</b>开尔文（K，色温的单位）· 摄影风格（iPhone 上的机内成像口味）· 色温滑杆与色调滑杆（相册编辑里改冷暖的两个控件）· 宽容度（错了还有得改的余地）。</p>
+<p><b>本讲新术语：</b>开尔文（K，色温的单位）· 摄影风格（iPhone 上的机内成像口味）· 色温滑杆与色调滑杆（相册编辑里改冷暖的两个控件）· 宽容度（错了还有得改的余地）。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的「光线与色彩」部分 —— 本课程的骨干教材，白平衡与色温的原理就在其中。
@@ -360,12 +342,9 @@ DNG 记录的是<strong>原始的三通道数据</strong>，白平衡的换算�
   机器的具体功能读 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a>、
   <a href="https://www.apple.com.cn/iphone-air/" target="_blank" rel="noopener">Apple 中国 iPhone Air 页面</a> 与
   <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格页</a>。
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>（本讲的图全部为手绘内联 SVG，不含照片）。
-  <br />上一讲：<a href="0012-post-processing-dng.html">第 12 讲 · 后期入门</a> ·
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>（本讲的图全部为手绘内联 SVG，不含照片）。
+   上一讲：<a href="0012-post-processing-dng.html">第 12 讲 · 后期入门</a> ·
   下一讲：<a href="0014-histogram-and-metering.html">第 14 讲 · 直方图与测光</a> ·
   速查：<a href="../reference/0001-exposure-cheatsheet.html">曝光速查表</a> ·
   <a href="../reference/0003-glossary.html">词汇表</a>
 </p>
-
-</body>
-</html>

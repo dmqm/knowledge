@@ -1,65 +1,44 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>曝光速查表 · 日常摄影实践</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 速查</p>
+<!-- lc-lesson v1 -->
 <h1>曝光速查表</h1>
-<p class="lede">拍照时该一直开着（或打印出来）的一张表：三个旋钮、一句口诀、一张排错清单，
+<p class="lc-lede">拍照时该一直开着（或打印出来）的一张表：三个旋钮、一句口诀、一张排错清单，
 十秒钟查完，不必回头翻讲义。</p>
 
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);line-height:2;">
-  <a href="#stops">一、三档速查</a> ·
-  <a href="#roles">二、三者管什么</a> ·
-  <a href="#swap">三、互换表</a> ·
-  <a href="#ev">四、曝光补偿口诀</a> ·
-  <a href="#hist">五、直方图判读</a> ·
-  <a href="#trouble">六、排错表</a> ·
-  <a href="#phone">七、两台机的操作</a> ·
-  <a href="#manual">八、什么时候放弃自动</a>
-</p>
-
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 196" role="img" aria-labelledby="fig-cheat-t">
     <title id="fig-cheat-t">三个旋钮共同决定画面亮度，每个旋钮各自带来一种副作用</title>
     <defs>
       <marker id="cheat-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" class="f-muted" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-muted" />
       </marker>
     </defs>
 
-    <circle cx="70" cy="50" r="27" class="f-wash s-accent" stroke-width="1.5" />
-    <text x="70" y="46" text-anchor="middle" font-size="13" font-weight="600">光圈</text>
-    <text x="70" y="63" text-anchor="middle" font-size="10" class="t-muted">孔的大小</text>
+    <circle cx="70" cy="50" r="27" stroke-width="1.5" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="70" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">光圈</text>
+    <text x="70" y="63" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">孔的大小</text>
 
-    <circle cx="210" cy="50" r="27" class="f-wash s-accent" stroke-width="1.5" />
-    <text x="210" y="46" text-anchor="middle" font-size="13" font-weight="600">快门</text>
-    <text x="210" y="63" text-anchor="middle" font-size="10" class="t-muted">开多久</text>
+    <circle cx="210" cy="50" r="27" stroke-width="1.5" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="210" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">快门</text>
+    <text x="210" y="63" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">开多久</text>
 
-    <circle cx="350" cy="50" r="27" class="f-wash s-accent" stroke-width="1.5" />
-    <text x="350" y="46" text-anchor="middle" font-size="13" font-weight="600">ISO</text>
-    <text x="350" y="63" text-anchor="middle" font-size="10" class="t-muted">放大多少倍</text>
+    <circle cx="350" cy="50" r="27" stroke-width="1.5" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="350" y="46" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">ISO</text>
+    <text x="350" y="63" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">放大多少倍</text>
 
-    <rect x="12" y="88" width="116" height="32" rx="8" class="f-surface s-rule" />
-    <rect x="152" y="88" width="116" height="32" rx="8" class="f-surface s-rule" />
-    <rect x="292" y="88" width="116" height="32" rx="8" class="f-surface s-rule" />
-    <text x="70" y="108" text-anchor="middle" font-size="11" class="t-muted">景深：清楚范围</text>
-    <text x="210" y="108" text-anchor="middle" font-size="11" class="t-muted">凝固 / 拖影</text>
-    <text x="350" y="108" text-anchor="middle" font-size="11" class="t-muted">噪点 / 画质</text>
+    <rect x="12" y="88" width="116" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="152" y="88" width="116" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <rect x="292" y="88" width="116" height="32" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+    <text x="70" y="108" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">景深：清楚范围</text>
+    <text x="210" y="108" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">凝固 / 拖影</text>
+    <text x="350" y="108" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">噪点 / 画质</text>
 
-    <line x1="70" y1="122" x2="70" y2="142" class="s-muted" stroke-width="1.6" marker-end="url(#cheat-arrow)" />
-    <line x1="210" y1="122" x2="210" y2="142" class="s-muted" stroke-width="1.6" marker-end="url(#cheat-arrow)" />
-    <line x1="350" y1="122" x2="350" y2="142" class="s-muted" stroke-width="1.6" marker-end="url(#cheat-arrow)" />
+    <line x1="70" y1="122" x2="70" y2="142" stroke-width="1.6" marker-end="url(#cheat-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="210" y1="122" x2="210" y2="142" stroke-width="1.6" marker-end="url(#cheat-arrow)" stroke="currentColor" class="lc-svg-muted" />
+    <line x1="350" y1="122" x2="350" y2="142" stroke-width="1.6" marker-end="url(#cheat-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-    <rect x="30" y="144" width="360" height="44" rx="10" class="f-bg s-rule" />
-    <rect x="30" y="144" width="5" height="44" rx="2.5" class="f-accent" />
-    <text x="210" y="164" text-anchor="middle" font-size="13" font-weight="600" class="t-accent">画面亮度</text>
-    <text x="210" y="180" text-anchor="middle" font-size="11" class="t-muted">各让一档，亮度翻倍或减半；两边一换，亮度不变</text>
+    <rect x="30" y="144" width="360" height="44" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="30" y="144" width="5" height="44" rx="2.5" fill="currentColor" class="lc-svg-accent" />
+    <text x="210" y="164" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" class="lc-svg-accent">画面亮度</text>
+    <text x="210" y="180" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">各让一档，亮度翻倍或减半；两边一换，亮度不变</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>上面三个旋钮都指向同一个结果——<b>画面亮度</b>。但每个旋钮都会顺手带来一种<b>副作用</b>（中间那排）：
@@ -94,14 +73,14 @@
   </tbody>
 </table>
 
-<p class="refs">数字为什么长得这么怪，见 <a href="../lessons/0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a>。</p>
+<p>数字为什么长得这么怪，见 <a href="../lessons/0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a>。</p>
 
-<p class="refs"><strong>先记一条真机事实：你的两台机光圈都不可调</strong>——iPhone Air 固定 <code>f/1.6</code>，Osmo Pocket 4 固定 <code>f/2.0</code>。
+<p><strong>先记一条真机事实：你的两台机光圈都不可调</strong>——iPhone Air 固定 <code>f/1.6</code>，Osmo Pocket 4 固定 <code>f/2.0</code>。
 所以在真机上「光圈那一档」并不存在，只能靠<strong>拍摄距离</strong>和 <strong>2× 以内的变焦</strong>来代替：往前走两步、或切到 2×，
 背景都会更虚一点；往后退、或退回 1×，前后就更清楚。两台机的分工见
 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。</p>
 
-<p class="refs"><strong>拍视频时，快门多用「帧率的两倍」这条惯例</strong>——25p 用 <code>1/50 秒</code>、50p 用 <code>1/100 秒</code>，
+<p><strong>拍视频时，快门多用「帧率的两倍」这条惯例</strong>——25p 用 <code>1/50 秒</code>、50p 用 <code>1/100 秒</code>，
 动作看起来最自然。它只是<strong>行业惯例，不是硬规定</strong>，想要更干净、或故意要拖影，都可以自己改。见
 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。</p>
 
@@ -134,15 +113,15 @@
   </tbody>
 </table>
 
-<div class="card">
+<aside class="lc-card">
   <p><strong>一句话记住互换：</strong>孔开大一档，就等于时间少一半；时间多一倍，就等于 ISO 低一半。
   三者此消彼长，亮度守住了，你要保住的其实是那个<strong>副作用</strong>。</p>
-</div>
+</aside>
 
 <h2 id="ev">四、曝光补偿口诀：白加黑减</h2>
 
 <dl>
-  <dt>白加黑减 <span class="pill">±EV</span></dt>
+  <dt>白加黑减 <mark class="lc-pill">±EV</mark></dt>
   <dd>相机默认把整个画面平均成中等亮度。拍<strong>白的要往上加</strong>，拍<strong>黑的要往下减</strong>——这就是那个 <code>±EV</code>，手机上就是能上下拖的小太阳。</dd>
 
   <dt>往上加（白加）</dt>
@@ -170,7 +149,7 @@
   </tbody>
 </table>
 
-<p class="refs">唯一要躲的是「一大片地方黑到失去细节」或「一大片地方白到失去细节」。<strong>直方图是仪表盘，不是评分表</strong>——
+<p>唯一要躲的是「一大片地方黑到失去细节」或「一大片地方白到失去细节」。<strong>直方图是仪表盘，不是评分表</strong>——
 拍夜景本来就该偏左，拍雪本来就该偏右。原理解释见
 <a href="https://www.cambridgeincolour.com/tutorials/histograms1.htm" target="_blank" rel="noopener">Cambridge in Colour：直方图</a>。</p>
 
@@ -188,29 +167,29 @@
       <td>太暗</td>
       <td>加曝光补偿（小太阳往上）</td>
       <td>开大光圈（f 值调小）→ 放慢快门 → <strong>最后</strong>才抬 ISO。
-        <br /><strong>Air 上</strong>：光圈、快门、ISO 三项都动不了，只能加曝光补偿、或去更亮的地方。
-        <br /><strong>Pocket 4 上</strong>：快门与 ISO 都能真的手选。</td>
+         <strong>Air 上</strong>：光圈、快门、ISO 三项都动不了，只能加曝光补偿、或去更亮的地方。
+         <strong>Pocket 4 上</strong>：快门与 ISO 都能真的手选。</td>
     </tr>
     <tr>
       <td>太亮</td>
       <td>减曝光补偿（小太阳往下）</td>
       <td>收小光圈（f 值调大）→ 加快快门 → 降低 ISO。
-        <br /><strong>Air 上</strong>：同样是三项都不可调，只能减曝光补偿、或挪到暗一点的地方。
-        <br /><strong>Pocket 4 上</strong>：这一整套都能自己动手。</td>
+         <strong>Air 上</strong>：同样是三项都不可调，只能减曝光补偿、或挪到暗一点的地方。
+         <strong>Pocket 4 上</strong>：这一整套都能自己动手。</td>
     </tr>
     <tr>
       <td>主体糊了</td>
       <td>加快快门</td>
       <td>用抬 ISO 把亮度补回来；手抖就压低呼吸、夹紧双臂再按。
-        <br /><strong>Air 上</strong>：快门与 ISO 都不可调，只能等动作慢一点、把手机端稳，或<strong>走近两步再用 2× 裁切</strong>。
-        <br /><strong>Pocket 4 上</strong>：加快快门，再用 ISO 补亮。</td>
+         <strong>Air 上</strong>：快门与 ISO 都不可调，只能等动作慢一点、把手机端稳，或<strong>走近两步再用 2× 裁切</strong>。
+         <strong>Pocket 4 上</strong>：加快快门，再用 ISO 补亮。</td>
     </tr>
     <tr>
       <td>背景太乱</td>
       <td>开大光圈（f 值调小）</td>
       <td>让背景虚下去，主体立刻跳出来。
-        <br /><strong>Air 上</strong>：光圈不可调，只能<strong>走近主体</strong>、或切 <code>2×</code>，把背景压虚。
-        <br /><strong>Pocket 4 上</strong>：靠拍摄距离加 <code>f/2.0</code> 的光学虚化。</td>
+         <strong>Air 上</strong>：光圈不可调，只能<strong>走近主体</strong>、或切 <code>2×</code>，把背景压虚。
+         <strong>Pocket 4 上</strong>：靠拍摄距离加 <code>f/2.0</code> 的光学虚化。</td>
     </tr>
   </tbody>
 </table>
@@ -228,7 +207,7 @@
   <li><strong>长按锁定 AE/AF</strong>：出现「已锁定」后再挪动画面，亮度就定住不动了。逆光拍人、拍雪、拍夜景特别有用。</li>
 </ol>
 
-<p class="refs">Air <strong>不能手选光圈、快门、ISO</strong>——第 1 讲那三个旋钮，在它身上只剩曝光补偿可以动；
+<p>Air <strong>不能手选光圈、快门、ISO</strong>——第 1 讲那三个旋钮，在它身上只剩曝光补偿可以动；
 照片格式也只有 HEIF 与 JPEG（<strong>没有 ProRAW</strong>）。侧边另有一个相机控制按钮。
 参数见 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple：iPhone Air 技术规格</a>。
 需要真正手选曝光时，换下面那台。</p>
@@ -244,7 +223,7 @@
   <li><strong>想留后期就存 DNG</strong>：格式可选 JPEG / DNG / 两者同存。（10-bit D-Log 是视频的事，拍照用不上。）</li>
 </ol>
 
-<p class="refs">快门最慢 <code>4 s</code> 是长曝光（流水成雾、车灯成线）的前提，三轴云台负责在你按着快门时把画面稳住。
+<p>快门最慢 <code>4 s</code> 是长曝光（流水成雾、车灯成线）的前提，三轴云台负责在你按着快门时把画面稳住。
 完整参数见 DJI 官方 <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">Osmo Pocket 4 规格页</a>
 与 <a href="https://www.dji.com/cn/osmo-pocket-4" target="_blank" rel="noopener">产品页</a>。</p>
 
@@ -253,20 +232,20 @@
 <p>自动模式替你分配三档，却从不告诉你它选了什么。遇到下面三种需求，就该自己拧：</p>
 
 <dl>
-  <dt>需要特定景深 <span class="pill">光圈</span></dt>
+  <dt>需要特定景深 <mark class="lc-pill">光圈</mark></dt>
   <dd>要大景深拍风景（收小光圈），还是要窄景深把背景虚化（开大光圈）——只有你自己定得了。</dd>
 
-  <dt>需要凝固动作 <span class="pill">快门</span></dt>
+  <dt>需要凝固动作 <mark class="lc-pill">快门</mark></dt>
   <dd>跑步、跳跃、乱动的孩子，自动给的快门可能太慢。自己把快门加快，再用 ISO 补亮度。</dd>
 
-  <dt>需要压噪点 <span class="pill">ISO</span></dt>
+  <dt>需要压噪点 <mark class="lc-pill">ISO</mark></dt>
   <dd>弱光或想放大成品时，把 ISO 压到最低，用光圈和快门去凑亮度，画质才干净。</dd>
 </dl>
 
-<p class="ask">这张表只压结论。哪一格你想展开、想换成自己手机上的说法，回 OpenCode 问你的老师
+<p>这张表只压结论。哪一格你想展开、想换成自己手机上的说法，回 OpenCode 问你的老师
 （那个正在运行 <code>teach</code> 的 agent）——告诉它你的机型，它就能把口诀落到真实的按钮上。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的「相机与曝光」部分。想看图解版，读
@@ -275,7 +254,7 @@
   查你手上这两台的规格，看 DJI 官方
   <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">Osmo Pocket 4 规格页</a>
   与 Apple 的 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">iPhone Air 技术规格</a>。
-  <br />回看讲义：<a href="../lessons/0001-exposure-triangle.html">第 1 讲 · 曝光三角</a> ·
+   回看讲义：<a href="../lessons/0001-exposure-triangle.html">第 1 讲 · 曝光三角</a> ·
   <a href="../lessons/0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a> ·
   <a href="../lessons/0003-shutter-speed.html">第 3 讲 · 快门</a> ·
   <a href="../lessons/0004-iso-and-noise.html">第 4 讲 · ISO 与噪点</a> ·
@@ -287,9 +266,6 @@
   <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a> ·
   <a href="../lessons/0011-family-and-travel.html">第 11 讲 · 家庭与旅行</a> ·
   <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>
-  <br />词汇：<a href="0003-glossary.html">摄影词汇表</a>
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
+   词汇：<a href="0003-glossary.html">摄影词汇表</a>
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
 </p>
-
-</body>
-</html>

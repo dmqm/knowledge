@@ -1,35 +1,25 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>词汇表 · 日常摄影实践</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">日常摄影实践 · 速查</p>
+<!-- lc-lesson v1 -->
 <h1>词汇表</h1>
-<p class="lede">这是本课程一直在用的那套词：同一个东西，从头到尾只用一个名字。当你听到「光圈大」却拿不准是孔大还是数字大，或忘了「信噪比」和「画质」差在哪，回这里查一眼即可。相关的实操读法见
+<p class="lc-lede">这是本课程一直在用的那套词：同一个东西，从头到尾只用一个名字。当你听到「光圈大」却拿不准是孔大还是数字大，或忘了「信噪比」和「画质」差在哪，回这里查一眼即可。相关的实操读法见
 <a href="0001-exposure-cheatsheet.html">曝光速查表</a> 与 <a href="0002-composition-and-light.html">构图与用光速查</a>。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 420 160" role="img" aria-labelledby="fig-fnum-t">
     <title id="fig-fnum-t">光圈的一整档序列：f 值越大，孔越小，进光越少</title>
 
-    <circle cx="45" cy="58" r="26" class="f-wash s-accent" stroke-width="1.6" />
-    <circle cx="120" cy="58" r="18" class="f-wash s-accent" stroke-width="1.6" />
-    <circle cx="195" cy="58" r="12.5" class="f-wash s-accent" stroke-width="1.6" />
-    <circle cx="270" cy="58" r="9" class="f-wash s-accent" stroke-width="1.6" />
-    <circle cx="345" cy="58" r="6" class="f-wash s-accent" stroke-width="1.6" />
+    <circle cx="45" cy="58" r="26" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <circle cx="120" cy="58" r="18" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <circle cx="195" cy="58" r="12.5" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <circle cx="270" cy="58" r="9" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <circle cx="345" cy="58" r="6" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
 
-    <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="600">f/2</text>
-    <text x="120" y="104" text-anchor="middle" font-size="13" font-weight="600">f/2.8</text>
-    <text x="195" y="104" text-anchor="middle" font-size="13" font-weight="600">f/4</text>
-    <text x="270" y="104" text-anchor="middle" font-size="13" font-weight="600">f/5.6</text>
-    <text x="345" y="104" text-anchor="middle" font-size="13" font-weight="600">f/8</text>
+    <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">f/2</text>
+    <text x="120" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">f/2.8</text>
+    <text x="195" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">f/4</text>
+    <text x="270" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">f/5.6</text>
+    <text x="345" y="104" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">f/8</text>
 
-    <text x="20" y="140" font-size="12" class="t-muted">左端孔最大、进光最多；每向右一格，进光量少一半。</text>
+    <text x="20" y="140" font-size="12" fill="currentColor" class="lc-svg-muted">左端孔最大、进光最多；每向右一格，进光量少一半。</text>
   </svg>
   <figcaption>
     <b>怎么读：</b>图上五个圆是同一支镜头在五档<b>光圈</b>下的孔。记住方向就好——
@@ -38,398 +28,388 @@
   </figcaption>
 </figure>
 
-<p class="toc" style="font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:2;">
-  <a href="#s1">一、曝光</a> ·
-  <a href="#s2">二、光学</a> ·
-  <a href="#s3">三、光线</a> ·
-  <a href="#s4">四、构图与取景</a> ·
-  <a href="#s5">五、器材与文件</a> ·
-  <a href="#s6">六、影调与色彩</a> ·
-  <a href="#s7">七、视频</a>
-</p>
-
 <h2 id="s1">一、曝光</h2>
 
 <dl>
-  <dt>曝光 <span class="pill">画面亮度从哪来</span></dt>
+  <dt>曝光 <mark class="lc-pill">画面亮度从哪来</mark></dt>
   <dd><strong>是什么：</strong>光经过三个可调的关口落到传感器上、最终决定画面亮暗这件事。它既指进光的过程，也指照片亮暗的结果。
-  <br /><strong>什么时候用：</strong>看一张照片只说出「太亮」「太暗」「刚好」时，你谈的就是曝光。
-  <br /><em>别混用：</em>亮度、明暗——曝光是整套进光与放大，亮度只是它的结果。</dd>
+   <strong>什么时候用：</strong>看一张照片只说出「太亮」「太暗」「刚好」时，你谈的就是曝光。
+   <em>别混用：</em>亮度、明暗——曝光是整套进光与放大，亮度只是它的结果。</dd>
 
-  <dt>曝光三角 <span class="pill">三个旋钮</span></dt>
+  <dt>曝光三角 <mark class="lc-pill">三个旋钮</mark></dt>
   <dd><strong>是什么：</strong>光圈、快门、ISO 三者共同决定亮度，又各有副作用的这套关系。三档此消彼长，动一档换来的从来不只是亮度。
-  <br /><strong>什么时候用：</strong>当你要求「亮度不变、只换副作用」，比如想更凝固但不想变亮，就是它上场的时刻。
-  <br /><em>别混用：</em>三要素、铁三角。</dd>
+   <strong>什么时候用：</strong>当你要求「亮度不变、只换副作用」，比如想更凝固但不想变亮，就是它上场的时刻。
+   <em>别混用：</em>三要素、铁三角。</dd>
 
-  <dt>光圈 <span class="pill">孔的大小</span></dt>
+  <dt>光圈 <mark class="lc-pill">孔的大小</mark></dt>
   <dd><strong>是什么：</strong>镜头里那个可以放大缩小的孔。孔越大，一秒钟放进来的光越多；它的副作用是景深。
-  <br /><strong>什么时候用：</strong>按快门前问自己「前后哪一段要清楚」，问的就是光圈。<em>别混用：</em>孔径、光圈大小——「光圈大」说的是孔大，方向与下面 f 值相反。</dd>
+   <strong>什么时候用：</strong>按快门前问自己「前后哪一段要清楚」，问的就是光圈。<em>别混用：</em>孔径、光圈大小——「光圈大」说的是孔大，方向与下面 f 值相反。</dd>
 
-  <dt>f 值（光圈值） <span class="pill">孔的数字</span></dt>
+  <dt>f 值（光圈值） <mark class="lc-pill">孔的数字</mark></dt>
   <dd><strong>是什么：</strong>写在机身上、用来表示孔有多大的数，如 <code>f/2.8</code>、<code>f/8</code>。<strong>数字越小，孔越大，进光越多</strong>；相邻一整档进光差一倍。
-  <br /><strong>什么时候用：</strong>别人说「收到 f/8」，你照着把数字调大即可——这一条最容易记反。
-  <br /><em>别混用：</em>光圈数、光圈大小、f-stop——本课程里「光圈」指那个孔，「f 值」专指这个数字。</dd>
+   <strong>什么时候用：</strong>别人说「收到 f/8」，你照着把数字调大即可——这一条最容易记反。
+   <em>别混用：</em>光圈数、光圈大小、f-stop——本课程里「光圈」指那个孔，「f 值」专指这个数字。</dd>
 
-  <dt>快门速度 <span class="pill">孔开多久</span></dt>
+  <dt>快门速度 <mark class="lc-pill">孔开多久</mark></dt>
   <dd><strong>是什么：</strong>快门帘幕打开、让光落在传感器上的时长，如 <code>1/125 秒</code>。时间越长，进光越多；副作用是动作被凝固还是被拖成影子。
-  <br /><strong>什么时候用：</strong>画面里有人在动、或你手在抖时，先看的就是它。
-  <br /><em>别混用：</em>快门、曝光时间。</dd>
+   <strong>什么时候用：</strong>画面里有人在动、或你手在抖时，先看的就是它。
+   <em>别混用：</em>快门、曝光时间。</dd>
 
-  <dt>凝固 <span class="pill">定住</span></dt>
+  <dt>凝固 <mark class="lc-pill">定住</mark></dt>
   <dd><strong>是什么：</strong>快门足够快，运动中的东西被记录成一个清楚、边缘利落的瞬间。它是「快」换来的结果。
-  <br /><strong>什么时候用：</strong>飞鸟、奔跑的人、跳起的一刻边缘干净，那就是凝固住了。</dd>
+   <strong>什么时候用：</strong>飞鸟、奔跑的人、跳起的一刻边缘干净，那就是凝固住了。</dd>
 
-  <dt>运动模糊 <span class="pill">拖影</span></dt>
+  <dt>运动模糊 <mark class="lc-pill">拖影</mark></dt>
   <dd><strong>是什么：</strong>在曝光这段时间里主体或相机移动，于是在画面上留下拖影。
-  <br /><strong>什么时候用：</strong>想表现速度、车流、水流的绵实时主动要它；不想要却出现，就是快门太慢。
-  <br /><em>别混用：</em>拖影、糊——「糊」是本课程对失焦或手抖的统称，运动模糊是一种有方向的拖影。</dd>
+   <strong>什么时候用：</strong>想表现速度、车流、水流的绵实时主动要它；不想要却出现，就是快门太慢。
+   <em>别混用：</em>拖影、糊——「糊」是本课程对失焦或手抖的统称，运动模糊是一种有方向的拖影。</dd>
 
-  <dt>ISO（感光度） <span class="pill">放大倍数</span></dt>
+  <dt>ISO（感光度） <mark class="lc-pill">放大倍数</mark></dt>
   <dd><strong>是什么：</strong>传感器把光变成电信号之后，整体再放大多少倍。ISO 100 → ISO 400 是放大四倍，画面亮四倍。
-  <br /><strong>什么时候用：</strong>光圈和快门都已经到位、画面还是太暗时，用抬高 ISO 来补亮，并顺手接受它的代价。
-  <br /><em>别混用：</em>感光度、增益。</dd>
+   <strong>什么时候用：</strong>光圈和快门都已经到位、画面还是太暗时，用抬高 ISO 来补亮，并顺手接受它的代价。
+   <em>别混用：</em>感光度、增益。</dd>
 
-  <dt>噪点 <span class="pill">颗粒与色斑</span></dt>
+  <dt>噪点 <mark class="lc-pill">颗粒与色斑</mark></dt>
   <dd><strong>是什么：</strong>ISO 放大电信号时被一起放大的杂讯，表现为颗粒和彩色斑点。
-  <br /><strong>什么时候用：</strong>放大照片看暗处有没有颗粒和色斑，就是它在不在。
-  <br /><em>别混用：</em>颗粒、噪声。</dd>
+   <strong>什么时候用：</strong>放大照片看暗处有没有颗粒和色斑，就是它在不在。
+   <em>别混用：</em>颗粒、噪声。</dd>
 
-  <dt>信噪比 <span class="pill">画面有多干净</span></dt>
+  <dt>信噪比 <mark class="lc-pill">画面有多干净</mark></dt>
   <dd><strong>是什么：</strong>有用的信号相对噪点有多强。信号弱（暗处）或放大倍数高（高 ISO）时，信噪比变差，画面就脏。
-  <br /><strong>什么时候用：</strong>判断一张高 ISO 照片能不能用，看的就是它——它是「画质」这个模糊说法的真正所指。
-  <br /><em>别混用：</em>画质——画质是结果，信噪比是原因。</dd>
+   <strong>什么时候用：</strong>判断一张高 ISO 照片能不能用，看的就是它——它是「画质」这个模糊说法的真正所指。
+   <em>别混用：</em>画质——画质是结果，信噪比是原因。</dd>
 
-  <dt>曝光补偿 <span class="pill">±EV · 小太阳</span></dt>
+  <dt>曝光补偿 <mark class="lc-pill">±EV · 小太阳</mark></dt>
   <dd><strong>是什么：</strong>在相机自动测光的结果上，你手动把亮度整体往上或往下推的旋钮，机身写作 <code>±EV</code>，手机上就是那个能拖动的小太阳。
-  <br /><strong>什么时候用：</strong>拍大片白或大片黑、相机一定猜错时用它，口诀是<strong>白加黑减</strong>。
-  <br /><em>别混用：</em>EV、补偿值。</dd>
+   <strong>什么时候用：</strong>拍大片白或大片黑、相机一定猜错时用它，口诀是<strong>白加黑减</strong>。
+   <em>别混用：</em>EV、补偿值。</dd>
 
-  <dt>欠曝 <span class="pill">太暗</span></dt>
+  <dt>欠曝 <mark class="lc-pill">太暗</mark></dt>
   <dd><strong>是什么：</strong>画面整体太暗，暗部细节糊成一团黑，直方图挤在左边。
-  <br /><strong>什么时候用：</strong>发现暗处该有的纹理看不到了，就是欠曝；夜景本来就该偏左，不算错。
-  <br /><em>别混用：</em>曝光不足、暗。</dd>
+   <strong>什么时候用：</strong>发现暗处该有的纹理看不到了，就是欠曝；夜景本来就该偏左，不算错。
+   <em>别混用：</em>曝光不足、暗。</dd>
 
-  <dt>过曝 <span class="pill">太亮</span></dt>
+  <dt>过曝 <mark class="lc-pill">太亮</mark></dt>
   <dd><strong>是什么：</strong>画面整体太亮，亮部变成一片死白，直方图顶到右边，事后也调不回来。
-  <br /><strong>什么时候用：</strong>天空、白衬衫失去层次、变成纯白时，就是过曝；拍雪本来就该偏右。
-  <br /><em>别混用：</em>曝光过度、亮。</dd>
+   <strong>什么时候用：</strong>天空、白衬衫失去层次、变成纯白时，就是过曝；拍雪本来就该偏右。
+   <em>别混用：</em>曝光过度、亮。</dd>
 
-  <dt>直方图 <span class="pill">亮度分布</span></dt>
+  <dt>直方图 <mark class="lc-pill">亮度分布</mark></dt>
   <dd><strong>是什么：</strong>横轴从左到右表示「从最暗到最亮」，竖条高低表示「有多少像素是这个亮度」的一张分布图。它是仪表盘，不是评分表。
-  <br /><strong>什么时候用：</strong>它唯一的硬用途是告诉你两头有没有一大片地方丢了细节；原理解释见
+   <strong>什么时候用：</strong>它唯一的硬用途是告诉你两头有没有一大片地方丢了细节；原理解释见
   <a href="https://www.cambridgeincolour.com/tutorials/histograms1.htm" target="_blank" rel="noopener">Cambridge in Colour：直方图</a>。
-  <br /><em>别混用：</em>亮度图、曝光表。</dd>
+   <em>别混用：</em>亮度图、曝光表。</dd>
 
-  <dt>点测光 <span class="pill">对哪儿量就管哪儿</span></dt>
+  <dt>点测光 <mark class="lc-pill">对哪儿量就管哪儿</mark></dt>
   <dd><strong>是什么：</strong>让相机只按你指定的那一小块来算曝光，而不是按整个画面。
   手机上长按对焦即锁定测光（AE/AF 锁定），是对同一件事的操作方式。
-  <br /><strong>什么时候用：</strong>逆光拍人、主体和背景亮度差很大时——按主体测光，画面才不会被背景骗。
-  <br /><em>别混用：</em>曝光补偿——点测光决定「按谁算」，曝光补偿决定「算完再往哪边挪」。</dd>
+   <strong>什么时候用：</strong>逆光拍人、主体和背景亮度差很大时——按主体测光，画面才不会被背景骗。
+   <em>别混用：</em>曝光补偿——点测光决定「按谁算」，曝光补偿决定「算完再往哪边挪」。</dd>
 
-  <dt>亮部警告 / 闪烁 <span class="pill">高光已经死了</span></dt>
+  <dt>亮部警告 / 闪烁 <mark class="lc-pill">高光已经死了</mark></dt>
   <dd><strong>是什么：</strong>相机提示画面里某些区域的高光已经溢出成纯白、细节找不回来了（屏幕上的斑马纹或闪烁标记）。
-  <br /><strong>什么时候用：</strong>拍天空、拍白墙、拍反光金属时经常出现；看到它就该往下压曝光，而不是靠后期救。
-  <br /><em>别混用：</em>过曝——过曝是描述结果，亮部警告是相机的提示。</dd>
+   <strong>什么时候用：</strong>拍天空、拍白墙、拍反光金属时经常出现；看到它就该往下压曝光，而不是靠后期救。
+   <em>别混用：</em>过曝——过曝是描述结果，亮部警告是相机的提示。</dd>
 </dl>
 
 <h2 id="s2">二、光学</h2>
 
 <dl>
-  <dt>景深 <span class="pill">清楚的那一段</span></dt>
+  <dt>景深 <mark class="lc-pill">清楚的那一段</mark></dt>
   <dd><strong>是什么：</strong>一张照片里被认为「清楚」的那一段前后距离。光圈越大、离得越近、焦距越长，景深越窄。
-  <br /><strong>什么时候用：</strong>拍风景想让前后都清楚、拍人想只让脸清楚，取舍的就是景深。
-  <br /><em>别混用：</em>清晰范围、DOF——景深说的是「清楚的范围有多宽」，不是「背景有多糊」。</dd>
+   <strong>什么时候用：</strong>拍风景想让前后都清楚、拍人想只让脸清楚，取舍的就是景深。
+   <em>别混用：</em>清晰范围、DOF——景深说的是「清楚的范围有多宽」，不是「背景有多糊」。</dd>
 
-  <dt>虚化（背景虚化 / 散景） <span class="pill">糊掉的背景</span></dt>
+  <dt>虚化（背景虚化 / 散景） <mark class="lc-pill">糊掉的背景</mark></dt>
   <dd><strong>是什么：</strong>落在景深之外的部分失焦，在画面上化开的柔化效果。主体清楚、背景糊掉，就是虚化在起作用。
-  <br /><strong>什么时候用：</strong>想让主体从杂乱背景里跳出来时，你去追的就是它。
-  <br /><em>别混用：</em>散景、背景模糊、焦外——严格说「散景」指虚化光斑的形态，本课程把「虚化」定为通称。</dd>
+   <strong>什么时候用：</strong>想让主体从杂乱背景里跳出来时，你去追的就是它。
+   <em>别混用：</em>散景、背景模糊、焦外——严格说「散景」指虚化光斑的形态，本课程把「虚化」定为通称。</dd>
 
-  <dt>安全快门 <span class="pill">手持的底线</span></dt>
+  <dt>安全快门 <mark class="lc-pill">手持的底线</mark></dt>
   <dd><strong>是什么：</strong>手持拍摄时，快门慢到这个程度以下，手抖就会被记录下来；一条粗略的经验是「不低于焦距的倒数」（手机可按等效焦距估）。
-  <br /><strong>什么时候用：</strong>在暗处不得不用慢快门时，先问一句「这还在安全快门外吗」。
-  <br /><em>别混用：</em>手持极限、防抖。</dd>
+   <strong>什么时候用：</strong>在暗处不得不用慢快门时，先问一句「这还在安全快门外吗」。
+   <em>别混用：</em>手持极限、防抖。</dd>
 
-  <dt>衍射 <span class="pill">小光圈的代价</span></dt>
+  <dt>衍射 <mark class="lc-pill">小光圈的代价</mark></dt>
   <dd><strong>是什么：</strong>光圈收得太小（如到 <code>f/16</code> 之后）时，光绕过叶片边缘相互干涉，反而让整幅画面发软。
-  <br /><strong>什么时候用：</strong>为了景深一直收小光圈，却发现越收越不锐，就是它。原理与图解见
+   <strong>什么时候用：</strong>为了景深一直收小光圈，却发现越收越不锐，就是它。原理与图解见
   <a href="https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm" target="_blank" rel="noopener">Cambridge in Colour：衍射</a>。
-  <br /><em>别混用：</em>小光圈发虚、解析力下降。</dd>
+   <em>别混用：</em>小光圈发虚、解析力下降。</dd>
 
-  <dt>对焦 <span class="pill">合焦</span></dt>
+  <dt>对焦 <mark class="lc-pill">合焦</mark></dt>
   <dd><strong>是什么：</strong>调整镜头，让某一个距离上的东西在传感器上结像最清楚。你轻点屏幕出现对焦框，就是相机在替你合焦。
-  <br /><strong>什么时候用：</strong>主体不清楚而后面清楚、或相机总爱对到前景上时，你要处理的就是它。
-  <br /><em>别混用：</em>合焦、对焦点——「焦点」是被对上的那个位置，「对焦」是让它变清楚的动作。</dd>
+   <strong>什么时候用：</strong>主体不清楚而后面清楚、或相机总爱对到前景上时，你要处理的就是它。
+   <em>别混用：</em>合焦、对焦点——「焦点」是被对上的那个位置，「对焦」是让它变清楚的动作。</dd>
 </dl>
 
 <h2 id="s3">三、光线</h2>
 
 <dl>
-  <dt>白平衡 <span class="pill">把白还原成白</span></dt>
+  <dt>白平衡 <mark class="lc-pill">把白还原成白</mark></dt>
   <dd><strong>是什么：</strong>告诉相机「这个场景里什么是白」，好让它把光源带来的色偏扳回来。它用来抵消光的色温，方向与色温相反。
-  <br /><strong>什么时候用：</strong>自动白平衡常把钨丝灯拍黄、把阴影拍蓝，那时光色不对，就轮到它。图解见
+   <strong>什么时候用：</strong>自动白平衡常把钨丝灯拍黄、把阴影拍蓝，那时光色不对，就轮到它。图解见
   <a href="https://www.cambridgeincolour.com/tutorials/white-balance.htm" target="_blank" rel="noopener">Cambridge in Colour：白平衡</a>。
-  <br /><em>别混用：</em>WB、色偏校正——别与「色温」当成同一件事。</dd>
+   <em>别混用：</em>WB、色偏校正——别与「色温」当成同一件事。</dd>
 
-  <dt>色温 <span class="pill">光的冷暖</span></dt>
+  <dt>色温 <mark class="lc-pill">光的冷暖</mark></dt>
   <dd><strong>是什么：</strong>光源本身偏暖还是偏冷，用开尔文（K）表示：数值低偏暖（烛光、钨丝灯），数值高偏冷（阴天、蓝天）。
-  <br /><strong>什么时候用：</strong>想说清一个场景「为什么发黄/发蓝」时，先看的就是光的色温。
-  <br /><em>别混用：</em>暖光、冷光。</dd>
+   <strong>什么时候用：</strong>想说清一个场景「为什么发黄/发蓝」时，先看的就是光的色温。
+   <em>别混用：</em>暖光、冷光。</dd>
 
-  <dt>自动白平衡（AWB） <span class="pill">让相机自己猜</span></dt>
+  <dt>自动白平衡（AWB） <mark class="lc-pill">让相机自己猜</mark></dt>
   <dd><strong>是什么：</strong>相机取画面的<strong>平均颜色</strong>当作「白的东西」，据此反推光源颜色，把整张画面换算成中性。
-  <br /><strong>什么时候用：</strong>光线单一而一致时它最准；<strong>颜色杂、互相矛盾时最容易瞎猜</strong>——户外逆光的天、
+   <strong>什么时候用：</strong>光线单一而一致时它最准；<strong>颜色杂、互相矛盾时最容易瞎猜</strong>——户外逆光的天、
   暖黄灯的室内、占大半画面的绿植，都是它的翻车现场。手动锁定见第 13 讲。
-  <br /><em>别混用：</em>AWB、白平衡——AWB 是白平衡的一种「自动」实现，不是另一个概念。</dd>
+   <em>别混用：</em>AWB、白平衡——AWB 是白平衡的一种「自动」实现，不是另一个概念。</dd>
 
-  <dt>混合光 <span class="pill">两种色温同框</span></dt>
+  <dt>混合光 <mark class="lc-pill">两种色温同框</mark></dt>
   <dd><strong>是什么：</strong>同一画面里同时有两种不同色温的光，最常见的是「室内黄灯 + 窗外偏蓝的天光」。
-  <br /><strong>什么时候用：</strong>一张照片没法让两边的颜色都对时，<strong>先问主体是谁</strong>：人是主体就跟灯走，
+   <strong>什么时候用：</strong>一张照片没法让两边的颜色都对时，<strong>先问主体是谁</strong>：人是主体就跟灯走，
   环境是主体就跟窗外走；折中通常最差。更好的第三条路是改变现场（拉窗帘、关灯、开补光灯）。
-  <br /><em>别混用：</em>色温——混合光是「两种光并存」，色温是「一种光的冷暖」。</dd>
+   <em>别混用：</em>色温——混合光是「两种光并存」，色温是「一种光的冷暖」。</dd>
 
-  <dt>开尔文（K） <span class="pill">色温的单位</span></dt>
+  <dt>开尔文（K） <mark class="lc-pill">色温的单位</mark></dt>
   <dd><strong>是什么：</strong>衡量光源颜色冷暖的单位。数值低偏暖（烛光、钨丝灯约 2700–3000 K），
   数值高偏冷（阴天天光 6000 K 以上，正午日光约 5000–5500 K）。
-  <br /><strong>什么时候用：</strong>讨论「为什么这张偏黄」或「白平衡该往哪边调」时，
+   <strong>什么时候用：</strong>讨论「为什么这张偏黄」或「白平衡该往哪边调」时，
   用它把「光的颜色」和「设定的数字」挂上钩。
-  <br /><em>别混用：</em>这些是常用参照区间，不是硬规定；同为「白」的灯，色温可以差很远。</dd>
+   <em>别混用：</em>这些是常用参照区间，不是硬规定；同为「白」的灯，色温可以差很远。</dd>
 
-  <dt>宽容度 <span class="pill">错了还有得改</span></dt>
+  <dt>宽容度 <mark class="lc-pill">错了还有得改</mark></dt>
   <dd><strong>是什么：</strong>一个格式在「当时没拍对」之后，还剩多少余地能救回来。
-  <br /><strong>什么时候用：</strong>比较 DNG 与 JPEG/HEIF 时——<strong>宽容不等于好看，是错了还有得改</strong>。
-  <br /><em>别混用：</em>动态范围——动态范围说的是「一次能记录多少亮暗差」，宽容度说的是「记录错了能不能改回来」。</dd>
+   <strong>什么时候用：</strong>比较 DNG 与 JPEG/HEIF 时——<strong>宽容不等于好看，是错了还有得改</strong>。
+   <em>别混用：</em>动态范围——动态范围说的是「一次能记录多少亮暗差」，宽容度说的是「记录错了能不能改回来」。</dd>
 
-  <dt>黄金时刻 <span class="pill">日出后 · 日落前</span></dt>
+  <dt>黄金时刻 <mark class="lc-pill">日出后 · 日落前</mark></dt>
   <dd><strong>是什么：</strong>日出后、日落前那一段低角度的暖光：光软、影子长、颜色偏金。
-  <br /><strong>什么时候用：</strong>用手机拍人、拍风景最讨好的一段时间，能约到就约它。
-  <br /><em>别混用：</em>魔术光、蓝调时刻——后者指日出前/日落后的幽蓝时段，是另一个东西。</dd>
+   <strong>什么时候用：</strong>用手机拍人、拍风景最讨好的一段时间，能约到就约它。
+   <em>别混用：</em>魔术光、蓝调时刻——后者指日出前/日落后的幽蓝时段，是另一个东西。</dd>
 
-  <dt>顺光 / 侧光 / 逆光 <span class="pill">光从哪来</span></dt>
+  <dt>顺光 / 侧光 / 逆光 <mark class="lc-pill">光从哪来</mark></dt>
   <dd><strong>是什么：</strong>按光的方向给光位起的三类名字——光在你背后叫顺光，在侧面叫侧光，迎面而来叫逆光。
-  <br /><strong>什么时候用：</strong>怎么选、怎么用，见 <a href="0002-composition-and-light.html">构图与用光速查</a>。
-  <br /><em>别混用：</em>光位、方向光。</dd>
+   <strong>什么时候用：</strong>怎么选、怎么用，见 <a href="0002-composition-and-light.html">构图与用光速查</a>。
+   <em>别混用：</em>光位、方向光。</dd>
 
-  <dt>硬光 / 软光 <span class="pill">影子利不利</span></dt>
+  <dt>硬光 / 软光 <mark class="lc-pill">影子利不利</mark></dt>
   <dd><strong>是什么：</strong>按影子的样子分：影子边缘锋利的是硬光，边缘化开、明暗过渡柔和的是软光。
-  <br /><strong>什么时候用：</strong>该用哪一类、怎么制造，见 <a href="0002-composition-and-light.html">构图与用光速查</a>。
-  <br /><em>别混用：</em>光质、直射光 / 漫射光。</dd>
+   <strong>什么时候用：</strong>该用哪一类、怎么制造，见 <a href="0002-composition-and-light.html">构图与用光速查</a>。
+   <em>别混用：</em>光质、直射光 / 漫射光。</dd>
 </dl>
 
 <h2 id="s4">四、构图与取景</h2>
 
 <dl>
-  <dt>三分法 <span class="pill">横竖各三等分</span></dt>
+  <dt>三分法 <mark class="lc-pill">横竖各三等分</mark></dt>
   <dd><strong>是什么：</strong>把画面横竖各分成三等份，把主体或地平线放在等分线、交点上。它是一张最省事的起手式，不是必须遵守的规则。
-  <br /><strong>什么时候用：</strong>拿起手机不知道该把主体放哪时，先按它试一遍。
-  <br /><em>别混用：</em>井字构图、黄金分割。</dd>
+   <strong>什么时候用：</strong>拿起手机不知道该把主体放哪时，先按它试一遍。
+   <em>别混用：</em>井字构图、黄金分割。</dd>
 
-  <dt>留白 <span class="pill">呼吸的地方</span></dt>
+  <dt>留白 <mark class="lc-pill">呼吸的地方</mark></dt>
   <dd><strong>是什么：</strong>画面里刻意留出、不放主体的那部分空白区域，用来给主体留出「呼吸」。
-  <br /><strong>什么时候用：</strong>想表达安静、孤单、辽阔时，把主体缩小、把空白放大。
-  <br /><em>别混用：</em>负空间、空白——留白是主动的设计，不是没拍到东西。</dd>
+   <strong>什么时候用：</strong>想表达安静、孤单、辽阔时，把主体缩小、把空白放大。
+   <em>别混用：</em>负空间、空白——留白是主动的设计，不是没拍到东西。</dd>
 
-  <dt>引导线 <span class="pill">视线往哪走</span></dt>
+  <dt>引导线 <mark class="lc-pill">视线往哪走</mark></dt>
   <dd><strong>是什么：</strong>画面里的线条（路、栏杆、光带、影子边缘）把视线牵向主体或画面深处。
-  <br /><strong>什么时候用：</strong>主体位置不明确、画面散，需要一根「线」把眼睛带过去时。
-  <br /><em>别混用：</em>线条构图——引导线强调的是「带你去哪」，线条构图强调的是「线条本身好看」。</dd>
+   <strong>什么时候用：</strong>主体位置不明确、画面散，需要一根「线」把眼睛带过去时。
+   <em>别混用：</em>线条构图——引导线强调的是「带你去哪」，线条构图强调的是「线条本身好看」。</dd>
 
-  <dt>框架 <span class="pill">用框住主体</span></dt>
+  <dt>框架 <mark class="lc-pill">用框住主体</mark></dt>
   <dd><strong>是什么：</strong>用画面里的门洞、窗户、树枝、栏杆当「画框」，把主体框在中间。
-  <br /><strong>什么时候用：</strong>现场本身有框状结构时，顺手用上就比后期裁剪自然。
-  <br /><em>别混用：</em>前景——框架是包围主体的结构，前景是位于主体之前的遮挡物。</dd>
+   <strong>什么时候用：</strong>现场本身有框状结构时，顺手用上就比后期裁剪自然。
+   <em>别混用：</em>前景——框架是包围主体的结构，前景是位于主体之前的遮挡物。</dd>
 
-  <dt>重复 <span class="pill">一样的排成一片</span></dt>
+  <dt>重复 <mark class="lc-pill">一样的排成一片</mark></dt>
   <dd><strong>是什么：</strong>画面里出现多个形状、颜色或姿态相似的元素，排成规律或被打乱的一片。
-  <br /><strong>什么时候用：</strong>城市街拍里最容易遇到：窗、路灯、招牌、栏杆——找到规律，画面就有节奏。
-  <br /><em>别混用：</em>对称——重复讲的是「多」，对称讲的是「镜像」。</dd>
+   <strong>什么时候用：</strong>城市街拍里最容易遇到：窗、路灯、招牌、栏杆——找到规律，画面就有节奏。
+   <em>别混用：</em>对称——重复讲的是「多」，对称讲的是「镜像」。</dd>
 
-  <dt>对称 <span class="pill">左右对得上</span></dt>
+  <dt>对称 <mark class="lc-pill">左右对得上</mark></dt>
   <dd><strong>是什么：</strong>画面沿中轴或某条线左右（上下）镜像，看不出明显的「主体在左」或「主体在右」。
-  <br /><strong>什么时候用：</strong>建筑、门洞、水面倒影这类天然对称的题材；对称构图天然稳，也天然容易呆板，
+   <strong>什么时候用：</strong>建筑、门洞、水面倒影这类天然对称的题材；对称构图天然稳，也天然容易呆板，
   <strong>破掉一点对称往往更好看</strong>。
-  <br /><em>别混用：</em>中心构图——对称说的是关系，中心构图说的是位置。</dd>
+   <em>别混用：</em>中心构图——对称说的是关系，中心构图说的是位置。</dd>
 
-  <dt>减法 <span class="pill">先把东西拿走</span></dt>
+  <dt>减法 <mark class="lc-pill">先把东西拿走</mark></dt>
   <dd><strong>是什么：</strong>不动相机，先把画面里的干扰物移走、避开（挪半步、换个角度、等一下），让画面只留下要说的。
-  <br /><strong>什么时候用：</strong>照片「说不上来哪里怪」时，先检查是不是干扰物没走干净。
-  <br /><em>别混用：</em>裁剪——减法在现场完成，裁剪在拍完之后。</dd>
+   <strong>什么时候用：</strong>照片「说不上来哪里怪」时，先检查是不是干扰物没走干净。
+   <em>别混用：</em>裁剪——减法在现场完成，裁剪在拍完之后。</dd>
 
-  <dt>前景 <span class="pill">主体之前那一层</span></dt>
+  <dt>前景 <mark class="lc-pill">主体之前那一层</mark></dt>
   <dd><strong>是什么：</strong>离镜头最近、在主体之前的那部分画面（栏杆、桌角、树叶、杯沿）。用好它能造出层次。
-  <br /><strong>什么时候用：</strong>画面显得平、没有纵深时，加一个前景试试。
-  <br /><em>别混用：</em>背景——前景在主体之前，背景在主体之后。</dd>
+   <strong>什么时候用：</strong>画面显得平、没有纵深时，加一个前景试试。
+   <em>别混用：</em>背景——前景在主体之前，背景在主体之后。</dd>
 
-  <dt>视觉重量 <span class="pill">眼睛先看哪</span></dt>
+  <dt>视觉重量 <mark class="lc-pill">眼睛先看哪</mark></dt>
   <dd><strong>是什么：</strong>画面里各个元素吸引眼睛的强弱，也决定画面哪一边显得更「沉」。
-  <br /><strong>什么时候用：</strong>照片看着歪、失衡，或眼睛先落到不该落的地方时，判断的就是它。
-  <br /><em>别混用：</em>视觉焦点——焦点是「先看到谁」，视觉重量还多一层「哪边更沉」。</dd>
+   <strong>什么时候用：</strong>照片看着歪、失衡，或眼睛先落到不该落的地方时，判断的就是它。
+   <em>别混用：</em>视觉焦点——焦点是「先看到谁」，视觉重量还多一层「哪边更沉」。</dd>
 
-  <dt>水平校正 <span class="pill">把地平线扳平</span></dt>
+  <dt>水平校正 <mark class="lc-pill">把地平线扳平</mark></dt>
   <dd><strong>是什么：</strong>把歪掉的地平线或建筑竖线，转回水平与垂直。
-  <br /><strong>什么时候用：</strong>风景、建筑一拍歪，第一件事就是它——它几乎不需要审美，只改对错。
-  <br /><em>别混用：</em>拉直、地平线校正。</dd>
+   <strong>什么时候用：</strong>风景、建筑一拍歪，第一件事就是它——它几乎不需要审美，只改对错。
+   <em>别混用：</em>拉直、地平线校正。</dd>
 
-  <dt>裁剪 <span class="pill">第二次取景</span></dt>
+  <dt>裁剪 <mark class="lc-pill">第二次取景</mark></dt>
   <dd><strong>是什么：</strong>拍完之后在相册里截掉一部分画面，用它改变取景、修掉边缘杂物。
-  <br /><strong>什么时候用：</strong>主体太靠边、杂物太多，或想换个比例时用它。
-  <br /><em>别混用：</em>二次构图——裁剪是动作，二次构图是它的目的。</dd>
+   <strong>什么时候用：</strong>主体太靠边、杂物太多，或想换个比例时用它。
+   <em>别混用：</em>二次构图——裁剪是动作，二次构图是它的目的。</dd>
 </dl>
 
 <h2 id="s5">五、器材与文件</h2>
 
 <dl>
-  <dt>AE / AF 锁定 <span class="pill">长按 2 秒</span></dt>
+  <dt>AE / AF 锁定 <mark class="lc-pill">长按 2 秒</mark></dt>
   <dd><strong>是什么：</strong>让相机「亮度（AE）和焦点（AF）就按现在这个定住，别再算了」的一次操作，手机上通常是长按屏幕。
-  <br /><strong>什么时候用：</strong>逆光拍人、拍雪、拍夜景时，先锁定再挪动画面重新构图，亮度才不会跟着变。
-  <br /><em>别混用：</em>AE-L / AF-L、锁定曝光。</dd>
+   <strong>什么时候用：</strong>逆光拍人、拍雪、拍夜景时，先锁定再挪动画面重新构图，亮度才不会跟着变。
+   <em>别混用：</em>AE-L / AF-L、锁定曝光。</dd>
 
-  <dt>计算摄影 <span class="pill">算法合成</span></dt>
+  <dt>计算摄影 <mark class="lc-pill">算法合成</mark></dt>
   <dd><strong>是什么：</strong>相机在按下快门前后用多张合成与算法，补出单张拍不到的效果：夜间模式、智能 HDR、算法虚化都属此类。
-  <br /><strong>什么时候用：</strong><strong>iPhone Air 主要靠它</strong>；Pocket 4 靠的是更大的传感器与真实光学——哪台机在用它，见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
-  <br /><em>别混用：</em>算法摄影、AI 修图——它是拍摄当时的合成，不是事后的修图。</dd>
+   <strong>什么时候用：</strong><strong>iPhone Air 主要靠它</strong>；Pocket 4 靠的是更大的传感器与真实光学——哪台机在用它，见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
+   <em>别混用：</em>算法摄影、AI 修图——它是拍摄当时的合成，不是事后的修图。</dd>
 
-  <dt>人像模式 <span class="pill">算法虚化</span></dt>
+  <dt>人像模式 <mark class="lc-pill">算法虚化</mark></dt>
   <dd><strong>是什么：</strong>手机用算法认出主体、再把背景虚化掉的功能，模仿大光圈带来的景深。
-  <br /><strong>什么时候用：</strong>想给背景一片干净时用它，但记住它不是真景深，主体边缘常露出破绽。
-  <br /><em>别混用：</em>虚化模式、大光圈模式。</dd>
+   <strong>什么时候用：</strong>想给背景一片干净时用它，但记住它不是真景深，主体边缘常露出破绽。
+   <em>别混用：</em>虚化模式、大光圈模式。</dd>
 
-  <dt>HDR <span class="pill">让大光比两头都在</span></dt>
+  <dt>HDR <mark class="lc-pill">让大光比两头都在</mark></dt>
   <dd><strong>是什么：</strong>让一张照片同时容下很亮与很暗两头，但两台机路子不同：iPhone Air 的<strong>智能 HDR 5</strong> 是把多张合成进一张 JPEG，靠算法把高光拉回来；Osmo Pocket 4 有 <strong>14 级动态范围</strong>并支持 HDR 拍照，是真的容得下大光比。
-  <br /><strong>什么时候用：</strong>逆光、从室内拍窗外这类大光比场景用它保住两头细节；如何分辨「算出来的」与「拍出来的」，见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
-  <br /><em>别混用：</em>高动态范围、智能 HDR——后者特指 Air 那套多张合成。</dd>
+   <strong>什么时候用：</strong>逆光、从室内拍窗外这类大光比场景用它保住两头细节；如何分辨「算出来的」与「拍出来的」，见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
+   <em>别混用：</em>高动态范围、智能 HDR——后者特指 Air 那套多张合成。</dd>
 
-  <dt>ProRAW <span class="pill">苹果的原始格式</span></dt>
+  <dt>ProRAW <mark class="lc-pill">苹果的原始格式</mark></dt>
   <dd><strong>是什么：</strong>苹果的原始文件格式（Apple ProRAW），比普通照片保留多得多的明暗与色彩信息，只出现在 Pro 系列机型上。
-  <br /><strong>什么时候用：</strong><strong>iPhone Air 没有 ProRAW</strong>，只出 HEIF 与 JPEG——修图空间有限，白平衡与亮度尽量一次拍对。
-  <br /><em>别混用：</em>Apple ProRAW——它与通用格式 DNG 不是一回事，见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。</dd>
+   <strong>什么时候用：</strong><strong>iPhone Air 没有 ProRAW</strong>，只出 HEIF 与 JPEG——修图空间有限，白平衡与亮度尽量一次拍对。
+   <em>别混用：</em>Apple ProRAW——它与通用格式 DNG 不是一回事，见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。</dd>
 
-  <dt>摄影风格 <span class="pill">机内定成像口味</span></dt>
+  <dt>摄影风格 <mark class="lc-pill">机内定成像口味</mark></dt>
   <dd><strong>是什么：</strong>iPhone 相机 App 里可选的一套成像预设（色调倾向、饱和度、高光与阴影的表现），
   <strong>在拍摄前就能切换</strong>，不是拍完才加的滤镜。
-  <br /><strong>什么时候用：</strong>想给一组照片定下统一的底子时，先把风格定好，后面调色省事。
-  <br /><em>别混用：</em>滤镜——滤镜是拍完加上去的图层，摄影风格是拍摄时就生效的成像设定。</dd>
+   <strong>什么时候用：</strong>想给一组照片定下统一的底子时，先把风格定好，后面调色省事。
+   <em>别混用：</em>滤镜——滤镜是拍完加上去的图层，摄影风格是拍摄时就生效的成像设定。</dd>
 
-  <dt>色温 / 色调滑杆 <span class="pill">拍完拖两下</span></dt>
+  <dt>色温 / 色调滑杆 <mark class="lc-pill">拍完拖两下</mark></dt>
   <dd><strong>是什么：</strong>相册编辑工具里的两个滑杆：<strong>色温</strong>拖冷暖（往冷拖变蓝、往暖拖变黄），
   <strong>色调</strong>拖绿与品红的方向。
-  <br /><strong>什么时候用：</strong>拍完发现整张偏色时的最快修正手段——<strong>拖色温就是拖白平衡</strong>。
-  <br /><em>别混用：</em>白平衡——白平衡是拍摄时的设定，滑杆是拍摄后的修正。</dd>
+   <strong>什么时候用：</strong>拍完发现整张偏色时的最快修正手段——<strong>拖色温就是拖白平衡</strong>。
+   <em>别混用：</em>白平衡——白平衡是拍摄时的设定，滑杆是拍摄后的修正。</dd>
 
-  <dt>DNG <span class="pill">通用原始格式</span></dt>
+  <dt>DNG <mark class="lc-pill">通用原始格式</mark></dt>
   <dd><strong>是什么：</strong>一种通用的原始文件格式。Osmo Pocket 4 可以拍 JPEG、DNG，或两者同存；DNG 保留完整原始数据，后期能重定亮度、白平衡与影调，代价是文件更大、噪点要自己降。
-  <br /><strong>什么时候用：</strong>想让照片经得起放大和调色、愿意花时间后期时选它；想立刻发就用 JPEG。对比见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>，降噪见 <a href="../lessons/0004-iso-and-noise.html">第 4 讲 · 感光度与噪点</a>，完整修图流程见 <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>。
-  <br /><em>别混用：</em>RAW、原片——手机上你能拿到的原始格式是它；iOS 的 ProRAW 是另一套。</dd>
+   <strong>什么时候用：</strong>想让照片经得起放大和调色、愿意花时间后期时选它；想立刻发就用 JPEG。对比见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>，降噪见 <a href="../lessons/0004-iso-and-noise.html">第 4 讲 · 感光度与噪点</a>，完整修图流程见 <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>。
+   <em>别混用：</em>RAW、原片——手机上你能拿到的原始格式是它；iOS 的 ProRAW 是另一套。</dd>
 
-  <dt>无损变焦 / 数码变焦 <span class="pill">切一块 vs 强行拉大</span></dt>
+  <dt>无损变焦 / 数码变焦 <mark class="lc-pill">切一块 vs 强行拉大</mark></dt>
   <dd><strong>是什么：</strong>2 倍以内是<strong>无损变焦</strong>——直接切传感器中间一块（iPhone Air 从 4800 万里切出 1200 万，Pocket 4 官方就叫「无损变焦」），像素是实打实的，画质扎实；再往上就是<strong>数码变焦</strong>——把已有画面强行拉大，细节只会变少。
-  <br /><strong>什么时候用：</strong>把变焦停在无损那一档（两台机都在 2 倍以内）；再远就走近两步，比数码放大强得多。取舍见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
-  <br /><em>别混用：</em>裁切变焦、放大——「无损」说的是 2 倍以内那一段，越线之后一律是有损。</dd>
+   <strong>什么时候用：</strong>把变焦停在无损那一档（两台机都在 2 倍以内）；再远就走近两步，比数码放大强得多。取舍见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
+   <em>别混用：</em>裁切变焦、放大——「无损」说的是 2 倍以内那一段，越线之后一律是有损。</dd>
 
-  <dt>云台（三轴机械增稳） <span class="pill">Pocket 4 的稳</span></dt>
+  <dt>云台（三轴机械增稳） <mark class="lc-pill">Pocket 4 的稳</mark></dt>
   <dd><strong>是什么：</strong>Osmo Pocket 4 上那套物理稳定机构：三个轴向用电机反过来抵消你手的抖动，画面像被架住一样稳。
-  <br /><strong>什么时候用：</strong>走着拍、边说话边拍时它最有用；但它<strong>消不掉你自己在走动</strong>——位置一变画面仍会前移，所以长曝光还是要找地方架稳，见 <a href="../lessons/0003-shutter-speed.html">第 3 讲 · 快门</a>。
-  <br /><em>别混用：</em>防抖、机械增稳——手机上是电子与传感器位移防抖，云台是另一回事。分工见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。</dd>
+   <strong>什么时候用：</strong>走着拍、边说话边拍时它最有用；但它<strong>消不掉你自己在走动</strong>——位置一变画面仍会前移，所以长曝光还是要找地方架稳，见 <a href="../lessons/0003-shutter-speed.html">第 3 讲 · 快门</a>。
+   <em>别混用：</em>防抖、机械增稳——手机上是电子与传感器位移防抖，云台是另一回事。分工见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。</dd>
 </dl>
 
 <h2 id="s6">六、影调与色彩</h2>
 
 <dl>
-  <dt>影调 <span class="pill">明暗的整体样子</span></dt>
+  <dt>影调 <mark class="lc-pill">明暗的整体样子</mark></dt>
   <dd><strong>是什么：</strong>一张照片从最暗到最亮的整体分布与明暗关系，也就是说它整体是亮调、暗调还是中间调。
-  <br /><strong>什么时候用：</strong>觉得一张照片「沉」「灰」「亮得发飘」，你评的就是影调。
-  <br /><em>别混用：</em>色调、明暗——「色调」本课程留给颜色，影调只管明暗。</dd>
+   <strong>什么时候用：</strong>觉得一张照片「沉」「灰」「亮得发飘」，你评的就是影调。
+   <em>别混用：</em>色调、明暗——「色调」本课程留给颜色，影调只管明暗。</dd>
 
-  <dt>饱和度 <span class="pill">颜色有多艳</span></dt>
+  <dt>饱和度 <mark class="lc-pill">颜色有多艳</mark></dt>
   <dd><strong>是什么：</strong>颜色的鲜艳程度。推高会显眼，但也会假，肤色尤其容易发橙。
-  <br /><strong>什么时候用：</strong>手机后期里最常被推过头的一项——先问「是真的更艳，还是只是更假」。
-  <br /><em>别混用：</em>鲜艳度、彩度。</dd>
+   <strong>什么时候用：</strong>手机后期里最常被推过头的一项——先问「是真的更艳，还是只是更假」。
+   <em>别混用：</em>鲜艳度、彩度。</dd>
 </dl>
 
 <h2 id="s7">七、视频</h2>
 
 <dl>
-  <dt>帧率（fps） <span class="pill">fps</span></dt>
+  <dt>帧率（fps） <mark class="lc-pill">fps</mark></dt>
   <dd><strong>是什么：</strong>一秒钟记录多少张画面，单位是 fps。24 / 30 看着自然，60 以上更顺，120 / 240 拍下来是为了之后放慢。
-  <br /><strong>什么时候用：</strong>想「像电影」还是「像新闻」、以及能不能做慢动作，先定的就是它。展开见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
-  <br /><em>别混用：</em>帧数、fps——它说的是每秒几张，不是每张有多少像素。</dd>
+   <strong>什么时候用：</strong>想「像电影」还是「像新闻」、以及能不能做慢动作，先定的就是它。展开见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
+   <em>别混用：</em>帧数、fps——它说的是每秒几张，不是每张有多少像素。</dd>
 
-  <dt>180° 快门（视频快门） <span class="pill">帧率的两倍</span></dt>
+  <dt>180° 快门（视频快门） <mark class="lc-pill">帧率的两倍</mark></dt>
   <dd><strong>是什么：</strong>拍视频常用的一条经验规则：快门时间约等于帧率的两倍——25p 用 <code>1/50 秒</code>、50p 用 <code>1/100 秒</code>，动起来的东西会带一点自然的拖影，不显得生硬。
-  <br /><strong>什么时候用：</strong>定好帧率之后照它设快门即可。它是<strong>行业惯例，不是硬规定</strong>，想要更干净、或故意要拖影，都可以自己改。见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
-  <br /><em>别混用：</em>快门角度——「180°」借的是胶片快门的角度说法，本质还是快门时间。</dd>
+   <strong>什么时候用：</strong>定好帧率之后照它设快门即可。它是<strong>行业惯例，不是硬规定</strong>，想要更干净、或故意要拖影，都可以自己改。见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
+   <em>别混用：</em>快门角度——「180°」借的是胶片快门的角度说法，本质还是快门时间。</dd>
 
-  <dt>慢动作（高帧率拍摄） <span class="pill">拍慢动作</span></dt>
+  <dt>慢动作（高帧率拍摄） <mark class="lc-pill">拍慢动作</mark></dt>
   <dd><strong>是什么：</strong>用很高的帧率去拍，回放时再放慢，动作就被拉长、细节变多。Osmo Pocket 4 最高 <strong>4K / 240fps</strong>，iPhone Air 的慢动作是 <strong>1080p 120 / 240 fps</strong>。
-  <br /><strong>什么时候用：</strong>水花、跳跃、孩子跑过这类「一瞬间」的场面，想看清楚就切它。操作与取舍见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
-  <br /><em>别混用：</em>升格——「升格」说的是拍摄时抬高帧率，慢动作是它回放出来的结果。</dd>
+   <strong>什么时候用：</strong>水花、跳跃、孩子跑过这类「一瞬间」的场面，想看清楚就切它。操作与取舍见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
+   <em>别混用：</em>升格——「升格」说的是拍摄时抬高帧率，慢动作是它回放出来的结果。</dd>
 
-  <dt>码流（Mbps） <span class="pill">Mbps</span></dt>
+  <dt>码流（Mbps） <mark class="lc-pill">Mbps</mark></dt>
   <dd><strong>是什么：</strong>每秒钟写进卡里多少数据，单位是 Mbps。数字越大，画面里留下的信息越多，越经得起后期调色与裁切；Osmo Pocket 4 视频最高 <strong>180 Mbps</strong>。
-  <br /><strong>什么时候用：</strong>打算认真剪、认真调色就选高码流；只是随手一拍、马上发，够用即可。它和后期的关系见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
-  <br /><em>别混用：</em>比特率、文件大小——码流说的是每秒写多少，不是整段一共多大。</dd>
+   <strong>什么时候用：</strong>打算认真剪、认真调色就选高码流；只是随手一拍、马上发，够用即可。它和后期的关系见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
+   <em>别混用：</em>比特率、文件大小——码流说的是每秒写多少，不是整段一共多大。</dd>
 
-  <dt>间隔拍摄（延时摄影） <span class="pill">延时摄影</span></dt>
+  <dt>间隔拍摄（延时摄影） <mark class="lc-pill">延时摄影</mark></dt>
   <dd><strong>是什么：</strong>隔开一段固定时间拍一张，再把它们连起来放，看上去就像时间在快进。Osmo Pocket 4 的静止延时可选间隔，从 <code>0.5 秒</code> 一路到 <code>60 秒</code>。
-  <br /><strong>什么时候用：</strong>云在走、人在流、光在变这类「慢得看不出来」的过程，用它压成几十秒最合适。见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
-  <br /><em>别混用：</em>缩时摄影、快进——本课程统一用「间隔拍摄」说这件事。</dd>
+   <strong>什么时候用：</strong>云在走、人在流、光在变这类「慢得看不出来」的过程，用它压成几十秒最合适。见 <a href="../lessons/0010-video-basics.html">第 10 讲 · 视频入门</a>。
+   <em>别混用：</em>缩时摄影、快进——本课程统一用「间隔拍摄」说这件事。</dd>
 
-  <dt>D-Log <span class="pill">只对视频</span></dt>
+  <dt>D-Log <mark class="lc-pill">只对视频</mark></dt>
   <dd><strong>是什么：</strong>Osmo Pocket 4 的 10-bit 专业色彩模式：画面被压成低对比、发灰的样子，为的是把最多的高光与暗部信息留给后期去调色。
-  <br /><strong>什么时候用：</strong><strong>只对视频有效</strong>，拍照片用不上——拍视频打算后期调色再开它，否则直出的灰片不好看。两台机的分工见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
-  <br /><em>别混用：</em>Log、灰片——它是视频的拍摄模式，不是照片格式。</dd>
+   <strong>什么时候用：</strong><strong>只对视频有效</strong>，拍照片用不上——拍视频打算后期调色再开它，否则直出的灰片不好看。两台机的分工见 <a href="../lessons/0009-two-cameras.html">第 9 讲 · 两台相机</a>。
+   <em>别混用：</em>Log、灰片——它是视频的拍摄模式，不是照片格式。</dd>
 
-  <dt>LUT <span class="pill">一次还原颜色</span></dt>
+  <dt>LUT <mark class="lc-pill">一次还原颜色</mark></dt>
   <dd><strong>是什么：</strong>一组预先定好的对应关系：进来什么颜色，就出去什么颜色。把它套在发灰的 Log 画面上，一次就能还原成正常的颜色与对比。
-  <br /><strong>什么时候用：</strong>拍了 D-Log、剪辑时嫌画面发灰时用，套完再看要不要细调。它在后期流程里的位置见 <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>。
-  <br /><em>别混用：</em>滤镜、预设——LUT 只管颜色，不负责构图与美化。</dd>
+   <strong>什么时候用：</strong>拍了 D-Log、剪辑时嫌画面发灰时用，套完再看要不要细调。它在后期流程里的位置见 <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>。
+   <em>别混用：</em>滤镜、预设——LUT 只管颜色，不负责构图与美化。</dd>
 
-  <dt>剪辑时间线 <span class="pill">排顺序</span></dt>
+  <dt>剪辑时间线 <mark class="lc-pill">排顺序</mark></dt>
   <dd><strong>是什么：</strong>把拍好的若干条片段按顺序排好、掐头去尾、配上声音的那条横条工作区——你在上面决定谁先谁后、各留多长。
-  <br /><strong>什么时候用：</strong>素材拍完、想让它们「讲成一个故事」时，工作就从这里开始。见 <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>。
-  <br /><em>别混用：</em>时间轴——同一个东西的另一种叫法，本课程统一用「剪辑时间线」。</dd>
+   <strong>什么时候用：</strong>素材拍完、想让它们「讲成一个故事」时，工作就从这里开始。见 <a href="../lessons/0012-post-processing-dng.html">第 12 讲 · 后期入门</a>。
+   <em>别混用：</em>时间轴——同一个东西的另一种叫法，本课程统一用「剪辑时间线」。</dd>
 </dl>
 
 <h2 id="s8">八、工作流与项目</h2>
 
 <dl>
-  <dt>导入 <span class="pill">把片子搬进电脑</span></dt>
+  <dt>导入 <mark class="lc-pill">把片子搬进电脑</mark></dt>
   <dd><strong>是什么：</strong>把相机或手机里的照片文件复制到电脑硬盘的固定位置，而不是留在设备里随手翻。
-  <br /><strong>什么时候用：</strong>拍完当天就做，或至少每周固定一个时间做。
-  <br /><em>别混用：</em>同步、备份——导入是「搬进来」，备份是「保证还有一份」。</dd>
+   <strong>什么时候用：</strong>拍完当天就做，或至少每周固定一个时间做。
+   <em>别混用：</em>同步、备份——导入是「搬进来」，备份是「保证还有一份」。</dd>
 
-  <dt>命名规则 <span class="pill">以后还找得到</span></dt>
+  <dt>命名规则 <mark class="lc-pill">以后还找得到</mark></dt>
   <dd><strong>是什么：</strong>一套自己定的文件名格式，比如 <code>20261024-窗台的光-01.dng</code>：
   日期 + 主题 + 序号。
-  <br /><strong>什么时候用：</strong>一次拍出几十上百张时；用相机默认的 <code>IMG_1234</code> 意味着半年后你不知道那是什么。
-  <br /><em>别混用：</em>重命名——命名规则是一套约定，不是单次操作。</dd>
+   <strong>什么时候用：</strong>一次拍出几十上百张时；用相机默认的 <code>IMG_1234</code> 意味着半年后你不知道那是什么。
+   <em>别混用：</em>重命名——命名规则是一套约定，不是单次操作。</dd>
 
-  <dt>目录结构 <span class="pill">按年月分文件夹</span></dt>
+  <dt>目录结构 <mark class="lc-pill">按年月分文件夹</mark></dt>
   <dd><strong>是什么：</strong>把照片按 <code>2026/10/项目名/</code> 这样的层级存放，而不是全堆在一个文件夹里。
-  <br /><strong>什么时候用：</strong>建好一次，之后每次导入都照它放。
-  <br /><em>别混用：</em>命名规则——一个管「文件叫什么」，一个管「文件放哪」。</dd>
+   <strong>什么时候用：</strong>建好一次，之后每次导入都照它放。
+   <em>别混用：</em>命名规则——一个管「文件叫什么」，一个管「文件放哪」。</dd>
 
-  <dt>3-2-1 备份原则 <span class="pill">三份 · 两种介质 · 一份异地</span></dt>
+  <dt>3-2-1 备份原则 <mark class="lc-pill">三份 · 两种介质 · 一份异地</mark></dt>
   <dd><strong>是什么：</strong>任何重要数据都该有 <strong>3 份</strong>副本，存在 <strong>2 种</strong>不同介质上，
   其中 <strong>1 份</strong>不在原地（云端或异地）。
-  <br /><strong>什么时候用：</strong>拍完就设好，而不是等出事才想起。
-  <br /><em>别混用：</em>同步——同步是「保持一致」，备份是「多留几份」。</dd>
+   <strong>什么时候用：</strong>拍完就设好，而不是等出事才想起。
+   <em>别混用：</em>同步——同步是「保持一致」，备份是「多留几份」。</dd>
 
-  <dt>叙事 <span class="pill">一组照片的顺序</span></dt>
+  <dt>叙事 <mark class="lc-pill">一组照片的顺序</mark></dt>
   <dd><strong>是什么：</strong>把多张照片按某个顺序排起来，让看的人感到「有进展、有落点」，而不是一堆随手拍。
-  <br /><strong>什么时候用：</strong>要交出一组照片时——顺序本身就是内容。
-  <br /><em>别混用：</em>构图——构图是单张里的安排，叙事是单张之间的安排。</dd>
+   <strong>什么时候用：</strong>要交出一组照片时——顺序本身就是内容。
+   <em>别混用：</em>构图——构图是单张里的安排，叙事是单张之间的安排。</dd>
 </dl>
 
-<p class="ask">这张表只给定义与用法，不给例子。哪个词你还是说不顺、或者想知道它在哪一讲被讲过，
+<p>这张表只给定义与用法，不给例子。哪个词你还是说不顺、或者想知道它在哪一讲被讲过，
 回 OpenCode 问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以把任何一个词展开成一节课。</p>
 
-<p class="foot">
+<p>
   <strong>推荐一手资料：</strong>
   <a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>
   的术语与相机部分 —— 本课程的骨干教材，本表里每个词都能在它对应章节找到更长的展开；
   器材与文件那几条以官方规格为准：<a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a>。
-  <br />回看讲义：<a href="../lessons/0001-exposure-triangle.html">第 1 讲 · 曝光三角</a> ·
+   回看讲义：<a href="../lessons/0001-exposure-triangle.html">第 1 讲 · 曝光三角</a> ·
   <a href="../lessons/0002-aperture-and-depth-of-field.html">第 2 讲 · 光圈与景深</a> ·
   <a href="../lessons/0003-shutter-speed.html">第 3 讲 · 快门</a> ·
   <a href="../lessons/0004-iso-and-noise.html">第 4 讲 · 感光度与噪点</a> ·
@@ -447,10 +427,7 @@
   <a href="../lessons/0016-city-and-nature.html">第 16 讲 · 城市与自然</a> ·
   <a href="../lessons/0017-backup-and-organize.html">第 17 讲 · 备份与整理</a> ·
   <a href="../lessons/0018-a-photographic-project.html">第 18 讲 · 一个主题的拍摄项目</a>
-  <br />其他速查：<a href="0001-exposure-cheatsheet.html">曝光速查表</a> ·
+   其他速查：<a href="0001-exposure-cheatsheet.html">曝光速查表</a> ·
   <a href="0002-composition-and-light.html">取景与用光速查表</a>
-  <br />图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
+   图片来源与授权：<a href="../assets/CREDITS.md">图片版权说明</a>。
 </p>
-
-</body>
-</html>
