@@ -74,6 +74,12 @@
       "order": 11,
       "color": "aesthetic",
       "courses": ["short-drama"]
+    },
+    {
+      "name": "写作与创作",
+      "description": "用 AI 把想法写成可读的小说",
+      "order": 13,
+      "courses": ["ai-novel-writing"]
     }
   ],
   "series": [
@@ -173,6 +179,10 @@
     "short-drama": {
       "tags": ["短剧", "影视", "剧本", "投流"],
       "summary": "从选题、剧本到拍摄、投流,走通短剧制作全链路"
+    },
+    "ai-novel-writing": {
+      "tags": ["AI写作", "小说", "创作", "工作流"],
+      "summary": "从构思到改稿的 AI 小说实战流水线"
     }
   }
 }

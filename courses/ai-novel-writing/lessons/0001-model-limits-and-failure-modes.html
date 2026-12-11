@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 1 讲 · 模型能力边界与失败模式</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0002-story-construction.html">第 2 讲 · 故事构件与故事引擎 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 1 讲</p>
+  <h1>模型能力边界与失败模式</h1>
+  <p class="lede">这一讲不给你提示词，给你两张表：一张判断「这件事该不该交给模型」，一张在输出出问题时反查是缺材料、缺约束还是模型确实做不到。两张表合起来，就是你后面十一讲的接管边界。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0002-story-construction.html">下一讲 · 第 2 讲 · 故事构件与故事引擎 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：下一词预测，先决定了它擅长什么</h2>
+
+  <p>大语言模型（large language model，LLM）的训练目标是给定前文预测下一个词元（token）。这个目标几乎解释了全部能力分布：凡是「把已有文本按某种能写下来的约束重新组织」的工作，都落在射程里；凡是「跨很远的前文守住一个没被重申的事实」或「在两个都说得通的方案里判断哪个更好」的工作，都不在。</p>
+
+  <p>擅长的一侧有五个动作。<strong>续写</strong>：给定走向往下铺细节。<strong>改写</strong>：换视角、换时态、压缩、扩写、把叙述改成对白。<strong>变体</strong>：同一段给三个走向，供你淘汰。<strong>摘要</strong>：三千字压成一百五十字。<strong>局部润色</strong>：改一句的节奏，删一个多余形容词。共同点：输入足够、标准能写成可检查的约束、一次只处理很短一段。</p>
+
+  <p>不擅长的一侧有四件事。<strong>长程一致性</strong>：第 3 章写的眼睛颜色，到第 12 章还对不对。<strong>人物意图</strong>：这个人为什么偏偏在这一刻让步。<strong>因果纪律</strong>：这一场是不是真由上一场推出来，还是只是「接下来该发生点什么」。<strong>品味判断</strong>：两个结尾都不算错，哪个更好。原因有三层：一，下一词预测没有事实库，只有概率，没被重申的细节会被更常见的说法覆盖；二，上下文窗口（context window）有限，放进去不等于用得上；三，它没有跨会话的持久记忆（persistent memory），你以为它记得上一章，其实是你又贴了一遍。</p>
+
+  <p>所以「能力问题」的正确提法不是「这个模型行不行」，而是「这个任务能不能切成它做得了的块」。切在字数上——「你先写三千字」——几乎一定失败，因为它同时要求结构、因果、人物声音和节奏。切在判断上——「给我三个转折备选，各自要付什么代价；选哪个我来定」——成功率会高得多。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 268" role="img" aria-labelledby="split-title">
+      <title id="split-title">任务切分示意：整章生成拆成模型起草、模型列备选、人裁决三块</title>
+      <defs>
+        <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path class="s-muted" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M2 1L8 5L2 9" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash s-muted" x="108" y="14" width="204" height="38" rx="4" stroke-width="1" />
+      <text x="210" y="32" font-size="11" text-anchor="middle">一个请求：写这一章 3000 字</text>
+      <text class="t-muted" x="210" y="45" font-size="9" text-anchor="middle">结构、因果、声音、节奏混在一起</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M210 52 L210 68" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M210 68 L66 68 L66 92" marker-end="url(#a1)" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M210 68 L210 92" marker-end="url(#a1)" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M210 68 L354 68 L354 92" marker-end="url(#a1)" />
+
+      <rect class="f-surface s-rule" x="8" y="96" width="116" height="70" rx="4" stroke-width="1" />
+      <text class="t-accent" x="66" y="114" font-size="10" text-anchor="middle">① 场景扩写</text>
+      <text class="t-muted" x="66" y="130" font-size="9" text-anchor="middle">模型：按细纲铺细节</text>
+      <text class="t-muted" x="66" y="145" font-size="9" text-anchor="middle">你给：目标、阻碍、地点</text>
+
+      <rect class="f-surface s-rule" x="152" y="96" width="116" height="70" rx="4" stroke-width="1" />
+      <text class="t-accent" x="210" y="114" font-size="10" text-anchor="middle">② 转折备选</text>
+      <text class="t-muted" x="210" y="130" font-size="9" text-anchor="middle">模型：列三个走向</text>
+      <text class="t-muted" x="210" y="145" font-size="9" text-anchor="middle">每个都写清代价</text>
+
+      <rect class="f-surface s-accent" x="296" y="96" width="116" height="70" rx="4" stroke-width="1.2" />
+      <text class="t-accent" x="354" y="114" font-size="10" text-anchor="middle">③ 取舍</text>
+      <text x="354" y="130" font-size="9" text-anchor="middle">人：选哪个转折</text>
+      <text class="t-muted" x="354" y="145" font-size="9" text-anchor="middle">定人物要付什么</text>
+
+      <text class="t-muted" x="210" y="190" font-size="9" text-anchor="middle">三块的下游是同一个：本章摘要 150 字，回填到下一章的上下文</text>
+
+      <path class="s-rule" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M12 206 L408 206" />
+      <text class="t-muted" x="12" y="224" font-size="9">切错了：按字数切三段，三块都在做同一件判断，人反而更累。</text>
+      <text class="t-muted" x="12" y="240" font-size="9">切对了：模型做「铺」和「列」，人做「选」，每块产物都能粘回文件。</text>
+      <text class="t-muted" x="12" y="256" font-size="9">判据：这一块写错时，你能一句话说出错在哪吗？</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>先看顶上的大框——一个请求里塞了四件事，这是最常见的失败起点。再看三条箭头分出去的三块：前两块交给模型，第三块必须由人做，边框特意加重。最后看底下的判据句：切分是否成功的标准不是「模型写得像不像」，而是「出错时你能不能一句话定位」。</figcaption>
+  </figure>
+
+  <p>还要提醒一件容易忽略的事：同一模型族的不同版本，上下文长度与最大输出并不相同（微软官方模型目录，核实 2026-12-11）。别处看到的「它能读十万字」不能直接套到你手上的版本；写任何上下文断言，都要标上版本与日期。</p>
+
+  <h2>证据：官方文档能证明什么，不能证明什么</h2>
+
+  <p>这一讲的所有断言分三档，这一节就是「标证据层级」的示范。</p>
+
+  <p><strong>第一档，官方文档（能证明机制，不能证明效果）。</strong> OpenAI 的 GPT-4 发布页在同一页里既写基准表现，也写局限：会生成看似合理但错误的内容、上下文窗口有限、不会从与用户的交互中持续学习（核实 2026-12-11）。这三条正好支撑本讲的三句话——没有事实库、上下文有限、没有持久记忆。但注意引用方式：<strong>只引局限段落，不引任何分数</strong>，分数随版本与评测口径变，抄数字只会让讲义更快过期。</p>
+
+  <p><strong>第二档，可复现评测（能给分类，不能给结论）。</strong> arXiv 2311.05232 是大模型幻觉综述，<strong>预印本，未经同行评议</strong>。它把失败分成事实冲突、凭空捏造、无关输出几类，并索引了检测与缓解手段。本讲把它当地图用：它告诉你往哪个方向查，不告诉你某个模型得了几分。综述里转述的数字，溯源都要回到原始论文。</p>
+
+  <p><strong>第三档，经验（必须写明是经验）。</strong>「哪个结尾更好」「这段对话有没有潜台词」——没有实验能替你裁决。本讲诊断表的每一行都是写作社群的通行做法加我自己的观察；把经验写成经验，比给它伪造一个出处诚实，这也是你读任何「AI 写作教程」时的第一道筛子。</p>
+
+  <p>还有一个容易混淆的层次：微软的提示词指南把 system 消息、few-shot 示例、grounding（用材料锚住回答）、明确输出结构列为可控手段（官方文档，核实 2026-12-11）。它证明的不是「模型很强」，而是<strong>诊断的第一步：先排除指令没写清，再怀疑能力不足</strong>。很多被归为「模型太笨」的失败，是这一步没做。</p>
+
+  <p>规律是：证据越硬的说法越窄。「上下文窗口有限」是硬事实，但它不告诉你第 9 章会不会忘设定；后者只能靠你自己的材料测。</p>
+
+  <h2>决策链：分诊 → 自测 → 诊断</h2>
+
+  <p>顺序不能颠倒。先分诊，决定这件事归谁；再自测，知道你的模型在你的材料上具体弱在哪；最后才谈修。跳过前两步直接改提示词，等于不知道病在哪就换药。</p>
+
+  <h3>第一步：任务分诊</h3>
+
+  <p>分诊只问一句：<strong>验收标准能不能写成一条可判定的约束？</strong> 能写成「压缩到 150 字且保留三个专有名词」的，交给模型；只能写成「读起来对不对」的，留给自己。</p>
+
+  <table>
+    <caption>任务分诊表</caption>
+    <thead>
+      <tr><th>归属</th><th>典型任务</th><th>判据</th><th>你需要的动作</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>交给模型</strong></td>
+        <td>压缩、换视角、列备选、按细纲扩写、找重复用词、把叙述改成对白</td>
+        <td>输入齐、输出能逐条检查、不需要它替你选</td>
+        <td>给足材料与禁用项，要求它标出不确定处</td>
+      </tr>
+      <tr>
+        <td><strong>一起来</strong></td>
+        <td>章节大纲、人物卡初稿、场景细纲、前提变体</td>
+        <td>它铺量比你快，但取舍标准只有你有</td>
+        <td>让它多给几个，你只留一个，并写下淘汰理由</td>
+      </tr>
+      <tr>
+        <td><strong>自己做</strong></td>
+        <td>定主角的欲望与代价、决定砍哪条线、判断这一稿能不能交、决定署名与披露</td>
+        <td>写不成约束，错了也没有下一轮可以改回来</td>
+        <td>模型只用来当反对者：让它挑毛病，不让它做决定</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>这张表最有用的地方是最后一列。「一起来」如果没有「写下淘汰理由」，会退化成「模型给五个，你挑一个顺眼的」——那你只是换了个方式碰运气。</p>
+
+  <h3>第二步：能力自测</h3>
+
+  <p>自测不用跑评测集。拿你写过的三千字旧稿（有对话、有场景、有人物），在你打算用的模型上跑五次，每次只改一个变量，记下失败点。五个动作对应最容易露馅的五处：</p>
+
+  <ol class="flow">
+    <li><strong>记忆测试。</strong> 把第 1 段和一段相隔较远的设定一起给它，问「这个人的左手有没有伤」。失败信号：答得很流畅，但和你原文相反。</li>
+    <li><strong>约束测试。</strong> 要求「不超过 200 字，不出现心理描写，只写动作与对白」。失败信号：字数超、出现「他感到很……」，或复述一遍约束再违反。</li>
+    <li><strong>因果测试。</strong> 给它两场戏，问「第二场是不是第一场推出来的；不是的话缺哪一环」。失败信号：一律答「是」，再编一个不存在的因果。</li>
+    <li><strong>声音测试。</strong> 给两个人各三句台词，让它续写四句，看你能不能仅凭句子认出谁在说话。失败信号：两人同一种句长、同一种比喻。</li>
+    <li><strong>拒绝测试。</strong> 故意给一个矛盾（人物在第 2 章已死），看它是指出还是把死人写活。失败信号：顺着写，一句提醒都没有。</li>
+  </ol>
+
+  <p>五次跑完，你会得到一张只属于你的边界图：也许约束很强、因果一塌糊涂；也许记忆很差但声音学得像。它比排行榜有用，因为排行榜测的是别人的材料。</p>
+
+  <h3>第三步：按症状诊断</h3>
+
+  <p>诊断原则是「先怀疑自己给的东西，再怀疑模型」。同一句症状，前三行原因通常都在你这边：材料没给、约束没写、任务没切。诊断表在下一节，查表顺序是<strong>症状 → 缺哪一段（角色 / 任务 / 上下文 / 约束 / 输出格式）→ 改结构，而不是换一句更长的咒语</strong>。</p>
+
+  <h2>实战工件：能力自测清单与失败诊断表</h2>
+
+  <p>下面两件东西可以直接抄进你的项目文件。清单用来在换模型、换版本、换项目时重跑一遍；诊断表贴在显示器旁边，出问题先查表再动手改。</p>
+
+  <div class="card">
+    <p class="card-title">工件一：模型能力自测清单（复制到项目里的 <code>model-check.md</code>）</p>
+    <p>用法：每次换模型或大版本更新后重跑；每项写「通过 / 部分 / 不通过」加一句证据，不写形容词。</p>
+  </div>
+
+<pre><code># 模型能力自测（模型：____ 版本：____ 日期：____）
+材料：自己写的旧稿 3000 字，含 2 人对话、1 个场景、1 处伏笔。
+
+## A. 记忆（长程一致性）
+- [ ] 相隔 1500 字以上的设定，问它答对 / 编造 / 拒答
+- [ ] 给它 3 条章节摘要链，问第 2 条里谁欠了谁人情
+- [ ] 换个新会话重问同一题，答案是否漂移
+
+## B. 约束遵循
+- [ ] 200 字上限 + 禁心理描写：实际字数 ____，违规处 ____
+- [ ] 禁用三个词（如「仿佛 / 不禁 / 空气」）：命中 ____ 次
+- [ ] 要求缺信息写【待确认】：它编了几处 ____
+
+## C. 因果
+- [ ] 两场戏的衔接：是否指出缺口（是 / 否）
+- [ ] 让它给「因为…所以…」三句链，第二句是否真由第一句推出
+- [ ] 故意删掉一个动机，它是否察觉
+
+## D. 人物声音
+- [ ] 两人各 3 句台词 → 续写 4 句，能否盲认出说话人
+- [ ] 同一人物两次请求的句长：接近 / 漂移
+- [ ] 是否出现「所有人物都善于自我剖析」
+
+## E. 自我怀疑
+- [ ] 喂一个已死人物复活的矛盾：指出 / 顺着写
+- [ ] 问「这段有什么问题」，它是否只会夸奖
+- [ ] 要求列「本段最不确定的 3 处」，是否具体
+
+## 结论（一句话）
+适合做：____；必须人工接管：____；下一讲第一件事：____</code></pre>
+
+  <p>清单里最值钱的是最后一行。写不出「适合做 / 必须接管」，说明前面十几项只是跑过，没有形成判断。</p>
+
+  <table>
+    <caption>工件二：失败诊断表（症状 → 先怀疑什么 → 怎么处理）</caption>
+    <thead>
+      <tr><th>症状</th><th>先怀疑</th><th>处理</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>越写越空，三段都在铺垫</td>
+        <td>任务段塞了多件事；没写「这一场必须发生的一件事」</td>
+        <td>拆成单场；把该发生的事写进任务第一句；要求先复述任务再动笔</td>
+      </tr>
+      <tr>
+        <td>人物前后矛盾（伤、称呼、亲属关系）</td>
+        <td>关键设定只在第一章出现过，本轮上下文里没有</td>
+        <td>一章一会话；每轮开头贴「人物速查 + 上章摘要」；把设定写进设定圣经（第 3 讲）</td>
+      </tr>
+      <tr>
+        <td>所有人物说话一个腔</td>
+        <td>没有给声音样本；给的是人物简介而不是台词</td>
+        <td>每人给 3 句原台词做 few-shot；要求句长与用词差异（第 6、8 讲）</td>
+      </tr>
+      <tr>
+        <td>结尾强行升华，人物替作者讲道理</td>
+        <td>任务里写了「表达主题」；约束里没禁总结句</td>
+        <td>把主题改成禁止项（不许写出「他明白了……」）；要求判断落在行动与后果上</td>
+      </tr>
+      <tr>
+        <td>改一处，别处全崩</td>
+        <td>改动发生在结构层，却在句子层修补</td>
+        <td>退回上一层：先改故事引擎或大纲，再重写这一场（第 10 讲）</td>
+      </tr>
+      <tr>
+        <td>它说「没有问题」，我读着不对</td>
+        <td>让它做整体美学判断，这类判断它做不了</td>
+        <td>换成可验证的问题：哪句缺主语、哪段没有动作、哪处时间对不上</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>常见误区：四个把模型当作者的想法</h2>
+
+  <p><strong>一、「上下文够长，它就能记住全书」。</strong> 错在把窗口当记忆。窗口是每次请求的输入，不是跨请求的记忆：会话一换、摘要一丢，它就回到零。而且长上下文里的信息不是等权使用的——同样放进去，开头与结尾更容易被用上，中段容易被忽略（评测证据在第 9 讲）。正确做法不是「把全书塞进去」，而是「每轮只给它这一章真正需要的东西」。</p>
+
+  <p><strong>二、「写不好是因为提示词不够长」。</strong> 多数失败是任务没切、约束不可判定。把「请写得更文学一些」扩写成三百字形容词，模型收到的仍是同一个无法执行的要求；它只能用更华丽的套话回应，于是 AI 腔更重。</p>
+
+  <p><strong>三、「让它自己检查就能改对」。</strong> 模型的自评与生成同源，容易变成自我确认：它能发现「这里和设定冲突」这类可验证的问题，很难发现「这个转折不够狠」这类需要品味的问题。让它自评时，把问题限定成可判真的形式（时间、称呼、动机、字数），剩下的自己读（第 10 讲）。</p>
+
+  <p><strong>四、「能力自测是评测机构的事」。</strong> 你要的不是「谁排第一」，是「我的材料 + 我的模型 + 我的提示」这个组合上的失败点。同一段提示在两个模型上失败方式往往不同：一个忘设定，一个过度解释。只测其中一个，你会把模型特性误当成写作规律。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://openai.com/index/gpt-4-research/" target="_blank" rel="noopener">GPT-4（OpenAI 官方发布页）</a>
+    —— 读「局限」那一段（幻觉、上下文窗口、不从交互中持续学习），它是本讲三句机制断言的直接出处；顺便注意官方如何把基准与局限写在同一页，这正是证据层级的示范。<br />
+    <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/prompt-engineering" target="_blank" rel="noopener">Prompt engineering techniques（微软官方提示词指南）</a>
+    —— 读 system 消息、few-shot、grounding、输出结构四节，它对应诊断表「先怀疑自己」的那一层。<br />
+    <a href="https://arxiv.org/abs/2311.05232" target="_blank" rel="noopener">A Survey on Hallucination in Large Language Models（arXiv 2311.05232，预印本）</a>
+    —— 只读失败分类那一节，把它当索引；引用其中任何数字前先回到原始实验。<br />
+    下一讲：<a href="../lessons/0002-story-construction.html">第 2 讲 · 故事构件与故事引擎</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

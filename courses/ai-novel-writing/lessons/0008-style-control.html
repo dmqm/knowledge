@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 8 讲 · 文风控制与 AI 腔</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0007-scene-writing.html">← 第 7 讲 · 场景写作</a>
+    <a class="tag" href="../lessons/0009-continuity-and-consistency.html">第 9 讲 · 连续性与一致性 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 8 讲</p>
+  <h1>文风控制与 AI 腔：让句子按你的选择走</h1>
+  <p class="lede">这一讲交付一张八个字段的文风卡、一个带样本的生成提示词，和一张九条 AI 腔的对照表。判断标准只有一条：把你和模型的段落混在一起，能不能一眼分出哪段是谁写的——分不出，说明文风还没被控制，只是被运气撞上了。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0007-scene-writing.html">← 上一讲 · 第 7 讲 · 场景写作</a>
+    &nbsp;·&nbsp; <a href="0009-continuity-and-consistency.html">下一讲 · 第 9 讲 · 连续性与一致性 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：文风（voice）是一串可重复的选择</h2>
+
+  <p>文风常被当成「感觉」：苍凉、冷峻、细腻。感觉没法执行，也没法验收。可操作的版本是五个可数的维度：<strong>句法</strong>（句均长、短句比例、从句嵌套）、<strong>用词</strong>（抽象名词密度、动词单双字、是否有方言与行业词）、<strong>叙述距离</strong>（psychic distance，从远到近的连续档位）、<strong>细节取舍</strong>（注意什么、忽略什么）、<strong>节奏</strong>（场景与概述的比例、段落长度）。</p>
+
+  <p>这五项都能数。取你自己三段文字，算句均长、十字以下短句占比、每百字抽象名词数、对话占比、段落平均句数，你就有了一条基线。基线不告诉你「写得好不好」，但能告诉你模型偏离了多少——偏离是可以修的，感觉不行。</p>
+
+  <p><strong>文风不等于形容词。</strong>「苍凉」不是文风，是读者读完之后的总结；把形容词全部删掉，句子的骨架还在，还是原来那个人的声音。反过来，改动句法和距离，同一件事立刻换一个叙述者。所以控制文风要动骨架，不是撒调料。</p>
+
+  <p>叙述距离最值得单独练，因为它一次决定三件事：读者知道多少、什么时候知道、和谁站在一起。同一件事在五档上的写法完全不同（见图）。整章应稳定在其中一两档；跳档必须有理由，比如结尾突然贴近身体，让读者和人物同时被击中。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="dist-title">
+      <title id="dist-title">叙述距离的五档：同一件事从「这一年冬天」的远景，逐级压到人物的身体与记忆，箭头表示距离变近</title>
+      <defs>
+        <marker id="dist-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">同一件事，五个距离；整章稳定在一两档，跳档要有理由</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M28 30 L28 270" marker-end="url(#dist-arrow)" />
+      <text class="t-muted" x="10" y="34" font-size="9">远</text>
+      <text class="t-muted" x="10" y="268" font-size="9">近</text>
+
+      <rect class="f-bg s-rule" x="46" y="26" width="366" height="42" rx="7" />
+      <text x="56" y="42" font-size="9.5">一、全景：这一年冬天，城里的雪比往年都大。</text>
+      <text class="t-muted" x="56" y="58" font-size="8.5">没有人称，只有时代与天气；读者站在城外</text>
+
+      <rect class="f-bg s-rule" x="46" y="74" width="366" height="42" rx="7" />
+      <text x="56" y="90" font-size="9.5">二、中景：十二月，他每天六点出门，赶那班去城郊的车。</text>
+      <text class="t-muted" x="56" y="106" font-size="8.5">有人称、有习惯，但看不到他的脸</text>
+
+      <rect class="f-wash s-accent" x="46" y="122" width="366" height="42" rx="7" />
+      <text class="t-accent" x="56" y="138" font-size="9.5">三、近景：他站在站台上，把围巾往上拉了拉。车还没来。</text>
+      <text class="t-muted" x="56" y="154" font-size="8.5">镜头贴到身体；多数场景应该停在这一档</text>
+
+      <rect class="f-bg s-rule" x="46" y="170" width="366" height="42" rx="7" />
+      <text x="56" y="186" font-size="9.5">四、内景：他想，车再不来，他就走回去。</text>
+      <text class="t-muted" x="56" y="202" font-size="8.5">进入思想；用多了会变成解释</text>
+
+      <rect class="f-bg s-rule" x="46" y="218" width="366" height="42" rx="7" />
+      <text x="56" y="234" font-size="9.5">五、贴身：风灌进领口，他忽然想起母亲也这样替他系围巾。</text>
+      <text class="t-muted" x="56" y="250" font-size="8.5">身体与记忆同时在场；一章用一两次就够</text>
+
+      <text class="t-muted" x="46" y="284" font-size="9">模型默认停在第一、二档：概括句最安全，也最不容易出错。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从上到下，箭头指向「读者离人物越来越近」，同一件赶车的小事被写了五遍。先看第三档，它是场景的常驻位置；再看第五档，它是重音，用多了就不重。改稿时逐段标一个档位号，跳档处写上理由——没有理由的跳档，就是文风在漏气。</figcaption>
+  </figure>
+
+  <h2>机制：少样本示例（few-shot）如何约束输出，AI 腔从哪里来</h2>
+
+  <p>你没法用形容词指挥模型。「写得简洁有力」这句话，模型只能猜；给它三段你的句子，它就有了可延续的模式。这就是少样本示例（few-shot）的作用：<strong>把「像什么」从描述变成可对照的样本</strong>。样本之所以比形容词有效，不是因为它更长，而是因为它可执行——模型能数出你的句长、看到你怎么断句、在哪里留白。</p>
+
+  <p>样本要选得干净：三到五段，同一视角、同一场景类型、每段八十到一百五十字，全部由你自己写。混着一段抒情、一段打斗、一段说明的样本，等于给了模型三个互相冲突的目标，它只会取平均。样本还要配一句限制：「只学句式与节奏，不抄句子」——这不是客套，它把任务从「改写」改成「校准」。</p>
+
+  <p>AI 腔（AI voice）不是错字，是<strong>结构上的过度完整</strong>。它有三个稳定来源（机制解释，不是实验结论）：一、训练目标偏向「平均可接受」，于是句子长度均匀、结构四平八稳，因为均匀最不容易出错；二、模型怕信息丢失，于是每段补一句总结、每个潜台词后面再翻译一遍；三、高频搭配的惯性，于是「仿佛」「宛如」引出抒情比喻，心跳漏一拍、指尖发凉轮着上场。</p>
+
+  <p>结果是：每件事都被说完，读者没有事可做。人类作者的段落会留缺口——一句话不解释，一个动作不命名情绪，一个转折不给铺垫词。AI 腔要治的不是词汇，是这种「把话补全」的本能；删形容词只是顺带。</p>
+
+  <h2>证据：文体规则来自经典，声音的构成来自经验，套路化有实验观察</h2>
+
+  <p>The Elements of Style（Project Gutenberg 全文，<strong>写作手艺经典</strong>，核实 2026-12-11）给了三把最耐用的刀：删冗余、少用被动、把抽象的换成具体的。它在 1918 年成书，部分条目已经过时——比如对被动语态的绝对禁令，现代叙事里被动有它的位置。所以本讲只取仍然站得住的部分：能删就删、能具体就不抽象。</p>
+
+  <p>「声音由句长、视角、用词与节奏构成」这条来自 Scribophile 的声音一文（<strong>社区经验</strong>）：它给的是可操作的分解，不是实验证据。文风卡的字段就按这个分解来，只是把「视角」换成了可量化的「叙述距离」。对话标签那条同样是社区经验：标签越克制越好，而模型最容易在「他咬牙切齿地咆哮道」这类副词标签上暴露。</p>
+
+  <p>「模型输出偏套路化」有实验侧的观察，但要读准立场：Art or Artifice?（arXiv 2309.14556，<strong>预印本，未经同行评议</strong>）批评的是现有「创造力评测」的效度——用这些指标给模型打分并不可靠，同时报告了模型输出偏套路化的现象。它没有给出「AI 文风必然平庸」的结论，本讲也不这么用；它支持的是一个更小的判断：<strong>不要拿模型的默认输出当你的文风</strong>。</p>
+
+  <h2>伦理边界：可以学结构，不可以复制表达</h2>
+
+  <p>文风控制有一条不能越的线。可以学的是<strong>可迁移的层面</strong>：章节长度与切换节奏、类型惯例（悬疑把信息放在第几页）、句法上的普遍特征（短句推进、少形容词、动词优先）。这些是手艺，任何写作者都在互相学习。</p>
+
+  <p>不可以的是<strong>复制独特表达</strong>：用提示词让模型「写得像某位在世作者」，把某本书的段落整段贴进去让它续写，或者产出其标志性句式、人物关系与世界设定的翻版。那不是学文风，是拿别人的作品当生产模具。判断法有三条：去掉作者名字，读者还能指认「这是谁的句子」吗；样本是不是他人作品的原文；产出是在学习，还是在替代。命中任何一条，停下。</p>
+
+  <p>所以本讲不给「写得像某某」的模板，只给「写得像你自己」的模板——它的样本必须是你自己写的。这条线在版权上有更细的口径，第 12 讲会讲；这里只记住操作层面的那句：<strong>学结构与惯例，不复制句子与人物</strong>。</p>
+
+  <h2>决策链：样本 → 文风卡 → 带样本生成 → 识别 AI 腔 → 三把刀</h2>
+
+  <p>五步的顺序是先立标准，再让模型进来。跳过前两步，你会在一堆「还不错」的段落里挑最顺眼的那段，而那通常是 AI 腔最重的一段。</p>
+
+  <ol class="flow">
+    <li><strong>收集样本。</strong> 三到五段自己写的文字，同一视角、同一场景类型，每段八十到一百五十字。选你愿意再写十年的那种句子，不选你最得意的句子。</li>
+    <li><strong>做文风卡。</strong> 填八个字段（见下），把「感觉」换成数字与清单。填不出的字段，说明你还没形成稳定选择，先别让模型学。</li>
+    <li><strong>带样本与约束生成。</strong> 提示词里同时给样本、硬约束与输出格式；约束控制在五条以内，多了会互相冲突。</li>
+    <li><strong>逐条识别 AI 腔。</strong> 用下面的九条表逐段标命中，先标不改——一边改一边标，你会替自己的句子辩护。</li>
+    <li><strong>用三把刀重写。</strong> 删（总结句、解释、多余修饰）、压（排比压成一句、三个形容词压成一个）、具体化（抽象名词换成一个能拍到的动作）。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：八字段文风卡</p>
+<pre><code>【句法】句均长 __ 字；十字以内短句占 __%；最常用的两种句式：__
+【用词】每百字抽象名词 __ 个；动词偏好 __；方言/行业词：__
+【叙述距离】常驻第 __ 档（1 远 – 5 贴身）；允许跳到第 __ 档的场合：__
+【细节取舍】我的人物先注意 __；我习惯略过 __；一章允许 __ 个异常细节
+【节奏】场景与概述的比例约 __ : __；段落平均 __ 句；一章 __ 个转折
+【对话】对话占比 __%；标签只用 __；每个人物允许一个口头禅：__
+【样本】三段，各 80–150 字，同一视角同一场景类型（贴在提示词里）
+【禁用】AI 腔黑名单八条 + 我自己的三个坏习惯：__</code></pre>
+    <p>八个字段里，【样本】是唯一不可替代的；其余七项是让样本可被讨论、可被验收。数字不必精确，量级对就够。</p>
+  </div>
+
+  <div class="card">
+    <p class="card-title">可复制：带样本的文风校准提示词</p>
+<pre><code>角色：你是文风执行者，不是作者。你只按给定样本的句法与节奏写，不改故事内容。
+任务：写【场景】的正文，约【600】字。
+样本（只学句式、断句与节奏，不许抄用其中任何句子或比喻）：
+【粘贴你的三段样本】
+硬约束：
+- 句均长控制在【__】字上下浮动 3 字；至少三处十字以内短句
+- 每段不得出现总结句；潜台词不许解释
+- 禁用词：【仿佛 / 宛如 / 不禁 / 五味杂陈 / 心中一紧 / 眼神复杂】
+- 叙述距离保持第【3】档，全篇只允许一次跳到第 5 档
+- 对话标签只用「说」，不许加副词
+输出：正文；末尾另起一段，标出三处最接近样本句法的句子，并说明依据。</code></pre>
+    <p>最后那句自检是给你核对用的：模型指出的三处，如果你不认同，说明样本没选好，或约束写漏了——先修提示词，再修正文。</p>
+  </div>
+
+  <table>
+    <caption>AI 腔特征表：九条识别信号与改写前后对照</caption>
+    <thead>
+      <tr><th>特征</th><th>识别信号</th><th>改写前</th><th>改写后</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>排比堆叠</strong></td><td>三项并列修饰同一个情绪</td><td>恐惧、愤怒与不甘同时涌上心头。</td><td>他把钥匙攥进掌心，齿痕留了下来。</td></tr>
+      <tr><td><strong>抽象名词顶替动作</strong></td><td>一句里两个以上拍不到的抽象名词</td><td>他感到前所未有的孤独。</td><td>他给三个号码发了消息，没有一个显示已读。</td></tr>
+      <tr><td><strong>每段一句总结</strong></td><td>段末出现「他终于明白」「原来」</td><td>那一刻他终于明白，有些路只能一个人走。</td><td>删。</td></tr>
+      <tr><td><strong>解释潜台词</strong></td><td>台词说完又替读者翻译一遍</td><td>「你走吧。」她说，其实她希望他留下。</td><td>「你走吧。」她把伞递过去。</td></tr>
+      <tr><td><strong>副词化对话标签</strong></td><td>「咬牙切齿地」「咆哮道」「冷冷地」</td><td>他咬牙切齿地咆哮道：「再说一遍。」</td><td>他说：「再说一遍。」</td></tr>
+      <tr><td><strong>万能身体反应</strong></td><td>心跳漏一拍、喉咙发紧、指尖发凉</td><td>他的心猛地一沉，指尖发凉。</td><td>他把杯子放回桌上，放偏了，水洒在账单上。</td></tr>
+      <tr><td><strong>比喻套件</strong></td><td>「仿佛」「宛如」引出情绪喻体</td><td>雨声仿佛在诉说着他内心的悲伤。</td><td>雨点打在铁皮雨棚上，说话要靠近才听得见。</td></tr>
+      <tr><td><strong>均匀节奏</strong></td><td>句子都在十五到二十五字，每段三句</td><td>整段像同一个人匀速念稿。</td><td>插一处三字短句：「他没接。」</td></tr>
+      <tr><td><strong>抒情收束</strong></td><td>结尾拔高到时间、命运、从此以后</td><td>从今往后，他再也不会相信任何人。</td><td>他把门带上，没有回头。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>常见误区：四个关于文风的错觉</h2>
+
+  <p><strong>一、文风等于形容词。</strong>把「苍凉、冷峻、疏离」写进提示词，模型只会把这些词塞进正文，句子骨架一点没变。形容词是结果，不是原因；要改的是句长、断句与距离。</p>
+
+  <p><strong>二、提示词越长文风越稳。</strong>约束一多就开始互相冲突：「短句为主」与「要有绵长的呼吸感」不能同时执行，模型只能折中，折中出来的就是均匀。三段好样本加五条硬约束，胜过三十条形容词。</p>
+
+  <p><strong>三、模仿等于抄句子。</strong>学结构与惯例是手艺传承，复制独特表达是另一回事。分界线不在你读了多少，而在产出里有没有别人可被指认的句子、人物与比喻。拿不准时回到那三条判断法。</p>
+
+  <p><strong>四、一遍就能定文风。</strong>few-shot 只给一个分布，不给你声音；真正的声音是改出来的——删掉三十个总结句之后，剩下的才像你。指望一次生成就对，等于把判断权交回给模型。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把你写的三段样本、你的文风卡和一段模型输出贴出来，让老师帮你判断是样本选错了、约束互相冲突，还是 AI 腔出在结构层。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.gutenberg.org/ebooks/37134" target="_blank" rel="noopener">The Elements of Style（Project Gutenberg 全文，写作手艺经典，核实 2026-12-11）</a>
+    —— 读讲删冗余与「具体优于抽象」的那几节；本讲的三把刀（删、压、具体化）就是它的操作版，注意这是 1918 年的规范，对被动语态的绝对禁令已不适用。<br />
+    配套：<a href="https://www.scribophile.com/academy/what-is-a-writers-voice" target="_blank" rel="noopener">What is a Writer's Voice &amp; Tips for Finding Your Writing Voice</a>——读它把声音拆成句长、视角、用词与节奏的部分，对照本讲文风卡的字段；
+    <a href="https://www.scribophile.com/academy/he-said-she-said-dialog-tags-and-using-them-effectively" target="_blank" rel="noopener">Dialogue Tag Format: What are Speech Tags?</a>——读标签克制那一节，它解释了为什么副词标签是 AI 腔的高发区；
+    <a href="https://arxiv.org/abs/2309.14556" target="_blank" rel="noopener">Art or Artifice? Large Language Models and the False Promise of Creativity（arXiv 2309.14556，预印本）</a>——读它对创造力评测效度的批评与套路化观察，注意它的立场是批评评测方法，不是给模型打分。<br />
+    上一讲：<a href="../lessons/0007-scene-writing.html">第 7 讲 · 场景写作</a> · 下一讲：<a href="../lessons/0009-continuity-and-consistency.html">第 9 讲 · 连续性与一致性</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

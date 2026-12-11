@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 4 讲 · 构思与前提变体</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0003-setting-bible.html">← 第 3 讲 · 设定圣经</a>
+    <a class="tag" href="../lessons/0005-outline-engineering.html">第 5 讲 · 大纲工程 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 4 讲</p>
+  <h1>构思与前提变体：把点子压成一句站得住的话</h1>
+  <p class="lede">这一讲交付两样东西：一段能让模型铺开十个前提变体的提示词，和一张把它们砍到两个的判据表。你负责判断，模型负责铺量——顺序反了，后面十一讲都在给一个站不住的前提补墙。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0003-setting-bible.html">← 上一讲 · 第 3 讲 · 设定圣经</a>
+    &nbsp;·&nbsp; <a href="0005-outline-engineering.html">下一讲 · 第 5 讲 · 大纲工程 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：点子、设定、前提，是三样不同的东西</h2>
+
+  <p>一个点子通常只有一句话：「记忆可以买卖」「末班地铁多出一站」「母亲的葬礼上来了一个陌生人」。它让你兴奋，恰恰因为它省略了所有困难——没有人物、没有代价、没有倒计时。设定回答的是另一类问题：这个世界里规则是什么、代价是什么、什么做不到，这是第 3 讲已经做完的事。前提（premise）回答第三个问题：<strong>在这个世界里，谁想要什么、被什么挡住、失败会失去什么</strong>。</p>
+
+  <p>把三样东西混在一起，是新手最贵的一次错误。你会花两个月把世界观写得很漂亮，写到第三章才发现里面没有人非做不可的事；AI 还会配合你，因为它擅长在没有人物困境的地方生成气氛。顺序因此必须是：先有前提，再补设定；反过来就是拿设定去凑故事。</p>
+
+  <p>同一个点子分三层写一遍，差别立刻可见。点子层：「记忆可以买卖」。设定层：「交易必须抵押一段同等长度的真实记忆，且不可撤销」。前提层：「一个靠卖记忆还债的女人，发现最后一笔要抵押的是她女儿的脸」。第三句里出现了具体的人、一个动作、一个正在逼近的截止点——这三样东西没法从一个漂亮的点子直接推出来，只能由你来选。</p>
+
+  <p>把这句前提压成一句话前提（logline），用四个要素拆开。这四个要素出自本课资源清单里第 4 讲的社区教程，属<strong>社区经验</strong>层级：它不是实验结论，但它把「什么样的句子能让陌生人听懂你的书」这件事说清楚了。</p>
+
+  <table>
+    <caption>logline 四要素与自检句</caption>
+    <thead>
+      <tr><th>要素</th><th>写什么</th><th>不合格的样子</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>主角</strong></td><td>一个人，带一个具体处境：职业、债务、身份、正在失去的东西</td><td>「一个年轻人」「一名少女」——可以换成任何人</td></tr>
+      <tr><td><strong>目标</strong></td><td>他想要的东西，能被镜头拍到：找回、还清、藏住、救出</td><td>「寻找自我」「获得成长」——无法判定成功与否</td></tr>
+      <tr><td><strong>障碍</strong></td><td>具体的人、规则或期限在挡他，而且挡得有理由</td><td>「命运」「时代的洪流」——谁都不用负责</td></tr>
+      <tr><td><strong>利害</strong></td><td>失败会失去什么具体的东西，且读者能在意</td><td>「失去尊严」——读者不知道要心疼什么</td></tr>
+    </tbody>
+  </table>
+
+  <p>写完连读一遍：四要素各写成半句，串成一句话读出声。超过一行半，多半是塞了两个故事；某个要素删掉后句子依然成立，说明它没在承重。</p>
+
+  <h2>机制：题材是读者预期，不是货架标签</h2>
+
+  <p>题材（genre）不是贴给书店的分类，而是一份承诺。读者拿起悬疑，买的是「会有一个能被回答的问题」；拿起言情，买的是「这段关系会发生变化」；拿起恐怖，买的是「秩序被破坏之后要付代价」。承诺越模糊，读者越容易在第三章放下书——不是写得不好，而是他不知道自己被答应过什么。</p>
+
+  <p>由此得到三个压力测试问题，按顺序问，答不出就停在这一步。<strong>像谁：</strong>读者会用哪两本书来转述你的书（可比较作品，comps）？答「没有类似的」通常等于「我没读过同类」。<strong>卖给谁：</strong>不是「所有喜欢小说的人」，而是「上一本读完后正在找同类体验的人」，你要能说出他读完后在找什么。<strong>为什么现在写：</strong>这一问最容易被写坏——它不是让你预测市场时机，你没有可靠数据，本讲也不会替你编一个；它问的是这个题目和你有什么非写不可的关系，哪一段经验让你能写出别人写不出的细节。</p>
+
+  <p>三个问题各有典型的失败姿势。像谁答不出，说明你的书在读者心里还没有位置，只能靠封面碰运气；卖给谁答成人群标签（「二十五到三十五岁女性」），说明你描述的是统计口径，不是阅读动机；为什么现在写答成「市场空白」，说明你在用想象出来的别人判断，替换自己的动机。</p>
+
+  <h2>证据：社区经验能给你什么，不能给你什么</h2>
+
+  <p>本讲所有可操作的判据，来自 Scribophile Academy 的三篇公开教程：logline 写法、向经纪人提案（the pitch）、以及「好故事的十五个要素」。它们有署名作者、面向写作者、步骤清楚，但仍属<strong>社区经验</strong>，不是同行评议，更不是市场数据。写作手艺的大量知识就在这个层级：能被反复检验，但没有对照组。</p>
+
+  <p>它们能给的，是检查项。四要素给你一个句子骨架；提案那一篇把「可比较作品」和「读者定位」变成必须回答的问题；「十五个要素」里那三条要避免的问题——没有代价、主角被动、主题先行——正好是淘汰前提时最常用的三把刀。这些都能立刻用，最终裁决权在你手里。</p>
+
+  <p>它们不能给的，是「这个题材现在好卖」。资源清单里没有任何一条可核实的市场数据，所以本讲一个百分比都不写。你会在别处看到「某题材今年增长三成」之类的说法，遇到就问三件事：数据源是谁、统计口径是什么、样本覆盖哪些渠道。答不出，就不要拿它当选题依据——跟着一个无法验证的数字改大纲，比跟着自己的判断写砸更贵。</p>
+
+  <p>三篇都不用通读，你要的是它们提供的问句：这一句里的主角是谁、读者会在哪本书旁边放下它、哪一条判据能让我把这个点子删掉。</p>
+
+  <h2>决策链：从十个变体到两个候选</h2>
+
+  <p>下面这条链的每一步都有交付物，上一步的输出就是下一步的输入。跳过第二步直接写，你会写出十个同义反复；跳过第五步直接选，你会在半年后说不清当初为什么选它。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="funnel-title">
+      <title id="funnel-title">三层滤网：十个变体先压成一句 logline，再用四要素与三个压力测试问题过滤，最后留两个候选</title>
+      <defs>
+        <marker id="f-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">十个变体交给模型，三道判断留给你</text>
+
+      <rect class="f-bg s-rule" x="12" y="26" width="396" height="32" rx="8" />
+      <text x="24" y="47" font-size="11">10 个前提变体：换障碍来源，不换人名</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 58 L210 72" marker-end="url(#f-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="76" width="396" height="30" rx="8" />
+      <text x="24" y="96" font-size="11">每个压成一句 logline：超过 40 字就砍</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 106 L210 120" marker-end="url(#f-arrow)" />
+
+      <rect class="f-wash s-accent" x="12" y="124" width="94" height="28" rx="7" />
+      <text class="t-accent" x="22" y="142" font-size="10">主角</text>
+      <rect class="f-wash s-accent" x="112" y="124" width="94" height="28" rx="7" />
+      <text class="t-accent" x="122" y="142" font-size="10">目标</text>
+      <rect class="f-wash s-accent" x="212" y="124" width="94" height="28" rx="7" />
+      <text class="t-accent" x="222" y="142" font-size="10">障碍</text>
+      <rect class="f-wash s-accent" x="312" y="124" width="96" height="28" rx="7" />
+      <text class="t-accent" x="322" y="142" font-size="10">利害</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 152 L210 166" marker-end="url(#f-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="170" width="396" height="30" rx="8" />
+      <text x="24" y="190" font-size="11">三个压力测试：像谁 / 卖给谁 / 为什么现在写</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 200 L210 214" marker-end="url(#f-arrow)" />
+
+      <rect class="f-surface s-accent" x="12" y="218" width="396" height="30" rx="8" />
+      <text class="t-accent" x="24" y="238" font-size="11">留 2 个：一个用来写，一个留作对照</text>
+
+      <text class="t-muted" x="12" y="270" font-size="10">每一步都要写下一行理由；写不出理由的淘汰，等于没做判断。</text>
+      <text class="t-muted" x="12" y="286" font-size="10">任何一项得 0 分，直接出局。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从上往下看，第一层是模型的工作（数量），第二、三层是判断（过滤）。四个浅色格子对应四要素，任意一格空缺或凑数，这一条就不再往下走；越往下的箭头越不是自动的——它代表你要在纸上落一行判断，而不是看完觉得「差不多」。</figcaption>
+  </figure>
+
+  <ol class="flow">
+    <li><strong>固定输入。</strong> 拿第 2 讲的故事引擎（主角、欲望、阻力、代价、变化）和第 3 讲设定圣经里的三条硬规则，抄进提示词的上下文段。输入不固定，十个变体就只是十种文风。</li>
+    <li><strong>让模型铺十个变体。</strong> 用下面的提示词，要求每个变体换掉「障碍的来源」，而不是换人名。这一步只要多样性，不要质量判断。</li>
+    <li><strong>每个压成一句 logline。</strong> 超过四十字就砍；砍不动说明这一句里有两个故事，先拆开再决定留哪个。</li>
+    <li><strong>按四要素打分。</strong> 每个要素 0 到 2 分，<strong>任一项 0 分即出局</strong>；再用三个压力测试问题各打一次分，答不出记 0。</li>
+    <li><strong>淘汰必须写明判据。</strong> 每个被删的变体写一行「违反了哪一条」。写不出判据的淘汰是凭感觉，凭感觉删掉的东西，三天后会回来找你。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：十个前提变体</p>
+<pre><code>角色：你是小说策划。你只负责产出可选前提，不负责判断哪个更好，也不替我决定写哪个。
+任务：基于下面的故事引擎，产出 10 个互不相同的故事前提，每个压成一句 logline。
+上下文：
+- 故事引擎：主角【一个带具体处境的人】；欲望【他想要什么】；阻力【谁或什么在挡】；代价【失败会失去什么】；变化【他从哪里变到哪里】
+- 设定硬规则（不可违反）：【规则一】【规则二】【规则三】
+- 我熟悉的生活经验与题材偏好：【职业、地域、亲历过的场景】
+约束：
+- 10 个变体必须换掉「障碍的来源」：人与人、人与自我、人与社会、人与自然或技术，每类至少两个
+- 每条 logline ≤40 字，必须含主角、目标、障碍、利害；缺哪项就在括号里标出
+- 不许用「命运」「宿命」「真相远比想象复杂」这类不承重的短语
+- 不许新增设定硬规则之外的规则；不许出现真实人物、真实机构的名字
+- 每个变体附一句「这个前提最容易被写坏的地方」
+输出格式：
+表格，列依次为：编号 | logline | 障碍来源 | 缺项 | 最容易被写坏的地方
+表格之后另起一段，列出你判断「最不像我风格」的两个变体，各说明理由。</code></pre>
+    <p>换模型时改的是措辞，不是这五段结构；输出格式那段不要省，否则你还要手工整理一遍才能对照打分。</p>
+  </div>
+
+  <table>
+    <caption>四要素评分：任一项 0 分即淘汰</caption>
+    <thead>
+      <tr><th>要素</th><th>0 分</th><th>1 分</th><th>2 分</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>主角</strong></td><td>换成任何人句子都成立</td><td>有职业或身份，但没有处境</td><td>处境本身就是压力：欠债、被通缉、刚失去某人</td></tr>
+      <tr><td><strong>目标</strong></td><td>抽象名词（成长、救赎）</td><td>能说清，但看不出什么时候算成功</td><td>一个动作加一个可见的结果</td></tr>
+      <tr><td><strong>障碍</strong></td><td>「难」「不被理解」</td><td>有对手，但对手没有理由</td><td>具体的人或规则，且它挡人有正当理由</td></tr>
+      <tr><td><strong>利害</strong></td><td>只有情绪损失</td><td>会失去东西，但读者不知道是什么</td><td>能点名失去什么，且前文已经让读者在意</td></tr>
+      <tr><td><strong>像谁</strong></td><td>说不出任何可比较作品</td><td>只能说一个大类</td><td>能说出两本，并说清差异在哪</td></tr>
+      <tr><td><strong>卖给谁</strong></td><td>「所有人」</td><td>人群标签</td><td>「读完某本书后在找什么」的那群人</td></tr>
+      <tr><td><strong>为什么现在写</strong></td><td>「市场需要」</td><td>「我一直想写」</td><td>能指出一段只有你有的经验或观察</td></tr>
+    </tbody>
+  </table>
+
+  <p>拿这张表走完，通常剩两三个。留两个，别只留一个：写到第五章卡住时，你会想知道当初的另一个选择长什么样。留下的两个各写三百字梗概；写不动梗概的那个，就是该放弃的。</p>
+
+  <h2>常见误区：四种把点子当前提的写法</h2>
+
+  <p><strong>一、高概念没有人物。</strong>「所有人的梦会被同一家公司收集」很抓人，但句子里没有人想要什么。修法不是加一个主角名字，而是问：谁在这个设定里最不方便？把那个人放到句首，前提才长出来——高概念提供压力，人物提供承受压力的位置。</p>
+
+  <p><strong>二、把设定当前提。</strong>整句话都在解释世界怎么运作，读完不知道谁在做选择。识别方法：数这句话里有几个动词是主角做的。零个是设定说明，一个以上才可能是前提；而设定该待在第 3 讲的圣经里。</p>
+
+  <p><strong>三、把市场调研做成跟风复制。</strong>看到某类书好卖，就把题材、设定、人设一起搬过来，只换名字。这不是选题，这是替别人的书做同人。检验方法：把可比较作品从你的提案里拿掉，剩下的东西还能不能说清？如果全部内容都是「像某某」加「但是更」，你手里其实没有前提，只有一张对比表。</p>
+
+  <p><strong>四、logline 写成剧情简介。</strong>按时间顺序讲三件事：「他被开除，回老家，发现父亲留下的日记，然后……」读者读完知道发生了什么，但不知道主角要什么，也不知道什么时候该替他紧张。剧情简介回答「发生了什么」，logline 回答「他在跟什么较劲」。改写时删掉所有「然后」，只留一个目标、一个障碍、一个期限。</p>
+
+  <p>这四种误区有一个共同点：它们都能写得很顺，而且模型很乐意帮你写得更顺。判断标准不在句子的漂亮程度，而在<strong>这句话里有没有一个人，为了一件具体的事，正在失去什么</strong>。有，就可以进第 5 讲；没有，回到故事引擎重来，比写到大纲再返工便宜得多。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.scribophile.com/academy/how-to-write-a-logline-for-a-book" target="_blank" rel="noopener">How to Write a Logline for a Book（Scribophile Academy，社区经验，核实 2026-12-11）</a>
+    —— 读它对四要素（主角、目标、障碍、利害）的定义与例句拆解，重点看它把散乱的一句话收成一个句子的顺序；本讲评分表的第一行就是从这里改写的。<br />
+    配套：<a href="https://www.scribophile.com/academy/the-pitch" target="_blank" rel="noopener">How to Pitch a Book Idea to a Literary Agent</a>——读可比较作品（comps）与读者定位那一节，把「像谁、卖给谁」落到具体书名上；
+    <a href="https://www.scribophile.com/academy/what-makes-a-good-story" target="_blank" rel="noopener">What Makes a Good Story? 15 Elements Your Story Needs (and 3 to Avoid!)</a>——直接读要避免的三条（无代价、主角被动、主题先行），当淘汰判据用。<br />
+    上一讲：<a href="../lessons/0003-setting-bible.html">第 3 讲 · 设定圣经</a> · 下一讲：<a href="../lessons/0005-outline-engineering.html">第 5 讲 · 大纲工程</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

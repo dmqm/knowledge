@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>改稿检查清单 · AI 小说写作</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="导航">
+    <a class="tag" href="./0001-prompt-workflow-cheatsheet.html">提示词与流程速查卡</a>
+    <a class="tag" href="../RESOURCES.md">资源清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 速查表 0002</p>
+  <h1>改稿检查清单</h1>
+  <p class="lede">四层改稿：结构、场景、句子、文字。顺序不能倒——结构没定就改句子，等于给要拆的墙刷漆。每一层只改一轮，改完再往下走；发现问题属于上一层时，回到上一层，别在本层打补丁。</p>
+
+  <blockquote>
+    <p>用法：这份清单是为打印和勾选设计的。浏览器里直接点方框，或打印成 PDF 后在纸上勾；也可以在编辑器里把 <code>[ ]</code> 改成 <code>[x]</code>。全部勾完不等于改好了——它只保证「该看的地方都看过」。</p>
+  </blockquote>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="r-svg-title">
+      <title id="r-svg-title">四层改稿顺序：结构层决定谁想要什么与代价，场景层决定每场发生什么，句子层决定一段怎么说，文字层只做字词与标点的最后清理；右侧虚线表示可以回退到上一层</title>
+      <defs>
+        <marker id="rarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">从上往下改；虚线是回退路径</text>
+
+      <rect class="f-wash s-accent" x="12" y="24" width="396" height="44" rx="8" />
+      <text class="t-accent" x="24" y="42" font-size="12">① 结构层 · 6 条</text>
+      <text class="t-muted" x="24" y="58" font-size="9">谁想要什么、阻力与代价、章节是否推进、伏笔是否回收</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 68 L210 84" marker-end="url(#rarrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="88" width="396" height="44" rx="8" />
+      <text x="24" y="106" font-size="12">② 场景层 · 6 条</text>
+      <text class="t-muted" x="24" y="122" font-size="9">每场有目标与转折、从冲突处切入、地点参与、信息按需投放</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 132 L210 148" marker-end="url(#rarrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="152" width="396" height="44" rx="8" />
+      <text x="24" y="170" font-size="12">③ 句子层 · 5 条</text>
+      <text class="t-muted" x="24" y="186" font-size="9">一段一个动作、主语靠近动作、删情绪副词、打散重复句式</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 196 L210 212" marker-end="url(#rarrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="216" width="396" height="44" rx="8" />
+      <text x="24" y="234" font-size="12">④ 文字层 · 5 条</text>
+      <text class="t-muted" x="24" y="250" font-size="9">限定词、抽象名词、同义反复、专名与数字、标点与断句</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" stroke-dasharray="4 4" d="M408 238 L414 238 L414 46 L408 46" marker-end="url(#rarrow)" />
+      <text class="t-muted" x="12" y="280" font-size="10">读法：虚线从文字层回到结构层——改字时发现的窟窿，通常要回结构补。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>① 到 ④ 是修改顺序，不是重要性顺序。右侧虚线提醒你：在下面几层反复修改同一处，往往说明问题在上面。每层改完再做一次「上一层快查」，确认没有引入新的结构问题。</figcaption>
+  </figure>
+
+  <h2>① 结构层</h2>
+
+  <div class="card">
+    <p class="card-title">目标：读者能说出「这本书在讲谁想要什么、代价是什么」</p>
+    <ul>
+      <li><label><input type="checkbox" /> 主角的目标能在第一章用一句话说出，中途换目标有代价与解释。</label></li>
+      <li><label><input type="checkbox" /> 每一章结束时都有东西改变（信息、关系、处境至少一项）；删掉不改变任何东西的章节。</label></li>
+      <li><label><input type="checkbox" /> 冲突逐级升级：这一章的阻力比上一章更强或更贵，不是同强度重复。</label></li>
+      <li><label><input type="checkbox" /> 每条伏笔都标了埋设章与回收章；未回收的要么补，要么删掉。</label></li>
+      <li><label><input type="checkbox" /> 结局回应开头的承诺（类型、语气、悬念），没有靠新规则或新人物解决旧问题。</label></li>
+      <li><label><input type="checkbox" /> 删掉任一副线后主线仍成立？若成立，这条副线必须与主线共享同一个代价，否则并线或删除。</label></li>
+    </ul>
+  </div>
+
+  <h2>② 场景层</h2>
+
+  <div class="card">
+    <p class="card-title">目标：每一场都在推进，没有可整段跳过而不损失信息的场景</p>
+    <ul>
+      <li><label><input type="checkbox" /> 每个场景有明确的 POV 目标，并在中途受阻。</label></li>
+      <li><label><input type="checkbox" /> 场景有转折：结尾状态与开头不同（信息 / 关系 / 处境至少一项）。</label></li>
+      <li><label><input type="checkbox" /> 从冲突已经开始处切入，删掉「起床—出门—到达」式的前置铺垫。</label></li>
+      <li><label><input type="checkbox" /> 地点参与冲突：它限制行动、提供资源或暴露身份，而不是背景板。</label></li>
+      <li><label><input type="checkbox" /> 信息按「角色此刻需要」投放，没有让人物互相解释设定。</label></li>
+      <li><label><input type="checkbox" /> 场景之间的过渡只保留必要的时间与空间信息，其余（赶路、吃饭、睡醒）压缩成一句或删掉。</label></li>
+    </ul>
+  </div>
+
+  <h2>③ 句子层</h2>
+
+  <div class="card">
+    <p class="card-title">目标：一段只做一件事，读起来不用回头找主语</p>
+    <ul>
+      <li><label><input type="checkbox" /> 每段一个动作或一个判断，不把两件事混装在一段。</label></li>
+      <li><label><input type="checkbox" /> 主语与动作靠近；拆掉「在……的情况下，他……」这类悬空结构。</label></li>
+      <li><label><input type="checkbox" /> 删掉解释情绪的副词（愤怒地、悲伤地、无奈地），用动作与身体反应替代。</label></li>
+      <li><label><input type="checkbox" /> 连续三句同一句式（主谓宾或排比）就改掉一句。</label></li>
+      <li><label><input type="checkbox" /> 对话标签以「说」为主，不用「他咬牙切齿地咆哮道」式复合标签。</label></li>
+    </ul>
+  </div>
+
+  <h2>④ 文字层</h2>
+
+  <div class="card">
+    <p class="card-title">目标：清掉凑字与不准确，不改内容</p>
+    <ul>
+      <li><label><input type="checkbox" /> 删限定词堆叠（有点、似乎、某种程度上），只保留真的不确定。</label></li>
+      <li><label><input type="checkbox" /> 抽象名词换具体物象：「一种失落感」→「他把钥匙放回口袋」。</label></li>
+      <li><label><input type="checkbox" /> 检查同义反复与凑字（非常巨大、各自分别、亲眼目睹）。</label></li>
+      <li><label><input type="checkbox" /> 人名、地名、数字、称谓与设定表逐条比对，尤其是改了设定之后写下的段落。</label></li>
+      <li><label><input type="checkbox" /> 最后通读一遍只改标点与断句，不改内容；读不顺的地方记下来，下一轮回句子层处理。</label></li>
+    </ul>
+  </div>
+
+  <h2>让 AI 参与改稿时的附加检查</h2>
+
+  <table>
+    <caption>把清单交给模型时，先确认这四件事</caption>
+    <thead>
+      <tr><th>检查项</th><th>为什么</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>要求它逐条回答「违反 / 未违反 / 无法判断」，而不是给整体评价</td>
+        <td>可判定的答案能核对；「整体不错」无法核对，也无法回写</td>
+      </tr>
+      <tr>
+        <td>一次只交一层，附上该层需要的材料（结构层要大纲，场景层要细纲）</td>
+        <td>一次给四层会让它用改句子的方式掩盖结构问题</td>
+      </tr>
+      <tr>
+        <td>让它引用原文位置（第几段、哪一句），而不是转述</td>
+        <td>没有定位就无法验证；转述里常混入它自己补的内容</td>
+      </tr>
+      <tr>
+        <td>改稿结论必须由你裁决并写入项目文件</td>
+        <td>模型的修改建议不承担后果，署名的是你</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="ask">清单也会漏。哪一条你反复跳过却总在同一处出问题？<strong>把它补进你自己的项目版本</strong>——这份是通用底稿，你的项目应该有 3–5 条只属于它的检查项（例如「每章至少一次称呼变化」「不得出现现代品牌名」）。</p>
+
+  <p class="foot">
+    <strong>延伸阅读（均来自本课资源清单）：</strong>
+    <a href="https://www.scribophile.com/academy/ten-points-to-revising-your-novel" target="_blank" rel="noopener">Ten Points to Revising Your Novel（Scribophile Academy）</a>——整稿修订的检查顺序；
+    <a href="https://www.scribophile.com/academy/revising-improve-your-story-using-paragraphs" target="_blank" rel="noopener">Revising: Improve Your Story Using Paragraphs（Scribophile Academy）</a>——以段落为单位的修订；
+    <a href="https://aclanthology.org/2022.emnlp-main.296/" target="_blank" rel="noopener">Re3: Recursive Reprompting and Revision（ACL 2022）</a>——重写与重排序为什么是长文质量的关键步骤。<br />
+    相关：<a href="./0001-prompt-workflow-cheatsheet.html">提示词与流程速查卡</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

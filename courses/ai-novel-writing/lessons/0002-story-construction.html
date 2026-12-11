@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 2 讲 · 故事构件与故事引擎</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0001-model-limits-and-failure-modes.html">← 第 1 讲 · 模型能力边界与失败模式</a>
+    <a class="tag" href="../lessons/0003-setting-bible.html">第 3 讲 · 设定圣经 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 2 讲</p>
+  <h1>故事构件与故事引擎</h1>
+  <p class="lede">这一讲只交付一件东西：五行字的故事引擎。它短到能贴进每一次提示，硬到能替你砍掉整章不推进的稿子——后面的大纲、人物、场景都由它推出来。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0001-model-limits-and-failure-modes.html">← 上一讲 · 第 1 讲 · 模型能力边界与失败模式</a>
+    &nbsp;·&nbsp; <a href="0003-setting-bible.html">下一讲 · 第 3 讲 · 设定圣经 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：故事引擎是五个能反复回答的问题</h2>
+
+  <p>故事引擎（story engine）不是大纲，也不是摘要。它是一组短到可以背下来、硬到可以用来做删改决定的答案：<strong>主角是谁、他要什么、什么挡着他、失败要付出什么、他从头到尾变成了什么</strong>。叫它「引擎」，是因为它应该能反复产生事件——每一章你都可以拿它问一句「这一章推进了哪个要素」，答不上来的章节通常就是该砍的章节。</p>
+
+  <p>五个字段各有容易写错的地方。<strong>主角</strong>要写到有具体处境（职业、债务、正在失去的东西），而不是一个名字加三个形容词。<strong>欲望</strong>必须是外部的、可失败的目标：不是「想要被爱」，而是「要在妹妹的婚礼前拿到那笔钱」。<strong>阻力</strong>要落到四类冲突里的一类——人与人、人与自我、人与社会、人与自然或技术；写不出类别，往往说明阻力还是气氛而不是力量。<strong>代价</strong>是失败时具体失去什么，越具体越有压力。<strong>变化</strong>是他最后与开头不同在哪，通常表现为「他愿意放弃什么」，而不是「他成长了」。</p>
+
+  <p>为什么是这五个，而不是十个？因为它们互相咬合：欲望决定阻力有没有意义（他不想去，路上的石头就不算障碍）；阻力决定代价的形状（对手是谁，失败就失去什么）；代价决定变化的方向（他愿意付的价，标出他最后信什么）。改一个字段，其余四个必须跟着改；改不动，说明你填的是标语，不是引擎。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 278" role="img" aria-labelledby="engine-title">
+      <title id="engine-title">故事引擎五要素：主角、欲望、阻力、代价、变化自上而下咬合，每一场戏回问推进了哪一个</title>
+
+      <rect class="f-wash s-accent" x="16" y="14" width="150" height="36" rx="4" stroke-width="1.2" />
+      <text x="91" y="30" font-size="11" text-anchor="middle">主角：有具体处境的人</text>
+      <text class="t-muted" x="91" y="43" font-size="9" text-anchor="middle">职业、债务、正在失去什么</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M91 50 L91 66" />
+      <text class="t-muted" x="98" y="62" font-size="9">要什么</text>
+
+      <rect class="f-surface s-rule" x="16" y="68" width="150" height="34" rx="4" stroke-width="1" />
+      <text x="91" y="83" font-size="10" text-anchor="middle">欲望：可失败的外部目标</text>
+      <text class="t-muted" x="91" y="96" font-size="9" text-anchor="middle">写不成「想要被爱」</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M91 102 L91 118" />
+      <text class="t-muted" x="98" y="114" font-size="9">谁挡着</text>
+
+      <rect class="f-surface s-rule" x="16" y="120" width="150" height="34" rx="4" stroke-width="1" />
+      <text x="91" y="135" font-size="10" text-anchor="middle">阻力：四类冲突之一</text>
+      <text class="t-muted" x="91" y="148" font-size="9" text-anchor="middle">人 / 自我 / 社会 / 自然技术</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M91 154 L91 170" />
+      <text class="t-muted" x="98" y="166" font-size="9">失败呢</text>
+
+      <rect class="f-surface s-rule" x="16" y="172" width="150" height="34" rx="4" stroke-width="1" />
+      <text x="91" y="187" font-size="10" text-anchor="middle">代价：失去哪件具体东西</text>
+      <text class="t-muted" x="91" y="200" font-size="9" text-anchor="middle">不是「失去一切」</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M91 206 L91 222" />
+      <text class="t-muted" x="98" y="218" font-size="9">于是</text>
+
+      <rect class="f-wash s-accent" x="16" y="224" width="150" height="36" rx="4" stroke-width="1.2" />
+      <text x="91" y="240" font-size="11" text-anchor="middle">变化：他愿意放弃什么</text>
+      <text class="t-muted" x="91" y="253" font-size="9" text-anchor="middle">不是「他成长了」</text>
+
+      <path class="s-rule" fill="none" stroke-width="1" d="M186 24 L186 256" />
+
+      <text class="t-accent" x="200" y="40" font-size="10">每一场戏的回问</text>
+      <text class="t-muted" x="200" y="62" font-size="9">这一场让主角离目标更近</text>
+      <text class="t-muted" x="200" y="78" font-size="9">还是更远？</text>
+      <text class="t-muted" x="200" y="102" font-size="9">它提高了哪一项代价？</text>
+      <text class="t-muted" x="200" y="126" font-size="9">它暴露了主角的什么</text>
+      <text class="t-muted" x="200" y="142" font-size="9">错误信念？</text>
+      <text class="t-muted" x="200" y="166" font-size="9">删掉它，后文哪一处</text>
+      <text class="t-muted" x="200" y="182" font-size="9">会塌？</text>
+      <text class="t-muted" x="200" y="206" font-size="9">三问都答不上 → 这一场</text>
+      <text class="t-muted" x="200" y="222" font-size="9">是气氛，不是场景。</text>
+
+      <path class="s-rule" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M16 264 L404 264" />
+      <text class="t-muted" x="16" y="270" font-size="8">五个字段互相咬合：改一个，其余四个必须跟着改。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>左边一列自上而下读，是引擎的装配顺序——先有人，再有人要的东西，才有阻力与代价；最底下的「变化」不是附加项，它是代价累积之后的结果。右边是对每一场戏的三个回问：答不上第三问（删掉它后文会不会塌），这一场就该合并或删掉。</figcaption>
+  </figure>
+
+  <p>接下来是冲突升级。升级不是「声音变大、坏人更坏」，而是<strong>选项变少、代价变高</strong>：第一幕他可以在报警和私了之间选；第二幕私了的路被堵死；第三幕只剩一个会让他失去执照的选择。判断有没有升级，就看主角手里的选项是不是越来越少——如果每一章他都有同样多的退路，故事其实在原地。</p>
+
+  <p>场景（scene）是最小单位，不是章节。一场戏只需要三件事：有人此刻想要什么、什么当场挡住他、结果如何改变了下一步。场景内部可以很短，但三件事缺一件，它就不是场景，而是信息块。章节由场景组成，所以「这一章写了三千字但什么都没发生」的真实含义通常是：三个信息块被排版成了三节。</p>
+
+  <p>最后是主题。主题不是一句道理，而是一个待检验的答案，比如「人能不能靠说谎保住想保的东西」。它的力量只在结局兑现：如果结局让主角靠说谎赢了一切，那你其实回答了「能」；如果让他赢了却失去唯一想保的人，你回答的是「不能，而且代价不可逆」。<strong>主题形成结局压力</strong>的方式就在这里——它决定了结局不能是哪种写法。这也是为什么主题不能靠台词宣布：人物一说出来，检验就提前结束了。</p>
+
+  <p>顺带把最容易混的一对概念分清：<strong>事件清单</strong>与<strong>因果链</strong>。清单是「然后……然后……然后」，每件事都可以被替换成另一件而不影响后文；因果链是「因为……所以……」，抽掉一环，后面就塌。一个可操作的测试：<strong>把中间任意一件事换成另一件同类事件，故事还成不成立？</strong> 成立，你写的是清单；不成立，才是链。清单能靠模型批量生成，链只能由你决定，这正是第 1 讲那条切分线在故事层面的样子。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 234" role="img" aria-labelledby="chain-title">
+      <title id="chain-title">事件清单与因果链的对比：左侧四件事可互换，右侧每一环抽掉后文就塌</title>
+
+      <text class="t-muted" x="12" y="18" font-size="10">事件清单：然后、然后、然后</text>
+      <circle class="f-rule s-muted" cx="26" cy="40" r="7" stroke-width="1" />
+      <circle class="f-rule s-muted" cx="26" cy="74" r="7" stroke-width="1" />
+      <circle class="f-rule s-muted" cx="26" cy="108" r="7" stroke-width="1" />
+      <circle class="f-rule s-muted" cx="26" cy="142" r="7" stroke-width="1" />
+      <text x="42" y="44" font-size="9">他失业了</text>
+      <text x="42" y="78" font-size="9">他遇到旧友</text>
+      <text x="42" y="112" font-size="9">他搬了家</text>
+      <text x="42" y="146" font-size="9">他决定去海边</text>
+      <text class="t-muted" x="12" y="172" font-size="9">四件事任意对调，故事仍然成立</text>
+      <text class="t-muted" x="12" y="188" font-size="9">→ 这是清单，删一件只少一段</text>
+      <text class="t-muted" x="12" y="204" font-size="9">模型很擅长生成这种清单</text>
+
+      <path class="s-rule" fill="none" stroke-width="1" d="M212 26 L212 212" />
+
+      <text class="t-muted" x="226" y="18" font-size="10">因果链：因为、所以、所以</text>
+      <rect class="f-surface s-rule" x="226" y="28" width="172" height="28" rx="3" stroke-width="1" />
+      <text x="312" y="46" font-size="9" text-anchor="middle">他替弟弟签了担保</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M312 56 L312 68" />
+      <text class="t-muted" x="318" y="66" font-size="8">所以</text>
+
+      <rect class="f-surface s-rule" x="226" y="70" width="172" height="28" rx="3" stroke-width="1" />
+      <text x="312" y="88" font-size="9" text-anchor="middle">弟弟跑路，债落到他头上</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M312 98 L312 110" />
+      <text class="t-muted" x="318" y="108" font-size="8">所以</text>
+
+      <rect class="f-surface s-rule" x="226" y="112" width="172" height="28" rx="3" stroke-width="1" />
+      <text x="312" y="130" font-size="9" text-anchor="middle">他必须动那笔公款</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M312 140 L312 152" />
+      <text class="t-muted" x="318" y="150" font-size="8">所以</text>
+
+      <rect class="f-wash s-accent" x="226" y="154" width="172" height="28" rx="3" stroke-width="1" />
+      <text x="312" y="172" font-size="9" text-anchor="middle">他被妹妹发现了</text>
+
+      <text class="t-muted" x="226" y="200" font-size="9">抽掉第二环，第三环就没有理由发生</text>
+      <text class="t-muted" x="226" y="216" font-size="9">→ 这才叫链，链只能由你定</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>先看左列：圆点之间没有箭头，只有顺序，所以可以随意对调。再看右列：每一格都由上一格的后果逼出来，箭头旁写着「所以」；把中间任何一格拿掉，下面那格就失去理由。你要交付的不是左列的长版本，而是右列的五到七个环节。</figcaption>
+  </figure>
+
+  <h2>证据：手艺经典给结构，写作社群给清单</h2>
+
+  <p>这一讲没有模型能力的断言，证据集中在写作手艺上，分两档。</p>
+
+  <p><strong>写作手艺经典（结构依据，不是实验证据）。</strong> 亚里士多德《诗学》（Project Gutenberg 全文，核实 2026-12-11）把情节放在悲剧六要素之首，主张事件应按或然律与必然律组织，并区分突转（reversal）与发现（recognition）。本讲取它三件事：情节是骨架而非装饰；事件之间要有必然或可然的联系，也就是「因为所以」；结局的力量来自结构位置，不来自辞藻。需要说明的是，这是转译本、年代久远，其中的体裁分类不能当现代写作规范；我们只用它的结构性概念。</p>
+
+  <p><strong>社区经验（可操作清单，不是学术证据）。</strong> Scribophile 的三篇教程分别给了本讲的三块材料：故事要素清单（主角、目标、冲突、赌注、弧光）是「五个字段」的来源，但字段顺序按本课流水线重排了；情节的定义强调因果而非事件堆叠，本讲把它改成「对调测试」；冲突一篇把来源分成人与人、人与自我、人与社会、人与自然或技术，并要求冲突带代价，本讲据此要求「阻力」必须落类。</p>
+
+  <p>为什么把这两档并列，而不是只引经典？因为经典告诉你「为什么这样组织有力」，社群教程告诉你「具体怎么写下来」。前者能支撑判断，后者能支撑操作，但两者都不能替你决定这个故事该讲什么——那件事没有出处，只有你的选择。</p>
+
+  <h2>决策链：填引擎 → 验因果 → 推三幕</h2>
+
+  <p>顺序是固定的，因为后一步的输入就是前一步的产物。</p>
+
+  <ol class="flow">
+    <li><strong>先写一句话版。</strong> 二十字以内：谁、要什么、被什么挡住。写不出来，说明欲望或阻力还停在形容词上，别急着往下填。</li>
+    <li><strong>五个字段各写一句。</strong> 每句都必须具体到能被别人复述：把引擎念给一个没听过这个故事的人，他能不能用自己的话讲回来？讲不回来，就是还有标语。</li>
+    <li><strong>做因果链检验。</strong> 把现有大纲逐章写成「因为 A，所以 B，但 C」。写「然后」的地方全部标红；标红超过三处，说明大纲是事件清单，需要重排而不是润色。</li>
+    <li><strong>从引擎推三幕压力。</strong> 第一幕结束：主角不能再退回原状（代价已付或秘密已露）；第二幕中点：阻力从外部转成内部的（他要过的关变成他自己信的东西）；第三幕：变化兑现，代价必须真的付出去。</li>
+    <li><strong>让模型当反对者。</strong> 把引擎和章节表给它，只问一句：「哪一章可以整章删掉而故事不变？」它给的答案不一定对，但那几个被点名的章节，值得你逐章重读。</li>
+  </ol>
+
+  <p>第四步最容易被跳过，也最能救命。很多人以为三幕是模板，其实三幕是引擎的推论：欲望足够具体，第一幕的转折就必然是「退路被切断」；阻力足够强，第二幕的中点就必然是「外部障碍变成内部代价」；代价足够具体，第三幕就必然要给一个明确的付出。三幕写不顺，通常不是结构没学好，是引擎缺了一个字段。</p>
+
+  <p>AI 在这里的位置要摆正：它擅长把一句话扩成十个变体、把事件清单排成看起来像大纲的东西；它不擅长判断哪个变体让代价更疼。所以第 1 到第 4 步由你做，第 5 步交给它，并且只采纳它的「问题」，不采纳它的「答案」。</p>
+
+  <h2>实战工件：故事引擎模板（整段复制去填）</h2>
+
+  <p>方括号里是提示，不能原样留在稿子里。填完把所有方括号连同提示一起删掉，剩下的应当不超过二百字——超过两百字，说明你写的是大纲，不是引擎。</p>
+
+<pre><code>【故事引擎】
+主角：【名字 + 具体处境：职业 / 债务 / 正在失去的东西，一句】
+欲望：【外部可失败的目标：要在什么时间之前，拿到 / 保住 / 阻止什么】
+阻力：【谁或什么在挡；落在哪一类：人与人或自我或社会或自然技术；他为什么不能绕开】
+代价：【失败时具体失去什么：一件可指认的东西 + 一个关系 + 一个身份】
+变化：【开头他信什么 → 结尾他信什么；具体表现为他愿意放弃什么】
+一句话版：【谁，要什么，被什么挡住，失败会失去什么，二十字内】
+
+【因果链（5–7 环，每环一句，用「因为…所以…但…」连接）】
+1. 因为【起因】，所以【后果】，但【新障碍】
+2. 因为【上一环的后果】，所以【后果】，但【新障碍】
+3. ……（一直写到结局）
+
+【三幕压力自检】
+- 第一幕结束，主角失去了哪条退路：【写出一件具体的】
+- 第二幕中点，什么外部阻力变成了他的内部代价：【写出一句】
+- 第三幕，他付出的那件东西是否就是「代价」字段里写的：【是 / 否】
+- 结局回答的主题问题：【一句话，不许由人物说出来】</code></pre>
+
+  <p>填完之后做一件事：把「一句话版」单独发给模型，让它写三个不同的第一章开头。三个开头里如果主角的目标各不相同，说明你的引擎还不够约束；如果三个开头都在往同一个方向使劲，引擎就立住了。这不是评测模型，是评测你的引擎。</p>
+
+  <h2>常见误区：四个让引擎空转的写法</h2>
+
+  <p><strong>一、主角被动。</strong> 典型症状是开篇有人追杀他、有人托付他、有人骗他——他一直在回应，从不主动要。被动主角的问题不在「不够强」，而在于他不需要为任何事付代价，于是代价字段永远填不实。修法：把他的欲望提前到第一场，让他先做一件有风险的选择，再让事情找上门。</p>
+
+  <p><strong>二、把冲突当事件。</strong> 车祸、失忆、公司倒闭都不是冲突，它们只是「发生了事」。冲突是有人想要什么而另一个人或另一种力量不让，并且双方都有代价。判断方法还是那句：这件事有没有逼出一次选择？没有，它就是布景。</p>
+
+  <p><strong>三、主题靠台词宣布。</strong> 让人物说「人不能为了钱出卖良心」，等于把考卷答案写在题干上。主题要靠结局的代价来回答，读者从「他最后失去了什么」里读出你的立场；一旦人物开口总结，读者就不用想了，故事也就结束在那一刻。</p>
+
+  <p><strong>四、代价抽象。</strong>「失去一切」「身败名裂」「万劫不复」都是音量，不是代价。具体化只需要三样：一件可指认的东西（那盘录音带）、一段具体关系（妹妹不再接他电话）、一个身份（他不能再以医生的身份出现）。这三样写出来，结局才有地方落。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.gutenberg.org/ebooks/1974" target="_blank" rel="noopener">The Poetics of Aristotle（Project Gutenberg 全文）</a>
+    —— 读论情节的第 6–11 章，重点看「突转」与「发现」如何被安排在因果序列里；这是「结构先于辞藻」最早的文本依据，注意它是转译本。<br />
+    <a href="https://www.scribophile.com/academy/the-parts-of-a-story-10-critical-elements-of-a-story-explained" target="_blank" rel="noopener">The Parts of a Story: 10 Critical Elements（Scribophile Academy，社区经验）</a>
+    —— 读主角、目标、冲突、赌注、弧光五节，对照本讲模板看哪些字段被合并了、为什么。<br />
+    <a href="https://www.scribophile.com/academy/what-is-plot" target="_blank" rel="noopener">What is Plot?（Scribophile Academy，社区经验）</a>
+    —— 读「因果链而非事件清单」那一节，它是本讲对调测试的直接来源。<br />
+    上一讲：<a href="../lessons/0001-model-limits-and-failure-modes.html">第 1 讲 · 模型能力边界与失败模式</a> · 下一讲：<a href="../lessons/0003-setting-bible.html">第 3 讲 · 设定圣经</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

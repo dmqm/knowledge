@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 5 讲 · 大纲工程</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0004-ideation-and-premise.html">← 第 4 讲 · 构思与前提变体</a>
+    <a class="tag" href="../lessons/0006-characters-and-dialogue.html">第 6 讲 · 人物与对话 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 5 讲</p>
+  <h1>大纲工程：把大纲当依赖图，不当摘要</h1>
+  <p class="lede">这一讲交付一张章节表、一段只扩一层的提示词和一份缺口检查清单。判断标准只有一条：删掉任何一章，后面有没有章节塌掉——塌掉的才叫情节，不塌的叫装饰。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0004-ideation-and-premise.html">← 上一讲 · 第 4 讲 · 构思与前提变体</a>
+    &nbsp;·&nbsp; <a href="0006-characters-and-dialogue.html">下一讲 · 第 6 讲 · 人物与对话 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：大纲是依赖图，不是摘要</h2>
+
+  <p>摘要式大纲长这样：「第一章主角丢了工作，第二章他回老家，第三章他发现父亲的日记……」每一句都对，但你读完仍然不知道怎么判断它好不好，因为这句话里没有<strong>因果关系</strong>，只有时间顺序。把「然后」换成「因为」，才能看出这一章是为下一章<strong>制造条件</strong>，还是只是排在它前面。</p>
+
+  <p>依赖图（dependency graph）这个词借自工程：每个节点是一件事，每条边是「这件事是那件事的前提」。大纲里真正要紧的不是节点有多少，而是<strong>边的存在</strong>。由此得到一个可以每章都问的检验句：<strong>删掉这一章，后面哪一章会塌？</strong> 答案是「没有」，这一章就是装饰——它可以让读者放松，但放松不是它的功能，它的功能应该是不存在的。</p>
+
+  <p>依赖图有两种边。一种是<strong>向前的因果边</strong>：这一章的选择改变了下一章的条件（他偷了钥匙，所以第 9 章才进得去地下室）。另一种是<strong>跨线的回收边</strong>：第 2 章埋下的东西，第 21 章才用上（伏笔与回收，setup 与 payoff）。两种边都要在表上写出来，否则你在第 15 章卡住时，只能凭记忆翻前文——而 AI 连记忆都没有，它只有你这一轮给它的上下文。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="graph-title">
+      <title id="graph-title">大纲依赖图：主线五个节点由因果箭头相连，两条伏笔从第二章与第五章虚线连到第二幕转折与结局，表示回收</title>
+      <defs>
+        <marker id="g-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">实线 = 因果（因为前一章，才有后一章）；虚线 = 伏笔回收</text>
+
+      <rect class="f-wash s-accent" x="8" y="26" width="72" height="32" rx="8" />
+      <text class="t-accent" x="18" y="46" font-size="10">前提</text>
+      <rect class="f-bg s-rule" x="92" y="26" width="72" height="32" rx="8" />
+      <text x="100" y="46" font-size="10">激励事件</text>
+      <rect class="f-bg s-rule" x="176" y="26" width="72" height="32" rx="8" />
+      <text x="184" y="46" font-size="10">幕一转折</text>
+      <rect class="f-bg s-rule" x="260" y="26" width="72" height="32" rx="8" />
+      <text x="268" y="46" font-size="10">幕二转折</text>
+      <rect class="f-wash s-accent" x="344" y="26" width="68" height="32" rx="8" />
+      <text class="t-accent" x="352" y="46" font-size="10">结局</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M80 42 L88 42" marker-end="url(#g-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M164 42 L172 42" marker-end="url(#g-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M248 42 L256 42" marker-end="url(#g-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M332 42 L340 42" marker-end="url(#g-arrow)" />
+
+      <rect class="f-bg s-rule" x="8" y="104" width="150" height="34" rx="8" />
+      <text x="16" y="120" font-size="10">伏笔 A｜第 2 章：钥匙</text>
+      <text class="t-muted" x="16" y="132" font-size="9">先被看见，不被解释</text>
+
+      <rect class="f-bg s-rule" x="170" y="104" width="150" height="34" rx="8" />
+      <text x="178" y="120" font-size="10">伏笔 B｜第 5 章：旧伤</text>
+      <text class="t-muted" x="178" y="132" font-size="9">读者记得，角色不提</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="4 3" d="M150 104 C210 92 250 78 288 60" marker-end="url(#g-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="4 3" d="M310 104 C340 92 360 80 372 60" marker-end="url(#g-arrow)" />
+      <text class="t-muted" x="196" y="84" font-size="9">回收，改变局势</text>
+
+      <rect class="f-surface s-accent" x="8" y="168" width="404" height="46" rx="8" />
+      <text class="t-accent" x="18" y="186" font-size="10">每章一问：删掉它，后面哪一章会塌？</text>
+      <text class="t-muted" x="18" y="202" font-size="9">塌陷处必须有名字；答不出名字的章，就是可以删的章</text>
+
+      <text class="t-muted" x="12" y="240" font-size="10">上半排是主线，下面两个格子是跨线的账。</text>
+      <text class="t-muted" x="12" y="258" font-size="10">伏笔必须有回收章，回收必须改变局势——只做解释不算回收。</text>
+      <text class="t-muted" x="12" y="276" font-size="10">没有回收章的伏笔，在读者那里就是断线。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>先看上一排五个格子，实线箭头表示「因为前一格，才有后一格」；再往下看两个伏笔格子，虚线斜着连回主线，落点就是回收章。要检查的只有两件事：每条实线能不能说出因果，每条虚线有没有落点。落点不在，这一笔就是白埋的。</figcaption>
+  </figure>
+
+  <h2>机制：三幕、节拍与钩子、伏笔与回收</h2>
+
+  <p>三幕结构（three-act structure）常被当成模板背，其实它是<strong>压力曲线</strong>：第一幕交付承诺并打破平衡，第二幕不断加价、让代价变具体，第三幕结算。转折点的位置有惯例可参照，但惯例不是物理定律——一本八万字的中篇和一个三十万字的系列，第二幕转折落在百分之几，没有统一答案。把它当参照系用，不当考勤表用。</p>
+
+  <p>节拍表（beat sheet）是落地的单位。本课要求每章写四行：<strong>目标</strong>（这一章谁想得到什么）、<strong>阻力</strong>（什么在挡，具体到人或规则）、<strong>转折</strong>（这一章结束时局面变成了什么样）、<strong>钩子</strong>（读者带着什么未结算的账翻到下一章）。四行缺一行，那一章就有一个洞；而 AI 最擅长用气氛把洞填平，让你以为写完了。</p>
+
+  <p>钩子不是悬念句。「他推开门，看见了……」是断章，不是钩子——它靠不给信息制造好奇，用两次读者就烦了。真正的钩子是<strong>一笔未结算的账</strong>：读者已经知道有一件事必须了结，只是不知道什么时候、以什么方式。判断法：把这一章的最后一句话删掉，读者还想翻页吗？想，说明账在前文已经记下；不想，说明你只有断章。</p>
+
+  <p>伏笔与回收（setup 与 payoff）是跨章依赖，必须单独建台账：埋在哪一章、埋的是什么、读者当时被允许知道多少、在哪一章回收、回收后<strong>改变了什么局势</strong>。最后一项最容易被漏掉：让一个人物出来解释「其实那把钥匙是我放的」，局势没变，读者只会觉得被骗。回收要能让前面某个人物的处境变坏或变好，才算兑现。</p>
+
+  <h2>证据：七种大纲法、雪花法与「先计划再扩写」</h2>
+
+  <p>大纲法不止一种，Scribophile 的<a href="https://www.scribophile.com/academy/how-to-write-a-plot-outline" target="_blank" rel="noopener">七种大纲法</a>一文把常见做法并列摆出，属<strong>社区经验</strong>：它不告诉你哪种正确，只告诉你各自的适用场景。这正好是本讲需要的态度——按项目长度与改稿预算选一种，而不是找一种通用解。八万字中篇用逐章四行表就够；三十万字的长篇需要分幕再分章，否则你会在第二幕失去方向感。</p>
+
+  <p>雪花法（snowflake method）的价值在<strong>层级</strong>：一句话 → 一段 → 人物 → 场景，一层只扩一层。这个形状和 AI 的配合方式几乎重合，因为模型的上下文有限，且关键信息落在长上下文中段时容易被忽略（这一点的证据在第 9 讲，这里只取结论）。一次让它从一句话扩到三十章，它只能靠套路补空；一次只扩一层，你才有机会在每层之间做裁剪。</p>
+
+  <p>本讲的缺口检查表，底稿来自「如何写小说大纲」一文列出的常见坑：章章平铺、钩子全堆在结尾、伏笔没有回收。这些是社区里反复出现的失败模式，属<strong>社区经验</strong>，不是统计结论；但当检查项用很有效，因为每一条都能当场判定「有 / 没有」。</p>
+
+  <p>唯一一条机制类证据是 Re3（arXiv 2210.06774，<strong>预印本，未经同行评议</strong>）：先生成计划、再逐段扩写、最后做检索式重写，能提升长文的连贯性。它支持的是一个很具体的主张——<strong>把大纲当成每轮都要重新注入的上下文</strong>，而不是一次性生成全书的脚手架。同时要看清边界：论文的任务设定、篇幅与评分方式都和你的项目不同，它证明的是这条路可行，不是保证你的书好看。</p>
+
+  <h2>决策链：AI 生成 → 人工删改 → 缺口检查</h2>
+
+  <p>三步的顺序不能换。先生成再删改，是因为空白页最难；先删改再检查，是因为模型会替你补上它以为你需要的东西，而缺口恰恰是它补得最顺的地方。</p>
+
+  <ol class="flow">
+    <li><strong>生成：一次只扩一层。</strong> 先用一句话前提扩出三幕各三个节拍，人工选定后再扩成章节四行表。每层都新建一轮对话，把上层的成品贴进上下文，不要指望它记得上一轮。</li>
+    <li><strong>删改：删掉不推动因果的节拍。</strong> 对每一章问「删掉它，后面哪一章塌」。塌不出名字的，合并或删除；两个章功能重复的，合成一章。这一步的产出是「章数变少、每章变重」。</li>
+    <li><strong>检查：按清单逐条打勾。</strong> 用下面的清单过一遍，缺什么补什么，补不动就说明这一层还没到可以写正文的程度。清单不过关就往下写，问题会在第三十章一起爆出来。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：只扩一层的大纲提示词</p>
+<pre><code>角色：你是长篇小说大纲助手。你只扩展我指定的这一层，不越过它往下写正文，也不替我判断故事好不好。
+任务：把下面这一层内容扩展成【下一层：章节四行表】。如果上一层还不是节拍表，先在「先决条件」里给出三行节拍草稿，不要直接跳到章节表。本次只做这一层。
+上下文：
+- 一句话前提：【主角 + 目标 + 障碍 + 利害，一句】
+- 故事引擎：【欲望】【阻力】【代价】【变化】
+- 设定硬规则（不可违反）：【规则一】【规则二】【规则三】
+- 人物关系：【谁欠谁、谁怕谁、谁知道什么、谁在撒谎】
+- 上一层成品：【贴上一层的完整输出】
+约束：
+- 每章四行：目标 / 阻力 / 转折 / 钩子；缺哪行就在该行写「缺」
+- 每章标注「依赖：第 X 章的哪件事」与「被依赖：第 Y 章会用到」
+- 伏笔单独成表：埋设章 | 内容 | 读者当时知道多少 | 回收章 | 回收后改变了什么
+- 不许新增设定硬规则之外的元素；不许让主角整章只做观察
+- 不许写「命运的齿轮开始转动」「殊不知」这类总结句
+- 输出前自检：先逐章写「主角这一章做的一个决定」，再填四行；列不出决定的章，标「缺决定」并重写该章
+输出格式：
+表格，列依次为：章号 | 目标 | 阻力 | 转折 | 钩子 | 依赖 | 被依赖
+表格之后依次输出：伏笔表、「本层最薄弱的三个位置」及其理由。</code></pre>
+    <p>第二层用完，把模型给出的章节表整份贴回下一轮，再要它扩到场景——这就是「把大纲当上下文反复注入」的具体做法。</p>
+  </div>
+
+  <table>
+    <caption>缺口检查清单：每条都能当场判定有 / 没有</caption>
+    <thead>
+      <tr><th>检查项</th><th>判定方式</th><th>不过关时先改哪里</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>每章都有目标</td><td>能说出这一章谁想得到什么</td><td>缺目标的章，合并进相邻章</td></tr>
+      <tr><td>阻力具体到人或规则</td><td>能点名「谁在挡」</td><td>把抽象困难换成一个人物的利益</td></tr>
+      <tr><td>每章有转折</td><td>章末局面与章首不同</td><td>把转折挪进这一章，或删掉这一章</td></tr>
+      <tr><td>每章有钩子</td><td>删掉末句，读者仍想翻页</td><td>补一笔未结算的账，别补断章</td></tr>
+      <tr><td>因果能连成链</td><td>把「然后」逐个换成「因为」</td><td>换不动的地方，就是要重排的地方</td></tr>
+      <tr><td>伏笔都有回收</td><td>每条伏笔能指到具体回收章</td><td>补回收，或删掉这条伏笔</td></tr>
+      <tr><td>回收改变局势</td><td>回收后某人的处境变好或变坏</td><td>让回收变成一个动作，不是一段解释</td></tr>
+      <tr><td>主角每章都在选择</td><td>这一章他做过一个决定吗</td><td>把被动经历改成他主动选错一次</td></tr>
+      <tr><td>幕转折改变了目标</td><td>第二幕的目标与第一幕不同</td><td>让代价落地，逼他改口</td></tr>
+      <tr><td>结局结算了前提</td><td>第 4 讲的利害被兑现或击碎</td><td>回到前提，重写结局那两章</td></tr>
+    </tbody>
+  </table>
+
+  <h2>常见误区：三种把大纲写成装饰的写法</h2>
+
+  <p><strong>一、大纲等于剧情摘要。</strong>「第一章他失业，第二章他回乡」读起来顺，但没有任何一条边。修法是给每章补一句「因为这一章的什么，下一章才可能发生」；写不出这句，就先别标章号，把这一章当作素材放进待用清单。</p>
+
+  <p><strong>二、节拍越多越好。</strong>把能查到的节拍表全部塞进八万字，结果是每章只剩一个动作，人物没时间做选择，读者也来不及在意。节拍是承重结构，不是装饰线条——承重墙越多，房间越小。判断法：任意一章里，主角有没有时间做一次让他后悔的决定？</p>
+
+  <p><strong>三、整份 AI 大纲照单全收。</strong>模型给你的三十章看起来完整，其实它同时在偷偷新增设定、把人物动机改成更好写的版本。全部收下，你会在写正文时不断发现「这个人为什么突然会开枪」。正确做法是把它当候选池：抄回你自己表里的，必须能通过缺口检查；没通过的，删掉不心疼。</p>
+
+  <p>三种误区的共同点在于<strong>把「完成度」当成「有结构」</strong>。一份三十章的表可以完全没有依赖边，一份八章的表可以每条边都承重。你要的不是更长的表，是更少的章、更硬的边——这样第 6 讲的人物卡放进来时，每个人都知道自己在这一章里要干什么。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.scribophile.com/academy/how-to-outline-a-novel" target="_blank" rel="noopener">How to Outline a Novel: The Complete Guide（Scribophile Academy，社区经验，核实 2026-12-11）</a>
+    —— 读它列出的常见坑（章章平铺、钩子全堆在结尾、伏笔无回收）那一节；本讲的缺口检查表就是把这些坑逐条改成可判定的问句。<br />
+    配套：<a href="https://www.scribophile.com/academy/how-to-plot-a-story-using-the-snowflake-method" target="_blank" rel="noopener">How to Plot a Story Using the Snowflake Method</a>——读一句话 → 一段 → 人物 → 场景的展开顺序，这正是「一次只扩一层」的来源；
+    <a href="https://www.scribophile.com/academy/what-is-the-three-act-structure" target="_blank" rel="noopener">The Three-Act Structure</a>——只看转折点的位置参照，不当硬指标；
+    <a href="https://arxiv.org/abs/2210.06774" target="_blank" rel="noopener">Re3: Generating Longer Stories With Recursive Reprompting and Revision（arXiv 2210.06774，预印本）</a>——读它的计划—扩写—重写三阶段设计，理解为什么大纲要每轮重新注入。<br />
+    上一讲：<a href="../lessons/0004-ideation-and-premise.html">第 4 讲 · 构思与前提变体</a> · 下一讲：<a href="../lessons/0006-characters-and-dialogue.html">第 6 讲 · 人物与对话</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

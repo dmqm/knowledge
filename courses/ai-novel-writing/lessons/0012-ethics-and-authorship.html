@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 12 讲 · 伦理与创作主权</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0011-workflow-and-tooling.html">← 第 11 讲 · 工具链与自动化</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 12 讲</p>
+  <h1>伦理与创作主权：名字在封面上的人做决定</h1>
+  <p class="lede">这一讲交付一份八条个人使用约束和一份向出版方提问的核查清单。它不告诉你能不能发表——那是律师和合同的事；它帮你在发布之前，把自己做了什么、能证明什么、该问谁，一条条写清楚。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0011-workflow-and-tooling.html">← 上一讲 · 第 11 讲 · 工具链与自动化</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：版权保护的是人类作者的表达，不是「生成」这个动作</h2>
+
+  <p>先把最容易混淆的一层拆开：版权（copyright）保护的是<strong>人类作者</strong>的原创表达，不是「谁先产生文本」这个事实。美国版权局 2023 年 3 月 21 日生效的登记指南（Federal Register，<strong>出版行业规范</strong>，核实 2026-12-11）给出的原则可以概括为三条：由机器生成、缺乏人类作者（human authorship）的材料本身不受版权保护；人类作者对生成材料的创造性选择、编排与修改，可以构成受保护的部分；申请登记时，对含 AI 生成内容的作品有披露义务。注意这是三条原则的概述，不是逐字引文，而且<strong>只适用于美国的登记实践</strong>。</p>
+
+  <p>「人类作者的创造性贡献」这个要件，实际落在两个动作上：<strong>选择</strong>与<strong>修改</strong>。你从十个候选里挑一个、把三场戏重新排序、把模型写的结尾换成自己写的段落——这些都是可指认的贡献。反过来，如果整章由模型一次生成，你只按了回车，事后很难说明你贡献了什么。这不是道德批评，是举证问题：登记、投稿、被质疑时，你需要拿得出证据。</p>
+
+  <p>提示词本身的位置比较微妙。美国版权局的《Copyright and Artificial Intelligence, Part 2: Copyrightability》报告（<strong>出版行业规范</strong>，核实 2026-12-11）给的是分析框架：判断人类贡献是否可感知地体现在最终作品里。按这个框架，单靠一段提示词通常不足以构成对输出的版权主张——因为提示词与最终表达之间的距离太远。本讲只取这个分析思路，不给任何个案结论，那需要律师。</p>
+
+  <p>不同法域规则不同。欧盟、英国、中国、日本对 AI 辅助作品的登记与保护各有自己的路径，本讲没有逐一核实，也不替你做判断。可执行的结论只有一条：<strong>你打算在哪个市场发布，就去查那个市场主管机关的现行文件</strong>，并且以文件原文为准，不以二手解读为准。</p>
+
+  <h2>机制：披露不是道德姿态，是登记与合同的技术要求</h2>
+
+  <p>很多人把「标注 AI 使用」理解成一种自我审查，好像标了就低人一等。实际情况更平常：披露是一项<strong>技术要求</strong>，出现在三个地方——版权登记、平台规则、出版合同。三处要求的形式不同，但逻辑一致：让对方知道哪些部分由谁完成，才能判断权利与责任怎么分。</p>
+
+  <p>登记层面，披露的是「哪些内容由 AI 生成、人类作者贡献了什么」。平台层面，常见的做法是要求在发布时勾选或声明，而不是一律禁止；具体字段与措辞各平台不同，且会改版。合同层面，写得最具体。美国编剧工会的 Know Your Rights 页面（<strong>出版行业规范</strong>，核实 2026-12-11）列出的合同条款包括：AI 不署名为作者、使用 AI 需告知、不得以 AI 为由压低最低稿酬。它讲的是影视编剧合同，但给出的方法论对小说出版同样成立：<strong>合同条款比口头承诺重要</strong>。</p>
+
+  <p>作者一侧的立场由 <a href="https://authorsguild.org/advocacy/artificial-intelligence/" target="_blank" rel="noopener">美国作者协会（The Authors Guild）的 AI 专题页</a>（<strong>出版行业规范</strong>，核实 2026-12-11）呈现：授权、署名、训练数据与集体谈判。把它和平台、出版社的政策放在一起读，你会发现三方关注的东西不一样——创作者关心同意与补偿，平台关心责任与合规，出版方关心权利链条是否干净。这一讲不替你选边，只要求你知道每一方在问什么。</p>
+
+  <p>训练数据是另一条线，而且是一条<strong>未决</strong>的线。围绕训练数据合法性的诉讼与立法仍在进行，没有形成统一结论。所以两句话都不能说：不能说「训练数据有争议，所以我的输出一定侵权」，也不能说「模型能用，所以我的输出一定干净」。能说的是：这是一个需要按法域、按具体使用方式核查的风险区，不是一句口号能解决的。</p>
+
+  <h2>证据：官方文件说了什么，也说了不说什么</h2>
+
+  <p>本讲引用的都是政策文件与行业立场，不是法院判决，也不是法律意见。它们的共同作用是给<strong>原则与流程</strong>，而不是给个案答案。用法上要分清三件事：文件说了什么（可引用）、文件没说什么（不能替它补）、文件在你所在法域是否适用（要另行核实）。</p>
+
+  <p>美国版权局的 AI 专题页（<strong>出版行业规范</strong>，核实 2026-12-11）是查最新口径的第一站：报告、登记指南、公众意见都在上面，而且会更新。查这类问题时，先看专题页的日期，再看具体文件的日期——二手文章最大的问题不是观点错，是引用了一份已经被后续文件修正的旧指南。</p>
+
+  <p>具体到登记指南，它回答的是「怎么登记、要披露什么」；Part 2 报告回答的是「可版权性的分析框架是什么」；作者协会与编剧工会的文件回答的是「创作者与行业主张什么」。三类文件解决三个不同的问题，混着读就会得出「官方已经认定 AI 小说没有版权」这种过度结论——没有任何一份文件这么说。</p>
+
+  <p>还要提醒证据层级：这些是<strong>行业规范</strong>，可信度高，但不等于判决先例。真到了争议阶段，起作用的是你所在法域的成文法、判例与合同条款。所以本讲的产出不是「合规结论」，是一套让你能向专业人士提出正确问题的材料。</p>
+
+  <h2>决策链：发布前五步核查</h2>
+
+  <p>五步的顺序是先查外部要求，再整理自己的记录，最后决定怎么说。反过来做——先想好一套说辞再去找依据——你会不自觉地淡化对自己不利的部分。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="eth-title">
+      <title id="eth-title">发布前五步核查：查平台政策原文、记录 AI 使用环节、确认没有复制他人独特表达、决定披露方式、保留草稿与决策记录；右侧是每一步的具体动作</title>
+      <defs>
+        <marker id="eth-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">先查外部要求，再整理自己的记录，最后决定怎么说</text>
+
+      <rect class="f-wash s-accent" x="12" y="26" width="246" height="34" rx="8" />
+      <text class="t-accent" x="24" y="47" font-size="11">① 查平台 / 出版方政策原文</text>
+      <text class="t-muted" x="268" y="40" font-size="8">找官方页面，不找二手总结</text>
+      <text class="t-muted" x="268" y="52" font-size="8">记下版本与日期</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M135 60 L135 68" marker-end="url(#eth-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="70" width="246" height="34" rx="8" />
+      <text x="24" y="91" font-size="11">② 记录 AI 使用环节</text>
+      <text class="t-muted" x="268" y="84" font-size="8">章 / 步骤 / 模型 / 我的修改</text>
+      <text class="t-muted" x="268" y="96" font-size="8">写进 ai-use-log.md</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M135 104 L135 112" marker-end="url(#eth-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="114" width="246" height="34" rx="8" />
+      <text x="24" y="135" font-size="11">③ 确认没有复制他人独特表达</text>
+      <text class="t-muted" x="268" y="128" font-size="8">对照来源，不靠印象</text>
+      <text class="t-muted" x="268" y="140" font-size="8">情节组合与句子都要看</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M135 148 L135 156" marker-end="url(#eth-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="158" width="246" height="34" rx="8" />
+      <text x="24" y="179" font-size="11">④ 决定如何披露</text>
+      <text class="t-muted" x="268" y="172" font-size="8">按对方要求的形式，宁多勿少</text>
+      <text class="t-muted" x="268" y="184" font-size="8">不确定就问，不要假设</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M135 192 L135 200" marker-end="url(#eth-arrow)" />
+
+      <rect class="f-wash s-accent" x="12" y="202" width="246" height="40" rx="8" />
+      <text class="t-accent" x="24" y="221" font-size="11">⑤ 保留草稿与决策记录</text>
+      <text class="t-muted" x="268" y="216" font-size="8">版本历史证明人类贡献</text>
+      <text class="t-muted" x="268" y="228" font-size="8">被质疑时，这是你的材料</text>
+
+      <text class="t-muted" x="12" y="266" font-size="9">五步里任何一步答不出，就不要发布——不是不能发，是还没准备好。</text>
+      <text class="t-muted" x="12" y="284" font-size="9">本页不构成法律意见；涉及合同与权利归属，请找专业人士。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>左侧从上到下是执行顺序，右侧两行是每一步要产出的东西——不是一个结论，而是一份可出示的记录。第 ⑤ 步看起来最像形式主义，实际上它把前四步变成证据：没有草稿演进，你很难证明哪些是你写的。</figcaption>
+  </figure>
+
+  <ol class="flow">
+    <li><strong>查政策原文。</strong> 目标平台与出版方的官方页面，读关于 AI 辅助作品的具体条款，记下链接与查阅日期。政策改版后，旧条款不再有效。</li>
+    <li><strong>记录使用环节。</strong> 在 <code>ai-use-log.md</code> 里逐章记：用了哪个模型、在哪一步（构思 / 初稿 / 改稿）、输入了什么、输出被改了多少。第 11 讲的每日循环已经留好了位置。</li>
+    <li><strong>确认没有复制他人表达。</strong> 对照你参考过的作品，检查情节组合、人物关系、句子是否有成段近似。这一步的目标不是「相似度多少」，是有没有拿走别人独特的表达。</li>
+    <li><strong>决定披露方式。</strong> 按对方要求的形式写：登记表里的说明、投稿信里的一段、平台发布时的勾选。范围上宁多勿少，措辞上照实说，不美化也不自贬。</li>
+    <li><strong>保留草稿与决策记录。</strong> 版本历史、改稿日志、与编辑的往来，全部留档。它们既是工作记录，也是发生争议时唯一能拿出来的东西。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：个人使用约束（八条，建议抄进项目 README）</p>
+    <ol>
+      <li>不为「写得像某位在世作者」写提示词；只学结构、节奏与类型惯例，不复制独特表达。</li>
+      <li>不把他人作品整段贴进上下文让它「改写」；必要引用只贴最短片段并注明来源。</li>
+      <li>每一章都记录 AI 参与的环节与我做的修改，不靠记忆补记。</li>
+      <li>生成稿不直接发布；至少走完一次第 10 讲的分层改稿。</li>
+      <li>不声称「完全手写」，也不声称「完全由 AI 生成」；按事实描述过程。</li>
+      <li>投稿或上架前查该平台的最新政策原文，保存链接与日期。</li>
+      <li>涉及署名、版权归属、独家授权的条款，签字前请专业人士看。</li>
+      <li>拿不准是否该披露时，选择披露——多说的代价通常小于漏说的代价。</li>
+    </ol>
+  </div>
+
+  <table>
+    <caption>向出版方 / 平台提问的核查清单：把模糊的地方变成书面回答</caption>
+    <thead>
+      <tr><th>要问的问题</th><th>为什么问</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>贵方对 AI 辅助作品的披露要求是什么？有指定表格或字段吗？</td><td>要求的形式决定你该怎么写，猜错等于没披露</td></tr>
+      <tr><td>披露范围是「使用过 AI」，还是「AI 生成的具体段落」？</td><td>两种口径的工作量与风险完全不同</td></tr>
+      <tr><td>披露会影响署名、稿酬或版权归属吗？</td><td>这是合同问题，口头答复不算数</td></tr>
+      <tr><td>合同是否要求作者保证「未使用 AI」？</td><td>这类保证条款可能与你的实际做法冲突</td></tr>
+      <tr><td>后续修订再用 AI，需要重新披露吗？</td><td>再版、连载、修订版常被漏掉</td></tr>
+      <tr><td>作品会被用于训练吗？可以退出吗？</td><td>授权范围与退出机制要写进合同或设置里</td></tr>
+      <tr><td>出现版权争议时，责任如何划分？</td><td>你署名，就意味着你是第一责任人</td></tr>
+      <tr><td>这些条款在合同终止后还有效吗？</td><td>保密与授权条款常在海报之后继续生效</td></tr>
+    </tbody>
+  </table>
+
+  <h2>常见误区：四种过度简化，每一种都很省事，也都不成立</h2>
+
+  <p><strong>一、「AI 生成就一定没版权」。</strong> 这句话把两件事压成一件。缺乏人类创造性贡献的生成材料本身不受保护，这是对的；但人类的选择、编排与实质性修改可能构成受保护的部分，这也是文件里写的。所以「一定没有」和「一定有」都错，答案取决于贡献的程度、可证明的程度，以及你所在法域怎么认定。把这句话当结论，你会放弃本来可以主张的部分；把它当反面结论，你会以为改一改就万事大吉。</p>
+
+  <p><strong>二、「改几个词就算原创」。</strong> 版权保护的是表达，不是思想；换同义词、调语序，不改变实质相似。判定看的是有没有复制他人受保护的独特表达，不是相似度百分比——没有哪个百分比是安全线。更要紧的是：把别人的段落拿来「改几个词」正是洗稿的定义，本课不教，也不把它算作创作方法。真正安全的做法是从自己的观察与材料出发写，而不是从别人的句子出发改。</p>
+
+  <p><strong>三、「标注了 AI 就一定不能发表」。</strong> 常见的做法是要求披露，而不是一律禁止；政策各异，而且会变。真正的问题不是「能不能标」，是「有没有按对方要求的方式标、有没有在改动后重新标」。反过来同样不成立：不标不等于没问题——漏披露在有明确要求的场合，比披露本身麻烦得多。</p>
+
+  <p><strong>四、「用了 AI 就等于把版权让给厂商」。</strong> 这是另一种过度简化。服务条款各不相同，涉及的是你对输出的使用范围、厂商对输入的处理方式，而不是自动发生权利转让。要判断这一点，只能读你实际使用的那家服务的条款原文，并且看它关于输出归属与训练使用的段落——不是看别人的总结。条约会改，读的日期要记下来。</p>
+
+  <p>四种误区共享同一个结构：把「可能」说成「一定」，然后用这个「一定」省掉核查。而这一讲真正想留下的，是核查的习惯——名字在封面上的人，必须能回答「这部分是谁写的、我怎么证明、我按谁的要求披露了」。AI 不承担这些，它也不会替你署名。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.federalregister.gov/documents/2023/03/16/2023-05321/copyright-registration-guidance-works-containing-material-generated-by-artificial-intelligence" target="_blank" rel="noopener">Copyright Registration Guidance: Works Containing Material Generated by AI（Federal Register，2023-03-21 生效，出版行业规范，核实 2026-12-11）</a>
+    —— 读它关于「AI 生成材料不受保护」「人类贡献受保护」「登记时的披露义务」三段原文，本讲第一节的三条原则就是对它们的概述；注意它只适用于美国登记实践。<br />
+    配套：<a href="https://www.copyright.gov/ai/" target="_blank" rel="noopener">Copyright and Artificial Intelligence（美国版权局专题页）</a>——当作查最新口径的第一站，先看页面日期再看文件日期；
+    <a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">Part 2: Copyrightability（美国版权局报告 PDF）</a>——读「人类作者」要件的分析框架，理解为什么单靠提示词通常不足以主张输出；
+    <a href="https://www.wga.org/contracts/know-your-rights/artificial-intelligence" target="_blank" rel="noopener">WGA · Know Your Rights: Artificial Intelligence（出版行业规范）</a>——读合同条款那几段，理解「AI 不署名、使用需告知、不得压低稿酬」是怎么写进合同的。<br />
+    上一讲：<a href="../lessons/0011-workflow-and-tooling.html">第 11 讲 · 工具链与自动化</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

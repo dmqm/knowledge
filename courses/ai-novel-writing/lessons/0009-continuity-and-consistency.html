@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 9 讲 · 连续性与一致性</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0008-style-control.html">← 第 8 讲 · 文风控制与 AI 腔</a>
+    <a class="tag" href="../lessons/0010-layered-revision.html">第 10 讲 · 分层改稿 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 9 讲</p>
+  <h1>连续性与一致性：故事世界是一组会变的状态</h1>
+  <p class="lede">这一讲交付一份章节摘要模板、一张覆盖人物、时间线、设定、伏笔四类的检查清单，和一个只判断「一致 / 矛盾 / 未提及」的校对提示词。判断标准只有一条：读者随手翻回第 4 章，能不能抓到你在第 12 章改过的设定——能抓到，说明你是在补，不是在管。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0008-style-control.html">← 上一讲 · 第 8 讲 · 文风控制与 AI 腔</a>
+    &nbsp;·&nbsp; <a href="0010-layered-revision.html">下一讲 · 第 10 讲 · 分层改稿 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：连续性（continuity）本质是状态管理</h2>
+
+  <p>把故事世界想成一组<strong>状态变量</strong>：谁在哪、知道什么、身上有什么伤、手上有什么东西、欠谁的钱、距离上一件事过了多久、哪些规矩已经向读者公开。每一章是一次状态转移。所谓矛盾，绝大多数不是「写错字」，而是<strong>非法的状态转移</strong>——死人在场、伤口隔夜愈合、人物说出了他不可能知道的事。按来源分，矛盾只有四类：<strong>人物</strong>（属性、知识、关系）、<strong>时间线</strong>（顺序与间隔）、<strong>设定</strong>（规则、地理、度量）、<strong>伏笔</strong>（埋而未收、收而无埋）。</p>
+
+  <p>最容易漏的是三类状态。<strong>知识状态</strong>：他知道什么，是哪一章、由谁告诉他的；<strong>身体状态</strong>：伤在第几章受的、多久能好、有没有留下后遗症；<strong>社会状态</strong>：谁欠谁、谁掌握谁的秘密、称呼从哪一章开始变了。这三类不出现在外貌描写里，所以最容易被写成「作者知道，人物就顺便知道」。</p>
+
+  <p>第 3 讲的信息分级在这里变成硬约束：读者已知、角色已知、作者已知是三套不同的集合。矛盾的高发点就是「角色已知」被写成了「作者已知」——你为了省一段铺垫，让他在第 9 章就知道了第 15 章才该揭晓的事。这类错误比写错发色严重得多，因为它破坏的是读者对叙述者的信任，而不只是一个细节。</p>
+
+  <p>所以记录方式要改成<strong>状态差量（state delta）</strong>：每章只写「进入时是什么、离开时什么变了」，不重抄全部属性。第 30 章需要查某个人物的伤势时，你查的是第 12 章和第 27 章的两条差量，而不是翻三十章正文。</p>
+
+  <p>读者对矛盾的容忍度并不均等。发色从黑写成褐，多数人不会发现；但一个说过「我从不喝酒」的人在庆功宴上举杯，会被记很久。差别在于后者是<strong>人物对自己下的定义</strong>。凡是人物亲口说过的自我描述、作者用整段强调过的规则、被当作转折用的物证，都是高价值状态，必须进设定表；发型、街景这类低价值状态，留在正文里靠搜索解决就够了。判断标准：这条错了，读者会不会回头怀疑前面所有的细节。</p>
+
+  <h2>机制：设定表加章节摘要链，替代「把全书塞进上下文」</h2>
+
+  <p>两个工件分工明确。<strong>设定表</strong>按实体组织（人物、地点、物件、规则），每条写成「属性：值（首次出现的章）」，用途是<strong>检索</strong>——写到谁才贴谁。<strong>章节摘要链</strong>按时间组织，每章三到五行（发生了什么、谁变了、新信息、未解问题、状态差量），用途是<strong>压缩</strong>——第 40 章时，前 39 章的链大约两千字，而正文可能十几万字，差两个数量级。</p>
+
+  <p>长上下文为什么不能替代它们？因为「能装下」和「会用」是两件事：标称的上下文窗口不等于有效长度，而且关键信息落在中段时最容易被忽略。所以本讲用四个动作，按成本从低到高排：<strong>压缩</strong>（摘要链）、<strong>检索</strong>（只贴相关设定）、<strong>重新锚定</strong>（把最不能错的事实放在开头和结尾各说一遍）、<strong>状态差量</strong>（只给上一章结束状态与本章要变的部分）。</p>
+
+  <p>落到一次请求上，结构是固定的：开头放人物关键三项与当前状态（锚定），中段放本章目标与检索到的三到五条设定，结尾把硬约束与「不许改变的事实」再说一遍。全书正文不进来——它既贵，又稀释注意力。这不是省钱的技巧，是让模型把注意力花在少数几件必须对的事情上。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 320" role="img" aria-labelledby="chain-title">
+      <title id="chain-title">章节摘要链与一次请求的上下文结构：左边每章三到五行摘要串成链，右边写第 N 章时只放开头锚定、中段目标与相关设定、结尾硬约束，全书正文不进上下文</title>
+      <defs>
+        <marker id="chain-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="8" y="16" font-size="9.5">每章 3–5 行，串成链</text>
+
+      <rect class="f-bg s-rule" x="8" y="24" width="146" height="54" rx="7" />
+      <text x="16" y="40" font-size="9.5">第 1 章</text>
+      <text class="t-muted" x="16" y="54" font-size="8.5">摘要 3 行</text>
+      <text class="t-muted" x="16" y="67" font-size="8.5">状态差量 1 行</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M81 78 L81 90" marker-end="url(#chain-arrow)" />
+
+      <rect class="f-bg s-rule" x="8" y="92" width="146" height="54" rx="7" />
+      <text x="16" y="108" font-size="9.5">第 2 章</text>
+      <text class="t-muted" x="16" y="122" font-size="8.5">摘要 3 行</text>
+      <text class="t-muted" x="16" y="135" font-size="8.5">状态差量 1 行</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M81 146 L81 158" marker-end="url(#chain-arrow)" />
+
+      <rect class="f-bg s-rule" x="8" y="160" width="146" height="54" rx="7" />
+      <text x="16" y="176" font-size="9.5">第 N−1 章</text>
+      <text class="t-muted" x="16" y="190" font-size="8.5">摘要 3 行</text>
+      <text class="t-muted" x="16" y="203" font-size="8.5">状态差量 1 行</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M81 214 L81 226" marker-end="url(#chain-arrow)" />
+
+      <rect class="f-wash s-accent" x="8" y="228" width="146" height="54" rx="7" />
+      <text class="t-accent" x="16" y="244" font-size="9.5">第 N 章（待写）</text>
+      <text class="t-muted" x="16" y="258" font-size="8.5">只带前情，不带全文</text>
+      <text class="t-muted" x="16" y="271" font-size="8.5">写完补回链里</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M156 255 L166 255" marker-end="url(#chain-arrow)" />
+
+      <rect class="f-surface s-rule" x="170" y="24" width="242" height="258" rx="8" />
+      <text x="180" y="42" font-size="10">一次请求里放什么</text>
+
+      <rect class="f-bg s-rule" x="180" y="54" width="222" height="50" rx="6" />
+      <text x="188" y="70" font-size="9">① 开头：人物关键三项</text>
+      <text class="t-muted" x="188" y="84" font-size="8.5">加当前状态（锚定位置）</text>
+      <text class="t-muted" x="188" y="97" font-size="8.5">最不能错的事实放这里</text>
+
+      <rect class="f-bg s-rule" x="180" y="114" width="222" height="50" rx="6" />
+      <text x="188" y="130" font-size="9">② 中段：本章目标</text>
+      <text class="t-muted" x="188" y="144" font-size="8.5">加检索到的设定 3–5 条</text>
+      <text class="t-muted" x="188" y="157" font-size="8.5">写到谁才贴谁，不整本倒</text>
+
+      <rect class="f-bg s-rule" x="180" y="174" width="222" height="50" rx="6" />
+      <text x="188" y="190" font-size="9">③ 结尾：硬约束</text>
+      <text class="t-muted" x="188" y="204" font-size="8.5">「不许改变的事实」再写一遍</text>
+      <text class="t-muted" x="188" y="217" font-size="8.5">首尾各一次，对抗位置衰减</text>
+
+      <text class="t-muted" x="180" y="242" font-size="9">全书正文不进来：</text>
+      <text class="t-muted" x="180" y="256" font-size="9">十几万字换不来注意力，只换来稀释。</text>
+      <text class="t-muted" x="180" y="270" font-size="9">摘要链 + 相关设定 ≈ 两千字。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>先看左边：箭头向下，表示每章写完后把摘要与状态差量补回链里，这是一条只增不改的时间线。再看右边：写第 N 章时，上下文只由三块组成，全书正文不进入。最后看两边之间的那根箭头——它表示「前情」以摘要形式进入请求，而不是以原文形式。左边越长，右边的优势越明显。</figcaption>
+  </figure>
+
+  <h2>证据：长上下文的四项评测，以及它们各自能支持什么</h2>
+
+  <p>Lost in the Middle（arXiv 2307.03172，<strong>预印本，未经同行评议</strong>，核实 2026-12-11）报告了一个稳定的位置效应：关键信息放在长上下文的中间时，模型的表现明显差于放在开头或结尾，整体呈 U 形。它支持本讲「首尾重锚」的做法。要说明的是，它的实验任务是问答与检索，不是小说续写，迁移过来是类比，不是同一件事。</p>
+
+  <p>RULER（arXiv 2404.06654，<strong>预印本</strong>）测的是「标称上下文」与「有效上下文」的差距：多数模型在远小于标称长度的输入上就开始退化，而且不同任务退化速度不同。这条支持摘要链的存在理由——不是因为装不下，而是因为装下了也用不好。它的测试对象是 2024 年前后的模型，2026 年的模型有效长度更长，所以具体数字会变，但「标称不等于有效」应当一直当作检查项，而不是常数。</p>
+
+  <p>LongBench（arXiv 2308.14508，<strong>预印本</strong>）提供的是中英双语长文本的评测结构，本讲只借它的设计思路：用一组固定的、可判真的问题去测同一份材料，而不是凭感觉说「它记得住」。做法可以很小：取同一人物的五个属性（年龄、称呼、伤、物品、知识），写成五道只有一个正确答案的问题，在第 5、10、15 章之后各问一次，记录答错率；答错率抬升的位置，往往就是你的摘要漏写的位置。Long-form factuality（arXiv 2403.18802，<strong>预印本</strong>）则把长篇输出拆成「原子声明」逐条判定真假；本讲把同一思路搬到设定核查上：把「人物、时间线、规则」拆成可判真的断言，让模型只回答「一致 / 矛盾 / 未提及」。</p>
+
+  <h2>决策链：写摘要 → 带前情 → 四类检查 → 在源头修</h2>
+
+  <p>四步里最重要的是第三步的顺序：先查再改。同时查同时改，你会不自觉地用一句解释把矛盾糊过去，而糊过去的那句会留在正文里，成为下一轮矛盾的源头。</p>
+
+  <ol class="flow">
+    <li><strong>每章写完，写摘要与状态差量。</strong> 三到五行，只写因果与变化，不写气氛。写完立刻补进链里，不要攒到改稿时回忆。</li>
+    <li><strong>下一章带前情。</strong> 最近三章给完整摘要，更早的压成一段；设定按需检索，三到五条。开头与结尾各锚定一次硬事实。</li>
+    <li><strong>用四类清单过一遍。</strong> 人物、时间线、设定、伏笔，逐条问判定问句。清单的价值在于它不依赖你的记忆，只依赖你愿不愿意查。</li>
+    <li><strong>在源头修。</strong> 矛盾出在第 12 章，就改第 12 章或改第 4 章的状态记录；不要在第 12 章加一句「其实那天他戴了手套」。补丁句会把错误变成设定，还会让读者回头怀疑前面所有细节。唯一例外是它本来就该是伏笔——那就把它埋回第 3 章，而不是在第 12 章临时说明。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：章节摘要模板（每章五行以内）</p>
+<pre><code>【第 N 章】标题
+发生了什么：三句以内，只写因果，不写气氛
+谁变了：【人物】从【位置/知识/关系】变成【新状态】
+新信息：读者新知道【】；角色新知道【】；两者不同步处：【】
+状态差量：位置【】；伤势【】；物品【】；欠账【】；时间过去【】
+伏笔：埋【】；收【】；尚未回收【】
+未解问题：【下一章必须接住的钩子】</code></pre>
+    <p>「两者不同步处」这一行最容易被跳过，而它恰好是后面所有「人物知道了他不该知道的事」的源头。</p>
+  </div>
+
+  <table>
+    <caption>连续性检查清单：四类，逐章过，先标不改</caption>
+    <thead>
+      <tr><th>类别</th><th>查什么</th><th>判定问句</th></tr>
+    </thead>
+    <tbody>
+      <tr><td rowspan="3"><strong>人物</strong></td><td>知识边界</td><td>他此刻知道这件事吗？哪一章、谁告诉他的？</td></tr>
+      <tr><td>身体与物品</td><td>上一章的伤、丢掉的钥匙、借出的钱，这一章还在吗？</td></tr>
+      <tr><td>称呼与关系</td><td>谁叫他什么？这个称呼从哪一章开始变的？</td></tr>
+      <tr><td rowspan="2"><strong>时间线</strong></td><td>顺序与间隔</td><td>距上一章过了多久？这段时间够走完那段路吗？</td></tr>
+      <tr><td>季节与光线</td><td>月份、天气、天亮天黑对得上吗？</td></tr>
+      <tr><td rowspan="2"><strong>设定</strong></td><td>规则与代价</td><td>这一章用到的规则，代价付了吗？有没有破例？</td></tr>
+      <tr><td>地理与度量</td><td>距离、货币、称谓前后一致吗？</td></tr>
+      <tr><td rowspan="2"><strong>伏笔</strong></td><td>埋与收</td><td>埋在第几章？回收了吗？回收时读者还记得吗？</td></tr>
+      <tr><td>误导方向</td><td>这条线索是不是把读者引向了你不打算去的地方？</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <p class="card-title">可复制：一致性校对提示词（只判断，不改写）</p>
+<pre><code>角色：你是校对人，不是编辑。只判断事实是否一致，不评价文笔，不改写正文。
+输入：【第 N 章正文】+【前情摘要链】+【相关设定条目 3–5 条】
+任务：把我给出的每条断言判为「一致 / 矛盾 / 未提及」，并各引一句原文作证据。
+断言示例（我每次替换成自己的）：
+- 人物：A 此刻知道「钥匙在 B 手上」
+- 时间：本章距上一章两天
+- 设定：使用该能力必须付一次代价
+禁止：给建议、补设定、替我圆场、输出「可以这样改」。
+输出：表格三列——断言 | 判定 | 证据原文一句。</code></pre>
+    <p>「未提及」这一档必须留着：把「没写」判成「矛盾」，你会得到一堆假警报，最后干脆不查了。</p>
+  </div>
+
+  <h2>常见误区：四个关于「记忆」的错觉</h2>
+
+  <p><strong>一、上下文够大就不会失忆。</strong>标称窗口是容量，不是注意力。信息越多，单条信息分到的权重越低，中段的内容尤其容易被跳过。把全书塞进去，通常得到的是「看起来都提到了、但用错了地方」的输出。</p>
+
+  <p><strong>二、模型会自己记住前文。</strong>每次请求都是无状态的，它「记得」的只是这次你发过去的内容。多轮对话里历史会被重发，所以看起来像记忆；换一个会话、清一次上下文，记忆就归零。这也是为什么摘要链要存在文件里，而不是存在对话里。</p>
+
+  <p><strong>三、连续性只是事实清单。</strong>发色、年龄、地名对得上，只算最低一档。真正伤读者的是知识边界（他怎么知道的）、时间压力（他哪来的时间）和伏笔的读者记忆（这条线隔了二十章还认得出来吗）。清单里那三类，比外貌重要得多。</p>
+
+  <p><strong>四、矛盾靠加一句解释就能过去。</strong>「其实他早就知道」「其实那天下雨所以没人看见」——补丁句把偶然变成设定，而你并没有为此付过任何铺垫。更糟的是，它训练读者不再相信你的细节。宁可改前一章，也不要解释这一章。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把你的摘要链、四类清单里标红的条目和那一段冲突的正文贴出来，让老师帮你判断是状态记录漏了、检索没带上，还是这一章本来就不该发生。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle: How Language Models Use Long Contexts（arXiv 2307.03172，预印本，核实 2026-12-11）</a>
+    —— 读它报告位置效应的实验与 U 形曲线那几节；这是本讲「首尾各锚定一次」的直接依据，注意它的任务是问答与检索，不是小说。<br />
+    配套：<a href="https://arxiv.org/abs/2404.06654" target="_blank" rel="noopener">RULER: What's the Real Context Size of Your Long-Context Language Models?</a>——读它区分标称窗口与有效长度的设置，理解摘要链为什么省的不只是钱；
+    <a href="https://arxiv.org/abs/2308.14508" target="_blank" rel="noopener">LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding</a>——读任务设计部分，照着做一个「同一人物五问」的小测；
+    <a href="https://arxiv.org/abs/2403.18802" target="_blank" rel="noopener">Long-form factuality in large language models</a>——读它把长篇输出拆成原子声明逐条判定的方法，本讲校对提示词的三档判定就是从这来的。<br />
+    上一讲：<a href="../lessons/0008-style-control.html">第 8 讲 · 文风控制与 AI 腔</a> · 下一讲：<a href="../lessons/0010-layered-revision.html">第 10 讲 · 分层改稿</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

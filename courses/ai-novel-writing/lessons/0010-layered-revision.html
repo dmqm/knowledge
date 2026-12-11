@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 10 讲 · 分层改稿</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0009-continuity-and-consistency.html">← 第 9 讲 · 连续性与一致性</a>
+    <a class="tag" href="../lessons/0011-workflow-and-tooling.html">第 11 讲 · 工具链与自动化 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 10 讲</p>
+  <h1>分层改稿：先改会被保留的东西</h1>
+  <p class="lede">这一讲交付一份可复制的分层修订提示词和一张「接受 / 拒绝 / 重写」判断表。改稿的第一步不是把句子改漂亮，而是先确定哪些句子值得留下。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0009-continuity-and-consistency.html">← 上一讲 · 第 9 讲 · 连续性与一致性</a>
+    &nbsp;·&nbsp; <a href="0011-workflow-and-tooling.html">下一讲 · 第 11 讲 · 工具链与自动化 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：四层修订，顺序就是省力的顺序</h2>
+
+  <p>改稿不是「从头到尾再读一遍」。再读一遍只能发现你当时就已经隐约注意到的问题，而且你会在同一页上反复停住。真正的修订要按<strong>改动的影响半径</strong>分层：结构层（structure）动的是章节、因果与伏笔；场景层（scene）动的是每一场的目标与转折；句子层（sentence）动的是段落、视角与节奏；文字层（line）动的是词、标点与腔调。影响半径越大，越要先改。</p>
+
+  <p>顺序不能反的理由不是美学，是算术。假设你在句子层花两小时磨一段对话，到结构层发现这场戏因为主线改向必须整场删掉，两小时归零，而且是不可回收的归零——你不是把它存进了别处，是它从来不会出现在成稿里。反过来，先定结构，句子层只需要改一遍。改稿的边际收益在上层最高、在下层最低，而人的注意力恰好相反：抠字句有即时反馈，删章节没有。所以顺序必须靠流程强制，不能靠手感。</p>
+
+  <p>四层各自问不同的问题，混在一起问就会互相掩护。结构层问「这一章结束时什么变了、删掉它后面的线是否受损」；场景层问「这一场谁要什么、在哪里受阻、结尾和开头差在哪」；句子层问「这一段做了几件事、视角有没有跳、节奏是不是一条直线」；文字层问「这个词准不准、这个比喻是不是陈词、专名和数字对不对」。在文字层发现的问题，九成要在上一层解决——你觉得一句别扭，往往不是用词问题，是这一场的目标不成立。</p>
+
+  <p>还有一个前置动作：<strong>冻结初稿</strong>（freeze the draft）。把写完的稿另存为 <code>draft-v1</code>，设成只读，改稿在副本上做。不冻结的后果很具体：你会在写第 5 章时忽然想回去润色第 2 章，改完发现第 5 章的前提变了，再改第 5 章，再回头改第 2 章。这个循环没有出口，而且每一轮都在同一段文字上打转。冻结的另一层意思是承认：这一稿的任务是写完，不是写好。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="rev-title">
+      <title id="rev-title">四层改稿的顺序：结构层在最上，文字层在最下，自上而下改，上层动一次下层只返工一次；右侧说明同一处反复改三次以上，问题通常在上一层</title>
+      <defs>
+        <marker id="rev-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">影响半径大的先改；越往下，返工越便宜</text>
+
+      <rect class="f-wash s-accent" x="12" y="26" width="248" height="52" rx="8" />
+      <text class="t-accent" x="24" y="46" font-size="12">① 结构：章、因果、伏笔</text>
+      <text class="t-muted" x="24" y="63" font-size="9">动一刀，下面全部跟着动</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M136 78 L136 90" marker-end="url(#rev-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="92" width="248" height="46" rx="8" />
+      <text x="24" y="111" font-size="12">② 场景：目标、阻碍、转折</text>
+      <text class="t-muted" x="24" y="127" font-size="9">删一场，这一场的句子一起走</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M136 138 L136 150" marker-end="url(#rev-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="152" width="248" height="46" rx="8" />
+      <text x="24" y="171" font-size="12">③ 句子：视角、一段一事、节奏</text>
+      <text class="t-muted" x="24" y="187" font-size="9">改的是段，不是词</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M136 198 L136 210" marker-end="url(#rev-arrow)" />
+
+      <rect class="f-bg s-rule" x="12" y="212" width="248" height="46" rx="8" />
+      <text x="24" y="231" font-size="12">④ 文字：词、标点、AI 腔</text>
+      <text class="t-muted" x="24" y="247" font-size="9">最后一遍，且只做一遍</text>
+
+      <text class="t-muted" x="278" y="40" font-size="9">同一处改三遍？</text>
+
+      <rect class="f-surface s-rule" x="278" y="48" width="130" height="26" rx="6" />
+      <text class="t-muted" x="288" y="65" font-size="9">第一遍：换一个词</text>
+
+      <rect class="f-surface s-rule" x="278" y="82" width="130" height="26" rx="6" />
+      <text class="t-muted" x="288" y="99" font-size="9">第二遍：再改句式</text>
+
+      <rect class="f-surface s-rule" x="278" y="116" width="130" height="26" rx="6" />
+      <text class="t-muted" x="288" y="133" font-size="9">第三遍：还是别扭</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" stroke-dasharray="4 3" d="M405 129 L412 129 L412 160 L405 160" marker-end="url(#rev-arrow)" />
+
+      <rect class="f-wash s-accent" x="278" y="164" width="130" height="56" rx="8" />
+      <text class="t-accent" x="288" y="183" font-size="9">停下：问题在上一层</text>
+      <text class="t-muted" x="288" y="197" font-size="9">回场景层，改这一场的</text>
+      <text class="t-muted" x="288" y="210" font-size="9">转折，别改措辞</text>
+
+      <text class="t-muted" x="12" y="278" font-size="10">在下面一层解决上面一层的问题，是改稿最贵的错误。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>左边四层从上到下就是修改顺序，箭头表示「上一层定了才往下走」。右边三个小格子是同一个人在同一段上越改越不对劲的现场，虚线把第三遍直接引到「回上一层」——这一段被改三次还别扭，几乎总是因为这一场的目标或转折不成立，而不是词不够好。</figcaption>
+  </figure>
+
+  <h2>机制：AI 是审稿人，不是代笔人</h2>
+
+  <p>模型在改稿里能做三件事，按风险从低到高排列：<strong>诊断</strong>（指出问题、给出位置）、<strong>受限改写</strong>（只改你指定的那一段，给两三个候选）、<strong>整章重写</strong>。前两件值得用，第三件基本不该用。这条界线不是为了保护「人类创作的纯度」，是出于可操作性：诊断的结果你能核对，重写的结果你只能整体接受或整体放弃，中间没有裁量的接口。</p>
+
+  <p>整章重写的真实代价不是「读起来像 AI」——那个还能改。代价是你失去了判断记录：哪些地方是你有意为之，哪些是模型顺手抹平的，重写之后你自己也分不清了。模型的默认倾向是把有意的粗糙改成通顺，把留白补成解释，把人物的失礼改成礼貌，把重复的意象合并成一个。它不知道你第 3 章那句别扭的话是为了第 9 章的爆发埋的。</p>
+
+  <p>诊断也要设限。让模型「整体评价这一章」，它通常会给你五条放之四海而皆准的建议：加强冲突、深化人物、注意节奏、增加感官细节、让结尾更有力。这些不算错，但不可执行——你没法知道该改哪一段。可执行的是三件套：<strong>定位</strong>（第几段、哪一句）、<strong>判据</strong>（违反了清单里的哪一条）、<strong>改法</strong>（不超过两句，由你决定用不用）。三件缺一件，这条建议就退回。</p>
+
+  <p>人工裁决标准只有三问：这条建议能不能定位到具体位置？它说的是哪条判据被违反了？按它改，会不会破坏别处已经成立的东西？三问都过，才动手；过不了，记进修订日志的「已拒绝」栏并写明理由。这一栏不是形式主义：下一次模型还会提同样的建议，你需要一条记录来避免重新讨论同一个问题。</p>
+
+  <h2>证据：重写是长文质量的关键步骤，不是装饰</h2>
+
+  <p>Re3（ACL 2022 / EMNLP 2022，<strong>同行评议</strong>）研究的是长故事生成：先做计划，再逐段扩写，然后对输出做重写与重排序。它的实验设计把重写放在生成流程<strong>内部</strong>，而不是生成完之后的可选步骤。这支持本讲最基本的主张：改稿是流程的一部分，不是写完之后的补救。你把它当收尾工作，它就会按收尾工作的标准被对待——通读一遍，改几个错字，交稿。</p>
+
+  <p>但「谁来重写」是另一个问题。Self-Refine（arXiv 2303.17651，<strong>预印本，未经同行评议</strong>）让模型对自己的输出给反馈再改写，在部分任务上有提升；论文同时说明，收益取决于反馈质量和任务类型。换句话说，模型给自己挑毛病有时有用，有时只是把句子改得更像它自己喜欢的平均风格。这就是本讲要求「只收可验证的问题」的原因：可验证的问题至少有对错，美学判决没有。</p>
+
+  <p>顺序上的依据来自写作社群的一手经验。Scribophile 的整稿修订十条（<strong>社区经验</strong>）把修订拆成多个 pass：先做不影响判断的后勤性清理，再把结构与语言分开处理。本讲的四层与它同向，区别只是把机械清理压到最后一次做完，因为中文稿里很多「错字」其实是结构改动后留下的残句。Revising: Improve Your Story Using Paragraphs（<strong>社区经验</strong>）给了句子层的第一条判据：一段一个动作，段落之间要有因果衔接。这条可以直接当问句用。</p>
+
+  <p>证据层级要分清：论文能证明「重写与重排对长文有效」，不能证明「你的这一章该删哪一场」。后者只能由你对着大纲判断。把研究结论当成许可证，是这一讲最常见的误用——「论文说重写有用」，于是让模型把整章重写一遍，正好走到证据支持的反面。</p>
+
+  <h2>决策链：冻结 → 结构 → 场景 → 句子 → 文字 → 记录</h2>
+
+  <p>六步的顺序保证你在最贵的地方只做一次决定。跳到第四步开始，你会把一场本该删掉的戏改得非常通顺。</p>
+
+  <ol class="flow">
+    <li><strong>冻结并写下目标。</strong> 另存 <code>draft-v1</code>，在文件头写「这一稿只解决三件事」。超过三件，等于没有重点，你会平均用力，最后每件都只改了一半。</li>
+    <li><strong>结构层对照大纲。</strong> 逐章问「结束时什么变了」「删掉它，后面的线是否受损」。这一层只做删、并、移、加转折，不动句子；改完同步更新大纲，让两者重新对齐。</li>
+    <li><strong>场景层查目标与转折。</strong> 每场填四行：目标、阻碍、转折、余波。四行填不满的场景，先合并或删掉，再谈它写得好不好。</li>
+    <li><strong>句子层查视角与节奏。</strong> 一段一件事；视角（POV）不跳；连续三句同句式就改一句；朗读一遍，把读不顺的地方标出来，先标不改。</li>
+    <li><strong>文字层清 AI 腔与陈词。</strong> 抽象名词换具体物象，删情绪副词，查专名与数字，收掉「不是……而是……」这类排比。这一层只做一遍。</li>
+    <li><strong>记录。</strong> 在 <code>revision-log.md</code> 里按层写「改了什么、为什么、拒绝了什么」。这份日志是下一讲的输入，也是你判断模型建议质量的唯一依据。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：分层修订提示词（一次只交一层）</p>
+<pre><code>角色：你是审稿人，不是代笔。你不重写整章，只指出问题并给出定位。
+本轮只做【层：结构 / 场景 / 句子 / 文字】层；其他层的问题一律不提。
+材料：
+- 大纲：【章节目标与转折，逐章一句】
+- 本层文本：【粘贴一章或一场，标明章号与段号】
+- 本层判据：【从改稿检查清单抄 5–6 条，并注明来源：文件名 + 层号】
+约束：
+- 每条问题写成三行：位置（第几段哪一句）/ 违反了哪条判据 / 一个改法（不超过两句）
+- 判据之外的问题不要提；拿不准的写「无法判断」，不要猜
+- 不许输出改写后的整段；只给改法，采不采用由我决定
+- 最多 5 条，按影响大小排序
+- 同一段最多命中一条；同一段出现多个问题时，只留影响最大的一条
+输出格式：编号列表，每条三行，末尾一行「本层最该先改的一条」。</code></pre>
+    <p>把「层」和「判据」留成方括号，是为了逼你在提问前先选定一层。同一段文本连问四层，模型会用改句子的方式掩盖结构问题。</p>
+  </div>
+
+  <table>
+    <caption>三种处置：拿到建议后只有这三条路，没有第四条「先放着」</caption>
+    <thead>
+      <tr><th>处置</th><th>什么情况下</th><th>具体做法</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>接受</strong></td><td>定位准确、判据明确、改法不动结构</td><td>直接改；日志记一句「第 3 段，违反一段一事，已拆」</td></tr>
+      <tr><td><strong>拒绝</strong></td><td>建议本身没错，但与本作意图冲突，或改法会破坏别处</td><td>日志记下理由，例如「这里是故意的失礼，为第 9 章留」</td></tr>
+      <tr><td><strong>重写</strong></td><td>问题在场景或结构层，句子层根本改不动</td><td>回上一层，别在本层打补丁；本层的修改等上层定稿再做</td></tr>
+    </tbody>
+  </table>
+
+  <h2>常见误区：四种把改稿做成重写的做法</h2>
+
+  <p><strong>一、边写边改。</strong> 写到第 5 章时回头润色第 2 章，看起来是精益求精，实际上是在信息不全的情况下做判断：你还不知道第 8 章会不会推翻第 2 章的设定。代价是双份的——改了可能白改，而且「完成」被无限推后。修法很土但有效：写的时候只留批注（<code>【这里转折太软】</code>），不回头改；冻结后统一处理。</p>
+
+  <p><strong>二、让 AI 整章重写。</strong> 重写版通常更通顺、更「完整」，也更平。它会把你的伏笔、留白、人物的失礼一起抹平，而你事后无法区分哪句是自己的判断。更隐蔽的损失是：你不再需要做裁决，于是裁决能力不会长。修法：只让它做诊断与单段候选，且要求给出定位。</p>
+
+  <p><strong>三、先抠字句。</strong> 文字层的活最舒服，改一个词就能看到变化，也最容易被当成「今天有在改稿」的证据。代价是你在会被删的句子上花掉了预算。判断法：如果这一场在结构层有 30% 的概率被删，现在就别碰它的字句。文字层放最后，且只做一遍——做第二遍的收益远小于把时间花在场景层。</p>
+
+  <p><strong>四、反馈越多越好。</strong> 一次收四十条建议，人会瘫，最后只挑了最容易改的五条，而那五条往往在文字层。批评也有边际收益递减，而且模型为了「有输出」会编造问题：你说「请找出这一章的问题」，它总能找出十个。修法：每层最多五条，改完再问下一轮；同一处被提三次以上，按上面那张图处理——回上一层。</p>
+
+  <p>改稿的终点不是「没有问题」，是「你知道剩下的问题为什么留着」。前者做不到，后者做得到，而且它才是你能对编辑、对读者、对自己交代的东西。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的提示词贴出来，让老师帮你判断是任务切分、上下文还是结构的问题。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.scribophile.com/academy/ten-points-to-revising-your-novel" target="_blank" rel="noopener">Ten Points to Revising Your Novel（Scribophile Academy，社区经验，核实 2026-12-11）</a>
+    —— 读它把修订拆成多个 pass 的那几节，对照本讲四层的顺序，看它为什么坚持「不要一遍改完」。<br />
+    配套：<a href="https://aclanthology.org/2022.emnlp-main.296/" target="_blank" rel="noopener">Re3: Recursive Reprompting and Revision（ACL 2022 / EMNLP 2022，同行评议）</a>——读重写与重排序的实验设置，理解「改稿在流程内部」是什么意思；
+    <a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine（arXiv 2303.17651，预印本）</a>——读它对反馈质量与任务类型的限制，理解为什么只能收可验证的问题；
+    <a href="https://www.scribophile.com/academy/revising-improve-your-story-using-paragraphs" target="_blank" rel="noopener">Revising: Improve Your Story Using Paragraphs（社区经验）</a>——读「一段一个动作」与段落衔接，这是句子层的第一条判据。<br />
+    上一讲：<a href="../lessons/0009-continuity-and-consistency.html">第 9 讲 · 连续性与一致性</a> · 下一讲：<a href="../lessons/0011-workflow-and-tooling.html">第 11 讲 · 工具链与自动化</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 7 讲 · 场景写作</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0006-characters-and-dialogue.html">← 第 6 讲 · 人物与对话</a>
+    <a class="tag" href="../lessons/0008-style-control.html">第 8 讲 · 文风控制与 AI 腔 →</a>
+    <a class="tag" href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    <a class="tag" href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </nav>
+
+  <p class="kicker">AI 小说写作 · 第 7 讲</p>
+  <h1>场景写作：把细纲变成一段有人在场的时间</h1>
+  <p class="lede">这一讲交付一张四行的场景卡、一个能直接贴进对话的生成提示词，和一份「生成后先改什么」的四级优先级。判断标准只有一条：这一场结束时，有没有什么东西变了——如果只多了几条信息，那它不是场景，是简报。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0006-characters-and-dialogue.html">← 上一讲 · 第 6 讲 · 人物与对话</a>
+    &nbsp;·&nbsp; <a href="0008-style-control.html">下一讲 · 第 8 讲 · 文风控制与 AI 腔 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是写作方法内容，不构成法律意见；出版、版权与平台政策问题请向专业人士核实。</p>
+  </blockquote>
+
+  <h2>机制：场景是三个动作的最小闭合</h2>
+
+  <p>「场景（scene）」常被当成「一段连续发生的文字」，这个定义没法用，因为它不告诉你该删什么。可操作的版本是三个动作的闭合：<strong>有人想要一个具体的东西 → 一个具体的阻力挡住了他 → 离开时局势与进来时不同</strong>。第三个动作最容易被漏掉：模型擅长写「发生了什么」，不擅长判断「所以什么变了」。</p>
+
+  <p>变的东西可以很小，但要能指出来：一个事实被确认（他确认对方在撒谎）、一段关系位移（她第一次没有替他圆场）、一个决定被做出（他决定不报警）、一个物件易手（钥匙到了她手里）。四样都指不出来，这一场只是把上一场的信息换了个地方说。检验法：整场删掉，后面的情节会断吗？不会断，说明你在写气氛。</p>
+
+  <p>目标要具体到能被拒绝。他要的不是「弄清真相」，而是「让前台调出昨晚的访客记录」：抽象的欲望没有可被挡住的边界，具体的请求才有「给了 / 没给 / 给了假的」三种结果，各自通向不同的下一场。阻力也必须长在场景内部——只存在于回忆里的阻力没有对手，读者看到的是独白。</p>
+
+  <p>地点可以当阻力：Scribophile 的地点一文把地点参与冲突的方式拆成三条——限制行动、提供资源、暴露阶层（<strong>社区经验</strong>）。所以场景卡专有一行问「这个地方制造了什么麻烦」，而不是「这个地方长什么样」。转折（turn）不是「出事了」，是「期待被推翻」：读者跟着人物以为会 A，结果是 B，而 B 必须是这个人在这个地点、用他手上的资源会遇到的 B。巧合可以制造麻烦，不能解决麻烦——用巧合收尾，读者会觉得被耍（手艺共识，不是实验结论）。</p>
+
+  <h2>机制：从细纲到正文，中间隔着一次视角过滤</h2>
+
+  <p>细纲里的一行是概述：「李在雨里等到八点，王强没来，他发现自己被合伙人甩了。」从这一行到正文，不是「加形容词」，而是决定三件事：谁在看（POV）、他在此刻会注意到什么、哪些部分压成概述。</p>
+
+  <p><strong>视角是过滤器，不是语法标签。</strong>人物的职业、恐惧与当下目标决定注意力落在哪里：刚被抢过的人先看对方的手，胃疼的人先找厕所指示牌，欠债的人先看对方有没有在算钱。所以标准不是「细不细」，而是「他此刻会不会注意到」。三条筛子：属于他的注意力吗；改变他对局面的判断吗（看见对方袖口有泥，怀疑坐实）；后面会被再次使用吗。三条都不过的细节，再好看也是噪音。</p>
+
+  <p>这就是细节经济（economy of detail）：每个细节付两笔账——占字数、抢注意力。感官不必五感齐上，实用配比是<strong>一场戏一个主感官 + 一个异常细节</strong>。视觉最容易被滑过去；气味与触觉更贴身体，更适合标记「这是谁的记忆」。异常细节是那个不该出现在这里的东西——便利店门口一双干燥的鞋。</p>
+
+  <p>节奏（pacing）由两个开关控制：句长，以及场景与概述的比例。紧张处用短句、具体名词、少从句；松弛处让句子变长，或用概述跳过两小时。均匀是最贵的错误：每句都差不多长、每段都三句，读者就读不出哪里重要——重要与否是他从你的句子形状里学来的。概述是节奏的减法，位置要对：对话中途插一句「三个月前他们也这样吵过」，气就泄了；挪到开头才成为压力。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 320" role="img" aria-labelledby="scene-title">
+      <title id="scene-title">从细纲一行到正文的转换：先用场景卡补齐目标、阻碍、转折与余波，再经视角过滤、细节经济与节奏三道处理，最后用「有没有发生改变」验收</title>
+      <defs>
+        <marker id="scene-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="16" font-size="10">细纲一行不是正文的缩写，是正文的待办</text>
+
+      <rect class="f-bg s-rule" x="8" y="26" width="404" height="30" rx="8" />
+      <text x="18" y="45" font-size="10">细纲：他在雨里等到八点，对方没来，他发现自己被甩了</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 56 L210 70" marker-end="url(#scene-arrow)" />
+
+      <rect class="f-wash s-accent" x="8" y="74" width="404" height="74" rx="8" />
+      <text class="t-accent" x="18" y="90" font-size="10">场景卡四行：写不出这四行，先别生成</text>
+      <text x="18" y="106" font-size="9.5">目标：具体到能被拒绝　｜　阻碍：谁在挡，地点制造了什么麻烦</text>
+      <text x="18" y="121" font-size="9.5">转折：期待被推翻的那一下　｜　余波：离开时谁的位置变了</text>
+      <text class="t-muted" x="18" y="140" font-size="9">地点不是背景板：它限制行动、提供资源、暴露阶层</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 148 L210 162" marker-end="url(#scene-arrow)" />
+
+      <rect class="f-bg s-rule" x="8" y="166" width="128" height="52" rx="8" />
+      <text x="16" y="182" font-size="9.5">① 视角过滤</text>
+      <text class="t-muted" x="16" y="196" font-size="8.5">只留他会注意到</text>
+      <text class="t-muted" x="16" y="208" font-size="8.5">的东西</text>
+
+      <rect class="f-bg s-rule" x="146" y="166" width="128" height="52" rx="8" />
+      <text x="154" y="182" font-size="9.5">② 细节经济</text>
+      <text class="t-muted" x="154" y="196" font-size="8.5">每个细节付两笔账：</text>
+      <text class="t-muted" x="154" y="208" font-size="8.5">字数与注意力</text>
+
+      <rect class="f-bg s-rule" x="284" y="166" width="128" height="52" rx="8" />
+      <text x="292" y="182" font-size="9.5">③ 节奏</text>
+      <text class="t-muted" x="292" y="196" font-size="8.5">句长起伏；场景</text>
+      <text class="t-muted" x="292" y="208" font-size="8.5">与概述交替</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M138 192 L144 192" marker-end="url(#scene-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M276 192 L282 192" marker-end="url(#scene-arrow)" />
+
+      <path class="s-muted" fill="none" stroke-width="1.1" d="M210 220 L210 234" marker-end="url(#scene-arrow)" />
+
+      <rect class="f-surface s-accent" x="8" y="238" width="404" height="34" rx="8" />
+      <text class="t-accent" x="18" y="253" font-size="10">验收只问一句：离开时的局势，和进来时不同吗？</text>
+      <text class="t-muted" x="18" y="266" font-size="9">不同在哪一行？答不出，回场景卡，不要改句子</text>
+
+      <text class="t-muted" x="12" y="292" font-size="9">变化可以是事实、关系、决定或物件的归属——但必须能指出来。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从上往下是转换顺序：细纲先补成场景卡四行，才允许生成；生成后经过三道处理，最后落到验收问句。三个并排方框是工序，不是改稿顺序——改稿按四级优先级：改变 → 视角 → 细节 → 节奏。先看最下面那一行，它一票否决。</figcaption>
+  </figure>
+
+  <h2>证据：场景公式来自社区经验，论文只证明「分层可控」</h2>
+
+  <p>场景卡的四行（目标、阻碍、转折、余波）改写自 Scribophile 的「三分钟场景」一文，属<strong>社区经验</strong>：它给的是可填的骨架，不是被验证过的结构定律。价值在于逼你动笔前回答「谁要什么、谁挡、怎么翻」。</p>
+
+  <p>身体语言那条同样是社区经验：用可被看见的动作承载潜台词，替代「他感到很紧张」。它被放在第三级（细节经济），因为一次解决两个问题——删掉抽象名词，同时给读者一个可读信号。地点那条用途单一：让「阻碍」那一行有地方可落。</p>
+
+  <p>论文这一侧只支持一件事：<strong>分层生成能提高可控性</strong>。DramaTron 那篇（arXiv 2209.14958，<strong>预印本，未经同行评议</strong>）让模型先产 logline、再产人物、再产场景，由行业从业者做小样本评价；作者自己写明样本量小、评价者少。所以它支持「一次只扩展一层，把上一层产物当上下文」，不支持「AI 能写剧本」。它的实验多用戏剧，篇幅短、场景密度高，迁移到长篇章节时长度与层次都不同——借结构，不借结论。</p>
+
+  <h2>决策链：写卡 → 生成 → 先判「变没变」 → 四级修</h2>
+
+  <p>顺序不能乱：没有转折的场景，句子再漂亮也还是简报。</p>
+
+  <ol class="flow">
+    <li><strong>写场景卡。</strong> 四行加两列：进（带着什么信息、情绪、资源）、出（什么变了，谁知道了什么）。任何一行写不出具体名词，就是还没想好。</li>
+    <li><strong>带上下文生成。</strong> 给模型的不是「写一场雨夜戏」，而是目标、进出状态、POV 限制、只允许一个转折、句长要求、禁止总结句。下面这张卡可整段复制。</li>
+    <li><strong>先判「有没有发生改变」。</strong> 生成完先别读句子，读结尾：离开时的局势与进来时不同吗？不同在哪一行？答不出就回第 1 步重建目标或阻力。</li>
+    <li><strong>按优先级修。</strong> 顺序是<strong>改变 → 视角 → 细节 → 节奏</strong>。理由：改变决定这一场存不存在；视角错了，细节全错；细节删干净了，才看得清节奏。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">可复制：一场戏的生成提示词</p>
+<pre><code>角色：你是场景代笔。只写这一场，不写下一场，不总结主题。
+任务：写【场景名】，汉字【600–900】字（按汉字计，写完在末尾自报字数），第三人称限知，POV 是【人物】。
+上下文：
+- 进：他带着【已知信息 / 情绪 / 手上的资源】进来
+- 出：结束时必须变的是【事实 / 关系 / 决定 / 物件的归属；可写主、副两项】
+- 本场目标：【具体到能被对方拒绝的一句话】
+- 阻力：【谁在挡；地点制造了什么麻烦】
+- POV 限制：只写【人物】能看见、听见、想到的；他不知道的事一律不写
+- 人物卡关键三项：【欲望 / 缺陷 / 这一场他怕什么】
+约束：
+- 只允许一个转折，且转折必须来自阻力，不能来自巧合
+- 句长要有明显变化：至少三处十字以内的短句
+- 不许出现总结句（「他终于明白」「从今往后」）
+- 不许用「仿佛」「宛如」引出比喻；全篇比喻最多一个
+- 情绪一律写成动作或注意力，不写「他感到 X」
+- 输出前自检，并在末尾列出：十字以内短句数（≥3）/ 比喻数（≤1）/ 总结句（0）
+输出：正文；末尾另起一行，用一句话写「这一场改变了什么」。</code></pre>
+    <p>最后那句是给你验收用的，成稿时删掉。它逼模型自己回答一遍「变没变」——它答不上来的场次，多数也确实没变。</p>
+  </div>
+
+  <table>
+    <caption>生成后先改什么：四级优先级（从上往下改，不要跳级）</caption>
+    <thead>
+      <tr><th>级别</th><th>先改什么</th><th>判定问句</th><th>常见改法</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>一、改变</strong></td><td>这一场有没有发生位移</td><td>离开时谁的位置、知识或决定不同了？</td><td>加一个能被指出的变化；加不上就合并进相邻场景</td></tr>
+      <tr><td><strong>二、视角</strong></td><td>信息是不是这个人能拿到的</td><td>这句话谁看见的？他有渠道知道吗？</td><td>删掉越权信息，或改成他能观察到的痕迹</td></tr>
+      <tr><td><strong>三、细节</strong></td><td>每个细节有没有付账</td><td>它承担性格、处境、伏笔中的哪一项？</td><td>不承担就删；直述情绪换成动作</td></tr>
+      <tr><td><strong>四、节奏</strong></td><td>句长与场景／概述比例</td><td>紧张处有没有短句？哪里该压成概述？</td><td>打散均匀句长；把铺垫段改成一句概述</td></tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <p class="card-title">教学示例：一段生成文本的逐句修改（本讲自写，不是模型真实输出）</p>
+    <p>场景卡：目标——让王强出来签合同；阻碍——进不去写字楼，八点半清场；转折——电话占线，确认对方在躲；余波——他决定不再等。</p>
+    <p><strong>问题版：</strong></p>
+<pre><code>雨下得很大，街道上空无一人。李明站在银行门口的台阶上，心里充满了焦虑与不安。他看了看手表，已经八点了，王强还没有来。他感到很失望，同时也开始思考，也许王强真的不会来了。雨声渐渐变大，仿佛在诉说着他内心的孤独。</code></pre>
+    <table>
+      <thead>
+        <tr><th>原句</th><th>命中的问题</th><th>改后</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>雨下得很大，街道上空无一人。</td><td>视角越权：谁在数街上的人？「很大」是概括，不指向任何东西</td><td>雨点砸在银行门廊的铁皮檐上，声音大得要侧过身说话。</td></tr>
+        <tr><td>心里充满了焦虑与不安。</td><td>直述情绪，两个近义抽象名词叠加，读者拿不到信号</td><td>他把手机翻过来又翻过去，屏幕上还是七点五十二分那条没被读的消息。</td></tr>
+        <tr><td>他看了看手表，已经八点了。</td><td>套话动作；时间信息与上一句重复，没有代价</td><td>卷帘门在他身后落下一半，保安说八点半要清场。</td></tr>
+        <tr><td>感到很失望，同时开始思考……</td><td>解释加替读者下结论；「思考」是空动词</td><td>他给王强的公司打了个电话，占线。他听完了整段忙音。</td></tr>
+        <tr><td>雨声渐渐变大，仿佛在诉说着他内心的孤独。</td><td>拟人加抒情总结，模型最典型的收束方式</td><td>删。对面写字楼有一半的灯灭了。</td></tr>
+      </tbody>
+    </table>
+    <p><strong>改后：</strong></p>
+<pre><code>雨点砸在银行门廊的铁皮檐上，声音大得要侧过身说话。李明把手机翻过来又翻过去，屏幕上还是七点五十二分那条没被读的消息。卷帘门在他身后落下一半，保安说八点半要清场。他给王强的公司打了个电话，占线。他听完了整段忙音，然后走到雨里，往王强公司的方向走。</code></pre>
+    <p>改后仍不是好小说，只是通过了四级检查：有位移（从等到走）、视角一致、细节付账（铁皮檐的响声与「清场」一起把他推到街上，否则他站着不动也说得通）、节奏有起伏。它缺余波——要更硬，可以让他走进雨里时手机震了一下，他没有拿出来看。</p>
+  </div>
+
+  <h2>常见误区：四种把场景写成信息栏的写法</h2>
+
+  <p><strong>一、场景等于信息传递。</strong>「读者需要知道主角欠了多少钱」不是场景目标，是作者需求。按读者需求写，人物就会停下来互相解释。检验法：删掉这段信息，人物会怎样？只有读者受影响，那它是设定说明。</p>
+
+  <p><strong>二、描写越多越有氛围。</strong>氛围来自限制与选择，不来自密度。注意力预算在一场戏里大致固定，你多写一条街景，就少一条能让人物做判断的线索。堆到第三段还没出现「他要什么」，读者读到的是犹豫。</p>
+
+  <p><strong>三、生成文本可以直接用。</strong>模型的默认输出恰好是场景的反面：均匀的句长、每段一个收束、每个情绪都解释、每个转折都铺垫。它给你的是可裁的坯料；把它当草稿用，你要做的是删。</p>
+
+  <p><strong>四、把对话当场景的全部。</strong>只有台词的场景会浮在空中：没有身体、没有空间、没有可摆弄的物件，人物就只能互相说话，然后开始解释设定。给每个人一件手上的事（收拾桌子、找零钱、系鞋带），对话立刻有了阻力和停顿。</p>
+
+  <p class="ask">这一讲哪里没说清？回到 OpenCode 直接问你的老师：把卡住的那一步、你用的模型和你写出的场景卡贴出来，让老师帮你判断是目标不够具体、视角越权，还是这一场本来就该合并掉。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.scribophile.com/academy/formula-and-the-3-minute-scene" target="_blank" rel="noopener">Formula and the 3-Minute Scene（Scribophile Academy，社区经验，核实 2026-12-11）</a>
+    —— 读它把场景拆成目标、冲突、转折的那几节；本讲场景卡的四行就是从这里改写成的字段，注意它谈的是短场景公式，不是长篇章法。<br />
+    配套：<a href="https://www.scribophile.com/academy/place-in-fiction" target="_blank" rel="noopener">Place in Fiction: The Power of Setting as Character</a>——读地点如何限制行动、提供资源、暴露阶层，用来填场景卡里「地点制造了什么麻烦」那一行；
+    <a href="https://www.scribophile.com/academy/using-the-subtext-of-body-language-in-storytelling" target="_blank" rel="noopener">Using the Subtext of Body Language in Storytelling</a>——读它用动作替代直述情绪的例子，对照本讲第三级修改；
+    <a href="https://arxiv.org/abs/2209.14958" target="_blank" rel="noopener">Co-Writing Screenplays and Theatre Scripts with Language Models（arXiv 2209.14958，预印本）</a>——读它的层级化生成设置与作者自己写的局限，理解「一次只扩展一层」为什么比一口气生成可控。<br />
+    上一讲：<a href="../lessons/0006-characters-and-dialogue.html">第 6 讲 · 人物与对话</a> · 下一讲：<a href="../lessons/0008-style-control.html">第 8 讲 · 文风控制与 AI 腔</a> ·
+    速查：<a href="../reference/0001-prompt-workflow-cheatsheet.html">提示词与流程速查</a> ·
+    <a href="../reference/0002-revision-checklist.html">改稿检查清单</a>
+  </p>
+
+</body>
+</html>
