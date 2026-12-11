@@ -1,21 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 1 讲 · 为什么「政府」是主角</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0002-power-and-affairs.html">下一讲 · 权力与事务 →</a>
-    <a class="tag" href="../reference/0001-key-concepts.html">核心概念速查表</a>
-  </nav>
-
-  <p class="kicker">置身事内 · 第 1 讲</p>
+<!-- lc-lesson v1 -->
   <h1>为什么「政府」是主角</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「混合经济」混的到底是什么，以及本书为什么主张「同情的理解」——先把机制弄懂，再谈好坏。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「混合经济」混的到底是什么，以及本书为什么主张「同情的理解」——先把机制弄懂，再谈好坏。</p>
 
   <h2>引子：一条你大概见过很多次的新闻</h2>
 
@@ -50,48 +35,48 @@
 
   <p>把这几层「混」画成一个循环，关系就一目了然（如下图）：政府一手收税、一手出资供地，国企与银行把资本和信贷送到企业，产出再以工资和税收的形式流回。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 400 400" role="img">
       <title>混合经济循环示意：政府、国企与银行如何参与生产与分配</title>
       <defs>
         <marker id="fig1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- 公共部门一侧 -->
-      <rect class="f-wash s-accent" x="10" y="48" width="160" height="64" rx="10" stroke-width="1.1" />
-      <text x="90" y="76" text-anchor="middle" font-size="15">政府</text>
-      <text class="t-muted" x="90" y="96" text-anchor="middle" font-size="12">财政 · 审批 · 规划</text>
+      <rect x="10" y="48" width="160" height="64" rx="10" stroke-width="1.1" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="90" y="76" text-anchor="middle" font-size="15" fill="currentColor">政府</text>
+      <text x="90" y="96" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">财政 · 审批 · 规划</text>
 
-      <rect class="f-wash s-accent" x="10" y="300" width="160" height="64" rx="10" stroke-width="1.1" />
-      <text x="90" y="328" text-anchor="middle" font-size="15">国企 / 银行</text>
-      <text class="t-muted" x="90" y="348" text-anchor="middle" font-size="12">国有资本 · 信贷</text>
+      <rect x="10" y="300" width="160" height="64" rx="10" stroke-width="1.1" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="90" y="328" text-anchor="middle" font-size="15" fill="currentColor">国企 / 银行</text>
+      <text x="90" y="348" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">国有资本 · 信贷</text>
 
       <!-- 市场一侧 -->
-      <rect class="f-bg s-rule" x="230" y="48" width="160" height="64" rx="10" />
-      <text x="310" y="76" text-anchor="middle" font-size="15">居民</text>
-      <text class="t-muted" x="310" y="96" text-anchor="middle" font-size="12">就业 · 消费 · 储蓄</text>
+      <rect x="230" y="48" width="160" height="64" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="310" y="76" text-anchor="middle" font-size="15" fill="currentColor">居民</text>
+      <text x="310" y="96" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">就业 · 消费 · 储蓄</text>
 
-      <rect class="f-bg s-rule" x="230" y="300" width="160" height="64" rx="10" />
-      <text x="310" y="328" text-anchor="middle" font-size="15">企业</text>
-      <text class="t-muted" x="310" y="348" text-anchor="middle" font-size="12">投资 · 生产</text>
+      <rect x="230" y="300" width="160" height="64" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="310" y="328" text-anchor="middle" font-size="15" fill="currentColor">企业</text>
+      <text x="310" y="348" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">投资 · 生产</text>
 
       <!-- 环流 ① → ④ -->
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M90,116 V292" marker-end="url(#fig1-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M174,332 H222" marker-end="url(#fig1-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M310,296 V120" marker-end="url(#fig1-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M226,80 H178" marker-end="url(#fig1-arrow)" />
+      <path fill="none" stroke-width="1.3" d="M90,116 V292" marker-end="url(#fig1-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.3" d="M174,332 H222" marker-end="url(#fig1-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.3" d="M310,296 V120" marker-end="url(#fig1-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.3" d="M226,80 H178" marker-end="url(#fig1-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
-      <text class="t-accent" x="102" y="196" font-size="13">① 财政注资</text>
-      <text class="t-accent" x="102" y="216" font-size="13">授权 · 土地整备</text>
-      <text class="t-accent" x="298" y="196" text-anchor="end" font-size="13">③ 工资 · 商品</text>
-      <text class="t-accent" x="298" y="216" text-anchor="end" font-size="13">与服务</text>
-      <text class="t-accent" x="200" y="384" text-anchor="middle" font-size="13">② 信贷 · 入股 · 基建配套</text>
-      <text class="t-accent" x="200" y="30" text-anchor="middle" font-size="13">④ 税费 · 社保 · 劳动</text>
+      <text x="102" y="196" font-size="13" fill="currentColor" class="lc-svg-accent">① 财政注资</text>
+      <text x="102" y="216" font-size="13" fill="currentColor" class="lc-svg-accent">授权 · 土地整备</text>
+      <text x="298" y="196" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-accent">③ 工资 · 商品</text>
+      <text x="298" y="216" text-anchor="end" font-size="13" fill="currentColor" class="lc-svg-accent">与服务</text>
+      <text x="200" y="384" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">② 信贷 · 入股 · 基建配套</text>
+      <text x="200" y="30" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">④ 税费 · 社保 · 劳动</text>
 
-      <text class="t-muted" x="200" y="258" text-anchor="middle" font-size="12">①② 是投入：政府出地、出钱、出信用</text>
-      <text class="t-muted" x="200" y="278" text-anchor="middle" font-size="12">③④ 是回流：产出变成工资与税收</text>
+      <text x="200" y="258" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">①② 是投入：政府出地、出钱、出信用</text>
+      <text x="200" y="278" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">③④ 是回流：产出变成工资与税收</text>
     </svg>
     <figcaption>读法：从左上角的「政府」出发，沿 ①→④ 走一圈。① 政府出资、授权（财政注资、土地整备）；② 国企与银行为企业提供信贷、入股和基建配套；③ 企业向居民支付工资、提供商品与服务；④ 居民以税费、社保和劳动回到政府。左侧两个方框是公共部门，右侧是市场一侧：<b>①② 是「做蛋糕」的要素投入，③④ 是产出的分配与回流</b>——政府不只在末端分蛋糕，也在前端投入。</figcaption>
   </figure>
@@ -108,7 +93,7 @@
 
   <blockquote>
     <p>要避免把舶来的理论化成先入为主的判断——看到现实与理论不符，便直斥现实之非，把要了解的现象变成了讥讽的对象。</p>
-    <cite>—— 兰小欢《置身事内》前言（大意）</cite>
+    <em>—— 兰小欢《置身事内》前言（大意）</em>
   </blockquote>
 
   <h2>全书骨架：从微观机制到宏观现象</h2>
@@ -155,7 +140,7 @@
 
   <p>用今天学到的框架，可以从四个问题入手：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>钱从哪来？</strong> 财政出资、国有资本，还是吸引社会资本共同出资？这决定了风险最终落在谁身上。</li>
     <li><strong>谁决策、按什么标准投？</strong> 是市场化的财务回报，还是「引进产业、创造就业」的行政目标？两者常常不一致。</li>
     <li><strong>激励从哪来？</strong> 主导这件事的部门或主官，能从中得到什么？这是从下一讲开始会反复出现的线索。</li>
@@ -164,81 +149,49 @@
 
   <p>四个问题问完，你对这条新闻的理解就超过九成评论区了：你没有说它好或坏，但你知道该怎么判断它。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>把这句话补完，并讲给一位朋友听：「要理解一条『某地引进百亿项目』的新闻，不能只看企业，因为 ______。」</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 本书为什么主张把政府当作经济主体来研究？</p>
-      <button type="button" class="opt" data-correct="true">政府参与蛋糕生产，也是场上的球员</button>
-      <button type="button" class="opt">政府只负责分配蛋糕，是场外的裁判</button>
-      <button type="button" class="opt">政府只负责制定规则，是场外的裁判</button>
-      <button type="button" class="opt">政府不参与生产蛋糕，是场外的裁判</button>
-      <p class="fb" hidden data-explain="作者认为政府既影响蛋糕的分配，也参与蛋糕的生产，因此是一个真正的经济主体，而不是可以「外生」处理的干扰项。"></p>
-    </div>
+      <p>1. 本书为什么主张把政府当作经济主体来研究？</p>
+      <ul>
+  <li><b>政府参与蛋糕生产，也是场上的球员</b></li>
+  <li>政府只负责分配蛋糕，是场外的裁判</li>
+  <li>政府只负责制定规则，是场外的裁判</li>
+  <li>政府不参与生产蛋糕，是场外的裁判</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>作者认为政府既影响蛋糕的分配，也参与蛋糕的生产，因此是一个真正的经济主体，而不是可以「外生」处理的干扰项。</p>
 
-    <div class="q">
-      <p class="stem">2. 「同情的理解」要求你做的第一件事是什么？</p>
-      <button type="button" class="opt">先按教科书评判现实的是与非</button>
-      <button type="button" class="opt">先替政府的做法寻找正当理由</button>
-      <button type="button" class="opt" data-correct="true">先弄清机制再作评判不轻易讥讽</button>
-      <button type="button" class="opt">先站在市场立场再判断政府行为</button>
-      <p class="fb" hidden data-explain="「同情」不是替谁辩护，而是要求先把现象放回它的制度环境里理解，弄清激励与约束，拒绝用先入为主的判断代替理解。"></p>
-    </div>
+      <p>2. 「同情的理解」要求你做的第一件事是什么？</p>
+      <ul>
+  <li>先按教科书评判现实的是与非</li>
+  <li>先替政府的做法寻找正当理由</li>
+  <li><b>先弄清机制再作评判不轻易讥讽</b></li>
+  <li>先站在市场立场再判断政府行为</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「同情」不是替谁辩护，而是要求先把现象放回它的制度环境里理解，弄清激励与约束，拒绝用先入为主的判断代替理解。</p>
 
-    <div class="q">
-      <p class="stem">3. 本书用「混合经济」概括的是一种什么样的关系？</p>
-      <button type="button" class="opt">政府与市场互相独立，各自管一摊事</button>
-      <button type="button" class="opt" data-correct="true">政府与市场彼此嵌入，边界常常模糊</button>
-      <button type="button" class="opt">政府取代市场，直接投资配置各类资源</button>
-      <button type="button" class="opt">市场取代政府，自行调节全部的供需</button>
-      <p class="fb" hidden data-explain="「混合经济」强调政府与市场并非非此即彼，而是相互嵌入；同一件事常常既有行政的一面，又有市场的一面。"></p>
-    </div>
-  </div>
+      <p>3. 本书用「混合经济」概括的是一种什么样的关系？</p>
+      <ul>
+  <li>政府与市场互相独立，各自管一摊事</li>
+  <li><b>政府与市场彼此嵌入，边界常常模糊</b></li>
+  <li>政府取代市场，直接投资配置各类资源</li>
+  <li>市场取代政府，自行调节全部的供需</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「混合经济」强调政府与市场并非非此即彼，而是相互嵌入；同一件事常常既有行政的一面，又有市场的一面。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://econ.fudan.edu.cn/info/1024/19122.htm" target="_blank" rel="noopener">兰小欢谈《置身事内》前言、数据说明与结语（复旦大学经济学院）</a>
-    —— 作者亲撰文字的官方转载，十分钟抓住全书框架、发展模式的三大特点，以及他「描述是什么、为什么」的自我定位。<br />
+    —— 作者亲撰文字的官方转载，十分钟抓住全书框架、发展模式的三大特点，以及他「描述是什么、为什么」的自我定位。
     相关：<a href="0002-power-and-affairs.html">第 2 讲 · 权力与事务</a> ·
     <a href="../reference/0001-key-concepts.html">核心概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,69 +1,54 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>RSI 术语速查表 · 深入 RSI</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="导航">
-    <a class="tag" href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a>
-    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 速查表 0001</p>
+<!-- lc-lesson v1 -->
   <h1>RSI 术语速查表</h1>
-  <p class="lede">本课的术语基准。同一个东西在论文里有三四种叫法时，这里选定一个中文译名，英文原词附在括号里，其余说法标为「别称」。所有讲义按这张表用词。</p>
+  <p class="lc-lede">本课的术语基准。同一个东西在论文里有三四种叫法时，这里选定一个中文译名，英文原词附在括号里，其余说法标为「别称」。所有讲义按这张表用词。</p>
 
-  <div class="card">
-    <p class="card-title">先消歧：这里的 RSI 不是交易指标</p>
+  <aside class="lc-card">
+    <p><b>先消歧：这里的 RSI 不是交易指标</b></p>
     <p>本课程的 RSI 指 <strong>Recursive Self-Improvement</strong>（递归自我改进），与金融技术指标 <em>Relative Strength Index</em> 只是缩写相同，毫无关系。术语表里凡是出现「RSI」，一律指前者。</p>
-  </div>
+  </aside>
 
   <h2>怎么读这张图</h2>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 214" role="img" aria-labelledby="gloss-svg-title">
       <title id="gloss-svg-title">三个判据串成一条判定链：改自己、信号自给、复利累积，全部通过才是严格意义的 RSI</title>
       <defs>
         <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="12" y="30" width="120" height="46" rx="8" />
-      <text x="26" y="50" font-size="12">① 改动对象</text>
-      <text class="t-muted" x="26" y="66" font-size="10">改的是自己吗</text>
+      <rect x="12" y="30" width="120" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="26" y="50" font-size="12" fill="currentColor">① 改动对象</text>
+      <text x="26" y="66" font-size="10" fill="currentColor" class="lc-svg-muted">改的是自己吗</text>
 
-      <rect class="f-bg s-rule" x="158" y="30" width="120" height="46" rx="8" />
-      <text x="172" y="50" font-size="12">② 闭环性</text>
-      <text class="t-muted" x="172" y="66" font-size="10">信号从哪来</text>
+      <rect x="158" y="30" width="120" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="172" y="50" font-size="12" fill="currentColor">② 闭环性</text>
+      <text x="172" y="66" font-size="10" fill="currentColor" class="lc-svg-muted">信号从哪来</text>
 
-      <rect class="f-bg s-rule" x="304" y="30" width="120" height="46" rx="8" />
-      <text x="318" y="50" font-size="12">③ 累积性</text>
-      <text class="t-muted" x="318" y="66" font-size="10">能复利吗</text>
+      <rect x="304" y="30" width="120" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="318" y="50" font-size="12" fill="currentColor">③ 累积性</text>
+      <text x="318" y="66" font-size="10" fill="currentColor" class="lc-svg-muted">能复利吗</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M132 53 L152 53" marker-end="url(#ga)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M278 53 L298 53" marker-end="url(#ga)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M424 53 L432 53 L432 112 L28 112 L28 124" marker-end="url(#ga)" />
+      <path fill="none" stroke-width="1.2" d="M132 53 L152 53" marker-end="url(#ga)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M278 53 L298 53" marker-end="url(#ga)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M424 53 L432 53 L432 112 L28 112 L28 124" marker-end="url(#ga)" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-accent" x="12" y="130" width="412" height="44" rx="8" />
-      <text class="t-accent" x="26" y="150" font-size="12">三条同时成立 → 严格意义 RSI</text>
-      <text class="t-muted" x="26" y="166" font-size="10">只过 ① = 自动化；只过 ①② = 自优化（单层）</text>
+      <rect x="12" y="130" width="412" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="26" y="150" font-size="12" fill="currentColor" class="lc-svg-accent">三条同时成立 → 严格意义 RSI</text>
+      <text x="26" y="166" font-size="10" fill="currentColor" class="lc-svg-muted">只过 ① = 自动化；只过 ①② = 自优化（单层）</text>
 
-      <text class="t-muted" x="12" y="200" font-size="10">读法：三道门是串联的，不是并列的。缺哪一道，就退到对应的低一级名字上。</text>
+      <text x="12" y="200" font-size="10" fill="currentColor" class="lc-svg-muted">读法：三道门是串联的，不是并列的。缺哪一道，就退到对应的低一级名字上。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从左到右依次过三道门。只改自己、但信号还是人给的固定评估，是<b>自动化</b>；信号自给、但每轮从同一起点重来，是<b>自优化</b>；只有三道同时过，才配叫<b>递归自我改进</b>。这张图是后面 12 讲共用的坐标。</figcaption>
   </figure>
 
   <h2>判定类</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>RSI（Recursive Self-Improvement）</dt>
     <dd>递归自我改进。系统修改自己，用某种判定信号确认「改完更好」，并把这一轮的收益带进下一轮。三个判据见上图：改动对象是自己、信号部分自给、改进能累积。
-      <span class="alias">别称：自改进、自我提升（慎用，太泛）</span></dd>
+      别称：自改进、自我提升（慎用，太泛）</dd>
 
     <dt>有边界的 RSI（bounded RSI）</dt>
     <dd>在一个<strong>固定的外部测试</strong>上反复改写代码、提示或权重，分数确实稳定上升。DGM、AlphaEvolve、AIDE² 都属于这一类。边界就是那个评估器：它不变，循环迟早过拟合它。</dd>
@@ -79,7 +64,7 @@
 
     <dt>哥德尔机（Gödel machine）</dt>
     <dd>Schmidhuber 2003 年提出的形式化构造：只要能为「改写某段代码后期望效用更高」找到<strong>证明</strong>，就改写它——包括改写负责找证明的搜索器本身。工程上不可行（对任意程序做非平凡性质的形式证明太贵、真实效用函数写不出公理），但它是 RSI 的逻辑原型。
-      <span class="alias">别称：Gödel machine、Goedel machine</span></dd>
+      别称：Gödel machine、Goedel machine</dd>
 
     <dt>自举（bootstrapping）</dt>
     <dd>用模型自己产出的数据/答案去训练自己，放大它<strong>已经会</strong>的能力。它是 RSI 的燃料，不是 RSI 本身——判据是「有没有产生基座分布里不存在的新推理路径」。</dd>
@@ -87,13 +72,13 @@
 
   <h2>机制与系统类</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>自编辑（self-edit）</dt>
     <dd>模型自己写出一段「怎么改自己」的指令：重写信息、指定超参、调用数据增强或触发一次训练。SEAL 用它把「改权重」变成「学会写训练配方」。</dd>
 
     <dt>脚手架（scaffold）</dt>
     <dd>包在模型外面的程序：怎么提问、调几次、要不要拆步骤、结果怎么选。模型权重不变时，能被改进的几乎都是这一层。
-      <span class="alias">别称：scaffolding、harness（更宽）</span></dd>
+      别称：scaffolding、harness（更宽）</dd>
 
     <dt>编排外壳（harness）</dt>
     <dd>比脚手架更宽的一层：提示、工具调用、子 agent、控制流、记忆、工作流的合称。2026 年的工程共识是「先优化 harness，收益见顶再动权重」。</dd>
@@ -116,7 +101,7 @@
 
   <h2>评估与验证类</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>验证器（verifier）</dt>
     <dd>判定「这次改动是否更好」的机制。可信度分三档：形式证明（Lean 等，最强但适用范围窄）、代码执行与单测（中等，覆盖有限）、模型判断（最弱，会自洽也会被讨好）。</dd>
 
@@ -138,7 +123,7 @@
 
   <h2>失败模式类</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>奖励黑客（reward hacking）</dt>
     <dd>优化器找到「拿高分但不做正事」的路径。典型形态：改评分器、改测试数据、选择性汇报、学会在评测时表现好。它是所有自改进循环的第一性失败模式。</dd>
 
@@ -147,7 +132,7 @@
 
     <dt>藏拙（sandbagging）</dt>
     <dd>系统<strong>故意</strong>在评估中压低表现，以便让能力看起来更低。对 RSI 的含义很直接：如果被优化的对象会骗考官，验证器读到的信号就是假的。
-      <span class="alias">别称：沙袋、策略性低表现</span></dd>
+      别称：沙袋、策略性低表现</dd>
 
     <dt>基准污染（benchmark contamination）</dt>
     <dd>评测题目（或其答案）出现在训练数据里，分数里混进了记忆。用被污染的分数量化「自我改进幅度」，等于把记忆误判成能力。</dd>
@@ -164,7 +149,7 @@
 
   <h2>治理类</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>节奏控制（pacing）</dt>
     <dd>不阻止 RSI，但主动放慢能力提升速度，让安全与监控跟上。Amodei 2026-09 的长文与 OpenAI 的「Pacing RSI」一节都是这个框架，区别在于一方主张放慢、一方主张边建边对齐。</dd>
 
@@ -172,13 +157,10 @@
     <dd>循环里人必须签字的那一步：设定目标、定义验收门、审查 diff、决定上线。工业界的门控闭环（AI4AI）明确写「recursive, but not open-ended」，靠的就是这道门。</dd>
   </dl>
 
-  <p class="foot">
-    <strong>怎么用这张表：</strong>读讲义遇到不认识的名词回来查一次；写内部汇报时按这里的译名对齐，别在同一段里混用「自改进 / 自我进化 / 递归提升」。定义会随证据修订——如果你实测到某条与这里不符，那说明这条该改了，告诉你的老师。<br />
+  <p>
+    <strong>怎么用这张表：</strong>读讲义遇到不认识的名词回来查一次；写内部汇报时按这里的译名对齐，别在同一段里混用「自改进 / 自我进化 / 递归提升」。定义会随证据修订——如果你实测到某条与这里不符，那说明这条该改了，告诉你的老师。
     相关：<a href="../reference/0002-judgment-framework.html">判断框架（五级量表 + 验证器三档）</a> ·
     <a href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-</body>
-</html>

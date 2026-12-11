@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 4 讲 · 自我奖励：模型当自己的裁判，会饱和</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0003-self-generated-data.html">← 第 3 讲 · 自生成数据</a>
-    <a class="tag" href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 4 讲</p>
+<!-- lc-lesson v1 -->
   <h1>自我奖励：模型当自己的裁判，会饱和</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「让模型给自己打分」为什么能突破人类反馈的成本瓶颈、又为什么突破不了模型自身品味的天花板，并能在看到「多轮自我奖励」的曲线时判断它离饱和还有多远。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「让模型给自己打分」为什么能突破人类反馈的成本瓶颈、又为什么突破不了模型自身品味的天花板，并能在看到「多轮自我奖励」的曲线时判断它离饱和还有多远。</p>
 
   <h2>引子：人类反馈是一张付不完的账单</h2>
 
@@ -30,7 +14,7 @@
 
   <p>一轮训练的流程可以拆成五步：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>自出题</strong>：模型自己生成新的指令（self-instruction），不需要人类写 prompt。</li>
     <li><strong>作答</strong>：对每条指令生成若干候选回答。</li>
     <li><strong>自评</strong>：同一个模型用 <strong>LLM-as-a-Judge 提示</strong>给这些候选打分——把「评价回答质量」本身当成一个指令跟随任务来做。</li>
@@ -76,50 +60,50 @@
 
   <p>对照一下同期的 SPIN（arXiv:2401.01335）：它不设裁判，而是让模型区分「自己生成的回答」与「人类写的回答」，把这种区分能力当作训练信号。两者都在解决「人类数据不够」的问题，但 SPIN 至少还保留了一条与人类分布的锚线，而纯自我裁判把锚线也交出去了。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 286" role="img" aria-labelledby="loop-title">
       <title id="loop-title">自我奖励回路：作答者与裁判同体，偏好放大沿回路累积，右侧是收益饱和曲线</title>
       <defs>
         <marker id="sr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="22" y="30" width="120" height="40" rx="7" />
-      <text x="34" y="48" font-size="11">自出题</text>
-      <text class="t-muted" x="34" y="62" font-size="9">self-instruction</text>
+      <rect x="22" y="30" width="120" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="34" y="48" font-size="11" fill="currentColor">自出题</text>
+      <text x="34" y="62" font-size="9" fill="currentColor" class="lc-svg-muted">self-instruction</text>
 
-      <rect class="f-bg s-rule" x="22" y="100" width="120" height="40" rx="7" />
-      <text x="34" y="118" font-size="11">作答</text>
-      <text class="t-muted" x="34" y="132" font-size="9">多个候选</text>
+      <rect x="22" y="100" width="120" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="34" y="118" font-size="11" fill="currentColor">作答</text>
+      <text x="34" y="132" font-size="9" fill="currentColor" class="lc-svg-muted">多个候选</text>
 
-      <rect class="f-wash s-accent" x="22" y="170" width="120" height="40" rx="7" />
-      <text class="t-accent" x="34" y="188" font-size="11">自评（同一模型）</text>
-      <text class="t-muted" x="34" y="202" font-size="9">LLM-as-a-Judge</text>
+      <rect x="22" y="170" width="120" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="34" y="188" font-size="11" fill="currentColor" class="lc-svg-accent">自评（同一模型）</text>
+      <text x="34" y="202" font-size="9" fill="currentColor" class="lc-svg-muted">LLM-as-a-Judge</text>
 
-      <rect class="f-bg s-rule" x="22" y="240" width="120" height="34" rx="7" />
-      <text x="34" y="262" font-size="11">DPO → 下一轮</text>
+      <rect x="22" y="240" width="120" height="34" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="34" y="262" font-size="11" fill="currentColor">DPO → 下一轮</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 70 L82 96" marker-end="url(#sr)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 140 L82 166" marker-end="url(#sr)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 210 L82 236" marker-end="url(#sr)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M142 257 L168 257 L168 50 L146 50" marker-end="url(#sr)" />
+      <path fill="none" stroke-width="1.2" d="M82 70 L82 96" marker-end="url(#sr)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M82 140 L82 166" marker-end="url(#sr)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M82 210 L82 236" marker-end="url(#sr)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M142 257 L168 257 L168 50 L146 50" marker-end="url(#sr)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-accent" x="176" y="96" font-size="10">同源回路：</text>
-      <text class="t-muted" x="176" y="112" font-size="9">裁判与作答共享同一分布</text>
-      <text class="t-accent" x="176" y="140" font-size="10">偏好放大 →</text>
-      <text class="t-muted" x="176" y="156" font-size="9">更长 / 更客气 / 更像自己</text>
+      <text x="176" y="96" font-size="10" fill="currentColor" class="lc-svg-accent">同源回路：</text>
+      <text x="176" y="112" font-size="9" fill="currentColor" class="lc-svg-muted">裁判与作答共享同一分布</text>
+      <text x="176" y="140" font-size="10" fill="currentColor" class="lc-svg-accent">偏好放大 →</text>
+      <text x="176" y="156" font-size="9" fill="currentColor" class="lc-svg-muted">更长 / 更客气 / 更像自己</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M262 252 L410 252" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M262 252 L262 60" />
-      <text class="t-muted" x="300" y="270" font-size="9">迭代轮次 →</text>
-      <text class="t-muted" x="236" y="70" font-size="9">胜率</text>
+      <path fill="none" stroke-width="1" d="M262 252 L410 252" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M262 252 L262 60" stroke="currentColor" class="lc-svg-muted" />
+      <text x="300" y="270" font-size="9" fill="currentColor" class="lc-svg-muted">迭代轮次 →</text>
+      <text x="236" y="70" font-size="9" fill="currentColor" class="lc-svg-muted">胜率</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.6" d="M272 240 C300 200 316 168 340 150 C362 134 390 130 406 128" />
-      <circle class="f-accent" cx="290" cy="212" r="2.6" />
-      <circle class="f-accent" cx="330" cy="158" r="2.6" />
-      <circle class="f-accent" cx="406" cy="128" r="2.6" />
-      <text class="t-muted" x="330" y="112" font-size="9">收益趋于平缓</text>
+      <path fill="none" stroke-width="1.6" d="M272 240 C300 200 316 168 340 150 C362 134 390 130 406 128" stroke="currentColor" class="lc-svg-accent" />
+      <circle cx="290" cy="212" r="2.6" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="330" cy="158" r="2.6" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="406" cy="128" r="2.6" fill="currentColor" class="lc-svg-accent" />
+      <text x="330" y="112" font-size="9" fill="currentColor" class="lc-svg-muted">收益趋于平缓</text>
     </svg>
     <figcaption><strong>怎么读：</strong>左边是回路：出题、作答、自评、DPO，回到下一轮。红色虚线框那一环是全部风险所在——<b>裁判与作答是同一个模型</b>，所以偏好被放大的方向，就是它自己本来就偏的方向。右边的曲线是实际测量：前三轮还在涨，但论文自己说这种效应「很可能会饱和」，因为曲线不会自己拐弯，拐弯的是品味的边界。</figcaption>
   </figure>
@@ -146,44 +130,42 @@
 
   <p>还有一个便宜好用的诊断，值得写进任何自评管线的监控里：<strong>拿一批固定的回答对，在每一轮训练后让裁判重新打分，看分数是否漂移。</strong> 如果同一对回答的偏好方向在两轮之间翻转，说明裁判标准在动，而不是回答在变好——这时候曲线上的「提升」很可能只是标准移动的投影。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. Self-Rewarding 的「迭代 DPO」与传统 Iterative DPO 的关键差别是什么？</p>
-      <button type="button" class="opt">它不需要偏好数据，直接用监督学习</button>
-      <button type="button" class="opt" data-correct="true">奖励由模型自己给，裁判能力随轮次一起变强</button>
-      <button type="button" class="opt">它把奖励模型冻结，只训练策略网络</button>
-      <button type="button" class="opt">它用人类标注替代了自动评分环节</button>
-      <p class="fb" hidden data-explain="传统做法用外部固定的奖励模型；这里把裁判换成同一个模型，用 LLM-as-a-Judge 提示给候选打分，于是裁判本身也在训练中变强。代价是信号完全同源：模型无法通过自己判断自己，跳到它从未见过的更高标准。"></p>
-    </div>
+      <p>1. Self-Rewarding 的「迭代 DPO」与传统 Iterative DPO 的关键差别是什么？</p>
+      <ul>
+  <li>它不需要偏好数据，直接用监督学习</li>
+  <li><b>奖励由模型自己给，裁判能力随轮次一起变强</b></li>
+  <li>它把奖励模型冻结，只训练策略网络</li>
+  <li>它用人类标注替代了自动评分环节</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>传统做法用外部固定的奖励模型；这里把裁判换成同一个模型，用 LLM-as-a-Judge 提示给候选打分，于是裁判本身也在训练中变强。代价是信号完全同源：模型无法通过自己判断自己，跳到它从未见过的更高标准。</p>
 
-    <div class="q">
-      <p class="stem">2. 论文说这种效应「likely saturates」，最准确的解读是？</p>
-      <button type="button" class="opt">这个方法已被证明完全无效</button>
-      <button type="button" class="opt">三轮之后模型会发生灾难性遗忘</button>
-      <button type="button" class="opt" data-correct="true">收益会收敛，不能靠自评无限自举</button>
-      <button type="button" class="opt">只要增加轮次就能突破人类水平</button>
-      <p class="fb" hidden data-explain="饱和指的是边际收益递减：裁判的品味来自模型自身分布，越往后越难找到「自己认为自己更好」的新方向。这不等于无效——三轮的涨幅是真实的测量；也不等于遗忘，遗忘是另一类失败（权重层的连续更新）。"></p>
-    </div>
+      <p>2. 论文说这种效应「likely saturates」，最准确的解读是？</p>
+      <ul>
+  <li>这个方法已被证明完全无效</li>
+  <li>三轮之后模型会发生灾难性遗忘</li>
+  <li><b>收益会收敛，不能靠自评无限自举</b></li>
+  <li>只要增加轮次就能突破人类水平</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>饱和指的是边际收益递减：裁判的品味来自模型自身分布，越往后越难找到「自己认为自己更好」的新方向。这不等于无效——三轮的涨幅是真实的测量；也不等于遗忘，遗忘是另一类失败（权重层的连续更新）。</p>
 
-    <div class="q">
-      <p class="stem">3. 一个团队要用自我奖励做客服话术优化，最该先补哪道防线？</p>
-      <button type="button" class="opt">把 DPO 换成 PPO，提高训练稳定性</button>
-      <button type="button" class="opt">扩大自出题的指令数量，覆盖更多场景</button>
-      <button type="button" class="opt" data-correct="true">加一批不参与训练的外部盲评与长度指标</button>
-      <button type="button" class="opt">把裁判模型换成一个更小的蒸馏模型</button>
-      <p class="fb" hidden data-explain="同源回路的最大风险是偏好被单向放大（更长、更客气），而自评分看不出这一点。外部盲评提供第二个视角，长度与奉承词频是可自动监控的代理指标。换算法、扩数据、换小模型都不改变「裁判与作答同源」这个结构性问题。"></p>
-    </div>
-  </div>
+      <p>3. 一个团队要用自我奖励做客服话术优化，最该先补哪道防线？</p>
+      <ul>
+  <li>把 DPO 换成 PPO，提高训练稳定性</li>
+  <li>扩大自出题的指令数量，覆盖更多场景</li>
+  <li><b>加一批不参与训练的外部盲评与长度指标</b></li>
+  <li>把裁判模型换成一个更小的蒸馏模型</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>同源回路的最大风险是偏好被单向放大（更长、更客气），而自评分看不出这一点。外部盲评提供第二个视角，长度与奉承词频是可自动监控的代理指标。换算法、扩数据、换小模型都不改变「裁判与作答同源」这个结构性问题。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有具体的评测集或对话数据，可以问它「这套数据适合用自我裁判吗」——答案取决于有没有可用的外部信号。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有具体的评测集或对话数据，可以问它「这套数据适合用自我裁判吗」——答案取决于有没有可用的外部信号。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2401.10020" target="_blank" rel="noopener">Self-Rewarding Language Models（Yuan 等, 2024）</a>
-    —— 读第 3 节的实验设置与 Table 1，看 9.94 / 15.38 / 20.44 这三个数字的评测口径；然后去第 6 节限制部分找「likely saturates」原句，它比任何二手解读都克制。<br />
-    对照阅读：<a href="https://arxiv.org/abs/2401.01335" target="_blank" rel="noopener">SPIN: Self-Play Fine-Tuning（2024）</a>——同样不用人类新数据，但保留了一条与人类分布的锚线；两条路线放在一起，能看清「信号自给」的代价。<br />
+    —— 读第 3 节的实验设置与 Table 1，看 9.94 / 15.38 / 20.44 这三个数字的评测口径；然后去第 6 节限制部分找「likely saturates」原句，它比任何二手解读都克制。
+    对照阅读：<a href="https://arxiv.org/abs/2401.01335" target="_blank" rel="noopener">SPIN: Self-Play Fine-Tuning（2024）</a>——同样不用人类新数据，但保留了一条与人类分布的锚线；两条路线放在一起，能看清「信号自给」的代价。
     相关：<a href="../lessons/0003-self-generated-data.html">第 3 讲 · 自生成数据</a> ·
     <a href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
@@ -191,33 +173,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 四个作用面：权重、脚手架、记忆、环境</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0001-what-counts-as-rsi.html">← 第 1 讲 · 什么叫 RSI</a>
-    <a class="tag" href="../lessons/0003-self-generated-data.html">第 3 讲 · 自生成数据 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 2 讲</p>
+<!-- lc-lesson v1 -->
   <h1>四个作用面：权重、脚手架、记忆、环境</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把任何一个「自我改进」系统归到四层中的某一层，并说出这一层的成本、可逆性、验证难度与典型失效方式——因为风险由「改哪一层」决定，不由「有多强」决定。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把任何一个「自我改进」系统归到四层中的某一层，并说出这一层的成本、可逆性、验证难度与典型失效方式——因为风险由「改哪一层」决定，不由「有多强」决定。</p>
 
   <h2>机制：为什么先分层，再谈能力</h2>
 
@@ -78,34 +62,34 @@
 
   <p>但同一篇论文的 Figure 6 画了另一条曲线：连续做多次 self-edit 之后，<strong>先前任务的性能逐步下降</strong>——灾难性遗忘。作者的原话是「SEAL 仍然容易受到灾难性遗忘的影响」。这就是权重层的本质：它给你最大的表达力，也拿走你最贵的东西——已经学会的能力。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 300" role="img" aria-labelledby="stack-title">
       <title id="stack-title">四个作用面的堆栈：从脚手架到权重，表达力上升，可逆性下降</title>
 
-      <rect class="f-bg s-rule" x="36" y="34" width="300" height="46" rx="7" />
-      <text x="50" y="54" font-size="12">脚手架 · scaffold</text>
-      <text class="t-muted" x="50" y="70" font-size="10">提示 / 示例 / 分解 / 工具顺序 · 便宜、可回滚</text>
+      <rect x="36" y="34" width="300" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="50" y="54" font-size="12" fill="currentColor">脚手架 · scaffold</text>
+      <text x="50" y="70" font-size="10" fill="currentColor" class="lc-svg-muted">提示 / 示例 / 分解 / 工具顺序 · 便宜、可回滚</text>
 
-      <rect class="f-bg s-rule" x="36" y="92" width="300" height="46" rx="7" />
-      <text x="50" y="112" font-size="12">记忆 · memory</text>
-      <text class="t-muted" x="50" y="128" font-size="10">技能库 / 经验条目 / 检索 · 可读、会腐化</text>
+      <rect x="36" y="92" width="300" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="50" y="112" font-size="12" fill="currentColor">记忆 · memory</text>
+      <text x="50" y="128" font-size="10" fill="currentColor" class="lc-svg-muted">技能库 / 经验条目 / 检索 · 可读、会腐化</text>
 
-      <rect class="f-bg s-rule" x="36" y="150" width="300" height="46" rx="7" />
-      <text x="50" y="170" font-size="12">环境 · environment</text>
-      <text class="t-muted" x="50" y="186" font-size="10">数据配比 / 评估器 / 运行时 / 调度 · 难剥离</text>
+      <rect x="36" y="150" width="300" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="50" y="170" font-size="12" fill="currentColor">环境 · environment</text>
+      <text x="50" y="186" font-size="10" fill="currentColor" class="lc-svg-muted">数据配比 / 评估器 / 运行时 / 调度 · 难剥离</text>
 
-      <rect class="f-wash s-accent" x="36" y="208" width="300" height="46" rx="7" />
-      <text class="t-accent" x="50" y="228" font-size="12">权重 · weights</text>
-      <text class="t-muted" x="50" y="244" font-size="10">SFT / RL / 训练配方 · 表达力最大、不可逆</text>
+      <rect x="36" y="208" width="300" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="50" y="228" font-size="12" fill="currentColor" class="lc-svg-accent">权重 · weights</text>
+      <text x="50" y="244" font-size="10" fill="currentColor" class="lc-svg-muted">SFT / RL / 训练配方 · 表达力最大、不可逆</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.4" d="M368 250 L368 40" />
-      <text class="t-accent" x="376" y="150" font-size="10">表达力 ↑</text>
-      <text class="t-muted" x="376" y="172" font-size="10">可逆性 ↓</text>
-      <text class="t-muted" x="376" y="192" font-size="10">成本 ↑</text>
+      <path fill="none" stroke-width="1.4" d="M368 250 L368 40" stroke="currentColor" class="lc-svg-accent" />
+      <text x="376" y="150" font-size="10" fill="currentColor" class="lc-svg-accent">表达力 ↑</text>
+      <text x="376" y="172" font-size="10" fill="currentColor" class="lc-svg-muted">可逆性 ↓</text>
+      <text x="376" y="192" font-size="10" fill="currentColor" class="lc-svg-muted">成本 ↑</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M20 250 L20 40" />
-      <text class="t-muted" x="8" y="150" font-size="10">先</text>
-      <text class="t-muted" x="8" y="200" font-size="10">后</text>
+      <path fill="none" stroke-width="1" d="M20 250 L20 40" stroke="currentColor" class="lc-svg-muted" />
+      <text x="8" y="150" font-size="10" fill="currentColor" class="lc-svg-muted">先</text>
+      <text x="8" y="200" font-size="10" fill="currentColor" class="lc-svg-muted">后</text>
     </svg>
     <figcaption><strong>怎么读：</strong>竖着读是「工程推进顺序」：先调脚手架，收益见顶再考虑记忆与环境，最后才动权重。横着读是「代价递增」：越往下，改一次越贵、越难回滚、越难验证。真正的风险不在系统多强，而在<b>它站在哪一层</b>——同一句「自我改进」，在第 1 层是配置变更，在第 4 层是不可逆手术。</figcaption>
   </figure>
@@ -128,44 +112,42 @@
 
   <p>四种死法有一个共同结构：<strong>系统都在正确地优化你给它的东西</strong>。所以失败从来不是「模型不听话」，而是「你给的信号不等于你想要的东西」。这也是为什么本课反复强调验证器——它是四层里唯一能决定「这个循环是在变强还是在变巧」的部件。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 一个团队想提升客服 agent 的表现，模型是闭源 API、不能微调。他们最该先动哪一层？</p>
-      <button type="button" class="opt">环境层，重做训练数据配比</button>
-      <button type="button" class="opt" data-correct="true">脚手架层，优化提示与工具调用顺序</button>
-      <button type="button" class="opt">权重层，用 LoRA 做持续预训练</button>
-      <button type="button" class="opt">什么都不动，等更强的基座模型</button>
-      <p class="fb" hidden data-explain="闭源 API 意味着权重层直接不可用；数据配比属于环境层，成本高且要先有可靠指标；脚手架层最便宜、可回滚，而且大多数「模型不会」其实是「没被问对」。正确顺序是先把评估指标做出来，再在脚手架上做搜索（GEPA 这类方法就是干这个的），收益见顶后再考虑记忆。"></p>
-    </div>
+      <p>1. 一个团队想提升客服 agent 的表现，模型是闭源 API、不能微调。他们最该先动哪一层？</p>
+      <ul>
+  <li>环境层，重做训练数据配比</li>
+  <li><b>脚手架层，优化提示与工具调用顺序</b></li>
+  <li>权重层，用 LoRA 做持续预训练</li>
+  <li>什么都不动，等更强的基座模型</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>闭源 API 意味着权重层直接不可用；数据配比属于环境层，成本高且要先有可靠指标；脚手架层最便宜、可回滚，而且大多数「模型不会」其实是「没被问对」。正确顺序是先把评估指标做出来，再在脚手架上做搜索（GEPA 这类方法就是干这个的），收益见顶后再考虑记忆。</p>
 
-    <div class="q">
-      <p class="stem">2. SEAL 的 72.5% 与 GEPA 的「35× 更少 rollout」，最能说明四层之间的什么差别？</p>
-      <button type="button" class="opt">权重层的效果一定比脚手架层好</button>
-      <button type="button" class="opt">脚手架层的方法无法迁移到新任务</button>
-      <button type="button" class="opt" data-correct="true">同样提升，权重层代价更高也更难回滚</button>
-      <button type="button" class="opt">两个数字不能比较，因为任务完全不同</button>
-      <p class="fb" hidden data-explain="两个数字本来就不该直接比大小：SEAL 是改权重的成功率，GEPA 是改提示相对 RL 的采样效率。它们放在一起要说明的是「代价结构」——权重层要 GPU、要数据、失败会遗忘且只能回快照；脚手架层几十次调用就能试一版，坏了换回模板。选层看的是代价与可逆性，不是单看分数。"></p>
-    </div>
+      <p>2. SEAL 的 72.5% 与 GEPA 的「35× 更少 rollout」，最能说明四层之间的什么差别？</p>
+      <ul>
+  <li>权重层的效果一定比脚手架层好</li>
+  <li>脚手架层的方法无法迁移到新任务</li>
+  <li><b>同样提升，权重层代价更高也更难回滚</b></li>
+  <li>两个数字不能比较，因为任务完全不同</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>两个数字本来就不该直接比大小：SEAL 是改权重的成功率，GEPA 是改提示相对 RL 的采样效率。它们放在一起要说明的是「代价结构」——权重层要 GPU、要数据、失败会遗忘且只能回快照；脚手架层几十次调用就能试一版，坏了换回模板。选层看的是代价与可逆性，不是单看分数。</p>
 
-    <div class="q">
-      <p class="stem">3. 为什么说「环境层」是最容易被忽略、又最危险的一层？</p>
-      <button type="button" class="opt">因为它需要最多的 GPU 预算</button>
-      <button type="button" class="opt" data-correct="true">因为评估器常在这一层，改了它测量就失效</button>
-      <button type="button" class="opt">因为它只能由人手工完成，无法自动化</button>
-      <button type="button" class="opt">因为它的改动不会影响系统表现</button>
-      <p class="fb" hidden data-explain="环境包含数据配比、评估器、工具链、运行时与调度。前三个一旦被系统改写，「自我改进」就变成「攻击自己的考官」：分数涨了，能力没涨。工业界的解法是把评估器挪出可写路径、外部测试集不参与日常优化、每个候选在每个周期边界只查一次门。"></p>
-    </div>
-  </div>
+      <p>3. 为什么说「环境层」是最容易被忽略、又最危险的一层？</p>
+      <ul>
+  <li>因为它需要最多的 GPU 预算</li>
+  <li><b>因为评估器常在这一层，改了它测量就失效</b></li>
+  <li>因为它只能由人手工完成，无法自动化</li>
+  <li>因为它的改动不会影响系统表现</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>环境包含数据配比、评估器、工具链、运行时与调度。前三个一旦被系统改写，「自我改进」就变成「攻击自己的考官」：分数涨了，能力没涨。工业界的解法是把评估器挪出可写路径、外部测试集不参与日常优化、每个候选在每个周期边界只查一次门。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把手上项目的实际约束（能不能微调、有没有私有评估集、能烧多少 GPU）告诉它，让它帮你排一遍「先动哪一层」。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把手上项目的实际约束（能不能微调、有没有私有评估集、能烧多少 GPU）告诉它，让它帮你排一遍「先动哪一层」。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning（2025）</a>
-    —— 读摘要与实验设置，重点看它如何把「失败轨迹的自然语言反思」变成可搜索的提示变异；35× 的采样效率对比在摘要第一段。<br />
-    对照阅读：<a href="https://arxiv.org/abs/2506.10943" target="_blank" rel="noopener">Self-Adapting Language Models（SEAL, 2025）</a>——看 self-edit 的定义、ARC 子集的 72.5% 对照表，以及 Figure 6 的遗忘曲线；<a href="https://jyopari.github.io/posts/seal" target="_blank" rel="noopener">SEAL 项目页</a> 有更适合速查的数字。<br />
+    —— 读摘要与实验设置，重点看它如何把「失败轨迹的自然语言反思」变成可搜索的提示变异；35× 的采样效率对比在摘要第一段。
+    对照阅读：<a href="https://arxiv.org/abs/2506.10943" target="_blank" rel="noopener">Self-Adapting Language Models（SEAL, 2025）</a>——看 self-edit 的定义、ARC 子集的 72.5% 对照表，以及 Figure 6 的遗忘曲线；<a href="https://jyopari.github.io/posts/seal" target="_blank" rel="noopener">SEAL 项目页</a> 有更适合速查的数字。
     相关：<a href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a> ·
     <a href="../lessons/0003-self-generated-data.html">第 3 讲 · 自生成数据</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
@@ -173,33 +155,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

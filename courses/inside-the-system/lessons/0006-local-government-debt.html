@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 地方政府债务：城投、隐性债务与置换</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0005-land-finance.html">← 上一讲 · 土地财政与土地金融</a>
-    <a class="tag" href="../reference/0001-key-concepts.html">核心概念速查表</a>
-    <a class="tag" href="0007-government-in-industrialization.html">下一讲 · 工业化中的政府 →</a>
-  </nav>
-
-  <p class="kicker">置身事内 · 第 6 讲</p>
+<!-- lc-lesson v1 -->
   <h1>地方政府债务：城投、隐性债务与债务置换</h1>
-  <p class="lede">一句话目标：读完这一讲，你能分清「显性债务」与「隐性债务」，并会用「谁借的、用什么还、期限多长」这三问，去拆任何一条地方债新闻。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能分清「显性债务」与「隐性债务」，并会用「谁借的、用什么还、期限多长」这三问，去拆任何一条地方债新闻。</p>
 
   <p>上一讲看清了地方是怎么靠土地「挣」和「借」的（<a href="0005-land-finance.html">回到第 5 讲</a>）。这一讲专门顺着「借」这条线往下走，看地方政府投融资是怎么做大的、债务又是怎么分类、置换与化解的——这是本书第三章的主题。</p>
 
@@ -44,7 +28,7 @@
 
   <h2>二、两种债务：显性与隐性</h2>
 
-  <dl class="glossary">
+  <dl>
     <dt>显性债务</dt>
     <dd>纳入预算管理、以地方政府债券或其他明确的政府债务形式举借的债务。借多少、谁来还，账面上看得见、管得住，受限额与预算约束。</dd>
 
@@ -54,62 +38,62 @@
 
   <p>把「融资怎么走」和「债务怎么分层」放在一张图里，就不容易再混<strong>（如下图）</strong>：上半是钱从哪来、到哪里去，下半是同一堆债务里必须先分开的两本账。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 400 504" role="img" aria-labelledby="fig6-title">
       <title id="fig6-title">政府注资担保、城投平台融资、银行贷款与城投债、基建项目的流程图，并区分显性债务与隐性债务</title>
       <defs>
         <marker id="arrow6" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-          <path d="M0 0 L10 5 L0 10 z" class="f-accent" />
+          <path d="M0 0 L10 5 L0 10 z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="100" y="24" width="200" height="48" rx="9" />
-      <text class="t-accent" x="200" y="54" text-anchor="middle" font-size="15">地方政府</text>
+      <rect x="100" y="24" width="200" height="48" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="200" y="54" text-anchor="middle" font-size="15" fill="currentColor" class="lc-svg-accent">地方政府</text>
 
-      <path class="s-accent" stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M200 72 L200 96" />
-      <text class="t-muted" x="210" y="90" font-size="11.5">注入土地、股权，并提供担保</text>
+      <path stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M200 72 L200 96" stroke="currentColor" class="lc-svg-accent" />
+      <text x="210" y="90" font-size="11.5" fill="currentColor" class="lc-svg-muted">注入土地、股权，并提供担保</text>
 
-      <rect class="f-bg s-rule" x="70" y="100" width="260" height="48" rx="9" />
-      <text class="t-accent" x="200" y="130" text-anchor="middle" font-size="13.5">城投平台（政府融资平台公司）</text>
+      <rect x="70" y="100" width="260" height="48" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="200" y="130" text-anchor="middle" font-size="13.5" fill="currentColor" class="lc-svg-accent">城投平台（政府融资平台公司）</text>
 
-      <path class="s-accent" stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M160 148 L125 184" />
-      <path class="s-accent" stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M240 148 L275 184" />
-      <text class="t-muted" x="200" y="176" text-anchor="middle" font-size="11.5">抵押 · 发债 · 借款</text>
+      <path stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M160 148 L125 184" stroke="currentColor" class="lc-svg-accent" />
+      <path stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M240 148 L275 184" stroke="currentColor" class="lc-svg-accent" />
+      <text x="200" y="176" text-anchor="middle" font-size="11.5" fill="currentColor" class="lc-svg-muted">抵押 · 发债 · 借款</text>
 
-      <rect class="f-bg s-rule" x="40" y="186" width="150" height="50" rx="9" />
-      <text class="t-accent" x="115" y="209" text-anchor="middle" font-size="13.5">银行贷款</text>
-      <text class="t-muted" x="115" y="227" text-anchor="middle" font-size="10.5">平台借款 · 隐性</text>
+      <rect x="40" y="186" width="150" height="50" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="115" y="209" text-anchor="middle" font-size="13.5" fill="currentColor" class="lc-svg-accent">银行贷款</text>
+      <text x="115" y="227" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">平台借款 · 隐性</text>
 
-      <rect class="f-bg s-rule" x="210" y="186" width="150" height="50" rx="9" />
-      <text class="t-accent" x="285" y="209" text-anchor="middle" font-size="13.5">发行城投债</text>
-      <text class="t-muted" x="285" y="227" text-anchor="middle" font-size="10.5">平台举债 · 隐性</text>
+      <rect x="210" y="186" width="150" height="50" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="285" y="209" text-anchor="middle" font-size="13.5" fill="currentColor" class="lc-svg-accent">发行城投债</text>
+      <text x="285" y="227" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">平台举债 · 隐性</text>
 
-      <path class="s-accent" stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M115 236 L115 262" />
-      <path class="s-accent" stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M285 236 L285 262" />
+      <path stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M115 236 L115 262" stroke="currentColor" class="lc-svg-accent" />
+      <path stroke-width="1.4" fill="none" marker-end="url(#arrow6)" d="M285 236 L285 262" stroke="currentColor" class="lc-svg-accent" />
 
-      <rect class="f-bg s-rule" x="40" y="266" width="320" height="58" rx="9" />
-      <text class="t-accent" x="200" y="294" text-anchor="middle" font-size="13.5">基建项目：道路、管网、园区、安置房</text>
-      <text class="t-muted" x="200" y="314" text-anchor="middle" font-size="11">回收慢、单看现金流难融资 → 打包</text>
+      <rect x="40" y="266" width="320" height="58" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="200" y="294" text-anchor="middle" font-size="13.5" fill="currentColor" class="lc-svg-accent">基建项目：道路、管网、园区、安置房</text>
+      <text x="200" y="314" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">回收慢、单看现金流难融资 → 打包</text>
 
-      <line class="s-rule" stroke-width="1" stroke-dasharray="4 4" x1="20" y1="340" x2="150" y2="340" />
-      <line class="s-rule" stroke-width="1" stroke-dasharray="4 4" x1="250" y1="340" x2="380" y2="340" />
-      <text class="t-muted" x="200" y="344" text-anchor="middle" font-size="12">债务的两层归属</text>
+      <line stroke-width="1" stroke-dasharray="4 4" x1="20" y1="340" x2="150" y2="340" stroke="currentColor" class="lc-svg-line" />
+      <line stroke-width="1" stroke-dasharray="4 4" x1="250" y1="340" x2="380" y2="340" stroke="currentColor" class="lc-svg-line" />
+      <text x="200" y="344" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">债务的两层归属</text>
 
-      <rect class="f-bg s-rule" x="20" y="356" width="360" height="58" rx="9" />
-      <text class="t-accent" x="36" y="380" font-size="13.5">显性债务 ＝ 地方政府债券</text>
-      <text class="t-muted" x="36" y="401" font-size="11.5">省级在限额内发行，纳入预算与限额管理，账面看得见</text>
+      <rect x="20" y="356" width="360" height="58" rx="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="36" y="380" font-size="13.5" fill="currentColor" class="lc-svg-accent">显性债务 ＝ 地方政府债券</text>
+      <text x="36" y="401" font-size="11.5" fill="currentColor" class="lc-svg-muted">省级在限额内发行，纳入预算与限额管理，账面看得见</text>
 
-      <rect class="f-wash s-rule" x="20" y="428" width="360" height="58" rx="9" />
-      <text class="t-accent" x="36" y="452" font-size="13.5">隐性债务 ＝ 城投平台举债</text>
-      <text class="t-muted" x="36" y="473" font-size="11.5">平台借款、政府担保、明股实债；账外，但有兜底预期</text>
+      <rect x="20" y="428" width="360" height="58" rx="9" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="36" y="452" font-size="13.5" fill="currentColor" class="lc-svg-accent">隐性债务 ＝ 城投平台举债</text>
+      <text x="36" y="473" font-size="11.5" fill="currentColor" class="lc-svg-muted">平台借款、政府担保、明股实债；账外，但有兜底预期</text>
     </svg>
     <figcaption>上半部分是一条<strong>资金与信用的通道</strong>：政府把土地、收益权、股权和担保送到平台，平台再以抵押、发债、借款取得资金，投入现金流回收很慢的基建项目——所以需要「赚钱的带不赚钱的」打包。下半部分是<strong>两本账</strong>：同样的钱，由省级政府依法举借、纳入预算的，是<strong>显性债务</strong>；由平台举借、政府担保或默认兜底的，是<strong>隐性债务</strong>。一条债新闻先分清它落在哪一层，再谈风险与化解。</figcaption>
   </figure>
 
-  <div class="card">
-    <span class="card-title">别混</span>
+  <aside class="lc-card">
+    <b>别混</b>
     <p>「地方债」不等于只指公开发行的地方政府债券。真正让监管棘手、让市场反复猜测规模的，往往是那部分账上看不见、却与政府信用纠缠在一起的<strong>隐性债务</strong>。判断一条新闻是否要紧，先问一句：它讲的是显性的那本账，还是隐性的那本账？</p>
-  </div>
+  </aside>
 
   <h2>三、风险从哪来</h2>
 
@@ -148,8 +132,8 @@
 
   <h2>六、用这个框架看一条新闻</h2>
 
-  <div class="card">
-    <span class="card-title">三问法：谁借的、用什么还、期限多长</span>
+  <aside class="lc-card">
+    <b>三问法：谁借的、用什么还、期限多长</b>
     <p>给自己定一个动作：以后看到任何一条地方债新闻，先拆三问，再看它对不对得上。例如标题<strong>「某市城投公司完成一笔债务的提前兑付，融资成本明显下降」</strong>。</p>
     <ol>
       <li><strong>谁借的？</strong> 是政府自己（显性），还是平台公司（隐性）？两者的法律归属、约束条件和风险处置方式都不一样。</li>
@@ -157,76 +141,44 @@
       <li><strong>期限多长？</strong> 借短投长就是错配。看到「提前兑付」「成本下降」，要追问换了什么、换长还是换短、是谁出的钱。</li>
     </ol>
     <p>三问答完，你通常就能判断：这条新闻是「缓解了压力」，还是「把压力挪到了以后」。而这两种判断，往往正是同一条新闻的两个标题。</p>
-  </div>
+  </aside>
 
-  <div class="quiz" aria-label="随堂测验">
-    <span class="card-title">回顾 · 点选项，立刻看解析</span>
+    <b>回顾 · 点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 地方政府的隐性债务主要指什么？</p>
-      <button type="button" class="opt" data-correct="true">平台借款与各种担保形成的债务</button>
-      <button type="button" class="opt">政府债券形成的纳入预算的债务</button>
-      <button type="button" class="opt">居民按揭与消费贷款形成的债务</button>
-      <button type="button" class="opt">企业发债与银行信贷形成的债务</button>
-      <p class="fb" hidden data-explain="隐性债务指平台公司借款、政府担保或变相担保等形成的债务。法律上不直接算政府的，但市场普遍认为政府会兜底——「隐」的主要是这份兜底预期。"></p>
-    </div>
+      <p>1. 地方政府的隐性债务主要指什么？</p>
+      <ul>
+  <li><b>平台借款与各种担保形成的债务</b></li>
+  <li>政府债券形成的纳入预算的债务</li>
+  <li>居民按揭与消费贷款形成的债务</li>
+  <li>企业发债与银行信贷形成的债务</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>隐性债务指平台公司借款、政府担保或变相担保等形成的债务。法律上不直接算政府的，但市场普遍认为政府会兜底——「隐」的主要是这份兜底预期。</p>
 
-    <div class="q">
-      <p class="stem">2. 2014 年修改的新《预算法》之后，合法发债主体主要是谁？</p>
-      <button type="button" class="opt">县级政府可依法发行政府债券</button>
-      <button type="button" class="opt">城投公司可依法发行政府债券</button>
-      <button type="button" class="opt" data-correct="true">省级政府可依法发行政府债券</button>
-      <button type="button" class="opt">商业银行可依法发行政府债券</button>
-      <p class="fb" hidden data-explain="新《预算法》赋予省级政府在限额内依法举债的权限，市县确需举债的由省级代为举借，同时要求剥离融资平台的政府融资职能。制度上「开正门、堵后门」。"></p>
-    </div>
+      <p>2. 2014 年修改的新《预算法》之后，合法发债主体主要是谁？</p>
+      <ul>
+  <li>县级政府可依法发行政府债券</li>
+  <li>城投公司可依法发行政府债券</li>
+  <li><b>省级政府可依法发行政府债券</b></li>
+  <li>商业银行可依法发行政府债券</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>新《预算法》赋予省级政府在限额内依法举债的权限，市县确需举债的由省级代为举借，同时要求剥离融资平台的政府融资职能。制度上「开正门、堵后门」。</p>
 
-    <div class="q">
-      <p class="stem">3. 2015 年起推行的「债务置换」，主要做了什么？</p>
-      <button type="button" class="opt" data-correct="true">用低息长期债券置换高息旧债</button>
-      <button type="button" class="opt">用高息短期贷款置换低息旧债</button>
-      <button type="button" class="opt">用土地出让收入偿还全部旧债</button>
-      <button type="button" class="opt">用财政转移支付偿还全部旧债</button>
-      <p class="fb" hidden data-explain="债务置换是用期限更长、利率更低的地方政府债券，置换平台贷款、城投债等高息存量债务，延长期限、降低成本、缓释风险——即以时间换空间。2014 年末经清理甄别的地方政府债务余额约 15.4 万亿元。"></p>
-    </div>
-  </div>
+      <p>3. 2015 年起推行的「债务置换」，主要做了什么？</p>
+      <ul>
+  <li><b>用低息长期债券置换高息旧债</b></li>
+  <li>用高息短期贷款置换低息旧债</li>
+  <li>用土地出让收入偿还全部旧债</li>
+  <li>用财政转移支付偿还全部旧债</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>债务置换是用期限更长、利率更低的地方政府债券，置换平台贷款、城投债等高息存量债务，延长期限、降低成本、缓释风险——即以时间换空间。2014 年末经清理甄别的地方政府债务余额约 15.4 万亿元。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="http://www.mof.gov.cn/zhengwuxinxi/caijingshidian/zgcjb/201602/t20160205_1664668.htm" target="_blank" rel="noopener">财政部〈2015：中国地方债务管理改革元年〉（中国财经报）</a>
-    —— 官方口径回顾新《预算法》与 43 号文之后的债务管理、清理甄别与置换，含 15.4 万亿元这一关键数字的出处；读完可再回原书第三章「政府投融资与债务」对照。<br />
+    —— 官方口径回顾新《预算法》与 43 号文之后的债务管理、清理甄别与置换，含 15.4 万亿元这一关键数字的出处；读完可再回原书第三章「政府投融资与债务」对照。
     相关：<a href="0005-land-finance.html">第 5 讲 · 土地财政与土地金融</a> ·
     <a href="0007-government-in-industrialization.html">第 7 讲 · 工业化中的政府</a> ·
     <a href="../reference/0001-key-concepts.html">核心概念速查表</a>
   </p>
 
-  <p class="ask">对某笔具体债务想追下去？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。它能帮你把「谁借的、用什么还、期限多长」这三问逐条拆开；「显性／隐性」「置换／再融资」这些词若还分不清，也随时可以问。</p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>
+  <p>对某笔具体债务想追下去？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。它能帮你把「谁借的、用什么还、期限多长」这三问逐条拆开；「显性／隐性」「置换／再融资」这些词若还分不清，也随时可以问。</p>

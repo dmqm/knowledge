@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 权力与事务：事权是怎么分的</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0001-why-government-is-the-player.html">← 上一讲 · 为什么政府是主角</a>
-    <a class="tag" href="../reference/0001-key-concepts.html">核心概念速查表</a>
-    <a class="tag" href="0003-incentives-and-competition.html">下一讲 · 激励与竞争 →</a>
-  </nav>
-
-  <p class="kicker">置身事内 · 第 2 讲</p>
+<!-- lc-lesson v1 -->
   <h1>权力与事务：事权是怎么分的</h1>
-  <p class="lede">一句话目标：读完这一讲，你能用「外部性、规模经济、复杂信息」三条道理，判断一项公共服务大致该由哪一级政府办，并说清「条块」在现实里的样子。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能用「外部性、规模经济、复杂信息」三条道理，判断一项公共服务大致该由哪一级政府办，并说清「条块」在现实里的样子。</p>
 
   <h2>引子：一条修了一半的路</h2>
 
@@ -42,79 +26,79 @@
 
   <p>把纵向的「条」和横向的「块」放进同一张图，再加上五级层级与属地管理，整张网就清楚了（如下图）。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 400 460" role="img">
       <title>条块关系图：五级政府层级中的「条条」与「块块」</title>
       <defs>
         <marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
-      <text class="t-accent" x="106" y="26" text-anchor="middle" font-size="13">块块：地方政府</text>
-      <text class="t-muted" x="106" y="44" text-anchor="middle" font-size="10">领导 · 人事任免</text>
-      <text class="t-accent" x="294" y="26" text-anchor="middle" font-size="13">条条：同一业务线</text>
-      <text class="t-muted" x="294" y="44" text-anchor="middle" font-size="10">业务指导 · 逐级对应</text>
+      <text x="106" y="26" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">块块：地方政府</text>
+      <text x="106" y="44" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">领导 · 人事任免</text>
+      <text x="294" y="26" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">条条：同一业务线</text>
+      <text x="294" y="44" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">业务指导 · 逐级对应</text>
 
-      <text class="t-muted" transform="rotate(-90 18 231)" x="18" y="231" text-anchor="middle" font-size="11">五级政府层级</text>
+      <text transform="rotate(-90 18 231)" x="18" y="231" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">五级政府层级</text>
 
       <!-- 左侧：块（地方政府） -->
-      <rect class="f-bg s-rule" x="30" y="64" width="152" height="46" rx="8" />
-      <text x="106" y="93" text-anchor="middle" font-size="13">中央政府</text>
+      <rect x="30" y="64" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="106" y="93" text-anchor="middle" font-size="13" fill="currentColor">中央政府</text>
 
-      <rect class="f-bg s-rule" x="30" y="136" width="152" height="46" rx="8" />
-      <text x="106" y="165" text-anchor="middle" font-size="13">省政府</text>
+      <rect x="30" y="136" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="106" y="165" text-anchor="middle" font-size="13" fill="currentColor">省政府</text>
 
-      <rect class="f-bg s-rule" x="30" y="208" width="152" height="46" rx="8" />
-      <text x="106" y="237" text-anchor="middle" font-size="13">市政府</text>
+      <rect x="30" y="208" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="106" y="237" text-anchor="middle" font-size="13" fill="currentColor">市政府</text>
 
-      <rect class="f-bg s-rule" x="30" y="280" width="152" height="46" rx="8" />
-      <text x="106" y="309" text-anchor="middle" font-size="13">县政府</text>
+      <rect x="30" y="280" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="106" y="309" text-anchor="middle" font-size="13" fill="currentColor">县政府</text>
 
-      <rect class="f-bg s-rule" x="30" y="352" width="152" height="46" rx="8" />
-      <text x="106" y="381" text-anchor="middle" font-size="13">乡镇政府</text>
+      <rect x="30" y="352" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="106" y="381" text-anchor="middle" font-size="13" fill="currentColor">乡镇政府</text>
 
       <!-- 右侧：条（业务线） -->
-      <rect class="f-bg s-rule" x="218" y="64" width="152" height="46" rx="8" />
-      <text x="294" y="93" text-anchor="middle" font-size="13">中央部委</text>
+      <rect x="218" y="64" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="294" y="93" text-anchor="middle" font-size="13" fill="currentColor">中央部委</text>
 
-      <rect class="f-bg s-rule" x="218" y="136" width="152" height="46" rx="8" />
-      <text x="294" y="165" text-anchor="middle" font-size="13">省 厅</text>
+      <rect x="218" y="136" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="294" y="165" text-anchor="middle" font-size="13" fill="currentColor">省 厅</text>
 
-      <rect class="f-bg s-rule" x="218" y="208" width="152" height="46" rx="8" />
-      <text x="294" y="237" text-anchor="middle" font-size="13">市 局</text>
+      <rect x="218" y="208" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="294" y="237" text-anchor="middle" font-size="13" fill="currentColor">市 局</text>
 
-      <rect class="f-bg s-rule" x="218" y="280" width="152" height="46" rx="8" />
-      <text x="294" y="309" text-anchor="middle" font-size="13">县 局</text>
+      <rect x="218" y="280" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="294" y="309" text-anchor="middle" font-size="13" fill="currentColor">县 局</text>
 
-      <rect class="f-bg s-rule" x="218" y="352" width="152" height="46" rx="8" />
-      <text x="294" y="381" text-anchor="middle" font-size="13">站 · 所</text>
+      <rect x="218" y="352" width="152" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="294" y="381" text-anchor="middle" font-size="13" fill="currentColor">站 · 所</text>
 
       <!-- 块内逐级领导 -->
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M106,112 V134" marker-end="url(#fig2-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M106,184 V206" marker-end="url(#fig2-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M106,256 V278" marker-end="url(#fig2-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M106,328 V350" marker-end="url(#fig2-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M106,112 V134" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M106,184 V206" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M106,256 V278" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M106,328 V350" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
       <!-- 条内业务指导 -->
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M294,112 V134" marker-end="url(#fig2-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M294,184 V206" marker-end="url(#fig2-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M294,256 V278" marker-end="url(#fig2-arrow)" />
-      <path class="s-accent" fill="none" stroke-width="1.2" d="M294,328 V350" marker-end="url(#fig2-arrow)" />
+      <path fill="none" stroke-width="1.2" d="M294,112 V134" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M294,184 V206" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M294,256 V278" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.2" d="M294,328 V350" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
       <!-- 同级：块 → 条 -->
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M184,87 H214" marker-end="url(#fig2-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M184,159 H214" marker-end="url(#fig2-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M184,231 H214" marker-end="url(#fig2-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M184,303 H214" marker-end="url(#fig2-arrow)" />
-      <path class="s-muted" fill="none" stroke-width="1.1" d="M184,375 H214" marker-end="url(#fig2-arrow)" />
+      <path fill="none" stroke-width="1.1" d="M184,87 H214" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M184,159 H214" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M184,231 H214" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M184,303 H214" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.1" d="M184,375 H214" marker-end="url(#fig2-arrow)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-muted" x="199" y="58" text-anchor="middle" font-size="10">领导 · 任免</text>
-      <text class="t-muted" x="114" y="126" font-size="10">逐级领导</text>
-      <text class="t-muted" x="302" y="126" font-size="10">业务指导</text>
+      <text x="199" y="58" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">领导 · 任免</text>
+      <text x="114" y="126" font-size="10" fill="currentColor" class="lc-svg-muted">逐级领导</text>
+      <text x="302" y="126" font-size="10" fill="currentColor" class="lc-svg-muted">业务指导</text>
 
-      <text class="t-muted" x="200" y="420" text-anchor="middle" font-size="11">属地管理：辖区里的事由本级政府负责，以行政区划为权责边界</text>
-      <text class="t-muted" x="200" y="440" text-anchor="middle" font-size="11">所以同一部门既受「块」领导，也受「条」的业务指导</text>
+      <text x="200" y="420" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">属地管理：辖区里的事由本级政府负责，以行政区划为权责边界</text>
+      <text x="200" y="440" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">所以同一部门既受「块」领导，也受「条」的业务指导</text>
     </svg>
     <figcaption>读法：纵向看——左列是「块」（省—市—县—乡的地方政府），从上到下逐级领导；右列是同一条业务线构成的「条」（部委→厅→局），自上而下是业务指导。横向看——每一级政府都统管本级对应的部门（横向箭头：<b>领导、人事任免</b>）。五级层级一并标在左缘。关键差别正如本讲所述：<b>「条」主要是业务关系，「块」才是领导关系</b>，因为人事任免权在地方党委和政府手里；而这一切都以行政区划为界，即属地管理。</figcaption>
   </figure>
@@ -151,10 +135,10 @@
 
   <p>本书把事权划分的最后一条原则叫<strong>激励相容</strong>：如果上级的目标和下级的自身利益不一致，下级多半不会真心去办。一条事权再合理、边界再清楚，只要办事的人没有动力，它照样落不了地。这一条是理解地方官员「为什么拼命发展经济」的钥匙，我们留到下一讲专门讲。</p>
 
-  <div class="card">
-    <span class="card-title">三条道理可能指向同一级，也可能互相打架</span>
+  <aside class="lc-card">
+    <b>三条道理可能指向同一级，也可能互相打架</b>
     <p>拿「社区医院」试试：它的受益主要在当地（→ 地方），单项规模不大但需要区域医疗网络（→ 可上可下），办好它高度依赖本地医患信息（→ 基层）。三条道理大体指向同一级，所以它由地方办很自然。再拿「跨省河流治理」试试：外部性指向高层级，规模经济指向高层级，可信息却在基层——三条方向不一致，事权就注定模糊、协调成本极高。这也解释了为什么跨界环境治理总是这么难。</p>
-  </div>
+  </aside>
 
   <h2>关键案例：为什么「垂直」与「属地」会来回摆</h2>
 
@@ -180,7 +164,7 @@
 
   <p>用今天的三条道理拆一遍：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>外部性</strong>：治理的好处外溢到下游，下游愿意为上游的治理付费——这正是把外部性「内部化」的一种办法。</li>
     <li><strong>规模经济</strong>：流域治理涉及大工程，单个县干不了、也不划算，所以需要两省或更高层级协调。</li>
     <li><strong>复杂信息</strong>：水质好不好、上游到底关没关厂，要靠监测和核定——信息由谁掌握、由谁核实，决定了协议能不能真正执行。</li>
@@ -189,81 +173,49 @@
 
   <p>四个词一摆，这条「合作协议」就不再是新闻通稿，而是一份权责与激励的设计方案。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>拿一项你身边的服务（地铁、中学、社区医院、城市绿化……），用三条道理各问一句：它的好处外溢到哪儿了？它的成本有没有规模效应？办好它最需要谁掌握信息？看看三条道理指向的层级，是不是同一级；如果不是，矛盾会出在哪里。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 按「受益范围」的道理，国防这类服务该由谁主要提供？</p>
-      <button type="button" class="opt">受益限于本地，宜中央提供</button>
-      <button type="button" class="opt">受益限于本地，宜地方提供</button>
-      <button type="button" class="opt" data-correct="true">受益遍及全国，宜中央提供</button>
-      <button type="button" class="opt">受益遍及全国，宜地方提供</button>
-      <p class="fb" hidden data-explain="公共服务的好处外溢范围越广，就越该由高层级政府提供，否则单个地方只会算自己辖区的账，投入必然不足。"></p>
-    </div>
+      <p>1. 按「受益范围」的道理，国防这类服务该由谁主要提供？</p>
+      <ul>
+  <li>受益限于本地，宜中央提供</li>
+  <li>受益限于本地，宜地方提供</li>
+  <li><b>受益遍及全国，宜中央提供</b></li>
+  <li>受益遍及全国，宜地方提供</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>公共服务的好处外溢范围越广，就越该由高层级政府提供，否则单个地方只会算自己辖区的账，投入必然不足。</p>
 
-    <div class="q">
-      <p class="stem">2. 「复杂信息」的道理，倾向于让哪一级政府来处理服务？</p>
-      <button type="button" class="opt">越依赖本地信息，宜上级办</button>
-      <button type="button" class="opt" data-correct="true">越依赖本地信息，宜基层办</button>
-      <button type="button" class="opt">越依赖外部信息，宜基层办</button>
-      <button type="button" class="opt">越依赖外部信息，宜上级办</button>
-      <p class="fb" hidden data-explain="上级难以掌握和核实本地信息，所以越依赖本地情况的服务，越适合由基层因地制宜地办；代价是指标化考核与信息失真。"></p>
-    </div>
+      <p>2. 「复杂信息」的道理，倾向于让哪一级政府来处理服务？</p>
+      <ul>
+  <li>越依赖本地信息，宜上级办</li>
+  <li><b>越依赖本地信息，宜基层办</b></li>
+  <li>越依赖外部信息，宜基层办</li>
+  <li>越依赖外部信息，宜上级办</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>上级难以掌握和核实本地信息，所以越依赖本地情况的服务，越适合由基层因地制宜地办；代价是指标化考核与信息失真。</p>
 
-    <div class="q">
-      <p class="stem">3. 「块块」为什么常被认为是真正的领导关系？</p>
-      <button type="button" class="opt">上级业务部门能决定人事的任免</button>
-      <button type="button" class="opt">地方党委政府只负责业务与指导</button>
-      <button type="button" class="opt">上级业务部门只负责业务与指导</button>
-      <button type="button" class="opt" data-correct="true">地方党委政府能决定人事的任免</button>
-      <p class="fb" hidden data-explain="「条条」多为业务关系，「块块」之所以是领导关系，是因为地方党委和政府掌握人事任免权。"></p>
-    </div>
-  </div>
+      <p>3. 「块块」为什么常被认为是真正的领导关系？</p>
+      <ul>
+  <li>上级业务部门能决定人事的任免</li>
+  <li>地方党委政府只负责业务与指导</li>
+  <li>上级业务部门只负责业务与指导</li>
+  <li><b>地方党委政府能决定人事的任免</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「条条」多为业务关系，「块块」之所以是领导关系，是因为地方党委和政府掌握人事任免权。</p>
 
-  <p class="ask">哪一条道理你觉得最站不住脚？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。无论是一个术语、一处反例，还是想让我拿你所在的城市再演一遍，都可以问。</p>
+  <p>哪一条道理你觉得最站不住脚？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。无论是一个术语、一处反例，还是想让我拿你所在的城市再演一遍，都可以问。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://book.douban.com/subject/35546622/" target="_blank" rel="noopener">兰小欢《置身事内》第一章「地方政府的权力与事务」</a>
-    —— 「外部性与规模经济」「复杂信息」「激励相容」三节及「招商引资」一节都在这一章，是本讲所有论断的第一出处。<br />
+    —— 「外部性与规模经济」「复杂信息」「激励相容」三节及「招商引资」一节都在这一章，是本讲所有论断的第一出处。
     相关：<a href="0001-why-government-is-the-player.html">第 1 讲 · 为什么政府是主角</a> ·
     <a href="0003-incentives-and-competition.html">第 3 讲 · 激励与竞争</a> ·
     <a href="../reference/0001-key-concepts.html">核心概念速查表</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

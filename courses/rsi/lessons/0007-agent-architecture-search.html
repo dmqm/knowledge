@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 7 讲 · agent 架构自搜索：ADAS、DGM 与 DGM-H</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0006-evolutionary-code-search.html">← 第 6 讲 · 进化搜索代码</a>
-    <a class="tag" href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能 →</a>
-    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 7 讲</p>
+<!-- lc-lesson v1 -->
   <h1>agent 架构自搜索：ADAS、DGM 与 DGM-H</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「把 agent 本身当搜索对象」比调提示多了什么、DGM 的 SWE-bench 20→50 是怎么来的、以及审稿人为什么说这个 50 可能只是把脚手架修到基座本该有的水平。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「把 agent 本身当搜索对象」比调提示多了什么、DGM 的 SWE-bench 20→50 是怎么来的、以及审稿人为什么说这个 50 可能只是把脚手架修到基座本该有的水平。</p>
 
   <h2>引子：改提示是一层，改 agent 是一整套</h2>
 
@@ -60,38 +44,38 @@
 
   <p>评审还提到实验成本「not-insignificant」——这与论文自己的两周、两万美元吻合，属于可以交叉验证的一条。至于「开放式 RSI 是否已被证明」，审稿人与作者的分歧不在事实，而在定义：作者证明的是「在这个 benchmark 上持续变强」，不是「变得更擅长变强」。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 300" role="img" aria-labelledby="tree-title">
       <title id="tree-title">DGM 档案树：从初始 agent 分叉出变异体，按分数入库，允许从较差的祖先再分叉</title>
 
-      <circle class="f-accent" cx="40" cy="150" r="7" />
-      <text class="t-muted" x="20" y="176" font-size="9">初始 agent 20%</text>
+      <circle cx="40" cy="150" r="7" fill="currentColor" class="lc-svg-accent" />
+      <text x="20" y="176" font-size="9" fill="currentColor" class="lc-svg-muted">初始 agent 20%</text>
 
-      <circle class="f-wash s-accent" cx="130" cy="96" r="7" />
-      <circle class="f-bg s-rule" cx="130" cy="204" r="7" />
-      <circle class="f-wash s-accent" cx="228" cy="60" r="7" />
-      <circle class="f-bg s-rule" cx="228" cy="136" r="7" />
-      <circle class="f-wash s-accent" cx="322" cy="104" r="7" />
-      <circle class="f-bg s-rule" cx="322" cy="188" r="7" />
-      <circle class="f-wash s-accent" cx="404" cy="70" r="7" />
+      <circle cx="130" cy="96" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <circle cx="130" cy="204" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <circle cx="228" cy="60" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <circle cx="228" cy="136" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <circle cx="322" cy="104" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <circle cx="322" cy="188" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <circle cx="404" cy="70" r="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M47 146 L122 102" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M47 156 L122 198" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M137 92 L220 66" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M137 100 L220 130" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M235 62 L314 100" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M235 140 L314 182" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M329 100 L396 74" />
+      <path fill="none" stroke-width="1" d="M47 146 L122 102" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M47 156 L122 198" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M137 92 L220 66" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M137 100 L220 130" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M235 62 L314 100" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M235 140 L314 182" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M329 100 L396 74" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-accent" x="250" y="42" font-size="10">50%</text>
-      <text class="t-muted" x="336" y="60" font-size="9">入库：过线</text>
-      <text class="t-muted" x="336" y="206" font-size="9">丢弃：不过线</text>
+      <text x="250" y="42" font-size="10" fill="currentColor" class="lc-svg-accent">50%</text>
+      <text x="336" y="60" font-size="9" fill="currentColor" class="lc-svg-muted">入库：过线</text>
+      <text x="336" y="206" font-size="9" fill="currentColor" class="lc-svg-muted">丢弃：不过线</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.2" stroke-dasharray="4 4" d="M137 204 L180 176 L216 148" />
-      <text class="t-accent" x="120" y="240" font-size="10">从较差的祖先再分叉</text>
-      <text class="t-muted" x="120" y="256" font-size="9">= 开放式探索，防止早熟收敛</text>
+      <path fill="none" stroke-width="1.2" stroke-dasharray="4 4" d="M137 204 L180 176 L216 148" stroke="currentColor" class="lc-svg-accent" />
+      <text x="120" y="240" font-size="10" fill="currentColor" class="lc-svg-accent">从较差的祖先再分叉</text>
+      <text x="120" y="256" font-size="9" fill="currentColor" class="lc-svg-muted">= 开放式探索，防止早熟收敛</text>
 
-      <text class="t-muted" x="20" y="286" font-size="9">每个节点 = 一个可运行的 agent 代码版本；纵轴只是示意，不是分数轴。</text>
+      <text x="20" y="286" font-size="9" fill="currentColor" class="lc-svg-muted">每个节点 = 一个可运行的 agent 代码版本；纵轴只是示意，不是分数轴。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>树上的每个点是一个完整的 agent 代码版本，边是「从父代改出来的 diff」。实心点表示过线入库，空心点表示被丢弃。真正让这棵树长开的是那条虚线回路——允许从<b>较差的祖先</b>再分叉，而不是只从当前最优往下走。这也是消融里「去掉开放式探索就早熟收敛」的图形解释。</figcaption>
   </figure>
@@ -114,44 +98,42 @@
 
   <p>这五种失败里，只有第四种会造成安全事故，其余四种都会造成<strong>认知事故</strong>：你以为自己验证了一个能力，其实验证了一个脚手架、一个评估集，或者一次运气。第 8 讲换一个方向——不改代码也不改权重，只改「记住什么」，看看那条路的天花板在哪。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. DGM 的「开放式探索」具体指什么？</p>
-      <button type="button" class="opt">每轮都随机生成一个全新的 agent</button>
-      <button type="button" class="opt" data-correct="true">从整个档案库挑父代，允许从较差的祖先分叉</button>
-      <button type="button" class="opt">同时用多个基座模型并行搜索</button>
-      <button type="button" class="opt">让人类专家定期注入新的 agent 模板</button>
-      <p class="fb" hidden data-explain="如果只从当前最优变异，搜索会早熟收敛到局部最优。DGM 维护一个档案库，按分数与新颖性挑父代，允许从「较差的祖先」再分叉，从而保留通往其他山脊的路径。消融显示去掉它性能下降，去掉自我修改也会退化。"></p>
-    </div>
+      <p>1. DGM 的「开放式探索」具体指什么？</p>
+      <ul>
+  <li>每轮都随机生成一个全新的 agent</li>
+  <li><b>从整个档案库挑父代，允许从较差的祖先分叉</b></li>
+  <li>同时用多个基座模型并行搜索</li>
+  <li>让人类专家定期注入新的 agent 模板</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>如果只从当前最优变异，搜索会早熟收敛到局部最优。DGM 维护一个档案库，按分数与新颖性挑父代，允许从「较差的祖先」再分叉，从而保留通往其他山脊的路径。消融显示去掉它性能下降，去掉自我修改也会退化。</p>
 
-    <div class="q">
-      <p class="stem">2. 审稿人对 DGM 的核心质疑是什么？</p>
-      <button type="button" class="opt">它没有使用沙箱，存在安全风险</button>
-      <button type="button" class="opt">它的代码没有开源，无法复现</button>
-      <button type="button" class="opt" data-correct="true">基座加最小脚手架可能已接近该分数</button>
-      <button type="button" class="opt">它改的不是自己的代码而是提示词</button>
-      <p class="fb" hidden data-explain="质疑指向基线：如果基座模型配极简脚手架已经接近 50%，那 SWE-bench 的提升可能主要来自把脚手架修到基座本该有的水平，而不是「自我改代码」带来的新能力。这条质疑在公开评审里提出，本机因反爬无法直达原文，课程里按「方向」转述并标注不确定性。"></p>
-    </div>
+      <p>2. 审稿人对 DGM 的核心质疑是什么？</p>
+      <ul>
+  <li>它没有使用沙箱，存在安全风险</li>
+  <li>它的代码没有开源，无法复现</li>
+  <li><b>基座加最小脚手架可能已接近该分数</b></li>
+  <li>它改的不是自己的代码而是提示词</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>质疑指向基线：如果基座模型配极简脚手架已经接近 50%，那 SWE-bench 的提升可能主要来自把脚手架修到基座本该有的水平，而不是「自我改代码」带来的新能力。这条质疑在公开评审里提出，本机因反爬无法直达原文，课程里按「方向」转述并标注不确定性。</p>
 
-    <div class="q">
-      <p class="stem">3. 关于 DGM 的跨语言结果，哪种表述是准确的？</p>
-      <button type="button" class="opt">只在 Python 上搜索，Rust 与 C++ 也同步提升</button>
-      <button type="button" class="opt" data-correct="true">迁移后能超过初始 agent，但仍不如全语言版本</button>
-      <button type="button" class="opt">跨语言没有任何可迁移性，必须重跑搜索</button>
-      <button type="button" class="opt">跨语言结果与 Aider 持平，说明已达 SOTA</button>
-      <p class="fb" hidden data-explain="论文的对照是：只在 Python 上搜索，在 Python 上略好、非 Python 上更差；把这样的 agent 迁到未见过的语言，能超过初始 agent 与 Aider，但仍不如全语言训练的 DGM。所以是「有一定可迁移性」，不是「同步提升」，也不是「已达 SOTA」。"></p>
-    </div>
-  </div>
+      <p>3. 关于 DGM 的跨语言结果，哪种表述是准确的？</p>
+      <ul>
+  <li>只在 Python 上搜索，Rust 与 C++ 也同步提升</li>
+  <li><b>迁移后能超过初始 agent，但仍不如全语言版本</b></li>
+  <li>跨语言没有任何可迁移性，必须重跑搜索</li>
+  <li>跨语言结果与 Aider 持平，说明已达 SOTA</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>论文的对照是：只在 Python 上搜索，在 Python 上略好、非 Python 上更差；把这样的 agent 迁到未见过的语言，能超过初始 agent 与 Aider，但仍不如全语言训练的 DGM。所以是「有一定可迁移性」，不是「同步提升」，也不是「已达 SOTA」。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你正在评估某个「自动设计 agent」的方案，把它的基线与评估成本告诉它，让它帮你判断这 30 个百分点里有几分是补课。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你正在评估某个「自动设计 agent」的方案，把它的基线与评估成本告诉它，让它帮你判断这 30 个百分点里有几分是补课。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents（2025）</a>
-    —— 读第 4 节的实验设置与两条消融，再翻附录 B.1 的成本估算（约两周、约 22,000 美元）；「20%→50%」的口径与代价都在那里。<br />
-    前置工作：<a href="https://arxiv.org/abs/2408.08435" target="_blank" rel="noopener">Automated Design of Agentic Systems（ADAS, 2024）</a>；通俗版见 <a href="https://sakana.ai/dgm/" target="_blank" rel="noopener">Sakana AI 的 DGM 介绍</a>；元层方向见 <a href="https://arxiv.org/abs/2603.19461" target="_blank" rel="noopener">Hyperagents（2026）</a>，注意它用的是「potentially」。<br />
+    —— 读第 4 节的实验设置与两条消融，再翻附录 B.1 的成本估算（约两周、约 22,000 美元）；「20%→50%」的口径与代价都在那里。
+    前置工作：<a href="https://arxiv.org/abs/2408.08435" target="_blank" rel="noopener">Automated Design of Agentic Systems（ADAS, 2024）</a>；通俗版见 <a href="https://sakana.ai/dgm/" target="_blank" rel="noopener">Sakana AI 的 DGM 介绍</a>；元层方向见 <a href="https://arxiv.org/abs/2603.19461" target="_blank" rel="noopener">Hyperagents（2026）</a>，注意它用的是「potentially」。
     相关：<a href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码</a> ·
     <a href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
@@ -159,33 +141,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

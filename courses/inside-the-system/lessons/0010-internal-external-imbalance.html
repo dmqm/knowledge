@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 10 讲 · 国内国际失衡</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0009-debt-and-risk.html">← 上一讲 · 债务与风险</a>
-    <a class="tag" href="../reference/0001-key-concepts.html">核心概念速查表</a>
-    <a class="tag" href="0011-summary-and-transition.html">下一讲 · 总结与转型 →</a>
-  </nav>
-
-  <p class="kicker">置身事内 · 第 10 讲（第 7 章）</p>
+<!-- lc-lesson v1 -->
   <h1>消费不足与贸易冲突</h1>
-  <p class="lede">一句话目标：理解「中国储蓄多、消费少」，为什么能同时解释产能过剩和贸易顺差。</p>
+  <p class="lc-lede">一句话目标：理解「中国储蓄多、消费少」，为什么能同时解释产能过剩和贸易顺差。</p>
 
   <h2>引子：一条关税新闻</h2>
 
@@ -48,7 +32,7 @@
 
   <p>恒等式把问题变成了一个更具体的追问：<strong>为什么国内储蓄这么高？</strong> 先看一个事实：中国居民消费占 GDP 的比重长期在 40% 上下，明显低于全球平均（约 55%），更低于美国（接近 70%）。这个缺口不是一天形成的，书里给的是<strong>多重机制</strong>，而不是单一原因：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>居民在国民收入中分到的份额偏低。</strong> 增长的果实更多留在企业和政府手里，居民拿到的比例相对小；加上存款利率长期偏低（一种温和的「金融抑制」），居民把钱存银行得到的回报有限。</li>
     <li><strong>社会保障不完善，带来「预防性储蓄」。</strong> 养老、医疗、孩子教育如果主要靠自己，人就会为「万一」多存钱，而不是放手消费。</li>
     <li><strong>高房价挤出消费。</strong> 很多家庭把大部分收入拿去还房贷，居民部门债务上升，可用于其他消费的钱就少了（这就是<a href="0008-urbanization-and-inequality.html">第 8 讲</a>埋下的伏笔）。</li>
@@ -60,44 +44,44 @@
 
   <p>把这条恒等式和消费结构放在一起看（如下图）。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 360 460" role="img" aria-labelledby="fig-balance-title" font-size="14">
       <title id="fig-balance-title">恒等式「储蓄 ≈ 投资 + 净出口」的天平示意，与居民消费占 GDP 比重的对比</title>
 
       <!-- (a) 恒等式天平 -->
-      <text x="8" y="26" font-size="15" font-weight="600">（a）恒等式：储蓄 ≈ 投资 + 净出口</text>
+      <text x="8" y="26" font-size="15" font-weight="600" fill="currentColor">（a）恒等式：储蓄 ≈ 投资 + 净出口</text>
 
-      <text x="180" y="106" font-size="20" text-anchor="middle" class="t-accent">≈</text>
-      <line class="s-ink" x1="80" y1="112" x2="277" y2="112" stroke-width="3" />
-      <line class="s-muted" x1="180" y1="112" x2="180" y2="174" stroke-width="2" />
-      <line class="s-muted" x1="148" y1="174" x2="212" y2="174" stroke-width="3" />
-      <line class="s-muted" x1="80" y1="112" x2="80" y2="146" stroke-width="1.5" />
-      <line class="s-muted" x1="277" y1="112" x2="277" y2="146" stroke-width="1.5" />
+      <text x="180" y="106" font-size="20" text-anchor="middle" fill="currentColor" class="lc-svg-accent">≈</text>
+      <line x1="80" y1="112" x2="277" y2="112" stroke-width="3" stroke="currentColor" />
+      <line x1="180" y1="112" x2="180" y2="174" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <line x1="148" y1="174" x2="212" y2="174" stroke-width="3" stroke="currentColor" class="lc-svg-muted" />
+      <line x1="80" y1="112" x2="80" y2="146" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
+      <line x1="277" y1="112" x2="277" y2="146" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
 
-      <rect class="f-wash s-rule" x="36" y="146" width="88" height="44" rx="6" />
-      <text x="80" y="175" font-size="15" text-anchor="middle">储蓄 S</text>
+      <rect x="36" y="146" width="88" height="44" rx="6" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="80" y="175" font-size="15" text-anchor="middle" fill="currentColor">储蓄 S</text>
 
-      <rect class="f-wash s-rule" x="230" y="146" width="94" height="44" rx="6" />
-      <text x="277" y="165" font-size="14" text-anchor="middle">投资 I</text>
-      <text x="277" y="182" font-size="12" text-anchor="middle">+ 净出口 NX</text>
+      <rect x="230" y="146" width="94" height="44" rx="6" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="277" y="165" font-size="14" text-anchor="middle" fill="currentColor">投资 I</text>
+      <text x="277" y="182" font-size="12" text-anchor="middle" fill="currentColor">+ 净出口 NX</text>
 
-      <text x="180" y="214" font-size="12" text-anchor="middle" class="t-muted">储蓄里没被国内投资吸收的部分，以净出口的形式流出去</text>
+      <text x="180" y="214" font-size="12" text-anchor="middle" fill="currentColor" class="lc-svg-muted">储蓄里没被国内投资吸收的部分，以净出口的形式流出去</text>
 
       <!-- (b) 居民消费占比 -->
-      <text x="8" y="252" font-size="15" font-weight="600">（b）居民消费占 GDP 的比重（示意）</text>
+      <text x="8" y="252" font-size="15" font-weight="600" fill="currentColor">（b）居民消费占 GDP 的比重（示意）</text>
 
-      <line class="s-muted" x1="30" y1="410" x2="342" y2="410" stroke-width="1.5" />
-      <rect class="f-accent" x="46" y="330" width="56" height="80" rx="4" />
-      <rect class="f-wash s-rule" x="152" y="300" width="56" height="110" rx="4" />
-      <rect class="f-wash s-rule" x="258" y="270" width="56" height="140" rx="4" />
+      <line x1="30" y1="410" x2="342" y2="410" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
+      <rect x="46" y="330" width="56" height="80" rx="4" fill="currentColor" class="lc-svg-accent" />
+      <rect x="152" y="300" width="56" height="110" rx="4" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <rect x="258" y="270" width="56" height="140" rx="4" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
 
-      <text x="74" y="322" font-size="12" text-anchor="middle" class="t-muted">约 40%</text>
-      <text x="180" y="292" font-size="12" text-anchor="middle" class="t-muted">约 55%</text>
-      <text x="286" y="262" font-size="12" text-anchor="middle" class="t-muted">约 70%</text>
+      <text x="74" y="322" font-size="12" text-anchor="middle" fill="currentColor" class="lc-svg-muted">约 40%</text>
+      <text x="180" y="292" font-size="12" text-anchor="middle" fill="currentColor" class="lc-svg-muted">约 55%</text>
+      <text x="286" y="262" font-size="12" text-anchor="middle" fill="currentColor" class="lc-svg-muted">约 70%</text>
 
-      <text x="74" y="432" font-size="13" text-anchor="middle">中国</text>
-      <text x="180" y="432" font-size="13" text-anchor="middle">全球平均</text>
-      <text x="286" y="432" font-size="13" text-anchor="middle">美国</text>
+      <text x="74" y="432" font-size="13" text-anchor="middle" fill="currentColor">中国</text>
+      <text x="180" y="432" font-size="13" text-anchor="middle" fill="currentColor">全球平均</text>
+      <text x="286" y="432" font-size="13" text-anchor="middle" fill="currentColor">美国</text>
     </svg>
     <figcaption><b>怎么读：</b>上半图是一个天平，两边恒相等——<b>储蓄 ≈ 投资 + 净出口</b>。储蓄里国内投资吸收不掉的那部分，只能以对外顺差（净出口）的形式「流出去」；注意它只是会计恒等式，只说明两边必须相等，并不裁定谁是因、谁是果。下半图把「消费不足」落成一个对比：中国居民消费占 GDP 的比重长期在 40% 上下，明显低于全球平均（约 55%）与美国（接近 70%）。柱高为示意，重点看三者的相对位置，而不是具体数值。</figcaption>
   </figure>
@@ -149,12 +133,12 @@
 
   <h2>为什么这一讲重要 / 常见误解</h2>
 
-  <div class="card">
-    <span class="card-title">三个常见误解</span>
+  <aside class="lc-card">
+    <b>三个常见误解</b>
     <p><strong>「顺差是赚了，逆差是亏了」</strong>——贸易是双向交换，不是零和记分牌。你卖给别人商品，也换回了对方的商品或资产；顺差国拿到的往往是收益不高、但相对安全的对外资产。</p>
     <p><strong>「顺差全是因为汇率被操纵」</strong>——书里并列了储蓄过剩、美国自身储蓄与美元地位、规则与产业竞争、统计口径等多种解释，汇率只是其中一环。</p>
     <p><strong>「扩大内需就是发钱刺激」</strong>——根子在收入分配、社保、户籍这些结构上；不解决结构，需求刺激难以持续。</p>
-  </div>
+  </aside>
 
   <p>这一讲把你的视野从一国政府的账本，拉到了全球资金的循环里。前面讲的每一台机器（土地财政、地方竞争、商品房、居民杠杆），最后都会在这里汇成一个宏观现象。</p>
 
@@ -166,76 +150,44 @@
 
   <h2>回顾 · 三个问题</h2>
 
-  <div class="quiz" aria-label="随堂测验">
-    <span class="card-title">随堂测验 · 点选项，立刻看解析</span>
+    <b>随堂测验 · 点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 用储蓄视角看，贸易顺差可以理解为？</p>
-      <button type="button" class="opt">国内投资超过国内储蓄的部分</button>
-      <button type="button" class="opt">国内储蓄无关国内投资的部分</button>
-      <button type="button" class="opt" data-correct="true">国内储蓄超过国内投资的部分</button>
-      <button type="button" class="opt">国内储蓄等于国内投资的部分</button>
-      <p class="fb" hidden data-explain="由恒等式「储蓄 ≈ 投资 + 净出口」，储蓄高于国内投资的部分会以对外顺差的形式出现；顺差是内需不足的另一面。注意恒等式只说两边相等，不裁决因果。"></p>
-    </div>
+      <p>1. 用储蓄视角看，贸易顺差可以理解为？</p>
+      <ul>
+  <li>国内投资超过国内储蓄的部分</li>
+  <li>国内储蓄无关国内投资的部分</li>
+  <li><b>国内储蓄超过国内投资的部分</b></li>
+  <li>国内储蓄等于国内投资的部分</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>由恒等式「储蓄 ≈ 投资 + 净出口」，储蓄高于国内投资的部分会以对外顺差的形式出现；顺差是内需不足的另一面。注意恒等式只说两边相等，不裁决因果。</p>
 
-    <div class="q">
-      <p class="stem">2. 书中提到「消费不足」的一个结构性原因是？</p>
-      <button type="button" class="opt">社保充分带来预防性储蓄</button>
-      <button type="button" class="opt" data-correct="true">社保不足带来预防性储蓄</button>
-      <button type="button" class="opt">社保不足带来预防性消费</button>
-      <button type="button" class="opt">社保充分带来预防性消费</button>
-      <p class="fb" hidden data-explain="社会保障不完善时，人们为养老、看病、教育而「预防性储蓄」，于是把收入存起来而不是花掉；此外还有收入份额、高房价、企业留存、城乡差距等机制。"></p>
-    </div>
+      <p>2. 书中提到「消费不足」的一个结构性原因是？</p>
+      <ul>
+  <li>社保充分带来预防性储蓄</li>
+  <li><b>社保不足带来预防性储蓄</b></li>
+  <li>社保不足带来预防性消费</li>
+  <li>社保充分带来预防性消费</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>社会保障不完善时，人们为养老、看病、教育而「预防性储蓄」，于是把收入存起来而不是花掉；此外还有收入份额、高房价、企业留存、城乡差距等机制。</p>
 
-    <div class="q">
-      <p class="stem">3. 关于中美贸易冲突的成因，本书的态度是？</p>
-      <button type="button" class="opt" data-correct="true">并列多种解释不作单一裁决</button>
-      <button type="button" class="opt">只看一种解释而作最终裁决</button>
-      <button type="button" class="opt">认定中国储蓄过剩为唯一原因</button>
-      <button type="button" class="opt">认定美国美元地位为唯一原因</button>
-      <p class="fb" hidden data-explain="书里并列出储蓄过剩（伯南克）、美国自身储蓄与美元地位、贸易规则与产业竞争、统计口径等多种解释，不替读者裁决——这是全书的克制笔法。"></p>
-    </div>
-  </div>
+      <p>3. 关于中美贸易冲突的成因，本书的态度是？</p>
+      <ul>
+  <li><b>并列多种解释不作单一裁决</b></li>
+  <li>只看一种解释而作最终裁决</li>
+  <li>认定中国储蓄过剩为唯一原因</li>
+  <li>认定美国美元地位为唯一原因</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>书里并列出储蓄过剩（伯南克）、美国自身储蓄与美元地位、贸易规则与产业竞争、统计口径等多种解释，不替读者裁决——这是全书的克制笔法。</p>
 
-  <p class="ask">哪一步卡住了？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。无论是那个「储蓄 ≈ 投资 + 净出口」的恒等式，还是想让我把贸易冲突的几种解释再展开，都可以问。</p>
+  <p>哪一步卡住了？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。无论是那个「储蓄 ≈ 投资 + 净出口」的恒等式，还是想让我把贸易冲突的几种解释再展开，都可以问。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.safe.gov.cn/" target="_blank" rel="noopener">国家外汇管理局《中国国际收支报告》</a>
-    —— 国际收支与顺差的官方半年报／年报，是本书第七章「失衡」最直接的一手数据来源。<br />
+    —— 国际收支与顺差的官方半年报／年报，是本书第七章「失衡」最直接的一手数据来源。
     相关：<a href="0009-debt-and-risk.html">第 9 讲 · 债务与风险</a> ·
     <a href="0008-urbanization-and-inequality.html">第 8 讲 · 城市化与不平衡</a> ·
     <a href="0011-summary-and-transition.html">第 11 讲 · 总结与转型</a> ·
     <a href="../reference/0001-key-concepts.html">核心概念速查表</a> ·
     <a href="../RESOURCES.md">可信来源</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

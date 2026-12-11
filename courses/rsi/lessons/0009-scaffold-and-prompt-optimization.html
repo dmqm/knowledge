@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 脚手架与提示自优化：DSPy、GEPA、STOP</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0008-memory-and-skills.html">← 第 8 讲 · 记忆与技能</a>
-    <a class="tag" href="../lessons/0010-automated-ai-research.html">第 10 讲 · 自动化 AI 研发 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 9 讲</p>
+<!-- lc-lesson v1 -->
   <h1>脚手架与提示自优化：DSPy、GEPA、STOP</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「模型冻结、只改怎么问」这一层为什么是工业界真正在跑的自改进、它的收益从哪来、又为什么会很快见顶。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「模型冻结、只改怎么问」这一层为什么是工业界真正在跑的自改进、它的收益从哪来、又为什么会很快见顶。</p>
 
   <h2>引子：改一个词，还是改一套流程</h2>
 
@@ -56,43 +40,43 @@
 
   <p>但论文自己划了线：「模型权重没有被改动，所以这不是完整的 RSI。」这句话应该和数字一起记——它把 STOP 钉在 L2（有验证器的自改进），而不是更高级别。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 292" role="img" aria-labelledby="gepa-title">
       <title id="gepa-title">脚手架自优化的四步环：反思失败轨迹、变异提示、评估、按帕累托前沿选择</title>
       <defs>
         <marker id="gp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="140" y="26" width="160" height="42" rx="7" />
-      <text x="152" y="44" font-size="11">① 采样轨迹</text>
-      <text class="t-muted" x="152" y="58" font-size="9">推理 / 工具调用 / 输出</text>
+      <rect x="140" y="26" width="160" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="152" y="44" font-size="11" fill="currentColor">① 采样轨迹</text>
+      <text x="152" y="58" font-size="9" fill="currentColor" class="lc-svg-muted">推理 / 工具调用 / 输出</text>
 
-      <rect class="f-wash s-accent" x="310" y="104" width="112" height="42" rx="7" />
-      <text class="t-accent" x="322" y="122" font-size="11">② 反思</text>
-      <text class="t-muted" x="322" y="136" font-size="9">用自然语言诊断</text>
+      <rect x="310" y="104" width="112" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="322" y="122" font-size="11" fill="currentColor" class="lc-svg-accent">② 反思</text>
+      <text x="322" y="136" font-size="9" fill="currentColor" class="lc-svg-muted">用自然语言诊断</text>
 
-      <rect class="f-bg s-rule" x="236" y="200" width="140" height="42" rx="7" />
-      <text x="248" y="218" font-size="11">③ 变异提示</text>
-      <text class="t-muted" x="248" y="232" font-size="9">改指令 / 改示例</text>
+      <rect x="236" y="200" width="140" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="248" y="218" font-size="11" fill="currentColor">③ 变异提示</text>
+      <text x="248" y="232" font-size="9" fill="currentColor" class="lc-svg-muted">改指令 / 改示例</text>
 
-      <rect class="f-bg s-rule" x="56" y="200" width="140" height="42" rx="7" />
-      <text x="68" y="218" font-size="11">④ 评估</text>
-      <text class="t-muted" x="68" y="232" font-size="9">跑指标，留分数</text>
+      <rect x="56" y="200" width="140" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="68" y="218" font-size="11" fill="currentColor">④ 评估</text>
+      <text x="68" y="232" font-size="9" fill="currentColor" class="lc-svg-muted">跑指标，留分数</text>
 
-      <rect class="f-bg s-rule" x="18" y="104" width="112" height="42" rx="7" />
-      <text x="30" y="122" font-size="11">帕累托前沿</text>
-      <text class="t-muted" x="30" y="136" font-size="9">互补经验组合</text>
+      <rect x="18" y="104" width="112" height="42" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="30" y="122" font-size="11" fill="currentColor">帕累托前沿</text>
+      <text x="30" y="136" font-size="9" fill="currentColor" class="lc-svg-muted">互补经验组合</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M300 56 L340 56 L340 100" marker-end="url(#gp)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M366 146 L366 180 L380 180 L380 214" marker-end="url(#gp)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M236 224 L200 224" marker-end="url(#gp)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M74 196 L74 150" marker-end="url(#gp)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M130 125 L160 125 L160 68" marker-end="url(#gp)" />
+      <path fill="none" stroke-width="1.2" d="M300 56 L340 56 L340 100" marker-end="url(#gp)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M366 146 L366 180 L380 180 L380 214" marker-end="url(#gp)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M236 224 L200 224" marker-end="url(#gp)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M74 196 L74 150" marker-end="url(#gp)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M130 125 L160 125 L160 68" marker-end="url(#gp)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-muted" x="20" y="272" font-size="9">全程模型冻结；唯一被改的是提示与示例。</text>
-      <text class="t-muted" x="20" y="286" font-size="9">评估集固定 → 优化器迟早会记住它的怪癖。</text>
+      <text x="20" y="272" font-size="9" fill="currentColor" class="lc-svg-muted">全程模型冻结；唯一被改的是提示与示例。</text>
+      <text x="20" y="286" font-size="9" fill="currentColor" class="lc-svg-muted">评估集固定 → 优化器迟早会记住它的怪癖。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>环上有四步，关键在第 ② 步：把「分数低」翻译成「为什么低」。翻译得越具体，第 ③ 步的变异越有方向。帕累托前沿的作用是<b>不让所有改进挤在同一个方向上</b>，保留互补的几条经验。整圈里模型参数一动不动——所以这条环的上限不是模型能力，而是评估集能提供多少信息。</figcaption>
   </figure>
@@ -117,44 +101,42 @@
 
   <p>四种失败共享一个结构：<strong>你优化的是「在评估集上的表现」，不是「能力」</strong>。这一层之所以值得先做，是因为它便宜、可逆、能快速排掉「问法问题」；但它之所以不能停，是因为它的天花板由评估集决定。下一讲把这条环推到极端：不只优化提示，而是让 agent 端到端做研究、写论文、改自己的代码。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. DSPy 的编译器到底在优化什么？</p>
-      <button type="button" class="opt">模型权重，用少量数据做微调</button>
-      <button type="button" class="opt" data-correct="true">每个模块的示例与提示，以最大化给定指标</button>
-      <button type="button" class="opt">推理时的采样温度与并行数</button>
-      <button type="button" class="opt">工具调用的网络超时与重试策略</button>
-      <p class="fb" hidden data-explain="DSPy 把流程写成声明式模块，编译器在少量带标注输入上模拟运行，自动 bootstrap 出示例与提示，使整条管线在给定验证指标上最好。模型参数不动——所以它属于脚手架层，收益可回滚，也可能过拟合评估集。"></p>
-    </div>
+      <p>1. DSPy 的编译器到底在优化什么？</p>
+      <ul>
+  <li>模型权重，用少量数据做微调</li>
+  <li><b>每个模块的示例与提示，以最大化给定指标</b></li>
+  <li>推理时的采样温度与并行数</li>
+  <li>工具调用的网络超时与重试策略</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>DSPy 把流程写成声明式模块，编译器在少量带标注输入上模拟运行，自动 bootstrap 出示例与提示，使整条管线在给定验证指标上最好。模型参数不动——所以它属于脚手架层，收益可回滚，也可能过拟合评估集。</p>
 
-    <div class="q">
-      <p class="stem">2. GEPA 相对 GRPO 的关键优势来自哪里？</p>
-      <button type="button" class="opt">更大的模型与更长的训练时间</button>
-      <button type="button" class="opt" data-correct="true">用自然语言反思定位失败，样本效率更高</button>
-      <button type="button" class="opt">它把奖励信号换成了人工标注</button>
-      <button type="button" class="opt">它在推理阶段更新了模型权重</button>
-      <p class="fb" hidden data-explain="GEPA 采样完整轨迹后用自然语言诊断失败原因，再据此改提示，因此在帕累托前沿上做少量试验就能拿到提升：平均 +10%、最高 +20%、rollout 最多少 35×（678 vs 24,000）。模型冻结，改的是提示与示例。"></p>
-    </div>
+      <p>2. GEPA 相对 GRPO 的关键优势来自哪里？</p>
+      <ul>
+  <li>更大的模型与更长的训练时间</li>
+  <li><b>用自然语言反思定位失败，样本效率更高</b></li>
+  <li>它把奖励信号换成了人工标注</li>
+  <li>它在推理阶段更新了模型权重</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>GEPA 采样完整轨迹后用自然语言诊断失败原因，再据此改提示，因此在帕累托前沿上做少量试验就能拿到提升：平均 +10%、最高 +20%、rollout 最多少 35×（678 vs 24,000）。模型冻结，改的是提示与示例。</p>
 
-    <div class="q">
-      <p class="stem">3. STOP 的 3SAT 21.2%→75.1%，正确的解读是？</p>
-      <button type="button" class="opt">同一任务上自我改进前后的分数对比</button>
-      <button type="button" class="opt" data-correct="true">改进后的改进器迁移到新任务的对比</button>
-      <button type="button" class="opt">模型权重被更新后的能力提升</button>
-      <button type="button" class="opt">人类专家重写改进器后的效果</button>
-      <p class="fb" hidden data-explain="这组数字出自迁移实验表：种子改进器 vs 自我改进 4 轮后的改进器，在它从未见过的下游任务上比较。自我改进阶段模型看不到下游任务与答案，只看改进器代码与元效用。论文同时说明权重未变，因此不是完整 RSI。"></p>
-    </div>
-  </div>
+      <p>3. STOP 的 3SAT 21.2%→75.1%，正确的解读是？</p>
+      <ul>
+  <li>同一任务上自我改进前后的分数对比</li>
+  <li><b>改进后的改进器迁移到新任务的对比</b></li>
+  <li>模型权重被更新后的能力提升</li>
+  <li>人类专家重写改进器后的效果</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>这组数字出自迁移实验表：种子改进器 vs 自我改进 4 轮后的改进器，在它从未见过的下游任务上比较。自我改进阶段模型看不到下游任务与答案，只看改进器代码与元效用。论文同时说明权重未变，因此不是完整 RSI。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有一条 prompt 管线，把指标与评估方式告诉它，它可以帮你判断「该继续调提示，还是该往上走一层」。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有一条 prompt 管线，把指标与评估方式告诉它，它可以帮你判断「该继续调提示，还是该往上走一层」。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener">DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines（2023）</a>
-    —— 读第 4 节的编译器与第 6 节的两个案例，注意 33%→82% 与 9%→47% 是「同样的模块、不同的编译结果」。<br />
-    对照阅读：<a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA（2025）</a> 看反思与帕累托前沿怎么配合；<a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">STOP（2023）</a> 看改进器如何改进自己，以及「不是完整 RSI」那句自陈。<br />
+    —— 读第 4 节的编译器与第 6 节的两个案例，注意 33%→82% 与 9%→47% 是「同样的模块、不同的编译结果」。
+    对照阅读：<a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA（2025）</a> 看反思与帕累托前沿怎么配合；<a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">STOP（2023）</a> 看改进器如何改进自己，以及「不是完整 RSI」那句自陈。
     相关：<a href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能</a> ·
     <a href="../lessons/0010-automated-ai-research.html">第 10 讲 · 自动化 AI 研发</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
@@ -162,33 +144,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

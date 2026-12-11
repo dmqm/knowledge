@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 债务与风险</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0008-urbanization-and-inequality.html">← 上一讲 · 城市化与不平衡</a>
-    <a class="tag" href="../reference/0001-key-concepts.html">核心概念速查表</a>
-    <a class="tag" href="0010-internal-external-imbalance.html">下一讲 · 国内国际失衡 →</a>
-  </nav>
-
-  <p class="kicker">置身事内 · 第 9 讲（第 6 章）</p>
+<!-- lc-lesson v1 -->
   <h1>债务是怎么滚起来的</h1>
-  <p class="lede">一句话目标：把「借 — 还 — 还不上 — 去杠杆」走一遍，说清债务—通缩与影子银行在其中的位置。</p>
+  <p class="lc-lede">一句话目标：把「借 — 还 — 还不上 — 去杠杆」走一遍，说清债务—通缩与影子银行在其中的位置。</p>
 
   <h2>引子：两条新闻，同一条链条</h2>
 
@@ -32,7 +16,7 @@
 
   <p>但债务有个硬约束：<strong>它是要还的，而还款靠的是未来的现金流</strong>。所以判断一笔债好不好，不看「借没借」，看三件事：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>收益能不能覆盖成本</strong>：借来的钱投出去的回报，够不够还本付息。</li>
     <li><strong>期限对不对得上</strong>：如果借的是短钱，投的却是十几年才回本的项目，就叫「期限错配」——项目还没开始赚钱，债先到期了。</li>
     <li><strong>现金流稳不稳</strong>：还款来源如果依赖某种会波动的收入（卖地收入、房价），链条就很脆。</li>
@@ -93,55 +77,55 @@
 
   <p>把上面两条线索放在一起看：一条是「循环」，一条是「结构」（如下图）。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 360 540" role="img" aria-labelledby="fig-debt-title" font-size="14">
       <title id="fig-debt-title">债务—通缩的自我强化循环（上图）与三部门债务结构（下图）示意</title>
       <defs>
         <marker id="fig-debt-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-          <path class="f-accent" d="M0 0 L10 5 L0 10 Z" />
+          <path d="M0 0 L10 5 L0 10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- (a) 债务—通缩循环 -->
-      <text x="8" y="26" font-size="15" font-weight="600">（a）债务—通缩：一个自我强化的循环</text>
+      <text x="8" y="26" font-size="15" font-weight="600" fill="currentColor">（a）债务—通缩：一个自我强化的循环</text>
 
-      <rect class="f-bg s-rule" x="10" y="44" width="110" height="36" rx="8" />
-      <text x="65" y="67" font-size="13" text-anchor="middle">债务负担重</text>
+      <rect x="10" y="44" width="110" height="36" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="65" y="67" font-size="13" text-anchor="middle" fill="currentColor">债务负担重</text>
 
-      <rect class="f-wash s-rule" x="150" y="48" width="160" height="42" rx="8" />
-      <text x="230" y="74" font-size="14" text-anchor="middle">被迫抛售资产</text>
+      <rect x="150" y="48" width="160" height="42" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="230" y="74" font-size="14" text-anchor="middle" fill="currentColor">被迫抛售资产</text>
 
-      <rect class="f-wash s-rule" x="12" y="218" width="155" height="42" rx="8" />
-      <text x="89" y="244" font-size="14" text-anchor="middle">资产价格下跌</text>
+      <rect x="12" y="218" width="155" height="42" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="89" y="244" font-size="14" text-anchor="middle" fill="currentColor">资产价格下跌</text>
 
-      <rect class="f-wash s-rule" x="193" y="218" width="155" height="42" rx="8" />
-      <text x="270" y="244" font-size="14" text-anchor="middle">实际债务更重</text>
+      <rect x="193" y="218" width="155" height="42" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="270" y="244" font-size="14" text-anchor="middle" fill="currentColor">实际债务更重</text>
 
-      <line class="s-accent" x1="120" y1="61" x2="146" y2="66" stroke-width="2" marker-end="url(#fig-debt-arrow)" />
-      <line class="s-accent" x1="185" y1="90" x2="138" y2="214" stroke-width="2" marker-end="url(#fig-debt-arrow)" />
-      <line class="s-accent" x1="166" y1="239" x2="190" y2="239" stroke-width="2" marker-end="url(#fig-debt-arrow)" />
-      <line class="s-accent" x1="302" y1="216" x2="278" y2="92" stroke-width="2" marker-end="url(#fig-debt-arrow)" />
+      <line x1="120" y1="61" x2="146" y2="66" stroke-width="2" marker-end="url(#fig-debt-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <line x1="185" y1="90" x2="138" y2="214" stroke-width="2" marker-end="url(#fig-debt-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <line x1="166" y1="239" x2="190" y2="239" stroke-width="2" marker-end="url(#fig-debt-arrow)" stroke="currentColor" class="lc-svg-accent" />
+      <line x1="302" y1="216" x2="278" y2="92" stroke-width="2" marker-end="url(#fig-debt-arrow)" stroke="currentColor" class="lc-svg-accent" />
 
-      <text x="210" y="170" font-size="13" text-anchor="middle" class="t-accent">循环自我强化</text>
-      <text x="210" y="190" font-size="11" text-anchor="middle" class="t-muted">越跌越卖 · 越卖越跌</text>
+      <text x="210" y="170" font-size="13" text-anchor="middle" fill="currentColor" class="lc-svg-accent">循环自我强化</text>
+      <text x="210" y="190" font-size="11" text-anchor="middle" fill="currentColor" class="lc-svg-muted">越跌越卖 · 越卖越跌</text>
 
-      <text x="8" y="288" font-size="12" class="t-muted">债务是名义的；收入与资产价格却是浮动的。</text>
+      <text x="8" y="288" font-size="12" fill="currentColor" class="lc-svg-muted">债务是名义的；收入与资产价格却是浮动的。</text>
 
       <!-- (b) 三部门债务结构 -->
-      <text x="8" y="326" font-size="15" font-weight="600">（b）三部门债务结构（示意）</text>
-      <text x="8" y="346" font-size="12" class="t-muted">柱高 ≈ 债务占 GDP 的比重；口径不同则数值不同</text>
+      <text x="8" y="326" font-size="15" font-weight="600" fill="currentColor">（b）三部门债务结构（示意）</text>
+      <text x="8" y="346" font-size="12" fill="currentColor" class="lc-svg-muted">柱高 ≈ 债务占 GDP 的比重；口径不同则数值不同</text>
 
-      <line class="s-muted" x1="30" y1="500" x2="342" y2="500" stroke-width="1.5" />
-      <rect class="f-accent" x="152" y="360" width="56" height="140" rx="4" />
-      <rect class="f-wash s-rule" x="46" y="408" width="56" height="92" rx="4" />
-      <rect class="f-wash s-rule" x="258" y="446" width="56" height="54" rx="4" />
-      <rect class="f-bg s-muted" x="258" y="402" width="56" height="44" rx="4" stroke-dasharray="5 4" />
+      <line x1="30" y1="500" x2="342" y2="500" stroke-width="1.5" stroke="currentColor" class="lc-svg-muted" />
+      <rect x="152" y="360" width="56" height="140" rx="4" fill="currentColor" class="lc-svg-accent" />
+      <rect x="46" y="408" width="56" height="92" rx="4" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <rect x="258" y="446" width="56" height="54" rx="4" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <rect x="258" y="402" width="56" height="44" rx="4" stroke-dasharray="5 4" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-muted" />
 
-      <text x="74" y="524" font-size="13" text-anchor="middle">居民部门</text>
-      <text x="180" y="524" font-size="13" text-anchor="middle">企业部门</text>
-      <text x="286" y="524" font-size="13" text-anchor="middle">政府部门</text>
-      <text x="286" y="428" font-size="11" text-anchor="middle" class="t-muted">隐性</text>
-      <text x="286" y="477" font-size="11" text-anchor="middle" class="t-muted">显性</text>
+      <text x="74" y="524" font-size="13" text-anchor="middle" fill="currentColor">居民部门</text>
+      <text x="180" y="524" font-size="13" text-anchor="middle" fill="currentColor">企业部门</text>
+      <text x="286" y="524" font-size="13" text-anchor="middle" fill="currentColor">政府部门</text>
+      <text x="286" y="428" font-size="11" text-anchor="middle" fill="currentColor" class="lc-svg-muted">隐性</text>
+      <text x="286" y="477" font-size="11" text-anchor="middle" fill="currentColor" class="lc-svg-muted">显性</text>
     </svg>
     <figcaption><b>怎么读：</b>上半图是「循环」——从左上角「债务负担重」出发：还债压力迫使人抛售资产，抛售又把价格压得更低；而债务是名义的、不会随价格下跌而缩小，于是实际债务更重，只能再抛售……越跌越卖、越卖越跌，一次普通冲击就是这样被放大的。下半图是「结构」——把「中国债务高」拆成三块看：企业部门（含国企与融资平台）最高，居民部门（主要是房贷）次之，政府部门显性口径相对温和、但要加上平台与担保形成的隐性部分（虚线框）。柱高仅为示意，不同口径差异不小，看结构比记一个数字更有用。</figcaption>
   </figure>
@@ -180,13 +164,13 @@
 
   <p>这一讲连着你的日常：房价、城投、银行理财、地方财政，最后都会落在「债务」这个词上。用对框架，你就不会把新闻读成「爆雷」或「救市」两个情绪化的词。几个常见误解值得先标记出来：</p>
 
-  <div class="card">
-    <span class="card-title">四个常见误解</span>
+  <aside class="lc-card">
+    <b>四个常见误解</b>
     <p><strong>「债务越少越好」</strong>——不对。债务是工具，关键看用途与风险；完全不借钱的体系做不成长期投资。</p>
     <p><strong>「地方债就是地方政府发的债券」</strong>——不止。还包括平台与担保形成的隐性债务（详见<a href="../reference/0001-key-concepts.html">速查表</a>）。</p>
     <p><strong>「去杠杆就是不许借钱」</strong>——它其实是控增速、调结构，让债务慢于收入增长。</p>
     <p><strong>「债务风险是道德问题，谁花钱大手大脚」</strong>——它更多是激励与制度的产物：地方为什么要借钱，前面几讲已经给了答案。</p>
-  </div>
+  </aside>
 
   <h2>用这个框架看一条新闻</h2>
 
@@ -204,76 +188,44 @@
 
   <h2>回顾 · 三个问题</h2>
 
-  <div class="quiz" aria-label="随堂测验">
-    <span class="card-title">随堂测验 · 点选项，立刻看解析</span>
+    <b>随堂测验 · 点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 「债务—通缩」循环的核心逻辑是？</p>
-      <button type="button" class="opt">还债买入使资产价格再涨</button>
-      <button type="button" class="opt">还债买入使资产价格再跌</button>
-      <button type="button" class="opt">还债抛售使资产价格再涨</button>
-      <button type="button" class="opt" data-correct="true">还债抛售使资产价格再跌</button>
-      <p class="fb" hidden data-explain="债务是名义的、不会因经济变差而缩小；为还债而抛售资产会让价格进一步下跌、还债更难，于是自我强化，把普通冲击放大。"></p>
-    </div>
+      <p>1. 「债务—通缩」循环的核心逻辑是？</p>
+      <ul>
+  <li>还债买入使资产价格再涨</li>
+  <li>还债买入使资产价格再跌</li>
+  <li>还债抛售使资产价格再涨</li>
+  <li><b>还债抛售使资产价格再跌</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>债务是名义的、不会因经济变差而缩小；为还债而抛售资产会让价格进一步下跌、还债更难，于是自我强化，把普通冲击放大。</p>
 
-    <div class="q">
-      <p class="stem">2. 为什么说中国的影子银行是「银行的影子」？</p>
-      <button type="button" class="opt">资金来自表内但投向境外市场</button>
-      <button type="button" class="opt" data-correct="true">资金来自银行但挪到了表外</button>
-      <button type="button" class="opt">资金来自境外但投向境内市场</button>
-      <button type="button" class="opt">资金来自表外但计入银行资本</button>
-      <p class="fb" hidden data-explain="钱主要还是从银行出来的，只是通过理财、信托、资管等通道，从表内挪到表外，从而绕开信贷额度、资本与投向的约束。"></p>
-    </div>
+      <p>2. 为什么说中国的影子银行是「银行的影子」？</p>
+      <ul>
+  <li>资金来自表内但投向境外市场</li>
+  <li><b>资金来自银行但挪到了表外</b></li>
+  <li>资金来自境外但投向境内市场</li>
+  <li>资金来自表外但计入银行资本</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>钱主要还是从银行出来的，只是通过理财、信托、资管等通道，从表内挪到表外，从而绕开信贷额度、资本与投向的约束。</p>
 
-    <div class="q">
-      <p class="stem">3. 「结构性去杠杆」相对于一刀切式的收紧，强调什么？</p>
-      <button type="button" class="opt">所有部门同时压降至同一水平</button>
-      <button type="button" class="opt">所有部门一律不许新增任何债务</button>
-      <button type="button" class="opt" data-correct="true">区分部门与风险，分类处置而非一刀切</button>
-      <button type="button" class="opt">区分部门与风险，统一加杠杆而非压降</button>
-      <p class="fb" hidden data-explain="收得太紧会引发违约与增长下滑，收得太松债务继续膨胀；所以强调结构性——区分部门、区分风险，该压的压、该保的保。"></p>
-    </div>
-  </div>
+      <p>3. 「结构性去杠杆」相对于一刀切式的收紧，强调什么？</p>
+      <ul>
+  <li>所有部门同时压降至同一水平</li>
+  <li>所有部门一律不许新增任何债务</li>
+  <li><b>区分部门与风险，分类处置而非一刀切</b></li>
+  <li>区分部门与风险，统一加杠杆而非压降</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>收得太紧会引发违约与增长下滑，收得太松债务继续膨胀；所以强调结构性——区分部门、区分风险，该压的压、该保的保。</p>
 
-  <p class="ask">哪一步卡住了？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。无论是「显性债务」和「隐性债务」的区别，还是想让我拆解一条具体的债务新闻，都可以问。</p>
+  <p>哪一步卡住了？<strong>回头直接问你的老师</strong>（运行本工作区的 agent）。无论是「显性债务」和「隐性债务」的区别，还是想让我拆解一条具体的债务新闻，都可以问。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.pbc.gov.cn/" target="_blank" rel="noopener">中国人民银行《中国金融稳定报告》</a>
-    —— 官方年度报告，系统评估金融体系稳健性与风险处置；是本书第六章所说「风险」最权威的一手出处。<br />
+    —— 官方年度报告，系统评估金融体系稳健性与风险处置；是本书第六章所说「风险」最权威的一手出处。
     相关：<a href="0008-urbanization-and-inequality.html">第 8 讲 · 城市化与不平衡</a> ·
     <a href="0006-local-government-debt.html">第 6 讲 · 政府投融资与债务</a> ·
     <a href="0010-internal-external-imbalance.html">第 10 讲 · 国内国际失衡</a> ·
     <a href="../reference/0001-key-concepts.html">核心概念速查表</a> ·
     <a href="../RESOURCES.md">可信来源</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 12 讲 · 2026 现状与治理：加速、边界与节奏</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0011-failure-modes.html">← 第 11 讲 · 失败模式</a>
-    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架（结课工具）</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 12 讲</p>
+<!-- lc-lesson v1 -->
   <h1>2026 现状与治理：加速、边界与节奏</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把「RSI 是否已经发生」拆成两个独立的轴来判断，能读懂实验室声明里的口径与退路，并说出治理争论的真正分歧点在哪。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把「RSI 是否已经发生」拆成两个独立的轴来判断，能读懂实验室声明里的口径与退路，并说出治理争论的真正分歧点在哪。</p>
 
   <h2>引子：三句话同时为真</h2>
 
@@ -70,36 +54,36 @@
 
   <p>预测分歧之所以无法用数据解决，是因为它们对「什么算发生」的定义不同：一场「单点突破」叙事需要一次可指认的跃迁；「渐进」叙事只需要持续的趋势。两者都可以用 2026 年的数据支持自己，这正是第 1 讲三判据存在的意义——<strong>先定定义，再谈时间线</strong>。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 300" role="img" aria-labelledby="quad-title">
       <title id="quad-title">加速与自主两个轴构成的四象限：2026 年的公开证据集中在左上与右下两格</title>
       <defs>
         <marker id="qx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M60 240 L412 240" marker-end="url(#qx)" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M60 240 L60 28" marker-end="url(#qx)" />
-      <path class="s-rule" fill="none" stroke-width="1" d="M236 240 L236 28" />
-      <path class="s-rule" fill="none" stroke-width="1" d="M60 134 L412 134" />
-      <text class="t-muted" x="330" y="260" font-size="9">加速 →</text>
-      <text class="t-muted" x="26" y="40" font-size="9">自主 ↑</text>
+      <path fill="none" stroke-width="1" d="M60 240 L412 240" marker-end="url(#qx)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M60 240 L60 28" marker-end="url(#qx)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M236 240 L236 28" stroke="currentColor" class="lc-svg-line" />
+      <path fill="none" stroke-width="1" d="M60 134 L412 134" stroke="currentColor" class="lc-svg-line" />
+      <text x="330" y="260" font-size="9" fill="currentColor" class="lc-svg-muted">加速 →</text>
+      <text x="26" y="40" font-size="9" fill="currentColor" class="lc-svg-muted">自主 ↑</text>
 
-      <circle class="f-wash s-accent" cx="140" cy="78" r="10" />
-      <text class="t-accent" x="86" y="106" font-size="10">窄域自改（DGM）</text>
-      <text class="t-muted" x="86" y="120" font-size="9">自主高、吞吐低</text>
+      <circle cx="140" cy="78" r="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="86" y="106" font-size="10" fill="currentColor" class="lc-svg-accent">窄域自改（DGM）</text>
+      <text x="86" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">自主高、吞吐低</text>
 
-      <circle class="f-wash s-accent" cx="330" cy="186" r="10" />
-      <text class="t-accent" x="284" y="214" font-size="10">工业加速（Anthropic）</text>
-      <text class="t-muted" x="284" y="228" font-size="9">加速高、人仍在环</text>
+      <circle cx="330" cy="186" r="10" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="284" y="214" font-size="10" fill="currentColor" class="lc-svg-accent">工业加速（Anthropic）</text>
+      <text x="284" y="228" font-size="9" fill="currentColor" class="lc-svg-muted">加速高、人仍在环</text>
 
-      <circle class="f-bg s-rule" cx="330" cy="78" r="10" />
-      <text class="t-muted" x="300" y="52" font-size="10">全自主 RSI</text>
-      <text class="t-muted" x="300" y="66" font-size="9">无公开实证</text>
+      <circle cx="330" cy="78" r="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="300" y="52" font-size="10" fill="currentColor" class="lc-svg-muted">全自主 RSI</text>
+      <text x="300" y="66" font-size="9" fill="currentColor" class="lc-svg-muted">无公开实证</text>
 
-      <text class="t-muted" x="80" y="196" font-size="9">传统研发</text>
-      <text class="t-muted" x="196" y="292" font-size="9">两个轴独立：自主不等于快，快也不等于自主。</text>
+      <text x="80" y="196" font-size="9" fill="currentColor" class="lc-svg-muted">传统研发</text>
+      <text x="196" y="292" font-size="9" fill="currentColor" class="lc-svg-muted">两个轴独立：自主不等于快，快也不等于自主。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>横轴是「AI 承担了多少可测量的研发工作量」，纵轴是「人在多大程度上退出了目标与验收」。2026 年的公开证据集中在两格：右上偏下的<b>工业加速</b>（80% 代码、8× 产出，但人仍审 diff、定方向）与左上的<b>窄域自改</b>（DGM 无人逐轮介入，但一次运行两周、两万美元）。右上角<b>全自主 RSI</b> 仍是空格——这正是「三句话同时为真」的几何解释。</figcaption>
   </figure>
@@ -126,76 +110,44 @@
 
   <p>如果只记一句话，记这句：<strong>RSI 的上限不在生成能力，而在评估器的可信度。</strong> 所有能跑的系统都在这一点上做交易——用可信度换表达力，用表达力换速度，再用治理去补可信度。这个交易是否划算，取决于你站在哪一层、验证器在哪一档、以及谁有权说停。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 「Anthropic 80% 的代码由 Claude 写」这句话，最能支持哪一类判断？</p>
-      <button type="button" class="opt">全自主 RSI 已经实现</button>
-      <button type="button" class="opt" data-correct="true">AI 在研发流程中的加速已经可测量</button>
-      <button type="button" class="opt">模型能力已经超过人类工程师</button>
-      <button type="button" class="opt">递归自我改进不是必然的</button>
-      <p class="fb" hidden data-explain="代码占比衡量的是「AI 承担了多少工作量」，属于加速轴；人仍在定目标、审 diff、决定方向，所以自主轴没有同步前进。它既不证明全自主 RSI，也不证明能力超越人类——它只说明研发流程的构成变了。"></p>
-    </div>
+      <p>1. 「Anthropic 80% 的代码由 Claude 写」这句话，最能支持哪一类判断？</p>
+      <ul>
+  <li>全自主 RSI 已经实现</li>
+  <li><b>AI 在研发流程中的加速已经可测量</b></li>
+  <li>模型能力已经超过人类工程师</li>
+  <li>递归自我改进不是必然的</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>代码占比衡量的是「AI 承担了多少工作量」，属于加速轴；人仍在定目标、审 diff、决定方向，所以自主轴没有同步前进。它既不证明全自主 RSI，也不证明能力超越人类——它只说明研发流程的构成变了。</p>
 
-    <div class="q">
-      <p class="stem">2. Amodei 主张的「放慢」，与「停止」的关键区别是？</p>
-      <button type="button" class="opt">放慢意味着不再训练新模型</button>
-      <button type="button" class="opt" data-correct="true">放慢是调整节奏，用延迟打断最紧的循环</button>
-      <button type="button" class="opt">放慢只针对开源模型，不涉及闭源</button>
-      <button type="button" class="opt">放慢是法律要求，不是自愿动作</button>
-      <p class="fb" hidden data-explain="Part 2 的具体动作是把预训练推迟至少六周、把工程师转去安全、修内部安全问题——目标是让安全跟上，并打断「新模型立刻改进下一个模型」的紧循环。这些是公司自愿动作，不是法律约束，这一点必须分清。"></p>
-    </div>
+      <p>2. Amodei 主张的「放慢」，与「停止」的关键区别是？</p>
+      <ul>
+  <li>放慢意味着不再训练新模型</li>
+  <li><b>放慢是调整节奏，用延迟打断最紧的循环</b></li>
+  <li>放慢只针对开源模型，不涉及闭源</li>
+  <li>放慢是法律要求，不是自愿动作</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>Part 2 的具体动作是把预训练推迟至少六周、把工程师转去安全、修内部安全问题——目标是让安全跟上，并打断「新模型立刻改进下一个模型」的紧循环。这些是公司自愿动作，不是法律约束，这一点必须分清。</p>
 
-    <div class="q">
-      <p class="stem">3. 为什么「AI 2027」与「渐进无断点」两派无法用 2026 年的数据分出胜负？</p>
-      <button type="button" class="opt">因为 2026 年的数据还没有公开</button>
-      <button type="button" class="opt" data-correct="true">因为两派对「什么算发生」的定义不同</button>
-      <button type="button" class="opt">因为其中一派的研究方法是错误的</button>
-      <button type="button" class="opt">因为预测的时间点都还没到</button>
-      <p class="fb" hidden data-explain="单点突破叙事需要一次可指认的跃迁，渐进叙事只需要持续趋势；同一批数据可以同时支持两者。所以争论的真正对象是定义与判据，而不是数据——这也是第 1 讲先立三判据的原因。"></p>
-    </div>
-  </div>
+      <p>3. 为什么「AI 2027」与「渐进无断点」两派无法用 2026 年的数据分出胜负？</p>
+      <ul>
+  <li>因为 2026 年的数据还没有公开</li>
+  <li><b>因为两派对「什么算发生」的定义不同</b></li>
+  <li>因为其中一派的研究方法是错误的</li>
+  <li>因为预测的时间点都还没到</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>单点突破叙事需要一次可指认的跃迁，渐进叙事只需要持续趋势；同一批数据可以同时支持两者。所以争论的真正对象是定义与判据，而不是数据——这也是第 1 讲先立三判据的原因。</p>
 
-  <p class="ask">课程结束了，但问题不会结束。<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）：拿一条你最近看到的「AI 自我改进」新闻给它，用七问走一遍，比读十篇评论有用。</p>
+  <p>课程结束了，但问题不会结束。<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）：拿一条你最近看到的「AI 自我改进」新闻给它，用七问走一遍，比读十篇评论有用。</p>
 
-  <p class="foot">
+  <p>
     <strong>课程结束 · 回到结课工具：</strong>
     <a href="../reference/0002-judgment-framework.html">判断框架（五级量表 + 验证器三档 + 七问决策链）</a>
-    —— 打印出来贴在工位上，比记住十二讲的内容更实用。<br />
-    推荐一手资料：<a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">When AI builds itself（Anthropic Institute）</a> 看「加速数字 + 退路」的结构；<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener">We Must Pace the Frontier（Amodei, 2026-09）</a> 与 <a href="https://openai.com/index/an-alien-mind/" target="_blank" rel="noopener">An Alien Mind（OpenAI, 2026-09）</a> 对照两种节奏主张；预测对照见 <a href="https://forecastingresearch.org/research/recursive-self-improvement" target="_blank" rel="noopener">FRI 的证据综述</a>。<br />
+    —— 打印出来贴在工位上，比记住十二讲的内容更实用。
+    推荐一手资料：<a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">When AI builds itself（Anthropic Institute）</a> 看「加速数字 + 退路」的结构；<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener">We Must Pace the Frontier（Amodei, 2026-09）</a> 与 <a href="https://openai.com/index/an-alien-mind/" target="_blank" rel="noopener">An Alien Mind（OpenAI, 2026-09）</a> 对照两种节奏主张；预测对照见 <a href="https://forecastingresearch.org/research/recursive-self-improvement" target="_blank" rel="noopener">FRI 的证据综述</a>。
     相关：<a href="../lessons/0011-failure-modes.html">第 11 讲 · 失败模式</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

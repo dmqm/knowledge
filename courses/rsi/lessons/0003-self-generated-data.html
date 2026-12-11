@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 自生成数据：自举的燃料与刹车</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0002-four-surfaces.html">← 第 2 讲 · 四个作用面</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 3 讲</p>
+<!-- lc-lesson v1 -->
   <h1>自生成数据：自举的燃料与刹车</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「用模型自己的输出训练自己」在什么条件下真的有效、为什么「答案对」不等于「推理对」，以及数据墙与模型崩溃这对力量如何决定合成数据管线的设计。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「用模型自己的输出训练自己」在什么条件下真的有效、为什么「答案对」不等于「推理对」，以及数据墙与模型崩溃这对力量如何决定合成数据管线的设计。</p>
 
   <h2>引子：燃料快用完了，于是开始烧自己</h2>
 
@@ -32,7 +16,7 @@
 
   <p>STaR 的循环有四步：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>生成</strong>：用少量带推理链的样例作为提示，让模型对大量没有推理链的题目生成「理由 + 答案」。</li>
     <li><strong>过滤</strong>：只保留<strong>最终答案正确</strong>的那些样本。答案错的，理由一律丢掉。</li>
     <li><strong>补救（rationalization）</strong>：对做错的题，把<strong>正确答案</strong>作为提示的一部分喂回去，让它「在已知答案的前提下」重新生成一条能推出该答案的理由。</li>
@@ -81,45 +65,45 @@
 
   <p>把这两条放在一起，合成数据管线的设计目标就清楚了：它要同时做两件互相拉扯的事——<strong>扩大数据量（对抗数据墙）</strong>，同时<strong>保住分布的尾部（对抗崩溃）</strong>。前者要求生成得多，后者要求生成得准、且必须混合真实数据。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 286" role="img" aria-labelledby="flywheel-title">
       <title id="flywheel-title">自生成数据飞轮：生成、过滤、训练三节点闭环，右侧是尾部消失的崩溃回路</title>
       <defs>
         <marker id="fw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="24" y="34" width="118" height="40" rx="7" />
-      <text x="38" y="52" font-size="11">① 生成</text>
-      <text class="t-muted" x="38" y="66" font-size="9">理由 + 答案</text>
+      <rect x="24" y="34" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="38" y="52" font-size="11" fill="currentColor">① 生成</text>
+      <text x="38" y="66" font-size="9" fill="currentColor" class="lc-svg-muted">理由 + 答案</text>
 
-      <rect class="f-bg s-rule" x="24" y="112" width="118" height="40" rx="7" />
-      <text x="38" y="130" font-size="11">② 过滤</text>
-      <text class="t-muted" x="38" y="144" font-size="9">只留答案对的</text>
+      <rect x="24" y="112" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="38" y="130" font-size="11" fill="currentColor">② 过滤</text>
+      <text x="38" y="144" font-size="9" fill="currentColor" class="lc-svg-muted">只留答案对的</text>
 
-      <rect class="f-bg s-rule" x="24" y="190" width="118" height="40" rx="7" />
-      <text x="38" y="208" font-size="11">③ 微调</text>
-      <text class="t-muted" x="38" y="222" font-size="9">更新基座</text>
+      <rect x="24" y="190" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="38" y="208" font-size="11" fill="currentColor">③ 微调</text>
+      <text x="38" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">更新基座</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M83 76 L83 106" marker-end="url(#fw)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M83 154 L83 184" marker-end="url(#fw)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M142 210 L176 210 L176 54 L146 54" marker-end="url(#fw)" />
-      <text class="t-muted" x="182" y="130" font-size="9">用更强的自己</text>
-      <text class="t-muted" x="182" y="144" font-size="9">重新生成</text>
+      <path fill="none" stroke-width="1.2" d="M83 76 L83 106" marker-end="url(#fw)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M83 154 L83 184" marker-end="url(#fw)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M142 210 L176 210 L176 54 L146 54" marker-end="url(#fw)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="182" y="130" font-size="9" fill="currentColor" class="lc-svg-muted">用更强的自己</text>
+      <text x="182" y="144" font-size="9" fill="currentColor" class="lc-svg-muted">重新生成</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.2" stroke-dasharray="4 4" d="M262 54 L262 236" />
-      <text class="t-accent" x="272" y="46" font-size="10">合成数据比例上升 →</text>
+      <path fill="none" stroke-width="1.2" stroke-dasharray="4 4" d="M262 54 L262 236" stroke="currentColor" class="lc-svg-accent" />
+      <text x="272" y="46" font-size="10" fill="currentColor" class="lc-svg-accent">合成数据比例上升 →</text>
 
-      <path class="s-accent" fill="none" stroke-width="1.4" d="M272 178 C300 178 306 92 336 92" />
-      <path class="s-accent" fill="none" stroke-width="1.4" d="M272 196 C308 196 318 130 348 130" />
-      <path class="s-accent" fill="none" stroke-width="1.4" d="M272 214 C316 214 330 168 360 168" />
+      <path fill="none" stroke-width="1.4" d="M272 178 C300 178 306 92 336 92" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.4" d="M272 196 C308 196 318 130 348 130" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.4" d="M272 214 C316 214 330 168 360 168" stroke="currentColor" class="lc-svg-accent" />
 
-      <circle class="f-accent" cx="340" cy="92" r="2.5" />
-      <circle class="f-accent" cx="352" cy="130" r="2.5" />
-      <circle class="f-accent" cx="364" cy="168" r="2.5" />
-      <text class="t-muted" x="300" y="256" font-size="9">尾部变短 → 方差收缩</text>
-      <text class="t-muted" x="300" y="270" font-size="9">= 模型崩溃</text>
+      <circle cx="340" cy="92" r="2.5" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="352" cy="130" r="2.5" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="364" cy="168" r="2.5" fill="currentColor" class="lc-svg-accent" />
+      <text x="300" y="256" font-size="9" fill="currentColor" class="lc-svg-muted">尾部变短 → 方差收缩</text>
+      <text x="300" y="270" font-size="9" fill="currentColor" class="lc-svg-muted">= 模型崩溃</text>
     </svg>
     <figcaption><strong>怎么读：</strong>左边是飞轮：生成、过滤、微调、再用更强的自己重新生成。右边是它的副作用：合成数据占比越高，原始分布的长尾就被切得越短（三条曲线），最终模型只剩下最常见的那几种模式。两条设计杠杆分别作用在两边——<b>过滤</b>决定飞轮转得快不快，<b>混入真实数据</b>决定尾部能不能保住。</figcaption>
   </figure>
@@ -148,79 +132,47 @@
 
   <p>这四种自欺共享同一个结构：<strong>你用一个自己也能产生的信号，去证明自己变强了。</strong> 第 5 讲会把这个结构推到极致——当验证器本身就是模型时，循环还剩多少可信度。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. STaR 的「rationalization」这一步在做什么？</p>
-      <button type="button" class="opt">把模型答错的题从训练集中删掉</button>
-      <button type="button" class="opt" data-correct="true">给出正确答案，让模型补一条能推出它的理由</button>
-      <button type="button" class="opt">让另一个更强的模型来标注错误样本</button>
-      <button type="button" class="opt">把正确答案直接拼在理由后面当标签</button>
-      <p class="fb" hidden data-explain="做法是把正确答案作为提示的一部分喂回去，让模型在「已知答案」的条件下重写推理链，然后把这条链当作训练样本。它扩大了数据量，也埋下「为给定答案编理由」的隐患——如果答案来源不可靠，模型学到的是自圆其说。"></p>
-    </div>
+      <p>1. STaR 的「rationalization」这一步在做什么？</p>
+      <ul>
+  <li>把模型答错的题从训练集中删掉</li>
+  <li><b>给出正确答案，让模型补一条能推出它的理由</b></li>
+  <li>让另一个更强的模型来标注错误样本</li>
+  <li>把正确答案直接拼在理由后面当标签</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>做法是把正确答案作为提示的一部分喂回去，让模型在「已知答案」的条件下重写推理链，然后把这条链当作训练样本。它扩大了数据量，也埋下「为给定答案编理由」的隐患——如果答案来源不可靠，模型学到的是自圆其说。</p>
 
-    <div class="q">
-      <p class="stem">2. 为什么「合成数据要累积而不是替换」这条规则重要？</p>
-      <button type="button" class="opt">因为累积能让训练集更大，收敛更快</button>
-      <button type="button" class="opt" data-correct="true">因为替换真实数据会让分布尾部消失</button>
-      <button type="button" class="opt">因为累积可以完全避免数据墙问题</button>
-      <button type="button" class="opt">因为替换会让模型学到错误的标签</button>
-      <p class="fb" hidden data-explain="模型崩溃的核心机制是：反复用生成数据替换真实数据，罕见样本被逐步抹掉，方差收缩。累积真实数据与合成数据能显著缓解这一点。它解决的是分布保真，不是数据量或标签正确性——数据墙仍然存在，只是不再必然导致崩溃。"></p>
-    </div>
+      <p>2. 为什么「合成数据要累积而不是替换」这条规则重要？</p>
+      <ul>
+  <li>因为累积能让训练集更大，收敛更快</li>
+  <li><b>因为替换真实数据会让分布尾部消失</b></li>
+  <li>因为累积可以完全避免数据墙问题</li>
+  <li>因为替换会让模型学到错误的标签</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>模型崩溃的核心机制是：反复用生成数据替换真实数据，罕见样本被逐步抹掉，方差收缩。累积真实数据与合成数据能显著缓解这一点。它解决的是分布保真，不是数据量或标签正确性——数据墙仍然存在，只是不再必然导致崩溃。</p>
 
-    <div class="q">
-      <p class="stem">3. 一个团队说「合成数据让模型在数学上提升了 8 分」。最该先追问什么？</p>
-      <button type="button" class="opt">用了多少张 GPU、训练了多久</button>
-      <button type="button" class="opt" data-correct="true">留出集是否隔离、大 k 覆盖率是否也涨</button>
-      <button type="button" class="opt">合成数据是哪个模型生成的</button>
-      <button type="button" class="opt">有没有用更强的模型做蒸馏</button>
-      <p class="fb" hidden data-explain="先问测量是否可信：留出集有没有被生成或过滤过程污染，评测题是否与训练数据重叠；再问提升的性质：pass@1 涨不等于能力扩展，要看大 k 的 pass@k 与跨分布迁移。其余三问是成本与实现细节，重要，但排在测量之后。"></p>
-    </div>
-  </div>
+      <p>3. 一个团队说「合成数据让模型在数学上提升了 8 分」。最该先追问什么？</p>
+      <ul>
+  <li>用了多少张 GPU、训练了多久</li>
+  <li><b>留出集是否隔离、大 k 覆盖率是否也涨</b></li>
+  <li>合成数据是哪个模型生成的</li>
+  <li>有没有用更强的模型做蒸馏</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>先问测量是否可信：留出集有没有被生成或过滤过程污染，评测题是否与训练数据重叠；再问提升的性质：pass@1 涨不等于能力扩展，要看大 k 的 pass@k 与跨分布迁移。其余三问是成本与实现细节，重要，但排在测量之后。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有具体的合成数据比例、过滤规则或外测方案，贴给它，让它按这一讲的四问帮你挑毛病。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有具体的合成数据比例、过滤规则或外测方案，贴给它，让它按这一讲的四问帮你挑毛病。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2203.14465" target="_blank" rel="noopener">STaR: Bootstrapping Reasoning With Reasoning（2022）</a>
-    —— 读第 4 节的实验协议与 CommonsenseQA 结果表，重点看「72.5% vs 73.0%」这组对照是怎么构造的；它是「自举能走多远」最干净的一次测量。<br />
+    —— 读第 4 节的实验协议与 CommonsenseQA 结果表，重点看「72.5% vs 73.0%」这组对照是怎么构造的；它是「自举能走多远」最干净的一次测量。
     刹车那一侧：<a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">AI models collapse when trained on recursively generated data（Nature, 2024）</a>
-    —— 看摘要与「early / late collapse」的定义；缓解方案见 <a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener">Is Model Collapse Inevitable?（2024）</a>。<br />
-    数据墙的原始投影：<a href="https://epoch.ai/publications/will-we-run-out-of-ml-data-evidence-from-projecting-dataset" target="_blank" rel="noopener">Epoch AI（2022-11-10）</a>——注意它的两个强假设，别把中位数当成确定日期。<br />
+    —— 看摘要与「early / late collapse」的定义；缓解方案见 <a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener">Is Model Collapse Inevitable?（2024）</a>。
+    数据墙的原始投影：<a href="https://epoch.ai/publications/will-we-run-out-of-ml-data-evidence-from-projecting-dataset" target="_blank" rel="noopener">Epoch AI（2022-11-10）</a>——注意它的两个强假设，别把中位数当成确定日期。
     相关：<a href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
     <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 8 讲 · 记忆与技能：Voyager 的代码技能库</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0007-agent-architecture-search.html">← 第 7 讲 · agent 架构搜索</a>
-    <a class="tag" href="../lessons/0009-scaffold-and-prompt-optimization.html">第 9 讲 · 脚手架自优化 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 8 讲</p>
+<!-- lc-lesson v1 -->
   <h1>记忆与技能：Voyager 的代码技能库</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「不改权重也能越跑越强」靠的是什么结构、为什么技能必须可执行且可自我验证、以及技能库为什么会腐化到比空库更糟。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「不改权重也能越跑越强」靠的是什么结构、为什么技能必须可执行且可自我验证、以及技能库为什么会腐化到比空库更糟。</p>
 
   <h2>引子：一个不会遗忘的玩家</h2>
 
@@ -30,7 +14,7 @@
 
   <p>Voyager 由三个部件组成，缺一个都跑不起来。</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>自动课程</strong>：agent 根据当前状态（背包、装备、附近资源）自己提出下一个任务，难度略高于当前能力。这一步决定「学什么」，避免人类预先编排一条固定任务线。</li>
     <li><strong>可执行技能库</strong>：每学会一件事，就把它写成一段<strong>可执行的代码函数</strong>（不是一段自然语言笔记），连同描述一起存入库；需要时按当前情境检索最相关的若干条，拼进上下文复用。</li>
     <li><strong>迭代提示</strong>：生成代码 → 在环境里执行 → 把<strong>环境反馈</strong>（例如「还差两块木板」）、<strong>执行错误</strong>（例如「这里没有金合欢木」）与<strong>自我验证</strong>的结果一起喂回去 → 改代码 → 再执行。直到通过或超时。</li>
@@ -71,50 +55,50 @@
 
   <p>把这两条路摆成一张对照表，选择就清楚了：权重层的更新<strong>即时生效、无需检索</strong>，但失败不可逆、要 GPU、会遗忘；记忆层的更新<strong>可读可删</strong>，但每次都要经过检索这一步，检索失败就没有收益。换句话说，权重层买的是「稳定」，记忆层买的是「可审计」。一个偏生产力，一个偏可控性——这也是为什么生产系统通常先建库、再考虑训练。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 296" role="img" aria-labelledby="skill-title">
       <title id="skill-title">技能库循环：课程提议、写代码、执行、错误反馈、修订、入库、检索复用</title>
       <defs>
         <marker id="sk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="24" y="34" width="118" height="40" rx="7" />
-      <text x="36" y="52" font-size="11">自动课程</text>
-      <text class="t-muted" x="36" y="66" font-size="9">下一步学什么</text>
+      <rect x="24" y="34" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="36" y="52" font-size="11" fill="currentColor">自动课程</text>
+      <text x="36" y="66" font-size="9" fill="currentColor" class="lc-svg-muted">下一步学什么</text>
 
-      <rect class="f-bg s-rule" x="24" y="112" width="118" height="40" rx="7" />
-      <text x="36" y="130" font-size="11">写技能代码</text>
-      <text class="t-muted" x="36" y="144" font-size="9">可执行函数</text>
+      <rect x="24" y="112" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="36" y="130" font-size="11" fill="currentColor">写技能代码</text>
+      <text x="36" y="144" font-size="9" fill="currentColor" class="lc-svg-muted">可执行函数</text>
 
-      <rect class="f-wash s-accent" x="24" y="190" width="118" height="40" rx="7" />
-      <text class="t-accent" x="36" y="208" font-size="11">执行 + 验证</text>
-      <text class="t-muted" x="36" y="222" font-size="9">环境反馈 / 报错</text>
+      <rect x="24" y="190" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="36" y="208" font-size="11" fill="currentColor" class="lc-svg-accent">执行 + 验证</text>
+      <text x="36" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">环境反馈 / 报错</text>
 
-      <rect class="f-bg s-rule" x="196" y="190" width="118" height="40" rx="7" />
-      <text x="208" y="208" font-size="11">修订</text>
-      <text class="t-muted" x="208" y="222" font-size="9">带着错误重写</text>
+      <rect x="196" y="190" width="118" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="208" y="208" font-size="11" fill="currentColor">修订</text>
+      <text x="208" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">带着错误重写</text>
 
-      <rect class="f-bg s-rule" x="304" y="112" width="112" height="40" rx="7" />
-      <text x="316" y="130" font-size="11">入库</text>
-      <text class="t-muted" x="316" y="144" font-size="9">描述 + 代码</text>
+      <rect x="304" y="112" width="112" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="316" y="130" font-size="11" fill="currentColor">入库</text>
+      <text x="316" y="144" font-size="9" fill="currentColor" class="lc-svg-muted">描述 + 代码</text>
 
-      <rect class="f-bg s-rule" x="304" y="34" width="112" height="40" rx="7" />
-      <text x="316" y="52" font-size="11">检索复用</text>
-      <text class="t-muted" x="316" y="66" font-size="9">按情境取 top-k</text>
+      <rect x="304" y="34" width="112" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="316" y="52" font-size="11" fill="currentColor">检索复用</text>
+      <text x="316" y="66" font-size="9" fill="currentColor" class="lc-svg-muted">按情境取 top-k</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 74 L82 108" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 152 L82 186" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M146 210 L192 210" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M258 186 L258 154 L80 154" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M314 210 L280 210" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M304 132 L270 132 L270 210" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M360 108 L360 78" marker-end="url(#sk)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M304 54 L146 54" marker-end="url(#sk)" />
+      <path fill="none" stroke-width="1.2" d="M82 74 L82 108" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M82 152 L82 186" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M146 210 L192 210" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M258 186 L258 154 L80 154" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M314 210 L280 210" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M304 132 L270 132 L270 210" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M360 108 L360 78" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M304 54 L146 54" marker-end="url(#sk)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-muted" x="24" y="272" font-size="9">红色环 = 验证；验证错了，错技能就会入库并被反复复用。</text>
-      <text class="t-muted" x="24" y="286" font-size="9">虚线不存在：库没有「过期」机制，除非你手动加。</text>
+      <text x="24" y="272" font-size="9" fill="currentColor" class="lc-svg-muted">红色环 = 验证；验证错了，错技能就会入库并被反复复用。</text>
+      <text x="24" y="286" font-size="9" fill="currentColor" class="lc-svg-muted">虚线不存在：库没有「过期」机制，除非你手动加。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>从左上「自动课程」出发，写代码、执行、拿错误反馈、修订，通过了才入库，之后按情境检索复用——复用的结果又会成为下一次课程提议的输入。整条环里唯一能挡住错误技能的是<b>执行与验证</b>那一步；一旦它误判，错误就固化成资产。图上没有画「过期」，因为原系统没有：技能一旦入库，就会一直留在库里等被检索。</figcaption>
   </figure>
@@ -137,44 +121,42 @@
 
   <p>五种失败有一个共同结构：<strong>库是无状态的，但世界不是。</strong> 权重会随训练漂移，库不会自己更新；它只会越来越旧。所以记忆层的真正工作量不在「存」，而在「淘汰」——这一点在工程上最容易被低估，也最容易在半年后以「agent 突然变笨」的形式爆发。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. Voyager 为什么不改权重也能持续变强？</p>
-      <button type="button" class="opt">它在后台偷偷做了梯度更新</button>
-      <button type="button" class="opt" data-correct="true">它把能力外化成可执行、可检索的代码技能</button>
-      <button type="button" class="opt">它把每次对话都存进上下文窗口</button>
-      <button type="button" class="opt">它用更大的模型替换了旧模型</button>
-      <p class="fb" hidden data-explain="Voyager 通过黑盒 API 调 GPT-4，没有微调。变强来自技能库：每学会一件事就写成可执行函数并入库，需要时按情境检索、组合复用。能力被外化成资产，所以旧技能不会被新训练覆盖——代价是库需要维护，否则会腐化。"></p>
-    </div>
+      <p>1. Voyager 为什么不改权重也能持续变强？</p>
+      <ul>
+  <li>它在后台偷偷做了梯度更新</li>
+  <li><b>它把能力外化成可执行、可检索的代码技能</b></li>
+  <li>它把每次对话都存进上下文窗口</li>
+  <li>它用更大的模型替换了旧模型</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>Voyager 通过黑盒 API 调 GPT-4，没有微调。变强来自技能库：每学会一件事就写成可执行函数并入库，需要时按情境检索、组合复用。能力被外化成资产，所以旧技能不会被新训练覆盖——代价是库需要维护，否则会腐化。</p>
 
-    <div class="q">
-      <p class="stem">2. 「技能必须是可执行代码」这条设计，最重要的好处是什么？</p>
-      <button type="button" class="opt">代码比自然语言更短，节省上下文</button>
-      <button type="button" class="opt" data-correct="true">执行结果能提供可验证的成败信号</button>
-      <button type="button" class="opt">代码可以自动翻译成多种语言</button>
-      <button type="button" class="opt">代码不会被检索系统误匹配</button>
-      <p class="fb" hidden data-explain="可执行意味着能跑、能报错、能检查目标状态，于是「这次学会了吗」有了程序化的判据。自然语言笔记只能靠模型自评，属于最弱一档验证器。代价是代码会随环境变化失效，所以需要过期机制。"></p>
-    </div>
+      <p>2. 「技能必须是可执行代码」这条设计，最重要的好处是什么？</p>
+      <ul>
+  <li>代码比自然语言更短，节省上下文</li>
+  <li><b>执行结果能提供可验证的成败信号</b></li>
+  <li>代码可以自动翻译成多种语言</li>
+  <li>代码不会被检索系统误匹配</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>可执行意味着能跑、能报错、能检查目标状态，于是「这次学会了吗」有了程序化的判据。自然语言笔记只能靠模型自评，属于最弱一档验证器。代价是代码会随环境变化失效，所以需要过期机制。</p>
 
-    <div class="q">
-      <p class="stem">3. 为什么说「技能库腐化」比「没有技能库」更糟？</p>
-      <button type="button" class="opt">因为腐化的技能会占用存储空间</button>
-      <button type="button" class="opt" data-correct="true">因为检索会把过时技能当成可用工具推荐</button>
-      <button type="button" class="opt">因为腐化会直接修改模型权重</button>
-      <button type="button" class="opt">因为腐化会让上下文窗口变小</button>
-      <p class="fb" hidden data-explain="没有库时，agent 会现写现试，错了能立刻看到；有库但腐化时，检索会自信地端出一个语义相关、实际已失效的技能，错误发生得更隐蔽、更难归因。所以记忆层的核心工作不是存得多，而是让过期技能能被识别与淘汰。"></p>
-    </div>
-  </div>
+      <p>3. 为什么说「技能库腐化」比「没有技能库」更糟？</p>
+      <ul>
+  <li>因为腐化的技能会占用存储空间</li>
+  <li><b>因为检索会把过时技能当成可用工具推荐</b></li>
+  <li>因为腐化会直接修改模型权重</li>
+  <li>因为腐化会让上下文窗口变小</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>没有库时，agent 会现写现试，错了能立刻看到；有库但腐化时，检索会自信地端出一个语义相关、实际已失效的技能，错误发生得更隐蔽、更难归因。所以记忆层的核心工作不是存得多，而是让过期技能能被识别与淘汰。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你正在给 agent 加记忆，把「怎么判断一条记忆还有效」这个问题丢给它——大多数记忆系统的失败都死在这一步。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你正在给 agent 加记忆，把「怎么判断一条记忆还有效」这个问题丢给它——大多数记忆系统的失败都死在这一步。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2305.16291" target="_blank" rel="noopener">Voyager: An Open-Ended Embodied Agent with Large Language Models（2023）</a>
-    —— 读第 2 节三个部件（自动课程、技能库、迭代提示）与第 3 节结果表；3.3× / 2.3× / 15.3× 与 63 种物品、160 次迭代都在那里。<br />
-    演示与补充：<a href="https://voyager.minedojo.org/" target="_blank" rel="noopener">Voyager 项目页</a>；把「记忆当可进化对象」的系统性梳理见 <a href="https://arxiv.org/abs/2507.21046" target="_blank" rel="noopener">A Survey of Self-Evolving Agents（2025）</a>。<br />
+    —— 读第 2 节三个部件（自动课程、技能库、迭代提示）与第 3 节结果表；3.3× / 2.3× / 15.3× 与 63 种物品、160 次迭代都在那里。
+    演示与补充：<a href="https://voyager.minedojo.org/" target="_blank" rel="noopener">Voyager 项目页</a>；把「记忆当可进化对象」的系统性梳理见 <a href="https://arxiv.org/abs/2507.21046" target="_blank" rel="noopener">A Survey of Self-Evolving Agents（2025）</a>。
     相关：<a href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面</a> ·
     <a href="../lessons/0007-agent-architecture-search.html">第 7 讲 · agent 架构搜索</a> ·
     <a href="../lessons/0009-scaffold-and-prompt-optimization.html">下一讲 · 第 9 讲 · 脚手架与提示自优化</a> ·
@@ -183,33 +165,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

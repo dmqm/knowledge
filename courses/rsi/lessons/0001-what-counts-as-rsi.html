@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 1 讲 · 什么叫递归自我改进</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 1 讲</p>
+<!-- lc-lesson v1 -->
   <h1>什么叫递归自我改进</h1>
-  <p class="lede">一句话目标：读完这一讲，你能用三个判据判断一个系统是不是 RSI，能说清 Gödel machine 与 STOP 为什么在逻辑上是同一件事，并对「AI 已在自我改进」这类说法给出有依据的分级。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能用三个判据判断一个系统是不是 RSI，能说清 Gödel machine 与 STOP 为什么在逻辑上是同一件事，并对「AI 已在自我改进」这类说法给出有依据的分级。</p>
 
   <h2>引子：同一年，同一家公司，两句话相反</h2>
 
@@ -55,7 +39,7 @@
 
   <blockquote>
     <p><strong>RSI 的难点从来不是「能不能改」，而是「凭什么相信改完更好」。</strong></p>
-    <p><cite>—— 把这句话记住，后面 11 讲都是它的展开：每一讲都在回答「这一层的判定信号有多可信」。</cite></p>
+    <p><em>—— 把这句话记住，后面 11 讲都是它的展开：每一讲都在回答「这一层的判定信号有多可信」。</em></p>
   </blockquote>
 
   <h2>降级路线：把证明换成分数</h2>
@@ -75,38 +59,38 @@
 
   <p>这条谱系给出一个很有用的公式：<strong>RSI 的可行性 ≈ 判定信号的可信度 × 搜索空间的表达力</strong>。Gödel machine 把第一项拉到接近 100%，第二项压到接近 0——只能改那些能被证明的、极小的改动。现代系统反过来：信号很脏（benchmark 会过拟合、裁判会偏心），但搜索空间极大（自然语言 + 代码几乎什么都能写）。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 300" role="img" aria-labelledby="map-title">
       <title id="map-title">二维地图：横轴验证器可信度，纵轴可修改空间表达力，标出 Gödel machine、STOP、AlphaEvolve、SEAL 的位置</title>
       <defs>
         <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M52 252 L412 252" marker-end="url(#ax)" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M52 252 L52 26" marker-end="url(#ax)" />
-      <text class="t-muted" x="290" y="274" font-size="10">验证器可信度 →</text>
-      <text class="t-muted" x="20" y="40" font-size="10">可修改空间 ↑</text>
+      <path fill="none" stroke-width="1" d="M52 252 L412 252" marker-end="url(#ax)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M52 252 L52 26" marker-end="url(#ax)" stroke="currentColor" class="lc-svg-muted" />
+      <text x="290" y="274" font-size="10" fill="currentColor" class="lc-svg-muted">验证器可信度 →</text>
+      <text x="20" y="40" font-size="10" fill="currentColor" class="lc-svg-muted">可修改空间 ↑</text>
 
-      <circle class="f-wash s-accent" cx="92" cy="58" r="9" />
-      <text class="t-accent" x="106" y="54" font-size="11">Gödel machine</text>
-      <text class="t-muted" x="106" y="68" font-size="9">证明极强，可改范围极窄</text>
+      <circle cx="92" cy="58" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="106" y="54" font-size="11" fill="currentColor" class="lc-svg-accent">Gödel machine</text>
+      <text x="106" y="68" font-size="9" fill="currentColor" class="lc-svg-muted">证明极强，可改范围极窄</text>
 
-      <circle class="f-wash s-accent" cx="200" cy="150" r="9" />
-      <text class="t-accent" x="214" y="146" font-size="11">STOP</text>
-      <text class="t-muted" x="214" y="160" font-size="9">改脚手架，分数当信号</text>
+      <circle cx="200" cy="150" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="214" y="146" font-size="11" fill="currentColor" class="lc-svg-accent">STOP</text>
+      <text x="214" y="160" font-size="9" fill="currentColor" class="lc-svg-muted">改脚手架，分数当信号</text>
 
-      <circle class="f-wash s-accent" cx="352" cy="112" r="9" />
-      <text class="t-accent" x="238" y="106" font-size="11">AlphaEvolve</text>
-      <text class="t-muted" x="238" y="120" font-size="9">精确 simulator，改代码</text>
+      <circle cx="352" cy="112" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="238" y="106" font-size="11" fill="currentColor" class="lc-svg-accent">AlphaEvolve</text>
+      <text x="238" y="120" font-size="9" fill="currentColor" class="lc-svg-muted">精确 simulator，改代码</text>
 
-      <circle class="f-wash s-accent" cx="300" cy="196" r="9" />
-      <text class="t-accent" x="314" y="192" font-size="11">SEAL</text>
-      <text class="t-muted" x="314" y="206" font-size="9">改权重，下游分数当奖励</text>
+      <circle cx="300" cy="196" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="314" y="192" font-size="11" fill="currentColor" class="lc-svg-accent">SEAL</text>
+      <text x="314" y="206" font-size="9" fill="currentColor" class="lc-svg-muted">改权重，下游分数当奖励</text>
 
-      <text class="t-muted" x="64" y="238" font-size="9">左上：能证明但改不动</text>
-      <text class="t-muted" x="250" y="238" font-size="9">右下：能大改但信号脏</text>
+      <text x="64" y="238" font-size="9" fill="currentColor" class="lc-svg-muted">左上：能证明但改不动</text>
+      <text x="250" y="238" font-size="9" fill="currentColor" class="lc-svg-muted">右下：能大改但信号脏</text>
     </svg>
     <figcaption><strong>怎么读：</strong>越靠上，系统能改的东西越多（提示 → 脚手架 → 代码 → 权重）；越靠右，判定它「改好了」的信号越可靠。Gödel machine 在左上角：逻辑最干净，工程上几乎动不了。现代系统的实际位置都在中右下方——它们的选择是<strong>用可信度换表达力</strong>，而这笔交易是否划算，取决于验证器有多硬。</figcaption>
   </figure>
@@ -152,77 +136,45 @@
 
   <p>这三种误用有一个共同点：它们都<strong>跳过了判定信号</strong>，直接谈结果。而 Gödel machine 留给我们的教训恰恰相反——先问判定，再谈改进。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 一个系统每轮把它自己写的 agent 代码改一版，用固定的 SWE-bench 分数决定留不留。按本课判据，它最可能属于哪一级？</p>
-      <button type="button" class="opt">L1，因为它只改了外层脚手架</button>
-      <button type="button" class="opt" data-correct="true">L2，因为有外部验证器且改动会累积</button>
-      <button type="button" class="opt">L3，因为它改的是改进过程本身</button>
-      <button type="button" class="opt">L4，因为人已经完全退出循环</button>
-      <p class="fb" hidden data-explain="改的是自己的代码（第一条满足）、信号来自固定 benchmark（第二条半满足，系统没自造信号但人不再逐轮介入）、改动会累积成档案库（第三条满足）。三条里没有「让改进能力本身被独立优化」，所以停在 L2。L3 要求的是跨域迁移、跨轮累积的元能力，这个例子里没有证据。"></p>
-    </div>
+      <p>1. 一个系统每轮把它自己写的 agent 代码改一版，用固定的 SWE-bench 分数决定留不留。按本课判据，它最可能属于哪一级？</p>
+      <ul>
+  <li>L1，因为它只改了外层脚手架</li>
+  <li><b>L2，因为有外部验证器且改动会累积</b></li>
+  <li>L3，因为它改的是改进过程本身</li>
+  <li>L4，因为人已经完全退出循环</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>改的是自己的代码（第一条满足）、信号来自固定 benchmark（第二条半满足，系统没自造信号但人不再逐轮介入）、改动会累积成档案库（第三条满足）。三条里没有「让改进能力本身被独立优化」，所以停在 L2。L3 要求的是跨域迁移、跨轮累积的元能力，这个例子里没有证据。</p>
 
-    <div class="q">
-      <p class="stem">2. Gödel machine 在工程上走不通，最根本的原因是什么？</p>
-      <button type="button" class="opt">它的效用函数没有考虑人类偏好</button>
-      <button type="button" class="opt" data-correct="true">对任意程序做非平凡性质的形式证明太贵</button>
-      <button type="button" class="opt">它只能改代码不能改模型权重</button>
-      <button type="button" class="opt">它缺少一个存储历史变体的档案库</button>
-      <p class="fb" hidden data-explain="自指与全局最优都成立，卡住的是「证明」这一步：对任意程序做非平凡性质的形式证明一般不可判定或极其昂贵，证明搜索成本还会超过改进收益，真实效用函数也写不出公理。至于「没考虑人类偏好」，那是对齐问题，不是它跑不起来的原因——它的证明是相对于自身效用函数的。"></p>
-    </div>
+      <p>2. Gödel machine 在工程上走不通，最根本的原因是什么？</p>
+      <ul>
+  <li>它的效用函数没有考虑人类偏好</li>
+  <li><b>对任意程序做非平凡性质的形式证明太贵</b></li>
+  <li>它只能改代码不能改模型权重</li>
+  <li>它缺少一个存储历史变体的档案库</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>自指与全局最优都成立，卡住的是「证明」这一步：对任意程序做非平凡性质的形式证明一般不可判定或极其昂贵，证明搜索成本还会超过改进收益，真实效用函数也写不出公理。至于「没考虑人类偏好」，那是对齐问题，不是它跑不起来的原因——它的证明是相对于自身效用函数的。</p>
 
-    <div class="q">
-      <p class="stem">3. STOP 的迁移实验里，3SAT 从 21.2% 到 75.1% 说明了什么？</p>
-      <button type="button" class="opt">3SAT 的求解能力被写进了模型权重</button>
-      <button type="button" class="opt">语言模型在改进时看过 3SAT 的答案</button>
-      <button type="button" class="opt" data-correct="true">改进器本身变强了，且能迁移到新任务</button>
-      <button type="button" class="opt">评分函数被系统自己改写过了</button>
-      <p class="fb" hidden data-explain="自我改进阶段模型只看得到改进器代码和元效用，看不到下游任务；改动落在改进器源码上，权重没动。所以提升只能来自「改进器变得更会改进程序」这件事，并在没见过的任务上兑现。这也是为什么论文强调「不是完整 RSI」——强的是脚手架，不是模型。"></p>
-    </div>
-  </div>
+      <p>3. STOP 的迁移实验里，3SAT 从 21.2% 到 75.1% 说明了什么？</p>
+      <ul>
+  <li>3SAT 的求解能力被写进了模型权重</li>
+  <li>语言模型在改进时看过 3SAT 的答案</li>
+  <li><b>改进器本身变强了，且能迁移到新任务</b></li>
+  <li>评分函数被系统自己改写过了</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>自我改进阶段模型只看得到改进器代码和元效用，看不到下游任务；改动落在改进器源码上，权重没动。所以提升只能来自「改进器变得更会改进程序」这件事，并在没见过的任务上兑现。这也是为什么论文强调「不是完整 RSI」——强的是脚手架，不是模型。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子——尤其是「某个具体系统算哪一级」这类判断题，拿真实案例练最快。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子——尤其是「某个具体系统算哪一级」这类判断题，拿真实案例练最快。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/cs/0309048" target="_blank" rel="noopener">Gödel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements（Schmidhuber, 2003）</a>
-    —— 读摘要与引言即可，重点看「rewrites any part of its own code as soon as it has found a proof that the rewrite is useful」这一句；它定义了此后二十年所有 RSI 讨论的问题结构。<br />
-    案例原文：<a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">Self-Taught Optimizer (STOP)（2023）</a>——直接看第 5.2 节的 Table 1，那是本讲数字的来源；顺便读结论里「模型权重未变，因此不是完整 RSI」那句。<br />
+    —— 读摘要与引言即可，重点看「rewrites any part of its own code as soon as it has found a proof that the rewrite is useful」这一句；它定义了此后二十年所有 RSI 讨论的问题结构。
+    案例原文：<a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">Self-Taught Optimizer (STOP)（2023）</a>——直接看第 5.2 节的 Table 1，那是本讲数字的来源；顺便读结论里「模型权重未变，因此不是完整 RSI」那句。
     相关：<a href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
     <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

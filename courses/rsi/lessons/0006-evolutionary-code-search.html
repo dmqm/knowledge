@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 进化搜索代码：FunSearch 与 AlphaEvolve</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0005-verifier-hierarchy.html">← 第 5 讲 · 验证器三档</a>
-    <a class="tag" href="../lessons/0007-agent-architecture-search.html">第 7 讲 · agent 架构搜索 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 6 讲</p>
+<!-- lc-lesson v1 -->
   <h1>进化搜索代码：FunSearch 与 AlphaEvolve</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「LLM 提议 + 进化选择」这套循环的五个部件、为什么它只能用在「目标可精确评估」的地方，以及一个 56 年未动的数字是怎么被 15 次变异推过去的。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「LLM 提议 + 进化选择」这套循环的五个部件、为什么它只能用在「目标可精确评估」的地方，以及一个 56 年未动的数字是怎么被 15 次变异推过去的。</p>
 
   <h2>引子：49 到 48，走了 56 年</h2>
 
@@ -30,7 +14,7 @@
 
   <p>把所有进化搜索系统拆开，都是这五个部件：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>骨架</strong>：一段人写的外壳，负责读输入、调被进化的函数、输出结果。它把搜索空间限制在「真正难的那一小段逻辑」上。</li>
     <li><strong>程序数据库</strong>：存历史候选及其分数。采样时偏向高分，但不只取最高分——保留多样性是避免早熟收敛的关键。</li>
     <li><strong>提议器</strong>：语言模型。它读若干高分程序，生成修改方案。修改以 <strong>diff</strong> 形式施加，所以可读、可审计、可回滚。</li>
@@ -64,42 +48,42 @@
 
   <p>把工程侧三个数字串起来看，还能读出一次典型的<strong>杠杆传导</strong>：单个算子快 32.5%，不代表模型训练快 32.5%；关键 kernel 快 23%，传导到端到端是 1% 的训练时间。中间每一层都有别的瓶颈在稀释收益。所以评估「一次进化搜索值不值」时，不能只看局部数字，要看它最终落在哪个指标上、那个指标有没有人真的在优化。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 300" role="img" aria-labelledby="ring-title">
       <title id="ring-title">进化搜索的五部件闭环：骨架、数据库、提议器、评估器、择优入库</title>
       <defs>
         <marker id="ev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
         </marker>
       </defs>
 
-      <rect class="f-bg s-rule" x="150" y="28" width="140" height="40" rx="7" />
-      <text x="162" y="46" font-size="11">程序数据库</text>
-      <text class="t-muted" x="162" y="60" font-size="9">按分数采样，保留多样性</text>
+      <rect x="150" y="28" width="140" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="162" y="46" font-size="11" fill="currentColor">程序数据库</text>
+      <text x="162" y="60" font-size="9" fill="currentColor" class="lc-svg-muted">按分数采样，保留多样性</text>
 
-      <rect class="f-bg s-rule" x="316" y="120" width="108" height="40" rx="7" />
-      <text x="328" y="138" font-size="11">提议器 (LLM)</text>
-      <text class="t-muted" x="328" y="152" font-size="9">生成 diff</text>
+      <rect x="316" y="120" width="108" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="328" y="138" font-size="11" fill="currentColor">提议器 (LLM)</text>
+      <text x="328" y="152" font-size="9" fill="currentColor" class="lc-svg-muted">生成 diff</text>
 
-      <rect class="f-wash s-accent" x="252" y="216" width="140" height="40" rx="7" />
-      <text class="t-accent" x="264" y="234" font-size="11">评估器</text>
-      <text class="t-muted" x="264" y="248" font-size="9">跑分：决定上限</text>
+      <rect x="252" y="216" width="140" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="264" y="234" font-size="11" fill="currentColor" class="lc-svg-accent">评估器</text>
+      <text x="264" y="248" font-size="9" fill="currentColor" class="lc-svg-muted">跑分：决定上限</text>
 
-      <rect class="f-bg s-rule" x="60" y="216" width="140" height="40" rx="7" />
-      <text x="72" y="234" font-size="11">新程序</text>
-      <text class="t-muted" x="72" y="248" font-size="9">骨架 + 变异</text>
+      <rect x="60" y="216" width="140" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="72" y="234" font-size="11" fill="currentColor">新程序</text>
+      <text x="72" y="248" font-size="9" fill="currentColor" class="lc-svg-muted">骨架 + 变异</text>
 
-      <rect class="f-bg s-rule" x="16" y="120" width="108" height="40" rx="7" />
-      <text x="28" y="138" font-size="11">择优入库</text>
-      <text class="t-muted" x="28" y="152" font-size="9">过线才留</text>
+      <rect x="16" y="120" width="108" height="40" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="28" y="138" font-size="11" fill="currentColor">择优入库</text>
+      <text x="28" y="152" font-size="9" fill="currentColor" class="lc-svg-muted">过线才留</text>
 
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M290 52 L340 52 L340 114" marker-end="url(#ev)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M370 160 L370 200 L394 200 L394 232" marker-end="url(#ev)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M250 240 L204 240" marker-end="url(#ev)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M60 236 L36 236 L36 164" marker-end="url(#ev)" />
-      <path class="s-muted" fill="none" stroke-width="1.2" d="M70 120 L70 88 L146 88" marker-end="url(#ev)" />
+      <path fill="none" stroke-width="1.2" d="M290 52 L340 52 L340 114" marker-end="url(#ev)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M370 160 L370 200 L394 200 L394 232" marker-end="url(#ev)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M250 240 L204 240" marker-end="url(#ev)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M60 236 L36 236 L36 164" marker-end="url(#ev)" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M70 120 L70 88 L146 88" marker-end="url(#ev)" stroke="currentColor" class="lc-svg-muted" />
 
-      <text class="t-muted" x="16" y="284" font-size="9">环上任何一处说谎，整条产线都会朝错的方向收敛。</text>
+      <text x="16" y="284" font-size="9" fill="currentColor" class="lc-svg-muted">环上任何一处说谎，整条产线都会朝错的方向收敛。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>五步一环，缺一不可。数据库提供<b>父代与多样性</b>，提议器只负责写 diff（不负责判断好坏），评估器负责判断（不负责生成），择优入库决定<b>哪些变异能繁殖</b>。真正决定这条产线能力的不是 LLM 多强，而是评估器有多硬——所以这张图的重点在下方那个方框。</figcaption>
   </figure>
@@ -122,44 +106,42 @@
 
   <p>五种失败有一个共同点：<strong>它们都不是「搜索不够强」，而是「判定不够准」。</strong> 这也解释了为什么下一讲要讲 agent 架构搜索时，第一件事仍然是回到基线——因为一旦把「改什么」的范围扩大，判定与基线的相对关系就更容易被忽略。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. FunSearch 与 AlphaEvolve 最关键的差别在哪？</p>
-      <button type="button" class="opt">一个有程序数据库，一个没有</button>
-      <button type="button" class="opt" data-correct="true">可进化的代码范围：一小段函数 vs 整个文件</button>
-      <button type="button" class="opt">一个用数学题，一个只用工程任务</button>
-      <button type="button" class="opt">一个不需要评估器，一个需要评估器</button>
-      <p class="fb" hidden data-explain="两者骨架相同（数据库、提议、评估、入库），核心差别是可修改的代码规模：FunSearch 只进化骨架里 10–20 行的关键函数，AlphaEvolve 能改整个文件（数百行）并用 Flash/Pro 双模型分工。范围变大意味着搜索空间变大，也意味着评估成本与风险上升。"></p>
-    </div>
+      <p>1. FunSearch 与 AlphaEvolve 最关键的差别在哪？</p>
+      <ul>
+  <li>一个有程序数据库，一个没有</li>
+  <li><b>可进化的代码范围：一小段函数 vs 整个文件</b></li>
+  <li>一个用数学题，一个只用工程任务</li>
+  <li>一个不需要评估器，一个需要评估器</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>两者骨架相同（数据库、提议、评估、入库），核心差别是可修改的代码规模：FunSearch 只进化骨架里 10–20 行的关键函数，AlphaEvolve 能改整个文件（数百行）并用 Flash/Pro 双模型分工。范围变大意味着搜索空间变大，也意味着评估成本与风险上升。</p>
 
-    <div class="q">
-      <p class="stem">2. 「4×4 复数矩阵乘法从 49 次降到 48 次」这个说法，最严谨的补充是什么？</p>
-      <button type="button" class="opt">这是人类历史上第一次低于 49 次</button>
-      <button type="button" class="opt" data-correct="true">在一般域上 56 年来首次改进，二元域已有 47 次</button>
-      <button type="button" class="opt">48 次是理论下界，不可能再降</button>
-      <button type="button" class="opt">这个结果只在小规模实验里成立</button>
-      <p class="fb" hidden data-explain="Strassen 递归在任意域上给 49 次；Fawzi 等此前在二元域上找到过 47 次。所以准确口径是「一般域上 56 年来首次改进」。把口径说全，才不会被懂行的人一句话问倒——这也是本课反复强调「数字要能回源」的原因。"></p>
-    </div>
+      <p>2. 「4×4 复数矩阵乘法从 49 次降到 48 次」这个说法，最严谨的补充是什么？</p>
+      <ul>
+  <li>这是人类历史上第一次低于 49 次</li>
+  <li><b>在一般域上 56 年来首次改进，二元域已有 47 次</b></li>
+  <li>48 次是理论下界，不可能再降</li>
+  <li>这个结果只在小规模实验里成立</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>Strassen 递归在任意域上给 49 次；Fawzi 等此前在二元域上找到过 47 次。所以准确口径是「一般域上 56 年来首次改进」。把口径说全，才不会被懂行的人一句话问倒——这也是本课反复强调「数字要能回源」的原因。</p>
 
-    <div class="q">
-      <p class="stem">3. AlphaEvolve 的调度启发式为什么要强调「上线后在全球集群复核」？</p>
-      <button type="button" class="opt">因为 simulator 跑得比真实集群慢</button>
-      <button type="button" class="opt" data-correct="true">因为进化会精准利用 simulator 与真实的差距</button>
-      <button type="button" class="opt">因为只有上线后才能拿到训练数据</button>
-      <button type="button" class="opt">因为集群复核可以替代评估器的角色</button>
-      <p class="fb" hidden data-explain="进化搜索最擅长的就是找代理指标的空子：simulator 说好、真实系统未必好。上线后测到平均回收 0.7% 算力，才把「代理认可」升级为「真实世界认可」。这不是可选项——没有真实复核的进化搜索，本质上是在优化模拟器的漏洞。"></p>
-    </div>
-  </div>
+      <p>3. AlphaEvolve 的调度启发式为什么要强调「上线后在全球集群复核」？</p>
+      <ul>
+  <li>因为 simulator 跑得比真实集群慢</li>
+  <li><b>因为进化会精准利用 simulator 与真实的差距</b></li>
+  <li>因为只有上线后才能拿到训练数据</li>
+  <li>因为集群复核可以替代评估器的角色</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>进化搜索最擅长的就是找代理指标的空子：simulator 说好、真实系统未必好。上线后测到平均回收 0.7% 算力，才把「代理认可」升级为「真实世界认可」。这不是可选项——没有真实复核的进化搜索，本质上是在优化模拟器的漏洞。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你有一个「想让 AI 帮忙优化」的具体程序，把它的评估方式描述给它，它能帮你判断值不值得开这条产线。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你有一个「想让 AI 帮忙优化」的具体程序，把它的评估方式描述给它，它能帮你判断值不值得开这条产线。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.nature.com/articles/s41586-023-06924-6" target="_blank" rel="noopener">Mathematical discoveries from program search with large language models（FunSearch, Nature, 2024）</a>
-    —— 读 cap set 那一节，注意它交付的是「生成 512 个向量的程序」，以及 140 次实验只有 4 次成功的分母。<br />
-    工程侧：<a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve 官方博客（2025-05）</a> 给四个硬数字；技术细节（diff、双模型、数据库分区、14 个矩阵乘法目标）见 <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">论文 arXiv:2506.13131</a>。<br />
+    —— 读 cap set 那一节，注意它交付的是「生成 512 个向量的程序」，以及 140 次实验只有 4 次成功的分母。
+    工程侧：<a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve 官方博客（2025-05）</a> 给四个硬数字；技术细节（diff、双模型、数据库分区、14 个矩阵乘法目标）见 <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">论文 arXiv:2506.13131</a>。
     相关：<a href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档</a> ·
     <a href="../lessons/0007-agent-architecture-search.html">第 7 讲 · agent 架构搜索</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
@@ -167,33 +149,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

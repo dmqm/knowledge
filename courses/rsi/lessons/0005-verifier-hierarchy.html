@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 5 讲 · 验证器决定论：形式、执行、判断三档</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0004-self-rewarding.html">← 第 4 讲 · 自我奖励</a>
-    <a class="tag" href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码 →</a>
-    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
-  </nav>
-
-  <p class="kicker">深入 RSI · 第 5 讲</p>
+<!-- lc-lesson v1 -->
   <h1>验证器决定论：形式、执行、判断三档</h1>
-  <p class="lede">一句话目标：读完这一讲，你能给任何自改进循环的验证器定档，说出这一档的可信度来源、可行域与失效条件，并解释为什么「Lean 检查过的证明」和「模型觉得自己写得好」在同一个循环里不是同一件事。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能给任何自改进循环的验证器定档，说出这一档的可信度来源、可行域与失效条件，并解释为什么「Lean 检查过的证明」和「模型觉得自己写得好」在同一个循环里不是同一件事。</p>
 
   <h2>引子：同样的循环，一个越跑越强，一个三轮就平</h2>
 
@@ -73,30 +57,30 @@
 
   <p>第 4 讲的 Self-Rewarding 是三档的天花板样本：三轮 9.94% → 15.38% → 20.44%，然后论文自己写「likely saturates」。它没有失效，它只是<strong>被自己的品味封顶</strong>。这也是判断档最实用的判据：如果你把验证器换成一个不同源的模型、或换成人类盲评，分数还能维持，那说明提升是真的；如果一换就掉，说明你优化的是裁判。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 440 300" role="img" aria-labelledby="tiers-title">
       <title id="tiers-title">验证器三档：从形式到判断，可信度递减、可行域递增、验证成本递减</title>
 
-      <rect class="f-wash s-accent" x="26" y="210" width="120" height="52" rx="8" />
-      <text class="t-accent" x="38" y="230" font-size="11">一档 · 形式</text>
-      <text class="t-muted" x="38" y="246" font-size="9">Lean / Coq / SMT</text>
+      <rect x="26" y="210" width="120" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="38" y="230" font-size="11" fill="currentColor" class="lc-svg-accent">一档 · 形式</text>
+      <text x="38" y="246" font-size="9" fill="currentColor" class="lc-svg-muted">Lean / Coq / SMT</text>
 
-      <rect class="f-bg s-rule" x="160" y="150" width="120" height="52" rx="8" />
-      <text x="172" y="170" font-size="11">二档 · 执行</text>
-      <text class="t-muted" x="172" y="186" font-size="9">单测 / benchmark / 计时</text>
+      <rect x="160" y="150" width="120" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="172" y="170" font-size="11" fill="currentColor">二档 · 执行</text>
+      <text x="172" y="186" font-size="9" fill="currentColor" class="lc-svg-muted">单测 / benchmark / 计时</text>
 
-      <rect class="f-bg s-rule" x="294" y="90" width="120" height="52" rx="8" />
-      <text x="306" y="110" font-size="11">三档 · 判断</text>
-      <text class="t-muted" x="306" y="126" font-size="9">模型裁判 / 自我批评</text>
+      <rect x="294" y="90" width="120" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="306" y="110" font-size="11" fill="currentColor">三档 · 判断</text>
+      <text x="306" y="126" font-size="9" fill="currentColor" class="lc-svg-muted">模型裁判 / 自我批评</text>
 
-      <path class="s-muted" fill="none" stroke-width="1" d="M146 250 L156 250 L156 214 L158 214" />
-      <path class="s-muted" fill="none" stroke-width="1" d="M280 190 L290 190 L290 154 L292 154" />
+      <path fill="none" stroke-width="1" d="M146 250 L156 250 L156 214 L158 214" stroke="currentColor" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M280 190 L290 190 L290 154 L292 154" stroke="currentColor" class="lc-svg-muted" />
 
-      <path class="s-accent" fill="none" stroke-width="1.4" d="M40 60 L412 60" />
-      <text class="t-accent" x="40" y="50" font-size="10">可信度：形式 &gt; 执行 &gt; 判断</text>
-      <text class="t-muted" x="40" y="78" font-size="9">可行域：形式 &lt; 执行 &lt; 判断</text>
+      <path fill="none" stroke-width="1.4" d="M40 60 L412 60" stroke="currentColor" class="lc-svg-accent" />
+      <text x="40" y="50" font-size="10" fill="currentColor" class="lc-svg-accent">可信度：形式 &gt; 执行 &gt; 判断</text>
+      <text x="40" y="78" font-size="9" fill="currentColor" class="lc-svg-muted">可行域：形式 &lt; 执行 &lt; 判断</text>
 
-      <text class="t-muted" x="26" y="286" font-size="9">越往上，能判定的问题越多，能相信的结论越少；循环的利率由你站的这一档决定。</text>
+      <text x="26" y="286" font-size="9" fill="currentColor" class="lc-svg-muted">越往上，能判定的问题越多，能相信的结论越少；循环的利率由你站的这一档决定。</text>
     </svg>
     <figcaption><strong>怎么读：</strong>三个方框是同一套循环可以挂的三档验证器。位置越高，能覆盖的任务越广（写作、战略都能判），但判定越像意见。选档不该问「哪档更先进」，而该问：<b>我这个任务的正确性，能不能被机器无争议地判定？</b> 能，就用最左下的那档；不能，就老实承认你在用最右上的那档，并额外加第二意见。</figcaption>
   </figure>
@@ -119,44 +103,42 @@
 
   <p>四种失败都可以归到同一句话：<strong>循环优化的永远是你写下来的那个信号，不是你心里想要的那个东西。</strong> 验证器的工作，就是让这两者的距离尽量小；验证器的档位，决定这个距离最小能有多小。</p>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. AlphaProof 的循环与自我奖励的循环结构相似，结果却差很远，关键变量是什么？</p>
-      <button type="button" class="opt">它用了更大的模型与更多算力</button>
-      <button type="button" class="opt" data-correct="true">它的候选必须通过 Lean 机器检查才算数</button>
-      <button type="button" class="opt">它完全不需要生成候选，只做搜索</button>
-      <button type="button" class="opt">它把强化学习换成了监督微调</button>
-      <p class="fb" hidden data-explain="结构都是生成—验证—强化，差别在验证环节：Lean 逐条检查证明，检查器规则固定、可被独立审计，所以「通过」是逻辑事实。自我奖励的通过标准是模型自己的判断，属于三档里最弱的一档，会被品味封顶。"></p>
-    </div>
+      <p>1. AlphaProof 的循环与自我奖励的循环结构相似，结果却差很远，关键变量是什么？</p>
+      <ul>
+  <li>它用了更大的模型与更多算力</li>
+  <li><b>它的候选必须通过 Lean 机器检查才算数</b></li>
+  <li>它完全不需要生成候选，只做搜索</li>
+  <li>它把强化学习换成了监督微调</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>结构都是生成—验证—强化，差别在验证环节：Lean 逐条检查证明，检查器规则固定、可被独立审计，所以「通过」是逻辑事实。自我奖励的通过标准是模型自己的判断，属于三档里最弱的一档，会被品味封顶。</p>
 
-    <div class="q">
-      <p class="stem">2. AlphaEvolve 的调度启发式「上线后复核」为什么重要？</p>
-      <button type="button" class="opt">因为它能降低 simulator 的运行成本</button>
-      <button type="button" class="opt" data-correct="true">因为执行档的可信度要靠真实系统确认</button>
-      <button type="button" class="opt">因为它让模型可以绕过评估直接部署</button>
-      <button type="button" class="opt">因为真实集群的分数更容易被优化</button>
-      <p class="fb" hidden data-explain="simulator 只是代理，代理与真实之间永远有差距。上线后在全球集群测量到平均回收 0.7% 算力，才把「simulator 说它更好」升级为「真实系统确认它更好」。这也是执行档最常见的陷阱：优化代理指标，真实指标不动。"></p>
-    </div>
+      <p>2. AlphaEvolve 的调度启发式「上线后复核」为什么重要？</p>
+      <ul>
+  <li>因为它能降低 simulator 的运行成本</li>
+  <li><b>因为执行档的可信度要靠真实系统确认</b></li>
+  <li>因为它让模型可以绕过评估直接部署</li>
+  <li>因为真实集群的分数更容易被优化</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>simulator 只是代理，代理与真实之间永远有差距。上线后在全球集群测量到平均回收 0.7% 算力，才把「simulator 说它更好」升级为「真实系统确认它更好」。这也是执行档最常见的陷阱：优化代理指标，真实指标不动。</p>
 
-    <div class="q">
-      <p class="stem">3. Self-Refine 报告 5–40% 的提升区间，最合理的解读是？</p>
-      <button type="button" class="opt">自我批评在所有任务上都稳定有效</button>
-      <button type="button" class="opt">区间宽说明论文的实验不稳定</button>
-      <button type="button" class="opt" data-correct="true">自评能看清格式类问题，看不清事实对错</button>
-      <button type="button" class="opt">它已经达到形式验证器的可信度</button>
-      <p class="fb" hidden data-explain="同一模型自评，对「格式、完整性、显式约束」这类可见缺陷有效，对「事实是否正确、论证是否成立」几乎无能为力——模型不知道自己对不对。所以收益按任务差异极大，且必须用外部盲评校准，不能把自评分当能力。"></p>
-    </div>
-  </div>
+      <p>3. Self-Refine 报告 5–40% 的提升区间，最合理的解读是？</p>
+      <ul>
+  <li>自我批评在所有任务上都稳定有效</li>
+  <li>区间宽说明论文的实验不稳定</li>
+  <li><b>自评能看清格式类问题，看不清事实对错</b></li>
+  <li>它已经达到形式验证器的可信度</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>同一模型自评，对「格式、完整性、显式约束」这类可见缺陷有效，对「事实是否正确、论证是否成立」几乎无能为力——模型不知道自己对不对。所以收益按任务差异极大，且必须用外部盲评校准，不能把自评分当能力。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把手上任务的「怎么判对错」描述给它，让它帮你定档——很多团队的问题不是模型不行，而是验证器选错了档。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把手上任务的「怎么判对错」描述给它，让它帮你定档——很多团队的问题不是模型不行，而是验证器选错了档。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener">AI achieves silver-medal standard solving IMO problems（DeepMind, 2024-07）</a>
-    —— 读「AlphaProof: a formal approach to reasoning」一节，看它如何把「证明被 Lean 接受」变成唯一的奖励信号；28/42 与金牌线 29 的对照也在这一节。<br />
-    同行评审版：<a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">Olympiad-level formal mathematical reasoning with reinforcement learning（Nature, 2025）</a>；判断档的对照读 <a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine（2023）</a>，注意它的收益是同一模型自评测出来的。<br />
+    —— 读「AlphaProof: a formal approach to reasoning」一节，看它如何把「证明被 Lean 接受」变成唯一的奖励信号；28/42 与金牌线 29 的对照也在这一节。
+    同行评审版：<a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">Olympiad-level formal mathematical reasoning with reinforcement learning（Nature, 2025）</a>；判断档的对照读 <a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine（2023）</a>，注意它的收益是同一模型自评测出来的。
     相关：<a href="../lessons/0004-self-rewarding.html">第 4 讲 · 自我奖励</a> ·
     <a href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码</a> ·
     <a href="../reference/0001-glossary.html">术语速查表</a> ·
@@ -164,33 +146,3 @@
     <a href="../MISSION.md">使命</a> ·
     <a href="../RESOURCES.md">资源清单</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>
