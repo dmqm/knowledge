@@ -113,17 +113,22 @@ export async function startServer(app, port) {
   };
 }
 
+// Chunk sizes are *byte* counts, so framing has to be parsed on bytes: slicing
+// a decoded string by size overshoots as soon as the body holds non-ASCII text
+// (a JSON payload with a Chinese group name, for instance).
 function dechunk(text) {
-  let out = '';
-  let rest = text;
+  const buf = Buffer.from(text, 'utf8');
+  const parts = [];
+  let offset = 0;
   for (;;) {
-    const eol = rest.indexOf('\r\n');
-    if (eol === -1) return out;
-    const size = Number.parseInt(rest.slice(0, eol), 16);
-    if (!Number.isFinite(size) || size <= 0) return out;
-    out += rest.slice(eol + 2, eol + 2 + size);
-    rest = rest.slice(eol + 2 + size + 2);
+    const eol = buf.indexOf('\r\n', offset);
+    if (eol === -1) break;
+    const size = Number.parseInt(buf.slice(offset, eol).toString('ascii'), 16);
+    if (!Number.isFinite(size) || size <= 0) break;
+    parts.push(buf.slice(eol + 2, eol + 2 + size));
+    offset = eol + 2 + size + 2;
   }
+  return Buffer.concat(parts).toString('utf8');
 }
 
 // Send a raw HTTP/1.1 request so percent-encoding and Host headers reach the

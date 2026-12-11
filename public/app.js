@@ -8,23 +8,30 @@
 //     build, which is read-only.
 
 import {
+  computeStreak,
   courseStats,
   createRetryLoader,
   encodeSegment,
   loadLocalProgress,
   readerHash,
+  resolveReaderPrefs,
   routeFromFilePath,
   routeFromIndexUrl,
   sameRoute,
+  shelfStatus,
+  sortShelf,
 } from './route-logic.js';
 
 const STATIC = typeof window !== 'undefined' && window.__LC_STATIC__ === true;
 const PROGRESS_KEY = 'lc:progress';
 // Last-read position per course, for the "继续阅读" strip (both modes).
 const LASTREAD_KEY = 'lc:last-read';
-// Reader font scale (zoom applied to the lesson document).
-const FONTSCALE_KEY = 'lc:font-scale';
-const FONT_STEPS = [1, 1.15, 1.3, 0.85];
+// Reader typography: { scale, lineHeight, measure }. Scale still zooms the
+// lesson document; line height and reading width are injected as a stylesheet.
+// Builds before this change stored a bare scale under `lc:font-scale`; it is
+// read once and migrated (see readerPrefs()).
+const PREFS_KEY = 'lc:reader-prefs';
+const LEGACY_FONTSCALE_KEY = 'lc:font-scale';
 
 const app = document.getElementById('app');
 const topbar = document.getElementById('topbar');
@@ -36,7 +43,7 @@ const esc = (s) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]),
   );
 
-const state = { courses: [], course: null, progress: {}, progressWarning: null };
+const state = { courses: [], groups: [], course: null, progress: {}, progressWarning: null };
 
 // A chevron for the reader's circular nav buttons. Inline SVG instead of a
 // text arrow: the glyph stays crisp at any size and inherits the button's
@@ -47,8 +54,20 @@ const chevron = (dir) =>
   `stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 
-// Home category filter (null = 全部). Reset every time the home page is opened.
+// Catalogue icon for the reading bar: a stacked list, the same shape the
+// course page uses for its lesson rows.
+const LIST_ICON =
+  '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+  '<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01"/></svg>';
+
+
+// Home filters (all reset every time the home page is opened): category chip,
+// bookshelf tab and tag chip. Kept in memory only — no route, so static builds
+// and shared links need no extra handling.
 let homeFilter = null;
+let homeShelf = 'all';
+let homeTag = null;
 
 // Arrow-key handler for the reader; swapped on every render so it can't pile up.
 let readerKeys = null;
@@ -192,9 +211,20 @@ function stashRestoreAndGo(courseId, file, y) {
 
 // --- courses -----------------------------------------------------------------
 
+// Catalogue groups (name/description/order/color) from the payload. Old
+// backends have no `groups` field at all — an empty array keeps the home page
+// behaving exactly as before (group chips still come from the courses).
+function catalogGroups(groups) {
+  return Array.isArray(groups)
+    ? groups.filter((g) => g && typeof g === 'object' && typeof g.name === 'string')
+    : [];
+}
+
 async function listCourses() {
   if (STATIC) {
-    const { courses = [] } = await fetchJson('api/courses.json');
+    const payload = await fetchJson('api/courses.json');
+    const courses = Array.isArray(payload.courses) ? payload.courses : [];
+    state.groups = catalogGroups(payload.groups);
     for (const c of courses) {
       const files = c.lessons || [];
       const done = localLessons(c.id);
@@ -203,8 +233,9 @@ async function listCourses() {
     }
     return courses;
   }
-  const { courses } = await api('/api/courses');
-  return courses;
+  const payload = await api('/api/courses');
+  state.groups = catalogGroups(payload.groups);
+  return Array.isArray(payload.courses) ? payload.courses : [];
 }
 
 async function loadCourse(id) {
@@ -381,7 +412,10 @@ const CAT_KEY = {
   '媒介与批判': 'media',
   '网络与协议': 'net',
 };
-const courseCat = (c) => CAT_KEY[c.group] || 'other';
+// Catalogue colour wins; CAT_KEY stays as the fallback for configs written
+// before groups[].color existed. Unknown tokens fall through to the neutral
+// "other" via the [data-cat-key] default in styles.css.
+const courseCat = (c) => (c && (c.color || CAT_KEY[c.group])) || 'other';
 
 let toastTimer = null;
 function toast(msg) {
@@ -699,11 +733,17 @@ async function renderHome() {
       <span class="glass">⌕</span>
       <input id="q" placeholder="搜索课程、讲义、学习记录…" enterkeyhint="search" />
     </div>
+    <div class="readstats" id="readstats"></div>
+    <div class="tabs" id="shelfbar" role="tablist" aria-label="书架"></div>
     <div class="chips" id="catbar" hidden></div>
+    <div class="chips" id="tagbar" hidden></div>
+    <div class="cat-desc" id="catdesc" hidden></div>
     <div id="courselist"></div>
     <div id="liveres" hidden></div>
   `;
   homeFilter = null;
+  homeShelf = 'all';
+  homeTag = null;
 
   const q = document.getElementById('q');
   q.addEventListener('keydown', (e) => {
@@ -804,9 +844,8 @@ function paintResume(courses) {
 // CSS fades both edges (mask-image); here we drop the fade on whichever side
 // is scrolled to its end so the end chip is never dimmed.
 
-function syncChipFade() {
-  const bar = document.getElementById('catbar');
-  if (!bar) return;
+function syncChipFade(bar = document.getElementById('catbar')) {
+  if (!bar || !bar.classList) return;
   const max = bar.scrollWidth - bar.clientWidth;
   bar.classList.toggle('at-start', bar.scrollLeft < 2);
   bar.classList.toggle('at-end', max <= 2 || bar.scrollLeft > max - 2);
@@ -818,23 +857,91 @@ function wireChipFade(bar) {
   if (bar.dataset.fade !== '1') {
     // Element-level: one scroll listener per bar. Two paths reach here: the
     // filter repaint reuses the element (the guard prevents re-wiring), while
-    // renderHome rebuilds #catbar wholesale — a fresh element has no marker
+    // renderHome rebuilds the bars wholesale — a fresh element has no marker
     // and gets wired as new; the old element and its listener die together.
     bar.dataset.fade = '1';
-    bar.addEventListener('scroll', syncChipFade, { passive: true });
+    bar.addEventListener('scroll', () => syncChipFade(bar), { passive: true });
   }
   if (!chipFadeGlobalsWired) {
-    // Global-level: resize only ever needs one listener for the page's single
-    // chips bar.
+    // Global-level: one resize listener for every chips bar on the page.
     chipFadeGlobalsWired = true;
-    window.addEventListener('resize', syncChipFade, { passive: true });
+    window.addEventListener('resize', () => syncChipFade(), { passive: true });
   }
-  syncChipFade();
+  syncChipFade(bar);
+}
+
+const SHELF_TABS = [
+  ['all', '全部'],
+  ['reading', '在读'],
+  ['unread', '未读'],
+  ['done', '已完成'],
+];
+
+// Tags are free text from categories.json; tolerate anything else in the
+// payload so an old/odd course never breaks the shelf.
+function courseTags(c) {
+  return Array.isArray(c && c.tags)
+    ? c.tags.filter((t) => typeof t === 'string' && t.trim())
+    : [];
+}
+
+// done/total for one course. Summaries already carry the numbers; a detail
+// payload only has `lessons`, so fall back to counting its lesson list.
+function courseProgress(c) {
+  let total = Number(c && c.total);
+  let done = Number(c && c.done);
+  if (!Number.isFinite(total) || !Number.isFinite(done)) {
+    const stats = courseStats((c && c.lessons) || [], state.progress || {});
+    total = stats.total;
+    done = stats.done;
+  }
+  return { total, done };
+}
+
+function paintReadStats(courses) {
+  const box = document.getElementById('readstats');
+  if (!box) return;
+  let read = 0;
+  let total = 0;
+  let completed = 0;
+  for (const c of courses) {
+    const p = courseProgress(c);
+    read += p.done;
+    total += p.total;
+    if (shelfStatus(c, {}) === 'done') completed += 1;
+  }
+  const streak = computeStreak(readLastRead(), Date.now());
+  box.innerHTML = `
+    <span class="readstat"><b>${read}</b>/${total} 讲</span>
+    <span class="readstat"><b>${completed}</b> 门已完成</span>
+    <span class="readstat"><b>${streak}</b> 天连续</span>`;
 }
 
 function paintHome(courses) {
   const list = document.getElementById('courselist');
   if (!list) return;
+  // Recently opened courses lead; the rest follow by mtime. Filtering never
+  // changes a course's state, only whether it is shown.
+  const ordered = sortShelf(courses, readLastRead());
+  paintReadStats(courses);
+
+  const statusCount = { reading: 0, unread: 0, done: 0 };
+  for (const c of courses) statusCount[shelfStatus(c, {})] += 1;
+  const shelfbar = document.getElementById('shelfbar');
+  if (shelfbar) {
+    shelfbar.innerHTML = SHELF_TABS.map(([key, label]) => {
+      const n = key === 'all' ? courses.length : statusCount[key];
+      const active = homeShelf === key;
+      return `<button data-shelf="${key}" class="${active ? 'active' : ''}" role="tab" aria-selected="${active}">${label}<span>${n}</span></button>`;
+    }).join('');
+    shelfbar.querySelectorAll('[data-shelf]').forEach((btn) => {
+      btn.onclick = () => {
+        homeShelf = btn.dataset.shelf;
+        paintHome(courses);
+      };
+    });
+  }
+
   const groups = [];
   const counts = new Map();
   for (const c of courses) {
@@ -866,29 +973,104 @@ function paintHome(courses) {
     }
   }
 
-  const shown = homeFilter
-    ? courses.filter((c) => (c.group || '更多主题') === homeFilter)
-    : courses;
-  list.innerHTML = shown.length
-    ? `<div class="cards">${shown.map(courseCard).join('')}</div>`
-    : emptyState();
+  // Tag chips: deduped across courses, most frequent first, then the order the
+  // tags were first seen. Same row styling as the group chips.
+  const tagCounts = new Map();
+  for (const c of courses) {
+    for (const tag of new Set(courseTags(c))) {
+      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+    }
+  }
+  const tags = [...tagCounts.keys()].sort((a, b) => tagCounts.get(b) - tagCounts.get(a));
+  if (homeTag && !tagCounts.has(homeTag)) homeTag = null;
+  const tagbar = document.getElementById('tagbar');
+  if (tagbar) {
+    if (!tags.length) {
+      tagbar.hidden = true;
+      tagbar.innerHTML = '';
+    } else {
+      tagbar.hidden = false;
+      const tagChip = (value, label, n) =>
+        `<button class="chip ${(homeTag || '') === value ? 'active' : ''}" data-tag="${esc(value)}">${esc(label)}<span>${n}</span></button>`;
+      tagbar.innerHTML =
+        tagChip('', '全部标签', courses.length) +
+        tags.map((t) => tagChip(t, t, tagCounts.get(t) || 0)).join('');
+      tagbar.querySelectorAll('[data-tag]').forEach((btn) => {
+        btn.onclick = () => {
+          homeTag = btn.dataset.tag || null;
+          paintHome(courses);
+        };
+      });
+      wireChipFade(tagbar);
+    }
+  }
+
+  // Group description: only for a concrete selected group the catalogue
+  // actually describes. "全部" and synthetic buckets (更多主题) show nothing.
+  const descBox = document.getElementById('catdesc');
+  if (descBox) {
+    const meta = homeFilter ? state.groups.find((g) => g.name === homeFilter) : null;
+    const text = meta && typeof meta.description === 'string' ? meta.description.trim() : '';
+    if (text) {
+      descBox.textContent = text;
+      descBox.hidden = false;
+    } else {
+      descBox.textContent = '';
+      descBox.hidden = true;
+    }
+  }
+
+  const shown = ordered.filter((c) => {
+    if (homeShelf !== 'all' && shelfStatus(c, {}) !== homeShelf) return false;
+    if (homeFilter && (c.group || '更多主题') !== homeFilter) return false;
+    if (homeTag && !courseTags(c).includes(homeTag)) return false;
+    return true;
+  });
+  if (shown.length) {
+    list.innerHTML = `<div class="cards">${shown.map(courseCard).join('')}</div>`;
+    return;
+  }
+  if (!courses.length) {
+    list.innerHTML = emptyState();
+    return;
+  }
+  list.innerHTML = `
+    <div class="empty">
+      <div class="big">📚</div>
+      <p>没有符合条件的课程。</p>
+      <p><button class="linkbtn" id="clear-filters" type="button">清除筛选</button></p>
+    </div>`;
+  const clear = list.querySelector('#clear-filters');
+  if (clear) {
+    clear.onclick = () => {
+      homeShelf = 'all';
+      homeTag = null;
+      homeFilter = null;
+      paintHome(courses);
+    };
+  }
 }
 
 function courseCard(c) {
-  const pct = c.total ? Math.round((c.done / c.total) * 100) : 0;
-  const complete = c.total > 0 && c.done === c.total;
-  const size = c.counts.lessons ? `${c.counts.lessons} 讲` : '尚无内容';
+  const { total, done } = courseProgress(c);
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const complete = total > 0 && done === total;
+  const size = c.counts && c.counts.lessons ? `${c.counts.lessons} 讲` : '尚无内容';
+  const summary = typeof c.summary === 'string' ? c.summary.trim() : '';
+  const tags = courseTags(c).slice(0, 3);
   return `
     <a class="card" data-course="${esc(c.id)}" data-cat-key="${courseCat(c)}" title="${esc(c.title)}" href="#/c/${encodeURIComponent(c.id)}">
       <span class="tile">${esc(c.title.trim().charAt(0) || '?')}</span>
       <div class="tile-txt">
         <h3>${esc(c.title)}</h3>
         <div class="meta">
-          ${c.total ? `<span class="stat ${complete ? 'good' : ''}">${c.done}/${c.total}</span><span>·</span>` : ''}
+          ${total ? `<span class="stat ${complete ? 'good' : ''}">${done}/${total}</span><span>·</span>` : ''}
           <span>${size}</span>
         </div>
+        ${summary ? `<div class="summary">${esc(summary)}</div>` : ''}
+        ${tags.length ? `<div class="ctags">${tags.map((t) => `<span class="ctag">${esc(t)}</span>`).join('')}</div>` : ''}
       </div>
-      ${c.total ? `<span class="bar"><span style="width:${pct}%"></span></span>` : ''}
+      ${total ? `<span class="bar"><span style="width:${pct}%"></span></span>` : ''}
     </a>`;
 }
 
@@ -937,6 +1119,121 @@ function emptyState() {
 }
 
 // ---------------------------------------------------------------- course ----
+
+// --- course associations (catalogue metadata, all fields optional) -----------
+// The detail payload is expected to carry group/color/tags/summary/series/
+// prev/next/related. Older payloads (or a config without metadata) omit them,
+// so everything here defaults to empty and simply renders less.
+
+function refId(ref) {
+  if (typeof ref === 'string') return ref.trim();
+  if (ref && typeof ref === 'object') return String(ref.id || ref.courseId || '').trim();
+  return '';
+}
+
+function refTitle(ref) {
+  return ref && typeof ref === 'object' && typeof ref.title === 'string'
+    ? ref.title.trim()
+    : '';
+}
+
+function seriesName(series) {
+  if (typeof series === 'string') return series.trim();
+  if (series && typeof series === 'object' && typeof series.name === 'string') {
+    return series.name.trim();
+  }
+  return '';
+}
+
+// Resolve a prev/next/related reference to { id, title, group, color, tags }.
+// Explicit metadata wins; the cached home list fills in titles for bare ids
+// (related is an id list in the catalogue). Unknown ids are dropped, matching
+// the server-side "invalid targets are ignored" rule.
+function linkTarget(ref, currentId) {
+  const id = refId(ref);
+  if (!id || id === currentId) return null;
+  const cached = state.courses.find((x) => x.id === id) || null;
+  const title = refTitle(ref) || (cached && cached.title) || '';
+  if (!title) return null;
+  return {
+    id,
+    title,
+    group: (ref && ref.group) || (cached && cached.group) || '',
+    color: (ref && ref.color) || (cached && cached.color) || '',
+    tags: courseTags(ref && ref.tags ? ref : cached),
+  };
+}
+
+function relatedCard(link) {
+  return `
+    <a class="card relcard" data-rel-id="${esc(link.id)}" data-cat-key="${courseCat(link)}"
+       title="${esc(link.title)}" href="#/c/${encodeSegment(link.id)}">
+      <span class="tile">${esc(link.title.trim().charAt(0) || '?')}</span>
+      <div class="tile-txt">
+        <h3>${esc(link.title)}</h3>
+        ${link.group ? `<div class="meta"><span>${esc(link.group)}</span></div>` : ''}
+      </div>
+    </a>`;
+}
+
+// Build the block below the hero. Each subsection disappears when it has no
+// data; the whole section is hidden unless at least one has something.
+function courseExtraHTML(c, homeCourse) {
+  const tags = courseTags(c.tags ? c : homeCourse || {});
+  const group = c.group || (homeCourse && homeCourse.group) || '';
+  const color = c.color || (homeCourse && homeCourse.color) || '';
+  const summary =
+    (typeof c.summary === 'string' && c.summary.trim()) ||
+    (homeCourse && typeof homeCourse.summary === 'string' && homeCourse.summary.trim()) ||
+    '';
+  const name = seriesName(c.series) || seriesName(homeCourse && homeCourse.series);
+  const prev = linkTarget(c.prev ?? (homeCourse && homeCourse.prev), c.id);
+  const next = linkTarget(c.next ?? (homeCourse && homeCourse.next), c.id);
+  const rawRelated = Array.isArray(c.related)
+    ? c.related
+    : Array.isArray(homeCourse && homeCourse.related)
+      ? homeCourse.related
+      : [];
+  const related = [];
+  for (const ref of rawRelated) {
+    const link = linkTarget(ref, c.id);
+    if (link && !related.some((x) => x.id === link.id)) related.push(link);
+  }
+
+  const hasMeta = !!(group || tags.length || summary);
+  const hasSeries = !!(name || prev || next);
+  if (!hasMeta && !hasSeries && !related.length) return '';
+
+  const seriesLink = (link, dir) => `
+    <a class="series-link" href="#/c/${encodeSegment(link.id)}">
+      <span class="sl-dir">${dir === 'prev' ? '‹ 上一篇' : '下一篇 ›'}</span>
+      <span class="sl-title">${esc(link.title)}</span>
+    </a>`;
+
+  return `
+    <section class="course-extra" aria-label="课程信息">
+      ${hasMeta
+        ? `<div class="course-meta">
+            ${group ? `<span class="meta-pill group-pill" data-cat-key="${courseCat({ group, color })}">${esc(group)}</span>` : ''}
+            ${tags.map((t) => `<span class="meta-pill tag-pill">${esc(t)}</span>`).join('')}
+          </div>
+          ${summary ? `<p class="course-summary">${esc(summary)}</p>` : ''}`
+        : ''}
+      ${hasSeries
+        ? `<div class="series-nav">
+            ${name ? `<span class="series-name">系列 · ${esc(name)}</span>` : '<span class="series-name">系列</span>'}
+            ${prev ? seriesLink(prev, 'prev') : ''}
+            ${next ? seriesLink(next, 'next') : ''}
+          </div>`
+        : ''}
+      ${related.length
+        ? `<div class="related">
+            <div class="section-title">相关课程</div>
+            <div class="cards related-cards">${related.map(relatedCard).join('')}</div>
+          </div>`
+        : ''}
+    </section>`;
+}
 
 async function renderCourse(id) {
   setTopbar(`
@@ -987,7 +1284,11 @@ async function renderCourse(id) {
       // offline / transient — hero just falls back to the neutral colour
     }
   }
-  const catKey = CAT_KEY[(homeCourse || c).group] || 'other';
+  const catKey = courseCat({
+    group: c.group || (homeCourse && homeCourse.group),
+    color: c.color || (homeCourse && homeCourse.color),
+  });
+  const extra = courseExtraHTML(c, homeCourse);
   const lr = lastReadRecord(c.id);
   const resumeIdx = lr ? c.lessons.findIndex((l) => l.file === lr.file) : -1;
   const tabs = [
@@ -1010,11 +1311,21 @@ async function renderCourse(id) {
       ${c.counts.lessons ? `<div class="bar"><span style="width:${c.counts.lessons ? Math.round((done / c.counts.lessons) * 100) : 0}%"></span></div>` : ''}
     </div>
     <div id="mission" class="prose" hidden style="margin-top:14px">${c.missionHtml || '<p class="faint">尚未填写 MISSION.md</p>'}</div>
+    ${extra}
     <div class="tabs" id="tabs">
       ${tabs.map(([k, label], i) => `<button data-tab="${k}" class="${i === 0 ? 'active' : ''}">${esc(label)}</button>`).join('')}
     </div>
     <div id="tabpanel"></div>
   `;
+
+  // Related-course cards go to the course page (never straight into the
+  // reader); explicit handler so it also works when the hash is unchanged.
+  document.querySelectorAll('[data-rel-id]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      go(`#/c/${encodeSegment(a.dataset.relId)}`);
+    });
+  });
 
   document.getElementById('btn-toggle-mission').onclick = () => {
     const m = document.getElementById('mission');
@@ -1146,15 +1457,50 @@ function wireLessonRows(course) {
   });
 }
 
-// Reader font scale: zoom the lesson document (lessons are standalone HTML
-// with px-based styles, so zoom is the only lever that scales everything).
-function fontScale() {
+// Reader typography. Lessons are standalone HTML with px-based styles, so the
+// only generic levers are zoom (font size) and an injected stylesheet (line
+// height, reading width). Every stored value goes through resolveReaderPrefs,
+// so corrupt or out-of-range data can never throw and never escapes the set.
+
+// Read order: lc:reader-prefs → legacy lc:font-scale (older builds) → defaults.
+// A legacy value is migrated on first read: the new key is written and the old
+// one removed, so the two can never disagree later.
+function readerPrefs() {
+  let raw = null;
   try {
-    const v = Number(localStorage.getItem(FONTSCALE_KEY));
-    return FONT_STEPS.includes(v) ? v : 1;
+    raw = localStorage.getItem(PREFS_KEY);
   } catch {
-    return 1;
+    raw = null;
   }
+  if (raw == null) {
+    let legacy = null;
+    try {
+      legacy = localStorage.getItem(LEGACY_FONTSCALE_KEY);
+    } catch {
+      legacy = null;
+    }
+    if (legacy != null) {
+      const prefs = resolveReaderPrefs(legacy);
+      writeReaderPrefs(prefs);
+      return prefs;
+    }
+  }
+  return resolveReaderPrefs(raw);
+}
+
+function writeReaderPrefs(prefs) {
+  const clean = resolveReaderPrefs(prefs);
+  try {
+    localStorage.setItem(PREFS_KEY, JSON.stringify(clean));
+  } catch {
+    // storage disabled — the choice still applies for this visit
+  }
+  try {
+    localStorage.removeItem(LEGACY_FONTSCALE_KEY);
+  } catch {
+    // nothing to clean up then
+  }
+  return clean;
 }
 
 function applyReaderFontScale(scale) {
@@ -1166,6 +1512,112 @@ function applyReaderFontScale(scale) {
   } catch {
     // cross-origin document — nothing to scale
   }
+}
+
+// Line height and reading width live inside the lesson document, so they are
+// injected as <style id="lc-reader-prefs">. The default tier injects nothing,
+// leaving the lesson's own layout untouched, and the tag is removed again if
+// every setting returns to default. Runs on each iframe load: an in-lesson link
+// replaces the document (and its injected styles) wholesale.
+function applyReaderStyle(prefs) {
+  const frame = document.getElementById('r-frame');
+  if (!frame) return;
+  let doc;
+  try {
+    doc = frame.contentDocument;
+  } catch {
+    return; // cross-origin — nothing to inject
+  }
+  if (!doc || !doc.head) return;
+  const existing = doc.getElementById('lc-reader-prefs');
+  const decl = [];
+  if (prefs.lineHeight) decl.push(`line-height: ${prefs.lineHeight} !important;`);
+  if (prefs.measure) {
+    decl.push(`max-width: ${prefs.measure}px;`);
+    decl.push('margin-left: auto;');
+    decl.push('margin-right: auto;');
+  }
+  if (!decl.length) {
+    if (existing) existing.remove();
+    return;
+  }
+  const style = existing || doc.createElement('style');
+  if (!existing) {
+    style.id = 'lc-reader-prefs';
+    doc.head.appendChild(style);
+  }
+  style.textContent = `body { ${decl.join(' ')} }`;
+}
+
+function applyReaderPrefs(prefs) {
+  applyReaderFontScale(prefs.scale);
+  applyReaderStyle(prefs);
+}
+
+// The three tiers offered by the typography sheet. `null` is the default tier:
+// it removes the injected rule instead of writing a magic value.
+const PREF_TIERS = [
+  ['scale', '字号', [[1, '默认'], [1.15, '115%'], [1.3, '130%'], [0.85, '85%']]],
+  ['lineHeight', '行距', [[null, '默认'], [1.7, '1.7'], [1.9, '1.9'], [2.1, '2.1']]],
+  ['measure', '宽度', [[null, '默认'], [640, '640'], [760, '760'], [880, '880']]],
+];
+
+function prefsRowsHTML(prefs) {
+  return PREF_TIERS.map(
+    ([key, label, options]) => `
+            <div class="rprefs-row">
+              <span class="rprefs-label">${label}</span>
+              <div class="rprefs-opts">${options
+                .map(([value, text]) => {
+                  const on = (prefs[key] ?? null) === value;
+                  return `<button type="button" class="rseg ${on ? 'on' : ''}" data-pref="${key}" data-value="${
+                    value == null ? '' : value
+                  }" aria-pressed="${on}">${text}</button>`;
+                })
+                .join('')}</div>
+            </div>`,
+  ).join('');
+}
+
+function paintPrefSegs(prefs) {
+  const panel = document.getElementById('r-prefs');
+  if (!panel) return;
+  panel.querySelectorAll('.rseg').forEach((btn) => {
+    const value = btn.dataset.value === '' ? null : Number(btn.dataset.value);
+    const on = (prefs[btn.dataset.pref] ?? null) === value;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+// Only one reader overlay is open at a time; passing null closes both.
+const READER_PANELS = [
+  ['r-cat-panel', 'r-cat'],
+  ['r-prefs', 'r-font'],
+];
+
+function setReaderPanel(openId) {
+  for (const [panelId, btnId] of READER_PANELS) {
+    const panel = document.getElementById(panelId);
+    const btn = document.getElementById(btnId);
+    const open = openId === panelId;
+    if (panel) {
+      panel.hidden = !open;
+      if (open) {
+        // Bring the lesson you're on into view (long courses overflow the sheet).
+        const cur = panel.querySelector('.rrow.on');
+        if (cur && typeof cur.scrollIntoView === 'function') cur.scrollIntoView({ block: 'center' });
+      }
+    }
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+}
+
+function anyReaderPanelOpen() {
+  return READER_PANELS.some(([panelId]) => {
+    const panel = document.getElementById(panelId);
+    return !!panel && !panel.hidden;
+  });
 }
 
 // ---------------------------------------------------------------- reader ----
@@ -1185,8 +1637,12 @@ async function renderReader(id, kind, file) {
     }
   }
 
-  const lessons = kind === 'lessons' && state.course ? state.course.lessons || [] : [];
-  const at = lessons.findIndex((l) => l.file === file);
+  // The catalogue lists every lesson even when the reader sits on a reference
+  // page (that is how you get back to a lesson), but the position "n / m" and
+  // prev/next only mean something for lessons.
+  const isLesson = kind === 'lessons';
+  const lessons = state.course && Array.isArray(state.course.lessons) ? state.course.lessons : [];
+  const at = isLesson ? lessons.findIndex((l) => l.file === file) : -1;
   const prev = at > 0 ? lessons[at - 1] : null;
   const next = at >= 0 && at < lessons.length - 1 ? lessons[at + 1] : null;
   // Reference pages are linked from lessons too, so the reader can sit on one
@@ -1228,13 +1684,38 @@ async function renderReader(id, kind, file) {
   }
   const frameSrc = restore ? restore.href : src;
   const done = (state.progress[file] || {}).status === 'done';
-  const isLesson = kind === 'lessons';
+  const prefs = readerPrefs();
+  const pos = at >= 0 ? `${at + 1} / ${lessons.length}` : '';
+  const posLabel = at >= 0 ? `第 ${at + 1} 讲 / 共 ${lessons.length} 讲` : '';
+  // The drawer is built from the lesson list, not from the current route, so it
+  // stays usable on a reference page (tap a lesson to jump back).
+  const catalog = lessons
+    .map(
+      (l, i) => `
+          <button type="button" class="rrow ${i === at ? 'on' : ''}" data-lesson="${esc(l.file)}"${
+            i === at ? ' aria-current="true"' : ''
+          }>
+            <span class="idx">${String(i + 1).padStart(2, '0')}</span>
+            <span class="t">${esc(lessonTitle(l.title))}</span>
+          </button>`,
+    )
+    .join('');
   app.innerHTML = `
     <div class="reader">
       <div class="rbar">
         <button class="back" id="r-back">‹ 返回</button>
-        <div class="rt" title="${esc(file)}">${esc(label)}</div>
-        <button class="iconbtn" id="r-font" title="字号">Aa</button>
+        <div class="rt" title="${esc(file)}">
+          <span class="rt-t">${esc(label)}</span>
+          ${
+            pos
+              ? `<span class="rt-pos" id="r-pos" title="${esc(posLabel)}" aria-label="${esc(posLabel)}">${esc(pos)}</span>`
+              : ''
+          }
+        </div>
+        <button class="iconbtn" id="r-cat" title="课程目录" aria-label="课程目录" aria-expanded="false" aria-controls="r-cat-panel" ${
+          lessons.length ? '' : 'disabled'
+        }>${LIST_ICON}</button>
+        <button class="iconbtn" id="r-font" title="排版设置" aria-label="排版设置" aria-expanded="false" aria-controls="r-prefs">Aa</button>
         ${themeButtonHTML()}
       </div>
       <div class="rprog" id="r-prog"><span></span></div>
@@ -1243,6 +1724,28 @@ async function renderReader(id, kind, file) {
         <button class="navbtn" id="r-prev" title="上一讲" aria-label="上一讲" ${prev ? '' : 'disabled'}>${chevron('left')}</button>
         <button class="fbtn done ${done ? 'on' : ''}" id="r-done" title="标记完成">${done ? '已完成' : '✓ 完成'}</button>
         <button class="navbtn" id="r-next" title="下一讲" aria-label="下一讲" ${next ? '' : 'disabled'}>${chevron('right')}</button>
+      </div>
+      <div class="rpanel" id="r-cat-panel" hidden>
+        <div class="rpanel-sheet" role="dialog" aria-label="课程目录">
+          <div class="rpanel-head">
+            <b>课程目录</b>
+            <span class="faint">共 ${lessons.length} 讲</span>
+            <button type="button" class="iconbtn" data-close-panel title="关闭" aria-label="关闭">✕</button>
+          </div>
+          <div class="rlist">${
+            catalog || '<div class="faint">这门课还没有讲义。</div>'
+          }</div>
+        </div>
+      </div>
+      <div class="rpanel" id="r-prefs" hidden>
+        <div class="rpanel-sheet" role="dialog" aria-label="排版偏好">
+          <div class="rpanel-head">
+            <b>排版</b>
+            <button type="button" class="iconbtn" data-close-panel title="关闭" aria-label="关闭">✕</button>
+          </div>
+          ${prefsRowsHTML(prefs)}
+          <button type="button" class="btn ghost small rprefs-reset" id="r-prefs-reset">恢复默认</button>
+        </div>
       </div>
     </div>
     <div class="reader-load" id="r-load"></div>`;
@@ -1267,7 +1770,7 @@ async function renderReader(id, kind, file) {
   frame.addEventListener('load', () => {
     syncReaderTheme(); // in-page links re-load the iframe; re-apply the choice
     hideLessonChrome(); // before scroll restore: the doc shrinks 0-64px
-    applyReaderFontScale(fontScale());
+    applyReaderPrefs(readerPrefs());
     document.getElementById('r-load').hidden = true;
     if (pendingScroll) {
       const y = pendingScroll;
@@ -1343,24 +1846,70 @@ async function renderReader(id, kind, file) {
   if (prev) document.getElementById('r-prev').onclick = () => gotoLesson(prev);
   if (next) document.getElementById('r-next').onclick = () => gotoLesson(next);
 
-  // Arrow keys read like a book on a desktop browser.
+  // Arrow keys read like a book on a desktop browser; an open sheet takes the
+  // keyboard first, so arrows inside the catalogue do not skip a lesson.
   readerKeys = (e) => {
     if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    if (e.key === 'Escape') {
+      if (anyReaderPanelOpen()) setReaderPanel(null);
+      return;
+    }
+    if (anyReaderPanelOpen()) return;
     if (e.key === 'ArrowLeft' && prev) gotoLesson(prev);
     else if (e.key === 'ArrowRight' && next) gotoLesson(next);
   };
   document.addEventListener('keydown', readerKeys);
 
-  document.getElementById('r-font').onclick = () => {
-    const nextScale = FONT_STEPS[(FONT_STEPS.indexOf(fontScale()) + 1) % FONT_STEPS.length];
-    try {
-      localStorage.setItem(FONTSCALE_KEY, String(nextScale));
-    } catch {
-      // still applies for this visit
-    }
-    applyReaderFontScale(nextScale);
-    toast(`字号 ${nextScale === 1 ? '默认' : `${Math.round(nextScale * 100)}%`}`);
+  const togglePanel = (panelId) => {
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+    setReaderPanel(panel.hidden ? panelId : null);
   };
+
+  // Tapping the scrim (the sheet's parent, not the sheet) closes the overlay.
+  for (const panelId of ['r-cat-panel', 'r-prefs']) {
+    const panel = document.getElementById(panelId);
+    if (panel) {
+      panel.onclick = (e) => {
+        if (e.target === panel) setReaderPanel(null);
+      };
+    }
+  }
+  document.querySelectorAll('[data-close-panel]').forEach((closeBtn) => {
+    closeBtn.onclick = () => setReaderPanel(null);
+  });
+
+  const catBtn = document.getElementById('r-cat');
+  if (catBtn && lessons.length) catBtn.onclick = () => togglePanel('r-cat-panel');
+  document.querySelectorAll('#r-cat-panel [data-lesson]').forEach((row) => {
+    row.onclick = () => {
+      setReaderPanel(null);
+      go(readerHash(id, 'lessons', row.dataset.lesson));
+    };
+  });
+
+  // Typography sheet: every tap writes the (validated) prefs and applies them to
+  // the lesson on screen immediately, so the change is visible behind the sheet.
+  const prefsBtn = document.getElementById('r-font');
+  if (prefsBtn) prefsBtn.onclick = () => togglePanel('r-prefs');
+  document.querySelectorAll('#r-prefs .rseg').forEach((seg) => {
+    seg.onclick = () => {
+      const next = writeReaderPrefs({
+        ...readerPrefs(),
+        [seg.dataset.pref]: seg.dataset.value === '' ? null : Number(seg.dataset.value),
+      });
+      applyReaderPrefs(next);
+      paintPrefSegs(next);
+    };
+  });
+  const prefsReset = document.getElementById('r-prefs-reset');
+  if (prefsReset) {
+    prefsReset.onclick = () => {
+      const next = writeReaderPrefs(resolveReaderPrefs(null));
+      applyReaderPrefs(next);
+      paintPrefSegs(next);
+    };
+  }
 
   const btn = document.getElementById('r-done');
   btn.onclick = async () => {

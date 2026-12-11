@@ -2,32 +2,68 @@
   "groups": [
     {
       "name": "财富与社会",
+      "description": "看懂投资决策与政府如何参与经济",
+      "order": 1,
+      "color": "wealth",
       "courses": ["duan-yongping", "inside-the-system"]
     },
     {
       "name": "经济与金融",
+      "description": "从国富论到金融危机的经济学脉络",
+      "order": 2,
+      "color": "economy",
       "courses": ["wealth-of-nations", "too-big-to-fail"]
     },
     {
       "name": "认知与工作",
+      "description": "训练判断力,把对的东西做出来",
+      "order": 3,
+      "color": "mind",
       "courses": ["thinking-fast-and-slow", "product-for-engineers"]
     },
     {
       "name": "身体与健康",
+      "description": "用饮食与断食管理血糖和身体",
+      "order": 4,
+      "color": "body",
       "courses": ["glucose-revolution", "fasting-power"]
     },
     {
       "name": "摄影与审美",
+      "description": "用手机把日常拍成值得回看的照片",
+      "order": 5,
+      "color": "aesthetic",
       "courses": ["photography"]
     },
     {
       "name": "媒介与批判",
+      "description": "看清媒介与技术如何塑造判断",
+      "order": 6,
+      "color": "media",
       "courses": ["amusing-ourselves-to-death", "disappearance-of-childhood", "technopoly"]
     },
     {
       "name": "网络与协议",
+      "description": "吃透实时音视频协议并独立排障",
+      "order": 7,
+      "color": "net",
       "courses": ["webrtc"]
     },
+    {
+      "name": "情感与关系",
+      "description": "系统补上情感教育,从恋爱到长期",
+      "order": 8,
+      "courses": [
+        "intimate-relationships-01-foundations",
+        "intimate-relationships-02-self",
+        "intimate-relationships-03-dynamics",
+        "intimate-relationships-04-skills",
+        "intimate-relationships-05-marriage",
+        "intimate-relationships-06-long-term"
+      ]
+    }
+  ],
+  "series": [
     {
       "name": "情感与关系",
       "courses": [
@@ -39,5 +75,83 @@
         "intimate-relationships-06-long-term"
       ]
     }
-  ]
+  ],
+  "courses": {
+    "duan-yongping": {
+      "tags": ["投资", "商业", "决策"],
+      "summary": "把「买股票就是买公司」拆成判断顺序"
+    },
+    "inside-the-system": {
+      "tags": ["中国经济", "财政", "政府"],
+      "summary": "理解政府如何参与经济,看懂身边新闻"
+    },
+    "wealth-of-nations": {
+      "tags": ["经济学", "经典", "市场"],
+      "summary": "读完国富论,理解分工、价格与增长机制"
+    },
+    "too-big-to-fail": {
+      "tags": ["金融危机", "银行", "监管"],
+      "summary": "复盘 2008 危机,读懂大而不倒的机制"
+    },
+    "thinking-fast-and-slow": {
+      "tags": ["认知偏误", "决策", "心理"],
+      "summary": "识别直觉与偏误,在决策前多一秒觉察"
+    },
+    "product-for-engineers": {
+      "tags": ["产品思维", "需求", "工程师"],
+      "summary": "让工程师判断该不该做、值不值得做"
+    },
+    "glucose-revolution": {
+      "tags": ["血糖", "饮食", "健康"],
+      "summary": "用进食顺序与搭配压低血糖峰值"
+    },
+    "fasting-power": {
+      "tags": ["断食", "代谢", "健康"],
+      "summary": "读懂断食机制,设计风险可控的空腹方案"
+    },
+    "photography": {
+      "tags": ["摄影", "手机", "生活"],
+      "summary": "用手机把日常拍成值得回看的照片"
+    },
+    "amusing-ourselves-to-death": {
+      "tags": ["媒介", "批判", "传播"],
+      "summary": "识别媒介如何重塑讨论与理解"
+    },
+    "disappearance-of-childhood": {
+      "tags": ["媒介", "童年", "社会"],
+      "summary": "看懂童年这一社会结构如何被抹去"
+    },
+    "technopoly": {
+      "tags": ["技术", "批判", "文化"],
+      "summary": "看清技术如何让文化交出判断力"
+    },
+    "webrtc": {
+      "tags": ["实时通信", "音视频", "协议"],
+      "summary": "吃透协议细节,自己搭实时音视频链路"
+    },
+    "intimate-relationships-01-foundations": {
+      "tags": ["亲密关系", "依恋", "入门"],
+      "summary": "用依恋与关系阶段解释彼此的行为"
+    },
+    "intimate-relationships-02-self": {
+      "tags": ["亲密关系", "自我", "边界"],
+      "summary": "看懂依恋模式与原生家庭脚本"
+    },
+    "intimate-relationships-03-dynamics": {
+      "tags": ["亲密关系", "健康关系", "判据"],
+      "summary": "用可观察判据评估关系是否健康"
+    },
+    "intimate-relationships-04-skills": {
+      "tags": ["亲密关系", "沟通", "冲突"],
+      "summary": "把沟通、冲突与亲密变成可练习的技能"
+    },
+    "intimate-relationships-05-marriage": {
+      "tags": ["亲密关系", "婚姻", "现实议题"],
+      "summary": "婚前把彩礼、婚房与家庭边界谈清楚"
+    },
+    "intimate-relationships-06-long-term": {
+      "tags": ["亲密关系", "长期关系", "危机"],
+      "summary": "为长期关系与可能遇到的危机做准备"
+    }
+  }
 }
