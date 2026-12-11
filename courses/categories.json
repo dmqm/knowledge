@@ -67,6 +67,13 @@
         "intimate-relationships-05-marriage",
         "intimate-relationships-06-long-term"
       ]
+    },
+    {
+      "name": "影视与创作",
+      "description": "把短剧从选题做到投流发行",
+      "order": 11,
+      "color": "aesthetic",
+      "courses": ["short-drama"]
     }
   ],
   "series": [
@@ -162,6 +169,10 @@
     "intimate-relationships-06-long-term": {
       "tags": ["亲密关系", "长期关系", "危机"],
       "summary": "为长期关系与可能遇到的危机做准备"
+    },
+    "short-drama": {
+      "tags": ["短剧", "影视", "剧本", "投流"],
+      "summary": "从选题、剧本到拍摄、投流,走通短剧制作全链路"
     }
   }
 }
