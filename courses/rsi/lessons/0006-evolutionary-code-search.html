@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 6 讲 · 进化搜索代码：FunSearch 与 AlphaEvolve</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0005-verifier-hierarchy.html">← 第 5 讲 · 验证器三档</a>
+    <a class="tag" href="../lessons/0007-agent-architecture-search.html">第 7 讲 · agent 架构搜索 →</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 6 讲</p>
+  <h1>进化搜索代码：FunSearch 与 AlphaEvolve</h1>
+  <p class="lede">一句话目标：读完这一讲，你能说清「LLM 提议 + 进化选择」这套循环的五个部件、为什么它只能用在「目标可精确评估」的地方，以及一个 56 年未动的数字是怎么被 15 次变异推过去的。</p>
+
+  <h2>引子：49 到 48，走了 56 年</h2>
+
+  <p>两个 4×4 复数矩阵相乘，最少需要多少次标量乘法？1969 年 Strassen 给出递归构造，把答案压到 49 次。此后 56 年，这个数字在一般域上没有动过——不是没人试，是这个问题被研究得太透，人工设计已经走到边界。</p>
+
+  <p>2025 年 5 月，DeepMind 的 AlphaEvolve 找到了 48 次的算法。同一套系统还顺手做了几件别的事：给 Google 的数据中心调度换了一套启发式，让全球集群平均回收 <strong>0.7%</strong> 的算力；给 Gemini 的关键 kernel 提速 <strong>23%</strong>，让整体训练时间减少 <strong>1%</strong>；把 FlashAttention 的实现最高提速 <strong>32.5%</strong>。这些数字放在一起，说明它不是一次幸运的搜索，而是一条可复用的产线。</p>
+
+  <p>这条产线叫「进化搜索代码」：让语言模型像编辑一样改代码，用自动评估器打分，把好的留下来当下一轮的父代。它的前身是 2023 年的 FunSearch，本讲把两者放在一起讲，因为它们的骨架完全一样，差别只在<strong>能改多大一块代码</strong>。</p>
+
+  <h2>机制：五个部件，一个环</h2>
+
+  <p>把所有进化搜索系统拆开，都是这五个部件：</p>
+
+  <ol class="flow">
+    <li><strong>骨架</strong>：一段人写的外壳，负责读输入、调被进化的函数、输出结果。它把搜索空间限制在「真正难的那一小段逻辑」上。</li>
+    <li><strong>程序数据库</strong>：存历史候选及其分数。采样时偏向高分，但不只取最高分——保留多样性是避免早熟收敛的关键。</li>
+    <li><strong>提议器</strong>：语言模型。它读若干高分程序，生成修改方案。修改以 <strong>diff</strong> 形式施加，所以可读、可审计、可回滚。</li>
+    <li><strong>评估器</strong>：把候选拉到真实环境里跑分。这一环决定整个系统的上限（第 5 讲的三档在这里直接生效）。</li>
+    <li><strong>择优入库</strong>：分数过线的候选写回数据库，成为下一轮的父代；不过线的丢弃。</li>
+  </ol>
+
+  <p>FunSearch 与 AlphaEvolve 的差别，几乎可以只用第 1 与第 3 个部件解释。FunSearch 只进化骨架里的一小段函数（大约 10–20 行），比如「给候选向量排优先级」的那个 priority 函数；AlphaEvolve 直接进化<strong>整个代码文件</strong>（可达数百行），并且用两个模型分工：Gemini Flash 负责广度，一次生成大量候选；Gemini Pro 负责深度，在少数候选上做精细修改。数据库那边，AlphaEvolve 用的是受 MAP-Elites 与岛屿模型启发的分区策略，让不同的「物种」各自演化，避免所有候选挤在同一条山脊上。</p>
+
+  <p>还有一个工程细节值得单独记：<strong>评估是异步并行的</strong>。候选的评分有的几秒（跑个单测），有的几小时（真实集群模拟），流水线不能等最慢的那个。这也是为什么工业级进化搜索都要做「评估级联」——先用便宜的 simulator 粗筛，再把少数候选放到真实系统上复核。</p>
+
+  <p>再说骨架为什么重要。如果让模型从零写一个解 cap set 的程序，它会花大量预算在输入解析、边界处理、输出格式上，这些都不产生任何洞见。骨架把这些琐事固定下来，只让模型改「优先级函数」这一小段——<strong>搜索空间因此缩小了几个数量级，而真正难的部分一点没少</strong>。AlphaEvolve 把这条原则推到极端：骨架可以是一个完整的工程文件，模型改的是其中几十行关键逻辑，改完以 diff 形式提交，评审者能一眼看出「它动了什么」。</p>
+
+  <h2>真实案例一：FunSearch 在 cap set 上找到 512</h2>
+
+  <p>cap set 问题是极值组合里的经典问题：在 n 维三元向量空间里，找最大的集合，使其中没有三个向量之和为零。n=8 时搜索空间大到无法暴力枚举。FunSearch 的做法是把问题写成「贪心构造 + 优先级函数」：从空集开始，每次加入优先级最高的、且不破坏约束的向量；被进化的就是那个优先级函数。</p>
+
+  <p>结果是在 n=8 维找到 <strong>512 个向量</strong>的 cap set，比此前已知的更大；更重要的是，它对<strong>渐近下界</strong>做出了 20 年来的首次改进。Nature 的论文特别强调：FunSearch 交付的不是「一个集合」，而是<strong>一段能生成这个集合的程序</strong>——可读、可简化、能被人理解为什么有效。这比「搜索出一个答案」有价值得多，因为程序可以迁移到更大的 n。</p>
+
+  <p>论文里还有一个数字，比 512 更该被记住：在 n=8 直接构造这个最难的情形下，<strong>140 次实验里只有 4 次</strong>找到了 512 的 cap set。也就是说，这套方法的产出是<strong>概率性</strong>的：同样的代码、同样的评估器，跑十次可能九次都不出结果。任何把「一次成功」当成「稳定能力」的叙事，都忽略了这个分母。</p>
+
+  <h2>真实案例二：AlphaEvolve 的四个数字</h2>
+
+  <p>AlphaEvolve 的论文与官方博客给出的数字，可以按「问题类型」分成两组。</p>
+
+  <p><strong>数学侧</strong>：4×4 复数矩阵乘法从 49 次降到 <strong>48 次</strong>标量乘法。注意口径——Strassen 的递归构造在任意域上给 49 次；在二元域上，此前已有工作找到 47 次（Fawzi 等），所以严格说法是「在一般域上 56 年来首次改进」。这个解在进化过程中经历了 <strong>15 次变异</strong>，改的不只是乘法顺序，还包括优化器、权重初始化、损失函数与超参搜索的写法。论文共改进了 <strong>14 个</strong>矩阵乘法目标。</p>
+
+  <p><strong>工程侧</strong>：数据中心调度启发式在全球集群<strong>平均回收 0.7% 的算力</strong>，已生产运行一年多；Gemini 的关键 kernel 平均提速 <strong>23%</strong>，带来 <strong>1%</strong> 的训练时间下降；FlashAttention 实现最高提速 <strong>32.5%</strong>。这三个数字的性质完全不同：第一个是「省下来的资源」，第二个是「同样的训练更快」，第三个是「单个算子更快」。它们能同时出现，是因为评估器都是<strong>真实测量</strong>——不是模型觉得快，是计时器说快。</p>
+
+  <p>AlphaEvolve 也把自己的边界写进了论文：它需要<strong>自动评估指标</strong>，因此「需要人工实验才能判断好坏」的任务不在范围内。这句话很重要——它说明这条路线不是通用的 RSI，而是「可精确评估域」里的 RSI。</p>
+
+  <p>把工程侧三个数字串起来看，还能读出一次典型的<strong>杠杆传导</strong>：单个算子快 32.5%，不代表模型训练快 32.5%；关键 kernel 快 23%，传导到端到端是 1% 的训练时间。中间每一层都有别的瓶颈在稀释收益。所以评估「一次进化搜索值不值」时，不能只看局部数字，要看它最终落在哪个指标上、那个指标有没有人真的在优化。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="ring-title">
+      <title id="ring-title">进化搜索的五部件闭环：骨架、数据库、提议器、评估器、择优入库</title>
+      <defs>
+        <marker id="ev" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="150" y="28" width="140" height="40" rx="7" />
+      <text x="162" y="46" font-size="11">程序数据库</text>
+      <text class="t-muted" x="162" y="60" font-size="9">按分数采样，保留多样性</text>
+
+      <rect class="f-bg s-rule" x="316" y="120" width="108" height="40" rx="7" />
+      <text x="328" y="138" font-size="11">提议器 (LLM)</text>
+      <text class="t-muted" x="328" y="152" font-size="9">生成 diff</text>
+
+      <rect class="f-wash s-accent" x="252" y="216" width="140" height="40" rx="7" />
+      <text class="t-accent" x="264" y="234" font-size="11">评估器</text>
+      <text class="t-muted" x="264" y="248" font-size="9">跑分：决定上限</text>
+
+      <rect class="f-bg s-rule" x="60" y="216" width="140" height="40" rx="7" />
+      <text x="72" y="234" font-size="11">新程序</text>
+      <text class="t-muted" x="72" y="248" font-size="9">骨架 + 变异</text>
+
+      <rect class="f-bg s-rule" x="16" y="120" width="108" height="40" rx="7" />
+      <text x="28" y="138" font-size="11">择优入库</text>
+      <text class="t-muted" x="28" y="152" font-size="9">过线才留</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M290 52 L340 52 L340 114" marker-end="url(#ev)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M370 160 L370 200 L394 200 L394 232" marker-end="url(#ev)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M250 240 L204 240" marker-end="url(#ev)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M60 236 L36 236 L36 164" marker-end="url(#ev)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M70 120 L70 88 L146 88" marker-end="url(#ev)" />
+
+      <text class="t-muted" x="16" y="284" font-size="9">环上任何一处说谎，整条产线都会朝错的方向收敛。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>五步一环，缺一不可。数据库提供<b>父代与多样性</b>，提议器只负责写 diff（不负责判断好坏），评估器负责判断（不负责生成），择优入库决定<b>哪些变异能繁殖</b>。真正决定这条产线能力的不是 LLM 多强，而是评估器有多硬——所以这张图的重点在下方那个方框。</figcaption>
+  </figure>
+
+  <h2>决策链：什么样的目标能用它</h2>
+
+  <p><strong>第一问：目标能不能写成自动评估函数？</strong> 能，且这个函数在秒到小时级能跑完，才谈得上搜索。需要人来看一眼才知道好坏的，不在范围内（这是 AlphaEvolve 自己写的限制）。</p>
+
+  <p><strong>第二问：评估成本能不能撑住候选量？</strong> 一次搜索动辄上千到上万个候选。算一下「候选数 × 单次评估成本」，再乘上「成功率」——FunSearch 那个 4/140 提醒你，分母可能很大。</p>
+
+  <p><strong>第三问：代理指标与真实指标差多少？</strong> 有 simulator 就先在 simulator 上筛，但必须留一步真实复核；没有真实复核的进化搜索，只是在优化 simulator 的漏洞。</p>
+
+  <p><strong>第四问：diff 能不能被人读懂？</strong> 这是它相对「端到端炼丹」的最大优势：每个变异都是一段可阅读的代码改动，可以进 code review、可以回滚、可以解释给领域专家。如果团队不打算读 diff，这个优势就浪费了。</p>
+
+  <p><strong>第五问：跑几次？</strong> 因为随机性，单次成功不构成证据。至少跑多次、记录成功率，并把评估器版本与模型快照一起存档——否则别人复现不出来。</p>
+
+  <h2>失败模式：五种把产线开进沟里的方式</h2>
+
+  <p><strong>一、目标写错。</strong> 你要的是「更快且正确」，写成了「更快」，它就会给你一个跑得飞快但算错的 kernel。这不是模型坏，是你把奖励写窄了。<strong>二、代理失真。</strong> simulator 与真实系统之间的差距会被进化精准地找到——它最擅长的就是钻模拟器的空子。<strong>三、不可复现。</strong> 4/140 的成功率意味着「我们做到了」这句话需要附上分母。<strong>四、评估集泄漏。</strong> 拿同一批输入既做优化又做验收，分数会好看得不像真的。<strong>五、把搜索能力当理解能力。</strong> 48 次乘法的解是可读的，但读懂它需要人；系统交付的是候选，不是解释。</p>
+
+  <p>五种失败有一个共同点：<strong>它们都不是「搜索不够强」，而是「判定不够准」。</strong> 这也解释了为什么下一讲要讲 agent 架构搜索时，第一件事仍然是回到基线——因为一旦把「改什么」的范围扩大，判定与基线的相对关系就更容易被忽略。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. FunSearch 与 AlphaEvolve 最关键的差别在哪？</p>
+      <button type="button" class="opt">一个有程序数据库，一个没有</button>
+      <button type="button" class="opt" data-correct="true">可进化的代码范围：一小段函数 vs 整个文件</button>
+      <button type="button" class="opt">一个用数学题，一个只用工程任务</button>
+      <button type="button" class="opt">一个不需要评估器，一个需要评估器</button>
+      <p class="fb" hidden data-explain="两者骨架相同（数据库、提议、评估、入库），核心差别是可修改的代码规模：FunSearch 只进化骨架里 10–20 行的关键函数，AlphaEvolve 能改整个文件（数百行）并用 Flash/Pro 双模型分工。范围变大意味着搜索空间变大，也意味着评估成本与风险上升。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. 「4×4 复数矩阵乘法从 49 次降到 48 次」这个说法，最严谨的补充是什么？</p>
+      <button type="button" class="opt">这是人类历史上第一次低于 49 次</button>
+      <button type="button" class="opt" data-correct="true">在一般域上 56 年来首次改进，二元域已有 47 次</button>
+      <button type="button" class="opt">48 次是理论下界，不可能再降</button>
+      <button type="button" class="opt">这个结果只在小规模实验里成立</button>
+      <p class="fb" hidden data-explain="Strassen 递归在任意域上给 49 次；Fawzi 等此前在二元域上找到过 47 次。所以准确口径是「一般域上 56 年来首次改进」。把口径说全，才不会被懂行的人一句话问倒——这也是本课反复强调「数字要能回源」的原因。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. AlphaEvolve 的调度启发式为什么要强调「上线后在全球集群复核」？</p>
+      <button type="button" class="opt">因为 simulator 跑得比真实集群慢</button>
+      <button type="button" class="opt" data-correct="true">因为进化会精准利用 simulator 与真实的差距</button>
+      <button type="button" class="opt">因为只有上线后才能拿到训练数据</button>
+      <button type="button" class="opt">因为集群复核可以替代评估器的角色</button>
+      <p class="fb" hidden data-explain="进化搜索最擅长的就是找代理指标的空子：simulator 说好、真实系统未必好。上线后测到平均回收 0.7% 算力，才把「代理认可」升级为「真实世界认可」。这不是可选项——没有真实复核的进化搜索，本质上是在优化模拟器的漏洞。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你有一个「想让 AI 帮忙优化」的具体程序，把它的评估方式描述给它，它能帮你判断值不值得开这条产线。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.nature.com/articles/s41586-023-06924-6" target="_blank" rel="noopener">Mathematical discoveries from program search with large language models（FunSearch, Nature, 2024）</a>
+    —— 读 cap set 那一节，注意它交付的是「生成 512 个向量的程序」，以及 140 次实验只有 4 次成功的分母。<br />
+    工程侧：<a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/" target="_blank" rel="noopener">AlphaEvolve 官方博客（2025-05）</a> 给四个硬数字；技术细节（diff、双模型、数据库分区、14 个矩阵乘法目标）见 <a href="https://arxiv.org/abs/2506.13131" target="_blank" rel="noopener">论文 arXiv:2506.13131</a>。<br />
+    相关：<a href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档</a> ·
+    <a href="../lessons/0007-agent-architecture-search.html">第 7 讲 · agent 架构搜索</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

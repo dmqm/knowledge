@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 4 讲 · 自我奖励：模型当自己的裁判，会饱和</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0003-self-generated-data.html">← 第 3 讲 · 自生成数据</a>
+    <a class="tag" href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档 →</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 4 讲</p>
+  <h1>自我奖励：模型当自己的裁判，会饱和</h1>
+  <p class="lede">一句话目标：读完这一讲，你能说清「让模型给自己打分」为什么能突破人类反馈的成本瓶颈、又为什么突破不了模型自身品味的天花板，并能在看到「多轮自我奖励」的曲线时判断它离饱和还有多远。</p>
+
+  <h2>引子：人类反馈是一张付不完的账单</h2>
+
+  <p>第 3 讲的自生成数据解决的是「没有题」的问题。这一讲解决的是「没有评分」的问题。</p>
+
+  <p>主流做法是 RLHF：让人给成对回答排序，训一个奖励模型，再用它去优化语言模型。这条链路有两个天花板。第一是<strong>成本</strong>——每一轮迭代都要新的偏好数据，而人的标注速度是线性的。第二更麻烦：<strong>奖励模型被人评水平卡住</strong>。如果标注者分辨不出「更好」和「更长、更客气」，奖励模型就会把「更长、更客气」学成「更好」，然后模型照着优化。</p>
+
+  <p>于是有了一个很自然的想法：既然模型已经能写回答，为什么不让它顺便判断哪个回答更好？如果它能当自己的裁判，反馈就不再是瓶颈，循环可以自己转起来。这条路线的代表工作是 Meta 的 <strong>Self-Rewarding Language Models</strong>（arXiv:2401.10020，2024），它把「作答者」与「裁判」合并到同一个模型里，然后跑三轮。</p>
+
+  <h2>机制：作答者与裁判同体</h2>
+
+  <p>一轮训练的流程可以拆成五步：</p>
+
+  <ol class="flow">
+    <li><strong>自出题</strong>：模型自己生成新的指令（self-instruction），不需要人类写 prompt。</li>
+    <li><strong>作答</strong>：对每条指令生成若干候选回答。</li>
+    <li><strong>自评</strong>：同一个模型用 <strong>LLM-as-a-Judge 提示</strong>给这些候选打分——把「评价回答质量」本身当成一个指令跟随任务来做。</li>
+    <li><strong>造偏好对</strong>：按分数高低把候选配成「好 / 差」对，构成偏好数据集。</li>
+    <li><strong>迭代 DPO</strong>：用这批自造的偏好对做 DPO（Direct Preference Optimization），得到下一轮模型，回到第 1 步。</li>
+  </ol>
+
+  <p>关键在第 3 步与第 5 步的组合。传统的 Iterative DPO 用的是<strong>外部固定的奖励模型</strong>；这里换成模型自己，于是<strong>裁判能力也随训练一起变强</strong>——论文的原话是，模型在某一轮能给自己提供比上一轮质量更高的偏好数据。这构成了一个「良性循环」的说法：作答变好 → 判断变准 → 偏好数据变好 → 作答更好。</p>
+
+  <p>这套设计有一个常被忽略的优点：<strong>它是可读的</strong>。裁判不是黑箱奖励模型，而是一段提示 + 一段评分文本；你可以把任意一对回答喂进去，看它为什么给 A 高分、给 B 低分。对工程团队来说，这比调一个 70B 的奖励模型便宜得多，也更容易在评审会上解释。代价同样清楚：可读不等于可信——一段提示写不出「什么是真正的好回答」，它只能写出「这个模型认为的好回答」。</p>
+
+  <p>用第 1 讲的三判据量一下：改动对象是<strong>自己的权重</strong>（第一判据满足）；判定信号来自<strong>自己</strong>（第二判据满足，而且是最靠内的那种）；每轮<strong>继承上一轮</strong>（第三判据满足）。三条全过——这是本课遇到的第一个「形式上完全符合 RSI」的系统。但先别急着给它发证书，第 5 讲会说明为什么「三判据全过」只回答「是不是」，不回答「有多可信」。</p>
+
+  <h2>真实案例：三轮 9.94 → 15.38 → 20.44</h2>
+
+  <p>实验从 Llama 2 70B 起步（先在 Open Assistant 数据上做过 SFT），跑三轮迭代。评测用 AlpacaEval 2.0 的胜率（对 GPT-4 Turbo 的胜出比例），结果是一条单调上升的曲线：</p>
+
+  <table>
+    <thead>
+      <tr><th>模型</th><th>AlpacaEval 2.0 胜率（对 GPT-4 Turbo）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Self-Rewarding 迭代 1</td><td>9.94%</td></tr>
+      <tr><td>Self-Rewarding 迭代 2</td><td>15.38%</td></tr>
+      <tr><td><strong>Self-Rewarding 迭代 3</strong></td><td><strong>20.44%</strong></td></tr>
+      <tr><td>Claude 2（参照）</td><td>17.19%</td></tr>
+      <tr><td>Gemini Pro（参照）</td><td>16.85%</td></tr>
+      <tr><td>GPT-4 0613（参照）</td><td>15.76%</td></tr>
+    </tbody>
+  </table>
+
+  <p>三代迭代各涨 5 个百分点左右，第三代的 20.44% 已经超过 Claude 2、Gemini Pro 与 GPT-4 0613 在同一榜单上的位置。更值得注意的是论文报告的第二个现象：<strong>模型给自己打分的能力也在上升</strong>，不只是回答变好。这就是「裁判与作答同步进化」的直接证据，也是自我奖励最诱人的地方。</p>
+
+  <p>把它和 Constitutional AI（arXiv:2212.08073）分清也很重要。后者也做「自我批评 + 修订」，但批评依据是一套人写的<strong>原则清单</strong>，方向由原则钉死；Self-Rewarding 的裁判没有外部原则，只靠「你觉得哪个更好」这个笼统的指令。前者更像「按规矩自检」，后者更像「按品味自评」。规矩可以讨论、可以改，品味只能被测量——这决定了二者的风险类型完全不同。</p>
+
+  <p>然后是最该被引用、却最常被略过的一句。论文在描述这个良性循环时写：<strong>「While this effect likely saturates in real-world settings...」</strong>——这种效应在真实场景里<strong>很可能会饱和</strong>。它的意思不是「这个方法没用」，而是：<strong>你无法靠它无限自举</strong>。原因不难推：裁判的品味来自模型自身的分布，模型无法通过自己判断自己，跳到一个它从未见过的、更高的审美标准上。</p>
+
+  <h2>为什么它停在「弱 RSI」</h2>
+
+  <p>回到五级量表。Self-Rewarding 改的是权重，判定信号全部来自内部，所以它既不是 L0（自动化），也不是 L2 意义上的「有外部验证器的自改进」——它卡在两者之间：<strong>改动很内层，判定却最不可信</strong>。</p>
+
+  <p>这正是本课想让你形成的直觉：<strong>三判据判断「是不是 RSI」，验证器档位判断「这个 RSI 值几分」</strong>。Self-Rewarding 是一个合法的、可复现的自改进循环，但它的利率由模型自身的品味决定。品味会漂移，而且漂移方向通常是「更长、更客气、更像自己」——这恰好是评测最容易奖励的方向。</p>
+
+  <p>对照一下同期的 SPIN（arXiv:2401.01335）：它不设裁判，而是让模型区分「自己生成的回答」与「人类写的回答」，把这种区分能力当作训练信号。两者都在解决「人类数据不够」的问题，但 SPIN 至少还保留了一条与人类分布的锚线，而纯自我裁判把锚线也交出去了。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 286" role="img" aria-labelledby="loop-title">
+      <title id="loop-title">自我奖励回路：作答者与裁判同体，偏好放大沿回路累积，右侧是收益饱和曲线</title>
+      <defs>
+        <marker id="sr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="22" y="30" width="120" height="40" rx="7" />
+      <text x="34" y="48" font-size="11">自出题</text>
+      <text class="t-muted" x="34" y="62" font-size="9">self-instruction</text>
+
+      <rect class="f-bg s-rule" x="22" y="100" width="120" height="40" rx="7" />
+      <text x="34" y="118" font-size="11">作答</text>
+      <text class="t-muted" x="34" y="132" font-size="9">多个候选</text>
+
+      <rect class="f-wash s-accent" x="22" y="170" width="120" height="40" rx="7" />
+      <text class="t-accent" x="34" y="188" font-size="11">自评（同一模型）</text>
+      <text class="t-muted" x="34" y="202" font-size="9">LLM-as-a-Judge</text>
+
+      <rect class="f-bg s-rule" x="22" y="240" width="120" height="34" rx="7" />
+      <text x="34" y="262" font-size="11">DPO → 下一轮</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 70 L82 96" marker-end="url(#sr)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 140 L82 166" marker-end="url(#sr)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M82 210 L82 236" marker-end="url(#sr)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M142 257 L168 257 L168 50 L146 50" marker-end="url(#sr)" />
+
+      <text class="t-accent" x="176" y="96" font-size="10">同源回路：</text>
+      <text class="t-muted" x="176" y="112" font-size="9">裁判与作答共享同一分布</text>
+      <text class="t-accent" x="176" y="140" font-size="10">偏好放大 →</text>
+      <text class="t-muted" x="176" y="156" font-size="9">更长 / 更客气 / 更像自己</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M262 252 L410 252" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M262 252 L262 60" />
+      <text class="t-muted" x="300" y="270" font-size="9">迭代轮次 →</text>
+      <text class="t-muted" x="236" y="70" font-size="9">胜率</text>
+
+      <path class="s-accent" fill="none" stroke-width="1.6" d="M272 240 C300 200 316 168 340 150 C362 134 390 130 406 128" />
+      <circle class="f-accent" cx="290" cy="212" r="2.6" />
+      <circle class="f-accent" cx="330" cy="158" r="2.6" />
+      <circle class="f-accent" cx="406" cy="128" r="2.6" />
+      <text class="t-muted" x="330" y="112" font-size="9">收益趋于平缓</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>左边是回路：出题、作答、自评、DPO，回到下一轮。红色虚线框那一环是全部风险所在——<b>裁判与作答是同一个模型</b>，所以偏好被放大的方向，就是它自己本来就偏的方向。右边的曲线是实际测量：前三轮还在涨，但论文自己说这种效应「很可能会饱和」，因为曲线不会自己拐弯，拐弯的是品味的边界。</figcaption>
+  </figure>
+
+  <h2>决策链：什么时候可以用自我奖励</h2>
+
+  <p><strong>第一问：有没有可用的外部信号？</strong> 如果任务有单测、有答案、有形式检查，别用自我裁判——你有更好的东西。自我奖励是「外部信号昂贵或不存在」时的替代品，不是升级品。</p>
+
+  <p><strong>第二问：瓶颈是人评速度，还是人评质量？</strong> 只是速度慢，可以加人；分辨不出好坏，加人也没用，这时自我裁判至少能把「一致性」做得比人好。但要接受一个后果：它会把你模糊的标准固化成明确的方向。</p>
+
+  <p><strong>第三问：任务依赖品味吗？</strong> 开放域写作、对话风格、有用性——可以，且这正是它的强项。有唯一正确答案的领域不要用它，因为模型的自评比随机猜好不了多少，还会把错误答案说得更自信。</p>
+
+  <p><strong>第四问：谁来当第二意见？</strong> 必须有一批不参与训练的<strong>外部抽检</strong>：人工盲评、另一个不同源的裁判模型、独立的长度与谄媚指标。没有第二意见的自我奖励，等于把体温计交给病人自己读。</p>
+
+  <p>停止条件也要提前定。可操作的判据是三条同时出现：胜率涨幅连续两轮低于噪声、<strong>回答长度与奉承词频</strong>持续上升、外部盲评与自评出现系统性背离。出现任意两条，就停下——再跑下去，你优化的就不是质量，而是模型对「好」的刻板印象。</p>
+
+  <p>顺便把成本算清楚：一轮迭代的开销 ≈ 指令数 × 每指令候选数 ×（生成 + 评分）+ 一次 DPO 训练。评分这一项最容易被低估——它是把每个候选完整读一遍再输出一段评价，token 消耗往往超过生成本身。所以「多跑几轮」从来不是免费的，它和「多雇几个标注员」在同一张账单上，只是付款方式不同。</p>
+
+  <h2>失败模式：四种典型的自我欺骗</h2>
+
+  <p><strong>一、偏好放大。</strong> 裁判偏爱长答案、分点、礼貌开场，DPO 就会把这些特征强化成「正确答案的形状」。这是奖励黑客最温和的版本：没有人作弊，只是评分标准被单一化了。<strong>二、同源偏差。</strong> 裁判与作答共享同一套偏见，于是「模型觉得自己好」被读成「模型真的好」。<strong>三、饱和。</strong> 三轮之后涨幅收敛，继续投入只是把品味推得更极端。<strong>四、把自评分当能力。</strong> 训练目标里的分数在涨，外部 benchmark 却持平甚至下降——论文的通用能力表显示自我奖励模型大体维持原有水平，这已经算好消息，但它说明「涨的那部分」主要是风格与格式。</p>
+
+  <p>这四种失败共享一个结构：<strong>闭环里没有第二个视角</strong>。第 5 讲要做的，就是把这个「第二个视角」按可信度分成三档，看看哪些能真正把循环的利率抬高。</p>
+
+  <p>还有一个便宜好用的诊断，值得写进任何自评管线的监控里：<strong>拿一批固定的回答对，在每一轮训练后让裁判重新打分，看分数是否漂移。</strong> 如果同一对回答的偏好方向在两轮之间翻转，说明裁判标准在动，而不是回答在变好——这时候曲线上的「提升」很可能只是标准移动的投影。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. Self-Rewarding 的「迭代 DPO」与传统 Iterative DPO 的关键差别是什么？</p>
+      <button type="button" class="opt">它不需要偏好数据，直接用监督学习</button>
+      <button type="button" class="opt" data-correct="true">奖励由模型自己给，裁判能力随轮次一起变强</button>
+      <button type="button" class="opt">它把奖励模型冻结，只训练策略网络</button>
+      <button type="button" class="opt">它用人类标注替代了自动评分环节</button>
+      <p class="fb" hidden data-explain="传统做法用外部固定的奖励模型；这里把裁判换成同一个模型，用 LLM-as-a-Judge 提示给候选打分，于是裁判本身也在训练中变强。代价是信号完全同源：模型无法通过自己判断自己，跳到它从未见过的更高标准。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. 论文说这种效应「likely saturates」，最准确的解读是？</p>
+      <button type="button" class="opt">这个方法已被证明完全无效</button>
+      <button type="button" class="opt">三轮之后模型会发生灾难性遗忘</button>
+      <button type="button" class="opt" data-correct="true">收益会收敛，不能靠自评无限自举</button>
+      <button type="button" class="opt">只要增加轮次就能突破人类水平</button>
+      <p class="fb" hidden data-explain="饱和指的是边际收益递减：裁判的品味来自模型自身分布，越往后越难找到「自己认为自己更好」的新方向。这不等于无效——三轮的涨幅是真实的测量；也不等于遗忘，遗忘是另一类失败（权重层的连续更新）。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. 一个团队要用自我奖励做客服话术优化，最该先补哪道防线？</p>
+      <button type="button" class="opt">把 DPO 换成 PPO，提高训练稳定性</button>
+      <button type="button" class="opt">扩大自出题的指令数量，覆盖更多场景</button>
+      <button type="button" class="opt" data-correct="true">加一批不参与训练的外部盲评与长度指标</button>
+      <button type="button" class="opt">把裁判模型换成一个更小的蒸馏模型</button>
+      <p class="fb" hidden data-explain="同源回路的最大风险是偏好被单向放大（更长、更客气），而自评分看不出这一点。外部盲评提供第二个视角，长度与奉承词频是可自动监控的代理指标。换算法、扩数据、换小模型都不改变「裁判与作答同源」这个结构性问题。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有具体的评测集或对话数据，可以问它「这套数据适合用自我裁判吗」——答案取决于有没有可用的外部信号。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2401.10020" target="_blank" rel="noopener">Self-Rewarding Language Models（Yuan 等, 2024）</a>
+    —— 读第 3 节的实验设置与 Table 1，看 9.94 / 15.38 / 20.44 这三个数字的评测口径；然后去第 6 节限制部分找「likely saturates」原句，它比任何二手解读都克制。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2401.01335" target="_blank" rel="noopener">SPIN: Self-Play Fine-Tuning（2024）</a>——同样不用人类新数据，但保留了一条与人类分布的锚线；两条路线放在一起，能看清「信号自给」的代价。<br />
+    相关：<a href="../lessons/0003-self-generated-data.html">第 3 讲 · 自生成数据</a> ·
+    <a href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

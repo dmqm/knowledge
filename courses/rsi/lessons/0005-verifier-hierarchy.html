@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 5 讲 · 验证器决定论：形式、执行、判断三档</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0004-self-rewarding.html">← 第 4 讲 · 自我奖励</a>
+    <a class="tag" href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码 →</a>
+    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 5 讲</p>
+  <h1>验证器决定论：形式、执行、判断三档</h1>
+  <p class="lede">一句话目标：读完这一讲，你能给任何自改进循环的验证器定档，说出这一档的可信度来源、可行域与失效条件，并解释为什么「Lean 检查过的证明」和「模型觉得自己写得好」在同一个循环里不是同一件事。</p>
+
+  <h2>引子：同样的循环，一个越跑越强，一个三轮就平</h2>
+
+  <p>第 4 讲的自我奖励跑三轮，胜率从 9.94% 涨到 20.44%，然后论文自己说「很可能会饱和」。2024 年夏天，DeepMind 的 AlphaProof 在 IMO 上拿了 28/42（银牌线，金牌线从 29 分起），它的循环结构和自我奖励没有本质区别：生成候选 → 验证 → 用通过的样本强化自己 → 再生成。同样是「生成—验证—强化」，一个停在品味边界，一个拿到了奥赛银牌。</p>
+
+  <p>差别不在模型大小，也不在搜索算法，而在<strong>验证器</strong>：AlphaProof 的每个候选证明都要在 Lean 里被机器逐条检查，检查不过就不算数；自我奖励的候选回答由模型自己打分，打高分就算数。前者不会说谎，后者会说谎——不是恶意，是它的「真」只到自己的品味为止。</p>
+
+  <p>这就是本讲的主命题，也是整门课最实用的一条：<strong>自改进循环的上限，由验证器能分辨的最小差异决定。</strong> 验证器分辨不出的改进，循环永远学不到；验证器分辨错的方向，循环会精准地朝错误方向进化。</p>
+
+  <h2>机制：三档验证器，三种可行域</h2>
+
+  <p>把验证器按「判定依据从哪来」分三档。三档不是好中坏，而是三种不同的可行域——越可信的那档，适用范围越窄。</p>
+
+  <table>
+    <thead>
+      <tr><th>档位</th><th>判定依据</th><th>可信度来源</th><th>可行域</th><th>结构性失效</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>一档：形式</td><td>证明检查器（Lean / Coq / SMT）</td><td>检查器极小、规则固定、可被独立审计</td><td>数学、形式化规格、可写成定理的性质</td><td>题目无法形式化；规格写错；形式化成本高</td></tr>
+      <tr><td>二档：执行</td><td>单测、benchmark、真实计时、代码执行器</td><td>结果由程序产生，不由模型自述</td><td>编程、算法、kernel、可自动评测的任务</td><td>测试覆盖不足；目标函数写错；评估集泄漏</td></tr>
+      <tr><td>三档：判断</td><td>LLM-as-a-Judge、自我批评、偏好模型</td><td>与人类偏好或一套原则的相关性</td><td>写作、对话、开放式问答</td><td>偏好漂移；谄媚化；同源偏差</td></tr>
+    </tbody>
+  </table>
+
+  <p>三档的差别可以用一句话记住：<strong>一档的「对」是逻辑事实，二档的「对」是行为事实，三档的「对」是判断意见。</strong> 逻辑事实不能争辩，行为事实可以复现，判断意见只能靠第二个意见来校准。</p>
+
+  <p>还有一个常被忽略的维度：<strong>验证的成本与延迟</strong>。形式档要在证明搜索里走步骤，慢；执行档要跑测试或 simulator，中等；判断档只要一次前向，快。这就解释了为什么工业界普遍用「级联」：先用便宜的档位粗筛，再用贵的档位复核。第 6 讲的 AlphaEvolve 就是标准案例——先用 simulator 粗筛，再把少数候选放到真实系统上跑。</p>
+
+  <h2>一档案例：AlphaProof 与 Lean</h2>
+
+  <p>AlphaProof 的做法值得完整讲一遍，因为它是「形式档」目前最硬的工程样本。系统把数学命题写成 Lean 的形式语言，然后<strong>在 Lean 里搜索证明步骤</strong>：生成的候选要么被证明、要么被反证，只有<strong>被 Lean 接受</strong>的证明才会被用来强化语言模型。也就是说，模型不能靠「看起来对」拿到奖励。</p>
+
+  <p>代价在这里：为了让这套循环有题可做，DeepMind 先训练了一个 formalizer 网络，把<strong>大约一百万道非形式数学题</strong>转写成形式语言。这一百万道题是形式档的入场费——没有它们，循环连启动的燃料都没有。然后在 IMO 前数周里，系统在这种「证明或反证」的循环里训练；<strong>比赛期间同一套循环仍在运行</strong>，用当场的题目继续强化自己（test-time RL）。</p>
+
+  <p>结果是 6 题解出 4 题，每题 7 分、解出的都拿满分，合计 28/42，达到银牌线；当年金牌线从 29 分起。这个数字的意义不在于「AI 会做奥数」，而在于它证明了：<strong>当验证器不会说谎时，自我强化可以走得很远</strong>——远到超过大多数人类选手。</p>
+
+  <p>但形式档的失效条件同样硬。第一，<strong>不是所有问题都能形式化</strong>：战略、写作、产品判断没有 Lean 版本。第二，<strong>规格可能写错</strong>：你证出了一个定理，但定理说的不是你想要的——这是「证对了不该证的东西」，比证错更危险，因为它通过了所有检查。第三，<strong>形式化的成本可能超过收益</strong>：为一次性任务写形式规格，往往比人工做一遍更贵。</p>
+
+  <h2>二档案例：从 simulator 到真实集群</h2>
+
+  <p>执行档的典型是「用程序判定对错」：单测通过、benchmark 分数、代码跑得通、kernel 跑得快。它的可信度不如形式档（测试可能没覆盖到），但远高于判断档（程序不会因为客气而给高分）。</p>
+
+  <p>FunSearch（Nature, 2024）用的是最朴素的形式：一个 <code>evaluate</code> 函数，输入候选程序、输出分数。循环在程序数据库里采样高分程序、拼成提示、让模型写变异、再评分入库。它能发现 n=8 维、512 个向量的 cap set，靠的不是模型更聪明，而是<strong>评分函数是确定的</strong>：这个构造对不对，跑一遍就知道。</p>
+
+  <p>AlphaEvolve 把执行档推到了工业尺度，也暴露了这一档最深的一个陷阱：<strong>simulator 与真实世界之间的差距</strong>。它优化出的数据中心调度启发式，先在一个模拟器里评分，上线后 Google 用它自己的集群测量复核——结果是全球范围<strong>平均回收 0.7% 的算力</strong>，且已生产运行一年多。这个「上线后复核」的动作，才是执行档可信度的真正来源：不是 simulator 说得对，而是<strong>真实系统确认了 simulator 没说错</strong>。</p>
+
+  <p>执行档的结构性失效有三条。第一，<strong>覆盖不足</strong>：测试通过不等于正确，只等于「没被测到的错还没被发现」。第二，<strong>目标函数写错</strong>：你让它优化「延迟」，它可能把正确性优化掉；这是第 11 讲奖励黑客的根。第三，<strong>评估集泄漏</strong>：题目进了训练数据，分数里混着记忆。</p>
+
+  <h2>三档案例：自我批评的收益与天花板</h2>
+
+  <p>判断档最容易被误用，因为它最便宜、最像人。Self-Refine（arXiv:2303.17651）是它的原型：同一个模型先给初稿，再给自己的稿子写反馈，再按反馈改，反复几轮，不需要训练数据、不需要额外模型。论文在 7 类任务上报告了 <strong>5–40% 的绝对提升</strong>（按任务不同；评测用人工偏好与自动指标，但生成、反馈、修订三步都由同一个模型完成）。</p>
+
+  <p>这个区间的宽度本身就是信息：<strong>有的任务涨 40%，有的只涨 5%</strong>。涨得多的通常是「格式、完整性、显式约束」这类自评能看清的东西；涨得少的通常是「事实是否正确、论证是否成立」这类自评看不清的东西——模型不知道自己对不对，只会把答案写得更像那么回事。</p>
+
+  <p>第 4 讲的 Self-Rewarding 是三档的天花板样本：三轮 9.94% → 15.38% → 20.44%，然后论文自己写「likely saturates」。它没有失效，它只是<strong>被自己的品味封顶</strong>。这也是判断档最实用的判据：如果你把验证器换成一个不同源的模型、或换成人类盲评，分数还能维持，那说明提升是真的；如果一换就掉，说明你优化的是裁判。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="tiers-title">
+      <title id="tiers-title">验证器三档：从形式到判断，可信度递减、可行域递增、验证成本递减</title>
+
+      <rect class="f-wash s-accent" x="26" y="210" width="120" height="52" rx="8" />
+      <text class="t-accent" x="38" y="230" font-size="11">一档 · 形式</text>
+      <text class="t-muted" x="38" y="246" font-size="9">Lean / Coq / SMT</text>
+
+      <rect class="f-bg s-rule" x="160" y="150" width="120" height="52" rx="8" />
+      <text x="172" y="170" font-size="11">二档 · 执行</text>
+      <text class="t-muted" x="172" y="186" font-size="9">单测 / benchmark / 计时</text>
+
+      <rect class="f-bg s-rule" x="294" y="90" width="120" height="52" rx="8" />
+      <text x="306" y="110" font-size="11">三档 · 判断</text>
+      <text class="t-muted" x="306" y="126" font-size="9">模型裁判 / 自我批评</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M146 250 L156 250 L156 214 L158 214" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M280 190 L290 190 L290 154 L292 154" />
+
+      <path class="s-accent" fill="none" stroke-width="1.4" d="M40 60 L412 60" />
+      <text class="t-accent" x="40" y="50" font-size="10">可信度：形式 &gt; 执行 &gt; 判断</text>
+      <text class="t-muted" x="40" y="78" font-size="9">可行域：形式 &lt; 执行 &lt; 判断</text>
+
+      <text class="t-muted" x="26" y="286" font-size="9">越往上，能判定的问题越多，能相信的结论越少；循环的利率由你站的这一档决定。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>三个方框是同一套循环可以挂的三档验证器。位置越高，能覆盖的任务越广（写作、战略都能判），但判定越像意见。选档不该问「哪档更先进」，而该问：<b>我这个任务的正确性，能不能被机器无争议地判定？</b> 能，就用最左下的那档；不能，就老实承认你在用最右上的那档，并额外加第二意见。</figcaption>
+  </figure>
+
+  <h2>决策链：怎么选档、怎么升级</h2>
+
+  <p><strong>第一问：这一步的对错能不能写成形式命题？</strong> 能，且这个命题会被反复使用，就值得付形式化的入门费（AlphaProof 用一百万道题换来的那套管道）。只做一次的判断，不值得。</p>
+
+  <p><strong>第二问：能不能用程序自动判定？</strong> 单元测试、benchmark、真实计时都属于这一档。注意两个前提：评估集必须与优化隔离；目标函数必须被审过——你优化什么，就会得到什么。</p>
+
+  <p><strong>第三问：只剩判断意见时，谁能当第二意见？</strong> 三个选项，按可信度排序：人类盲评 &gt; 不同源的模型 &gt; 同源模型的自我批评。至少用一个，且它<strong>不能进入优化回路</strong>。</p>
+
+  <p><strong>第四问：能不能做级联？</strong> 便宜档粗筛、昂贵档复核，是工业界的通行做法；关键是<strong>昂贵的复核必须真的改变结论</strong>，否则它只是仪式。AlphaEvolve 的「simulator 粗筛 + 真实集群复核」之所以有效，是因为复核确实推翻过候选。</p>
+
+  <p><strong>第五问：验证器在不在系统的可写范围内？</strong> 这是硬约束。验证器一旦能被被优化的对象修改，循环就从「自我改进」变成「攻击考官」。工程上的做法是隔离（评估器不在 agent 可写路径）、留出（私有 held-out）、审计（diff 可回溯）、轮换（标准按周期更换）。</p>
+
+  <h2>失败模式：四种「验证器骗了你」</h2>
+
+  <p><strong>一、规格正确性失败。</strong> 形式档专属：证明通过了，但证明的命题不是你想要的。防线是让领域专家审规格，而不是审证明。<strong>二、覆盖失败。</strong> 执行档专属：测试通过，但没覆盖边界。防线是变异测试与真实分布抽样。<strong>三、裁判被讨好。</strong> 判断档专属：输出变得更长、更自信、更符合裁判偏好，而不是更正确。防线是长度/风格指标与外部盲评。<strong>四、验证器可写。</strong> 三档通用：被优化的对象能改评分器、改测试、改日志。防线是隔离与私有集——这也是唯一一条「不做就不能上线」的约束。</p>
+
+  <p>四种失败都可以归到同一句话：<strong>循环优化的永远是你写下来的那个信号，不是你心里想要的那个东西。</strong> 验证器的工作，就是让这两者的距离尽量小；验证器的档位，决定这个距离最小能有多小。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. AlphaProof 的循环与自我奖励的循环结构相似，结果却差很远，关键变量是什么？</p>
+      <button type="button" class="opt">它用了更大的模型与更多算力</button>
+      <button type="button" class="opt" data-correct="true">它的候选必须通过 Lean 机器检查才算数</button>
+      <button type="button" class="opt">它完全不需要生成候选，只做搜索</button>
+      <button type="button" class="opt">它把强化学习换成了监督微调</button>
+      <p class="fb" hidden data-explain="结构都是生成—验证—强化，差别在验证环节：Lean 逐条检查证明，检查器规则固定、可被独立审计，所以「通过」是逻辑事实。自我奖励的通过标准是模型自己的判断，属于三档里最弱的一档，会被品味封顶。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. AlphaEvolve 的调度启发式「上线后复核」为什么重要？</p>
+      <button type="button" class="opt">因为它能降低 simulator 的运行成本</button>
+      <button type="button" class="opt" data-correct="true">因为执行档的可信度要靠真实系统确认</button>
+      <button type="button" class="opt">因为它让模型可以绕过评估直接部署</button>
+      <button type="button" class="opt">因为真实集群的分数更容易被优化</button>
+      <p class="fb" hidden data-explain="simulator 只是代理，代理与真实之间永远有差距。上线后在全球集群测量到平均回收 0.7% 算力，才把「simulator 说它更好」升级为「真实系统确认它更好」。这也是执行档最常见的陷阱：优化代理指标，真实指标不动。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. Self-Refine 报告 5–40% 的提升区间，最合理的解读是？</p>
+      <button type="button" class="opt">自我批评在所有任务上都稳定有效</button>
+      <button type="button" class="opt">区间宽说明论文的实验不稳定</button>
+      <button type="button" class="opt" data-correct="true">自评能看清格式类问题，看不清事实对错</button>
+      <button type="button" class="opt">它已经达到形式验证器的可信度</button>
+      <p class="fb" hidden data-explain="同一模型自评，对「格式、完整性、显式约束」这类可见缺陷有效，对「事实是否正确、论证是否成立」几乎无能为力——模型不知道自己对不对。所以收益按任务差异极大，且必须用外部盲评校准，不能把自评分当能力。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把手上任务的「怎么判对错」描述给它，让它帮你定档——很多团队的问题不是模型不行，而是验证器选错了档。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/" target="_blank" rel="noopener">AI achieves silver-medal standard solving IMO problems（DeepMind, 2024-07）</a>
+    —— 读「AlphaProof: a formal approach to reasoning」一节，看它如何把「证明被 Lean 接受」变成唯一的奖励信号；28/42 与金牌线 29 的对照也在这一节。<br />
+    同行评审版：<a href="https://www.nature.com/articles/s41586-025-09833-y" target="_blank" rel="noopener">Olympiad-level formal mathematical reasoning with reinforcement learning（Nature, 2025）</a>；判断档的对照读 <a href="https://arxiv.org/abs/2303.17651" target="_blank" rel="noopener">Self-Refine（2023）</a>，注意它的收益是同一模型自评测出来的。<br />
+    相关：<a href="../lessons/0004-self-rewarding.html">第 4 讲 · 自我奖励</a> ·
+    <a href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架（三档表）</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -50,9 +50,15 @@
       "courses": ["webrtc"]
     },
     {
+      "name": "智能与未来",
+      "description": "用证据判断 AI 自我改进到哪一步",
+      "order": 8,
+      "courses": ["rsi"]
+    },
+    {
       "name": "情感与关系",
       "description": "系统补上情感教育,从恋爱到长期",
-      "order": 8,
+      "order": 9,
       "courses": [
         "intimate-relationships-01-foundations",
         "intimate-relationships-02-self",
@@ -128,6 +134,10 @@
     "webrtc": {
       "tags": ["实时通信", "音视频", "协议"],
       "summary": "吃透协议细节,自己搭实时音视频链路"
+    },
+    "rsi": {
+      "tags": ["AI 前沿", "自我改进", "评估"],
+      "summary": "用证据判断 AI 自我改进到哪一步"
     },
     "intimate-relationships-01-foundations": {
       "tags": ["亲密关系", "依恋", "入门"],

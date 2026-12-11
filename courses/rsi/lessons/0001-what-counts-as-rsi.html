@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 1 讲 · 什么叫递归自我改进</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面 →</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 1 讲</p>
+  <h1>什么叫递归自我改进</h1>
+  <p class="lede">一句话目标：读完这一讲，你能用三个判据判断一个系统是不是 RSI，能说清 Gödel machine 与 STOP 为什么在逻辑上是同一件事，并对「AI 已在自我改进」这类说法给出有依据的分级。</p>
+
+  <h2>引子：同一年，同一家公司，两句话相反</h2>
+
+  <p>2026 年 9 月，Anthropic 的 CEO Dario Amodei 在《We Must Pace the Frontier》里写道：AI 构建下一代 AI 的能力正在快速增强，「这个动态叫递归自我改进，它正在整个行业发生，包括 Anthropic」。几乎同时，Anthropic Institute 的研究页面上写着另一句：「我们还没到那一步，而且递归自我改进不是必然的。」（原文：We are not there yet, and recursive self-improvement is not inevitable.）</p>
+
+  <p>初读会觉得这两句话打架。但它们可以同时为真——因为它们说的不是同一件事。Amodei 说的是<strong>加速</strong>：AI 在 AI 研发流程里承担的工作越来越多，这是可测量的。研究页说的是<strong>自主</strong>：一个系统能端到端地设计、训练、验证自己的后继者，人退出循环。前者已经在发生，后者没有公开证据。</p>
+
+  <p>这个区分是整门课的地基。它之所以重要，不是因为学术洁癖，而是因为<strong>几乎所有关于 RSI 的争论，最后都落在定义上</strong>：一个人说「已经发生了」，另一个人说「根本没发生」，往往两个人都没错，只是一个人把「AI 帮忙写代码」算进了 RSI，另一个人只把「AI 自己决定改什么、并且证明改完更好」算进去。不先把判据钉死，后面的讨论全是各说各话。</p>
+
+  <h2>机制：三个判据，而不是一个口号</h2>
+
+  <p>「自我改进」在 2023 年之后被用得非常泛：改 prompt 叫自改进，加一个记忆库叫自改进，把模型输出拿回来再训练也叫自改进。为了让讨论可操作，本课用三个判据。它们不是某篇论文的原文，而是一套分析框架——好处是每一个都能用「是 / 否 / 部分」回答，坏处是边界案例需要讨论，而这正是我们要练的东西。</p>
+
+  <table>
+    <thead>
+      <tr><th>判据</th><th>要问的问题</th><th>只满足它时，实际是什么</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>一、改动对象</td><td>系统改的是<strong>自己的</strong>行为策略（提示、脚手架、工具、记忆），还是自己的参数与代码（权重、训练算法、agent 源码）？</td><td>改别人的输出、改输入数据——那是数据处理，不是自我改进</td></tr>
+      <tr><td>二、闭环性</td><td>判定「改完更好」的信号来自<strong>外部固定评估器</strong>，还是来自系统自己（自我奖励、自我批评、自己出题）？</td><td>信号全由人给定且不变——那是自动化调参</td></tr>
+      <tr><td>三、累积性</td><td>这一轮的改进能否被下一轮<strong>继承并复利</strong>（档案库、技能库、持久记忆），还是每轮从同一个起点重来？</td><td>每轮重来——那是重复搜索，收益不叠加</td></tr>
+    </tbody>
+  </table>
+
+  <p>三个都满足，才是严格意义上的 RSI。只满足第一条，叫<strong>自优化</strong>（self-optimization）：它在改自己，但「怎么改、怎么选」是人写死的。三条都不满足，叫<strong>自动化</strong>：流程是人定的，系统只负责执行，产出变多但改进者本身没变。</p>
+
+  <p>最实用的判别句是这一句：<strong>第 N 轮的改进者，是否强于第 1 轮的改进者？</strong> 如果只是「第 N 轮的产物比第 1 轮好」，那可能只是多跑了几轮搜索；只有当「负责改进的那个东西」变强了，才叫递归。</p>
+
+  <h2>源头：Gödel machine 把「凭什么相信」讲清楚了</h2>
+
+  <p>现代 RSI 讨论几乎都会回到 Jürgen Schmidhuber 2003 年的 Gödel machine（技术报告 IDSIA-19-03，arXiv:cs/0309048）。它的设定极端而优雅：一个通用问题求解器，<strong>只要能形式化证明</strong>「改写自己某段代码后，期望效用会严格上升」，就改写自己——包括改写那个负责找证明的搜索器本身。</p>
+
+  <p>这里有三个细节值得停一下。第一，被改写的对象是<strong>任意一段代码</strong>，包括改进机制自身，所以它是自指的。第二，触发条件是<strong>存在一个可执行的证明</strong>，不是「试了觉得更好」，所以它是可证明最优的：论文证明这种改写不会陷入局部最优，因为代码必须先证明「继续寻找其他改写已经没用了」，才允许停下。第三，它证明的是<strong>相对于自身效用函数</strong>的期望效用，不是「对人类更好」——这个区分在 2026 年讨论「对齐的 RSI」时仍然是核心。</p>
+
+  <p>那它为什么跑不起来？因为三个前提在工程上都付不起：对任意程序做非平凡性质的形式证明，一般是不可判定或极其昂贵的；证明搜索本身的成本可能超过改进带来的收益；真实世界的效用函数写不出公理系统。所以 Gödel machine 的价值不在可运行，而在于它把 RSI 的<strong>逻辑结构</strong>钉住了：<strong>一个系统要安全地改自己，必须先有一个关于「改完之后更好」的可信判定。</strong></p>
+
+  <blockquote>
+    <p><strong>RSI 的难点从来不是「能不能改」，而是「凭什么相信改完更好」。</strong></p>
+    <p><cite>—— 把这句话记住，后面 11 讲都是它的展开：每一讲都在回答「这一层的判定信号有多可信」。</cite></p>
+  </blockquote>
+
+  <h2>降级路线：把证明换成分数</h2>
+
+  <p>后世所有能跑的系统，都是把这个「证明」换成了「经验验证」——在 benchmark、单元测试、Lean 证明器、沙箱评估上试错。换法不同，就分出了三条路线：</p>
+
+  <table>
+    <thead>
+      <tr><th>路线</th><th>判定信号</th><th>改什么</th><th>代表系统</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>经验验证 + 代码进化</td><td>benchmark 分数、测试通过率</td><td>agent 源码、算法程序、脚手架</td><td>STOP、ADAS、DGM、AlphaEvolve</td></tr>
+      <tr><td>经验验证 + 权重更新</td><td>下游任务分数</td><td>模型参数（SFT / LoRA）</td><td>SEAL、STaR、Self-Rewarding</td></tr>
+      <tr><td>自博弈 + 可验证奖励</td><td>代码执行器、答案校验</td><td>策略（RL）</td><td>Absolute Zero、AlphaProof</td></tr>
+    </tbody>
+  </table>
+
+  <p>这条谱系给出一个很有用的公式：<strong>RSI 的可行性 ≈ 判定信号的可信度 × 搜索空间的表达力</strong>。Gödel machine 把第一项拉到接近 100%，第二项压到接近 0——只能改那些能被证明的、极小的改动。现代系统反过来：信号很脏（benchmark 会过拟合、裁判会偏心），但搜索空间极大（自然语言 + 代码几乎什么都能写）。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="map-title">
+      <title id="map-title">二维地图：横轴验证器可信度，纵轴可修改空间表达力，标出 Gödel machine、STOP、AlphaEvolve、SEAL 的位置</title>
+      <defs>
+        <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M52 252 L412 252" marker-end="url(#ax)" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M52 252 L52 26" marker-end="url(#ax)" />
+      <text class="t-muted" x="290" y="274" font-size="10">验证器可信度 →</text>
+      <text class="t-muted" x="20" y="40" font-size="10">可修改空间 ↑</text>
+
+      <circle class="f-wash s-accent" cx="92" cy="58" r="9" />
+      <text class="t-accent" x="106" y="54" font-size="11">Gödel machine</text>
+      <text class="t-muted" x="106" y="68" font-size="9">证明极强，可改范围极窄</text>
+
+      <circle class="f-wash s-accent" cx="200" cy="150" r="9" />
+      <text class="t-accent" x="214" y="146" font-size="11">STOP</text>
+      <text class="t-muted" x="214" y="160" font-size="9">改脚手架，分数当信号</text>
+
+      <circle class="f-wash s-accent" cx="352" cy="112" r="9" />
+      <text class="t-accent" x="238" y="106" font-size="11">AlphaEvolve</text>
+      <text class="t-muted" x="238" y="120" font-size="9">精确 simulator，改代码</text>
+
+      <circle class="f-wash s-accent" cx="300" cy="196" r="9" />
+      <text class="t-accent" x="314" y="192" font-size="11">SEAL</text>
+      <text class="t-muted" x="314" y="206" font-size="9">改权重，下游分数当奖励</text>
+
+      <text class="t-muted" x="64" y="238" font-size="9">左上：能证明但改不动</text>
+      <text class="t-muted" x="250" y="238" font-size="9">右下：能大改但信号脏</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>越靠上，系统能改的东西越多（提示 → 脚手架 → 代码 → 权重）；越靠右，判定它「改好了」的信号越可靠。Gödel machine 在左上角：逻辑最干净，工程上几乎动不了。现代系统的实际位置都在中右下方——它们的选择是<strong>用可信度换表达力</strong>，而这笔交易是否划算，取决于验证器有多硬。</figcaption>
+  </figure>
+
+  <h2>真实案例：STOP 用 4 轮把自己改强了</h2>
+
+  <p>2023 年，Zelikman 等人做了一个极简实验，叫 STOP（Self-Taught Optimizer，arXiv:2310.02304）。它只有一个种子程序：给一个任务和它的评分函数，让语言模型生成若干候选解法，跑评分，返回最好的那个。这个「改进器」本身也是一段代码。于是问题变成：<strong>能不能把这个改进器喂给自己，让它改进自己？</strong></p>
+
+  <p>机制是这样的：把改进器的源码当作「待改进的程序」，把「改进器在下游任务上的表现」当作效用函数，让语言模型生成改进器的变体，跑一遍评分，留下更好的。重复几轮——论文的迁移实验取的是 <strong>T = 4 轮</strong>之后的那一版改进器。</p>
+
+  <p>结果在论文的迁移实验表里（表 1，Transferability）：把改进前后的两个改进器放到<strong>它们从没见过的下游任务</strong>上比，同样预算、同样调用次数：</p>
+
+  <table>
+    <thead>
+      <tr><th>下游任务</th><th>种子改进器</th><th>自我改进 4 轮后的改进器</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>3SAT</td><td>21.2%</td><td>75.1%</td></tr>
+      <tr><td>Maxcut</td><td>58.7%</td><td>74.2%</td></tr>
+      <tr><td>Parity（无噪声）</td><td>59.3%</td><td>81.7%</td></tr>
+    </tbody>
+  </table>
+
+  <p>这件事最漂亮的地方在于：<strong>语言模型在自我改进阶段看不到下游任务</strong>。它拿到的只有「改进器代码」和「元效用」（改进器在一组任务上的平均表现），没有任何关于 3SAT 的提示。也就是说，改进器学到的是「怎么改进程序」这件事，然后把这种能力迁移到了新任务上。这正是「递归」二字该有的样子：变强的是改进者，不是某一次输出。</p>
+
+  <p>但论文自己也把边界写得很清楚，这段话值得背下来：<strong>「Since the language models themselves are not altered, this is not full recursive self-improvement.」</strong>——模型权重没有被改动，改的只是外面那层脚手架。所以 STOP 是「脚手架层的自改进」，不是完整 RSI。它同时说明了一件事：<strong>不需要动权重，也能让系统在递归中得到可测量的提升</strong>。</p>
+
+  <h2>决策链：给 STOP 定级</h2>
+
+  <p>拿三个判据走一遍。一、改动对象：改的是改进器的源码，也就是自己的脚手架——满足，但只在代码层。二、闭环性：信号来自任务评分，评分函数是人写的、固定的——<strong>半满足</strong>：系统没有自造信号，但信号的产生完全自动，人不再逐轮介入。三、累积性：每一轮把上一轮的改进器当作新的起点，下一轮在它上面继续改——满足。</p>
+
+  <p>结论：STOP 落在五级量表的 <strong>L2</strong>（有验证器的自改进），不是 L3。它变强了，但「变强的能力」本身没有独立于任务分数被优化——改进器的改进器还是同一个种子逻辑。用一句话概括：<strong>它在固定评估器下做到了复利，但没有让评估器跟着进化。</strong></p>
+
+  <p>这个定级顺带解释了为什么「有边界的 RSI」这个词在 2026 年被反复使用：绝大多数公开系统都停在 L2，而且停得理直气壮——因为 L2 已经能产生真实收益，而通往 L3 的那一步要求「评估器也能改进」，一旦评估器可改，信号就不再可信。</p>
+
+  <h2>失败模式：三种最常见的话术误用</h2>
+
+  <p><strong>一、把自动化叫成 RSI。</strong> 一条固定流水线每天自动跑，产出变多，但改进者没变。识别方法就是那句判别句：第 N 轮的改进者强于第 1 轮吗？很多「能自我改进的 agent」演示，实际是「同一个 agent 跑了更多次」。</p>
+
+  <p><strong>二、把分数提升叫成能力提升。</strong> 换一个 harness、换一组 few-shot、换一个解析器，同一组权重的分数就能明显变化；benchmark 被污染时，分数里还混着记忆。所以任何「提升 X 分」的声明，第一个问题都应该是：<strong>评估代码、数据划分、随机种子是否完全一致？</strong></p>
+
+  <p><strong>三、把「AI 参与研发」叫成「AI 自主研发」。</strong> 这是 2026 年最常见的滑坡。AI 写 80% 的代码，人仍在定目标、审 diff、决定方向——那是加速，不是自主。自主的判据不是「AI 占多少工作量」，而是「谁在决定下一步改什么，以及谁有权说不」。</p>
+
+  <p>这三种误用有一个共同点：它们都<strong>跳过了判定信号</strong>，直接谈结果。而 Gödel machine 留给我们的教训恰恰相反——先问判定，再谈改进。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. 一个系统每轮把它自己写的 agent 代码改一版，用固定的 SWE-bench 分数决定留不留。按本课判据，它最可能属于哪一级？</p>
+      <button type="button" class="opt">L1，因为它只改了外层脚手架</button>
+      <button type="button" class="opt" data-correct="true">L2，因为有外部验证器且改动会累积</button>
+      <button type="button" class="opt">L3，因为它改的是改进过程本身</button>
+      <button type="button" class="opt">L4，因为人已经完全退出循环</button>
+      <p class="fb" hidden data-explain="改的是自己的代码（第一条满足）、信号来自固定 benchmark（第二条半满足，系统没自造信号但人不再逐轮介入）、改动会累积成档案库（第三条满足）。三条里没有「让改进能力本身被独立优化」，所以停在 L2。L3 要求的是跨域迁移、跨轮累积的元能力，这个例子里没有证据。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. Gödel machine 在工程上走不通，最根本的原因是什么？</p>
+      <button type="button" class="opt">它的效用函数没有考虑人类偏好</button>
+      <button type="button" class="opt" data-correct="true">对任意程序做非平凡性质的形式证明太贵</button>
+      <button type="button" class="opt">它只能改代码不能改模型权重</button>
+      <button type="button" class="opt">它缺少一个存储历史变体的档案库</button>
+      <p class="fb" hidden data-explain="自指与全局最优都成立，卡住的是「证明」这一步：对任意程序做非平凡性质的形式证明一般不可判定或极其昂贵，证明搜索成本还会超过改进收益，真实效用函数也写不出公理。至于「没考虑人类偏好」，那是对齐问题，不是它跑不起来的原因——它的证明是相对于自身效用函数的。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. STOP 的迁移实验里，3SAT 从 21.2% 到 75.1% 说明了什么？</p>
+      <button type="button" class="opt">3SAT 的求解能力被写进了模型权重</button>
+      <button type="button" class="opt">语言模型在改进时看过 3SAT 的答案</button>
+      <button type="button" class="opt" data-correct="true">改进器本身变强了，且能迁移到新任务</button>
+      <button type="button" class="opt">评分函数被系统自己改写过了</button>
+      <p class="fb" hidden data-explain="自我改进阶段模型只看得到改进器代码和元效用，看不到下游任务；改动落在改进器源码上，权重没动。所以提升只能来自「改进器变得更会改进程序」这件事，并在没见过的任务上兑现。这也是为什么论文强调「不是完整 RSI」——强的是脚手架，不是模型。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子——尤其是「某个具体系统算哪一级」这类判断题，拿真实案例练最快。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/cs/0309048" target="_blank" rel="noopener">Gödel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements（Schmidhuber, 2003）</a>
+    —— 读摘要与引言即可，重点看「rewrites any part of its own code as soon as it has found a proof that the rewrite is useful」这一句；它定义了此后二十年所有 RSI 讨论的问题结构。<br />
+    案例原文：<a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">Self-Taught Optimizer (STOP)（2023）</a>——直接看第 5.2 节的 Table 1，那是本讲数字的来源；顺便读结论里「模型权重未变，因此不是完整 RSI」那句。<br />
+    相关：<a href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

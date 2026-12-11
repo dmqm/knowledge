@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 9 讲 · 脚手架与提示自优化：DSPy、GEPA、STOP</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0008-memory-and-skills.html">← 第 8 讲 · 记忆与技能</a>
+    <a class="tag" href="../lessons/0010-automated-ai-research.html">第 10 讲 · 自动化 AI 研发 →</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 9 讲</p>
+  <h1>脚手架与提示自优化：DSPy、GEPA、STOP</h1>
+  <p class="lede">一句话目标：读完这一讲，你能说清「模型冻结、只改怎么问」这一层为什么是工业界真正在跑的自改进、它的收益从哪来、又为什么会很快见顶。</p>
+
+  <h2>引子：改一个词，还是改一套流程</h2>
+
+  <p>前面八讲里，最便宜的一层一直被反复提到，却还没正面讲过。它不改权重、不改代码结构、也不建记忆库，只改<strong>「怎么问」</strong>：指令怎么写、给几个示例、要不要先分解、工具按什么顺序调。第 2 讲把它排在四层的最外面，理由是成本最低、最可逆、最容易审计。</p>
+
+  <p>这一讲要回答两个问题。第一，这一层能不能被<strong>系统性地</strong>优化，而不是靠人一遍遍手调？第二，如果它能，为什么大家不干脆停在这一层？</p>
+
+  <p>三个系统给出答案：DSPy 把提示变成「可编译的产物」，GEPA 用自然语言反思做提示的进化，STOP 让改进器改进自己。它们的共同点是<strong>模型完全冻结</strong>——所以它们也是检验「不改权重能不能变强」的最佳实验台。</p>
+
+  <h2>机制一：把提示当编译目标（DSPy）</h2>
+
+  <p>DSPy（arXiv:2310.03714，2023）的出发点是一个不满：当时的提示工程是「手写一长串模板，试到好用为止」，而这段字符串既不可复用，也不可比较，换个模型就废。</p>
+
+  <p>它做了两件事。第一，把流程拆成<strong>声明式模块</strong>：每个模块只说「输入是什么、输出是什么、要做什么转换」，不写具体措辞。第二，写一个<strong>编译器</strong>：给它程序、少量带标注的输入、一个验证指标，它就在这些输入上模拟跑，<strong>自动 bootstrap 出示例与提示</strong>，把每个模块填成能最大化指标的样子。用论文的话说，编译器把声明式模块映射成「提示、微调、推理、增强」的组合。</p>
+
+  <p>这一步的意义不在于「自动写提示」，而在于<strong>把优化对象从字符串变成了指标</strong>。一旦目标是可计算的分数，调提示就变成了搜索问题——可以批量跑、可以比较、可以复现。</p>
+
+  <p>顺带说清一个常被误解的点：DSPy 编译出来的东西，往往不是一句更漂亮的指令，而是<strong>更合适的示例集</strong>。人在调提示时倾向于改措辞，编译器却常常发现「换三条示例、调一下顺序」比改措辞有效得多。这也是为什么它能在几分钟内追平专家手写的示例——它搜的是人懒得穷举的那部分空间。</p>
+
+  <p><strong>真实案例：</strong>论文报告，几行 DSPy 代码编译几分钟后，GPT-3.5 与 llama2-13b-chat 的自举管线在质量上从 <strong>33% 提到 82%</strong>、从 <strong>9% 提到 47%</strong>（两个案例研究）；相对标准 few-shot 提示，一般提升超过 25% 与 65%；相对「专家手写示例」的管线，仍能高出最多 5–46% 与 16–40%。换句话说，<strong>编译器在几分钟内追平甚至超过人手写的示例集</strong>。</p>
+
+  <h2>机制二：用自然语言反思做进化（GEPA）</h2>
+
+  <p>DSPy 的编译器在「一个指标 + 一批示例」上做搜索，但它不太会解释<strong>为什么</strong>失败。GEPA（arXiv:2507.19457，2025）把这一步补上了：它采样完整的执行轨迹——推理、工具调用、工具输出——然后让模型<strong>用自然语言诊断</strong>「哪里错了、为什么错」，据此提出提示修改，跑一遍，把有效的修改放进一个<strong>帕累托前沿</strong>，再从互补的几条经验里做组合。</p>
+
+  <p><strong>真实案例：</strong>它相对强化学习的数字很扎眼。在四个任务上，相对 GRPO（需要成千上万次 rollout 做 LoRA 训练）<strong>平均高 10%、最高高 20%，rollout 最多少 35 倍</strong>；在其中一个任务（IFBench）上，GEPA 只用了 <strong>678 次 rollout</strong>，而对照组是 24,000 次。它同时比当时最强的提示优化器 MIPROv2 高出 10% 以上。</p>
+
+  <p>为什么这一层能打赢 RL？论文的解释是：语言的<strong>可解释性</strong>本身就是更丰富的学习媒介。标量奖励只告诉你「这次 0.6 分」，而一段反思能告诉你「你把日期格式搞错了，因为示例里用的是美式写法」。前者要几千次采样才能定位，后者一次就能说清。当模型冻结时，这种「用语言改语言」的路径比「用梯度改行为」便宜得多。</p>
+
+  <h2>机制三：改进器改进自己（STOP）</h2>
+
+  <p>STOP（arXiv:2310.02304，2023）问的是更狠的问题：能不能把「改进器程序」本身喂给它自己？它的种子改进器只做一件事——拿任务和评分函数，让模型生成若干候选，返回最好的那个。然后把这段改进器代码当作待改进的程序，用「改进器在下游任务上的表现」当效用，让模型生成改进器的变体，跑分，留更好的，重复。</p>
+
+  <p><strong>真实案例：</strong>论文的迁移实验（T = 4 轮后）给出的数字是：在<strong>从未见过</strong>的下游任务上，改进后的改进器把 3SAT 从 21.2% 提到 75.1%、Maxcut 从 58.7% 提到 74.2%、Parity 从 59.3% 提到 81.7%。注意口径：这是<strong>迁移实验表</strong>里「种子改进器 vs 改进 4 轮后的改进器」的对比，不是同一任务上自我改进前后的分数；自我改进阶段模型看不到下游任务，只看到改进器代码与元效用。</p>
+
+  <p>STOP 还留下一个漂亮的副产品：模型自发提出了 beam search、遗传算法、模拟退火这类优化策略。也就是说，<strong>「优化器的搜索空间」本身可以被 LLM 探索</strong>——这比数字更能说明这一层的性质：它改的不是知识，是<strong>解决问题的方法</strong>。</p>
+
+  <p>但论文自己划了线：「模型权重没有被改动，所以这不是完整的 RSI。」这句话应该和数字一起记——它把 STOP 钉在 L2（有验证器的自改进），而不是更高级别。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 292" role="img" aria-labelledby="gepa-title">
+      <title id="gepa-title">脚手架自优化的四步环：反思失败轨迹、变异提示、评估、按帕累托前沿选择</title>
+      <defs>
+        <marker id="gp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="140" y="26" width="160" height="42" rx="7" />
+      <text x="152" y="44" font-size="11">① 采样轨迹</text>
+      <text class="t-muted" x="152" y="58" font-size="9">推理 / 工具调用 / 输出</text>
+
+      <rect class="f-wash s-accent" x="310" y="104" width="112" height="42" rx="7" />
+      <text class="t-accent" x="322" y="122" font-size="11">② 反思</text>
+      <text class="t-muted" x="322" y="136" font-size="9">用自然语言诊断</text>
+
+      <rect class="f-bg s-rule" x="236" y="200" width="140" height="42" rx="7" />
+      <text x="248" y="218" font-size="11">③ 变异提示</text>
+      <text class="t-muted" x="248" y="232" font-size="9">改指令 / 改示例</text>
+
+      <rect class="f-bg s-rule" x="56" y="200" width="140" height="42" rx="7" />
+      <text x="68" y="218" font-size="11">④ 评估</text>
+      <text class="t-muted" x="68" y="232" font-size="9">跑指标，留分数</text>
+
+      <rect class="f-bg s-rule" x="18" y="104" width="112" height="42" rx="7" />
+      <text x="30" y="122" font-size="11">帕累托前沿</text>
+      <text class="t-muted" x="30" y="136" font-size="9">互补经验组合</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M300 56 L340 56 L340 100" marker-end="url(#gp)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M366 146 L366 180 L380 180 L380 214" marker-end="url(#gp)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M236 224 L200 224" marker-end="url(#gp)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M74 196 L74 150" marker-end="url(#gp)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M130 125 L160 125 L160 68" marker-end="url(#gp)" />
+
+      <text class="t-muted" x="20" y="272" font-size="9">全程模型冻结；唯一被改的是提示与示例。</text>
+      <text class="t-muted" x="20" y="286" font-size="9">评估集固定 → 优化器迟早会记住它的怪癖。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>环上有四步，关键在第 ② 步：把「分数低」翻译成「为什么低」。翻译得越具体，第 ③ 步的变异越有方向。帕累托前沿的作用是<b>不让所有改进挤在同一个方向上</b>，保留互补的几条经验。整圈里模型参数一动不动——所以这条环的上限不是模型能力，而是评估集能提供多少信息。</figcaption>
+  </figure>
+
+  <h2>决策链：什么时候停在这一层</h2>
+
+  <p><strong>第一问：有可计算的指标吗？</strong> 没有指标就没有这一层，因为编译器和反思都需要一个「更好」的定义。指标可以从几十条标注样本起步，但必须有。</p>
+
+  <p><strong>第二问：瓶颈在「怎么说」还是在「会不会」？</strong> 如果基座模型其实会做、只是没被问对，脚手架层的收益最大；如果它确实不会（需要新的推理模式），调到顶也上不去——第 3 讲的 RLVR 实验说明，大 k 覆盖率不涨，说明缺的是能力不是问法。</p>
+
+  <p><strong>第三问：评估集和优化过程隔离了吗？</strong> 这一层的优化器会非常忠实地冲向指标。用同一批题既调又验，得到的提升会在换题时消失。留出集是硬要求，不是加分项。</p>
+
+  <p><strong>第四问：谁来监控「指标涨了但东西变差」？</strong> 提示优化最容易放大的三个特征是长度、格式完整度与自信语气。它们通常与指标正相关，与真实质量无关。把长度、结构、拒答率单独监控。</p>
+
+  <p><strong>第五问：什么时候往上走？</strong> 当连续几轮涨幅落在噪声里、而错误分析显示「模型确实不会」时，才考虑记忆、环境或权重层。顺序不能反：先证明不是问法的问题，再花钱。</p>
+
+  <p>成本差值得单独记一笔。这一层的编译通常是「几分钟到几十分钟的 API 调用」，而一次 RL 训练动辄是「成千上万次 rollout 加 GPU 小时」。两个数量级的差距，正是「先脚手架」这条工程直觉的算术来源——先用便宜的层把能拿的收益拿走，剩下的差距才有理由动用昂贵的手段。</p>
+
+  <h2>失败模式：四种「优化了提示，没优化能力」</h2>
+
+  <p><strong>一、过拟合评估集。</strong> 优化器把评估集的措辞、数字分布、边界样例记得清清楚楚；换一批题，提升消失。防线：留出集、轮换、以及用新写的题做外测。<strong>二、指标投机。</strong> 指标只看「是否包含关键点」，优化器就把所有关键点堆进答案，不管对不对。防线：多指标 + 人工抽检。<strong>三、收益见顶。</strong> 这一层是单层的：提示改到一定程度，剩下的差距来自模型能力，继续调只是把过拟合做得更精致。<strong>四、把编译器收益记在模型账上。</strong> 「我们的模型提升了 30 分」和「我们的提示被编译好了」是两件事，对外沟通时必须分清。</p>
+
+  <p>四种失败共享一个结构：<strong>你优化的是「在评估集上的表现」，不是「能力」</strong>。这一层之所以值得先做，是因为它便宜、可逆、能快速排掉「问法问题」；但它之所以不能停，是因为它的天花板由评估集决定。下一讲把这条环推到极端：不只优化提示，而是让 agent 端到端做研究、写论文、改自己的代码。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. DSPy 的编译器到底在优化什么？</p>
+      <button type="button" class="opt">模型权重，用少量数据做微调</button>
+      <button type="button" class="opt" data-correct="true">每个模块的示例与提示，以最大化给定指标</button>
+      <button type="button" class="opt">推理时的采样温度与并行数</button>
+      <button type="button" class="opt">工具调用的网络超时与重试策略</button>
+      <p class="fb" hidden data-explain="DSPy 把流程写成声明式模块，编译器在少量带标注输入上模拟运行，自动 bootstrap 出示例与提示，使整条管线在给定验证指标上最好。模型参数不动——所以它属于脚手架层，收益可回滚，也可能过拟合评估集。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. GEPA 相对 GRPO 的关键优势来自哪里？</p>
+      <button type="button" class="opt">更大的模型与更长的训练时间</button>
+      <button type="button" class="opt" data-correct="true">用自然语言反思定位失败，样本效率更高</button>
+      <button type="button" class="opt">它把奖励信号换成了人工标注</button>
+      <button type="button" class="opt">它在推理阶段更新了模型权重</button>
+      <p class="fb" hidden data-explain="GEPA 采样完整轨迹后用自然语言诊断失败原因，再据此改提示，因此在帕累托前沿上做少量试验就能拿到提升：平均 +10%、最高 +20%、rollout 最多少 35×（678 vs 24,000）。模型冻结，改的是提示与示例。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. STOP 的 3SAT 21.2%→75.1%，正确的解读是？</p>
+      <button type="button" class="opt">同一任务上自我改进前后的分数对比</button>
+      <button type="button" class="opt" data-correct="true">改进后的改进器迁移到新任务的对比</button>
+      <button type="button" class="opt">模型权重被更新后的能力提升</button>
+      <button type="button" class="opt">人类专家重写改进器后的效果</button>
+      <p class="fb" hidden data-explain="这组数字出自迁移实验表：种子改进器 vs 自我改进 4 轮后的改进器，在它从未见过的下游任务上比较。自我改进阶段模型看不到下游任务与答案，只看改进器代码与元效用。论文同时说明权重未变，因此不是完整 RSI。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有一条 prompt 管线，把指标与评估方式告诉它，它可以帮你判断「该继续调提示，还是该往上走一层」。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener">DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines（2023）</a>
+    —— 读第 4 节的编译器与第 6 节的两个案例，注意 33%→82% 与 9%→47% 是「同样的模块、不同的编译结果」。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA（2025）</a> 看反思与帕累托前沿怎么配合；<a href="https://arxiv.org/abs/2310.02304" target="_blank" rel="noopener">STOP（2023）</a> 看改进器如何改进自己，以及「不是完整 RSI」那句自陈。<br />
+    相关：<a href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能</a> ·
+    <a href="../lessons/0010-automated-ai-research.html">第 10 讲 · 自动化 AI 研发</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

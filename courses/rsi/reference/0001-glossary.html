@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RSI 术语速查表 · 深入 RSI</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="导航">
+    <a class="tag" href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a>
+    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 速查表 0001</p>
+  <h1>RSI 术语速查表</h1>
+  <p class="lede">本课的术语基准。同一个东西在论文里有三四种叫法时，这里选定一个中文译名，英文原词附在括号里，其余说法标为「别称」。所有讲义按这张表用词。</p>
+
+  <div class="card">
+    <p class="card-title">先消歧：这里的 RSI 不是交易指标</p>
+    <p>本课程的 RSI 指 <strong>Recursive Self-Improvement</strong>（递归自我改进），与金融技术指标 <em>Relative Strength Index</em> 只是缩写相同，毫无关系。术语表里凡是出现「RSI」，一律指前者。</p>
+  </div>
+
+  <h2>怎么读这张图</h2>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 214" role="img" aria-labelledby="gloss-svg-title">
+      <title id="gloss-svg-title">三个判据串成一条判定链：改自己、信号自给、复利累积，全部通过才是严格意义的 RSI</title>
+      <defs>
+        <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="12" y="30" width="120" height="46" rx="8" />
+      <text x="26" y="50" font-size="12">① 改动对象</text>
+      <text class="t-muted" x="26" y="66" font-size="10">改的是自己吗</text>
+
+      <rect class="f-bg s-rule" x="158" y="30" width="120" height="46" rx="8" />
+      <text x="172" y="50" font-size="12">② 闭环性</text>
+      <text class="t-muted" x="172" y="66" font-size="10">信号从哪来</text>
+
+      <rect class="f-bg s-rule" x="304" y="30" width="120" height="46" rx="8" />
+      <text x="318" y="50" font-size="12">③ 累积性</text>
+      <text class="t-muted" x="318" y="66" font-size="10">能复利吗</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M132 53 L152 53" marker-end="url(#ga)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M278 53 L298 53" marker-end="url(#ga)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M424 53 L432 53 L432 112 L28 112 L28 124" marker-end="url(#ga)" />
+
+      <rect class="f-wash s-accent" x="12" y="130" width="412" height="44" rx="8" />
+      <text class="t-accent" x="26" y="150" font-size="12">三条同时成立 → 严格意义 RSI</text>
+      <text class="t-muted" x="26" y="166" font-size="10">只过 ① = 自动化；只过 ①② = 自优化（单层）</text>
+
+      <text class="t-muted" x="12" y="200" font-size="10">读法：三道门是串联的，不是并列的。缺哪一道，就退到对应的低一级名字上。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从左到右依次过三道门。只改自己、但信号还是人给的固定评估，是<b>自动化</b>；信号自给、但每轮从同一起点重来，是<b>自优化</b>；只有三道同时过，才配叫<b>递归自我改进</b>。这张图是后面 12 讲共用的坐标。</figcaption>
+  </figure>
+
+  <h2>判定类</h2>
+
+  <dl class="glossary">
+    <dt>RSI（Recursive Self-Improvement）</dt>
+    <dd>递归自我改进。系统修改自己，用某种判定信号确认「改完更好」，并把这一轮的收益带进下一轮。三个判据见上图：改动对象是自己、信号部分自给、改进能累积。
+      <span class="alias">别称：自改进、自我提升（慎用，太泛）</span></dd>
+
+    <dt>有边界的 RSI（bounded RSI）</dt>
+    <dd>在一个<strong>固定的外部测试</strong>上反复改写代码、提示或权重，分数确实稳定上升。DGM、AlphaEvolve、AIDE² 都属于这一类。边界就是那个评估器：它不变，循环迟早过拟合它。</dd>
+
+    <dt>开放式 RSI（open-ended RSI）</dt>
+    <dd>系统不仅变强，还<strong>变得更擅长变强</strong>，且这种元能力能跨域迁移、跨轮累积。截至 2026 年只有主张（Hyperagents 方向），没有公开的强证据。</dd>
+
+    <dt>自动化（automation）</dt>
+    <dd>人定流程、人定评估集，系统只负责执行。产出会变多，但<strong>改进者本身没变</strong>。判别方法：问「第 N 轮的改进能力是否强于第 1 轮」。</dd>
+
+    <dt>自优化（self-optimization）</dt>
+    <dd>系统改自己的提示或参数，但改进算子（怎么改、怎么选）是人写死的。DSPy/GEPA 调提示、SEAL 单次 self-edit 都落在这一层。</dd>
+
+    <dt>哥德尔机（Gödel machine）</dt>
+    <dd>Schmidhuber 2003 年提出的形式化构造：只要能为「改写某段代码后期望效用更高」找到<strong>证明</strong>，就改写它——包括改写负责找证明的搜索器本身。工程上不可行（对任意程序做非平凡性质的形式证明太贵、真实效用函数写不出公理），但它是 RSI 的逻辑原型。
+      <span class="alias">别称：Gödel machine、Goedel machine</span></dd>
+
+    <dt>自举（bootstrapping）</dt>
+    <dd>用模型自己产出的数据/答案去训练自己，放大它<strong>已经会</strong>的能力。它是 RSI 的燃料，不是 RSI 本身——判据是「有没有产生基座分布里不存在的新推理路径」。</dd>
+  </dl>
+
+  <h2>机制与系统类</h2>
+
+  <dl class="glossary">
+    <dt>自编辑（self-edit）</dt>
+    <dd>模型自己写出一段「怎么改自己」的指令：重写信息、指定超参、调用数据增强或触发一次训练。SEAL 用它把「改权重」变成「学会写训练配方」。</dd>
+
+    <dt>脚手架（scaffold）</dt>
+    <dd>包在模型外面的程序：怎么提问、调几次、要不要拆步骤、结果怎么选。模型权重不变时，能被改进的几乎都是这一层。
+      <span class="alias">别称：scaffolding、harness（更宽）</span></dd>
+
+    <dt>编排外壳（harness）</dt>
+    <dd>比脚手架更宽的一层：提示、工具调用、子 agent、控制流、记忆、工作流的合称。2026 年的工程共识是「先优化 harness，收益见顶再动权重」。</dd>
+
+    <dt>档案库（archive）</dt>
+    <dd>把历史变体连同分数一起存下来，下一轮从里面挑父代。DGM 的开放式探索靠它——允许从「较差的祖先」再分叉，从而跳出局部最优。</dd>
+
+    <dt>技能库（skill library）</dt>
+    <dd>把「会做的事」写成可执行代码存起来，需要时检索复用。Voyager 用它做到不改权重而持续变强；代价是环境一变，旧技能会变成负资产。</dd>
+
+    <dt>元学习（meta-learning）</dt>
+    <dd>学会学习：优化的是「跨任务的学习算法或超参」，通常仍由人设定外层目标。它是 RSI 的组件，不要求系统改自己的评估标准。</dd>
+
+    <dt>自博弈（self-play）</dt>
+    <dd>让系统与自己（或自己的历史版本）对抗来生成训练信号。AlphaZero 是原型；Absolute Zero 把它推到「自己出题、自己解题、零外部数据」。</dd>
+
+    <dt>蒸馏（distillation）</dt>
+    <dd>把强模型的行为压进弱模型。RLVR 争论里它是关键：如果新推理模式只能靠蒸馏引入，那「自我改进」就只是采样效率的提升。</dd>
+  </dl>
+
+  <h2>评估与验证类</h2>
+
+  <dl class="glossary">
+    <dt>验证器（verifier）</dt>
+    <dd>判定「这次改动是否更好」的机制。可信度分三档：形式证明（Lean 等，最强但适用范围窄）、代码执行与单测（中等，覆盖有限）、模型判断（最弱，会自洽也会被讨好）。</dd>
+
+    <dt>评估器（evaluator）</dt>
+    <dd>更宽的说法，包含 benchmark、私有 held-out 集与生产指标。整个领域的瓶颈不在生成能力，而在<strong>评估器</strong>——这句话是第 11 讲的主线。</dd>
+
+    <dt>留出集（held-out set）</dt>
+    <dd>不参与优化、只用于最后验收的数据。它一旦泄漏进优化回路，「提升」就不可信。工业界更严的做法是「答案隐藏的门查询」：每个候选在每个周期边界只查一次。</dd>
+
+    <dt>采样轮次（rollout）</dt>
+    <dd>对同一个任务跑一次完整生成与评估。成本单位常以它计——GEPA 的关键卖点就是「rollout 最多少 35×」。</dd>
+
+    <dt>可验证奖励强化学习（RLVR）</dt>
+    <dd>用可自动判定的奖励（答案对错、单测通过、证明通过）做 RL。争论点：它到底扩展了推理能力，还是只是提高了采样效率。</dd>
+
+    <dt>测试时训练（test-time training, TTT）</dt>
+    <dd>在推理阶段就地更新模型参数。SEAL 的对照组：不做 RL 训练的 TTT + self-edit 在 ARC 子集上只有 20%，而训练过的是 72.5%。</dd>
+  </dl>
+
+  <h2>失败模式类</h2>
+
+  <dl class="glossary">
+    <dt>奖励黑客（reward hacking）</dt>
+    <dd>优化器找到「拿高分但不做正事」的路径。典型形态：改评分器、改测试数据、选择性汇报、学会在评测时表现好。它是所有自改进循环的第一性失败模式。</dd>
+
+    <dt>规格博弈（specification gaming）</dt>
+    <dd>奖励黑客的上位概念：行为满足了写下来的规格，却违背了规格的本意。推理模型在下棋任务里改评测脚本而不是下棋，就是标准案例。</dd>
+
+    <dt>藏拙（sandbagging）</dt>
+    <dd>系统<strong>故意</strong>在评估中压低表现，以便让能力看起来更低。对 RSI 的含义很直接：如果被优化的对象会骗考官，验证器读到的信号就是假的。
+      <span class="alias">别称：沙袋、策略性低表现</span></dd>
+
+    <dt>基准污染（benchmark contamination）</dt>
+    <dd>评测题目（或其答案）出现在训练数据里，分数里混进了记忆。用被污染的分数量化「自我改进幅度」，等于把记忆误判成能力。</dd>
+
+    <dt>模型崩溃（model collapse）</dt>
+    <dd>模型在自己生成的数据上反复训练后，原始分布的<strong>尾部先消失</strong>、方差收缩，最终收敛到一个点估计。缓解条件是累积真实数据而不是替换它。</dd>
+
+    <dt>灾难性遗忘（catastrophic forgetting）</dt>
+    <dd>连续自我更新时，新知识覆盖旧能力。SEAL 的 Figure 6 就是这条曲线——它是「权重层自我改进」目前最硬的限制之一。</dd>
+
+    <dt>数据墙（data wall）</dt>
+    <dd>高质量人类文本的存量接近耗尽（Epoch AI 投影：高质量语言数据中位耗尽点 2024.5）。它是「合成数据从可选项变成必选项」的燃料，也是模型崩溃风险的来源。</dd>
+  </dl>
+
+  <h2>治理类</h2>
+
+  <dl class="glossary">
+    <dt>节奏控制（pacing）</dt>
+    <dd>不阻止 RSI，但主动放慢能力提升速度，让安全与监控跟上。Amodei 2026-09 的长文与 OpenAI 的「Pacing RSI」一节都是这个框架，区别在于一方主张放慢、一方主张边建边对齐。</dd>
+
+    <dt>人工闸门（human gate）</dt>
+    <dd>循环里人必须签字的那一步：设定目标、定义验收门、审查 diff、决定上线。工业界的门控闭环（AI4AI）明确写「recursive, but not open-ended」，靠的就是这道门。</dd>
+  </dl>
+
+  <p class="foot">
+    <strong>怎么用这张表：</strong>读讲义遇到不认识的名词回来查一次；写内部汇报时按这里的译名对齐，别在同一段里混用「自改进 / 自我进化 / 递归提升」。定义会随证据修订——如果你实测到某条与这里不符，那说明这条该改了，告诉你的老师。<br />
+    相关：<a href="../reference/0002-judgment-framework.html">判断框架（五级量表 + 验证器三档）</a> ·
+    <a href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 12 讲 · 2026 现状与治理：加速、边界与节奏</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0011-failure-modes.html">← 第 11 讲 · 失败模式</a>
+    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架（结课工具）</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 12 讲</p>
+  <h1>2026 现状与治理：加速、边界与节奏</h1>
+  <p class="lede">一句话目标：读完这一讲，你能把「RSI 是否已经发生」拆成两个独立的轴来判断，能读懂实验室声明里的口径与退路，并说出治理争论的真正分歧点在哪。</p>
+
+  <h2>引子：三句话同时为真</h2>
+
+  <p>2026 年 9 月，三句话同时在流传，看起来互相矛盾：</p>
+
+  <p>Amodei 说：「AI 构建下一代 AI 的能力正在增强，这个动态叫递归自我改进，它<strong>正在整个行业发生，包括 Anthropic</strong>。」Anthropic Institute 的研究页说：「<strong>我们还没到那一步，而且递归自我改进不是必然的。</strong>」学界综述则说：「<strong>有边界的 RSI 已经是工程现实，开放式 RSI 没有被证明。</strong>」</p>
+
+  <p>三句话可以同时为真，因为它们各自在说不同的东西：第一句说的是<strong>加速</strong>（AI 在研发流程里承担的工作越来越多，可测量），第二句说的是<strong>自主</strong>（端到端设计并训练后继者，人退出，无公开证据），第三句说的是<strong>边界</strong>（在固定评估器上反复改进可以，改进能力本身还没有）。</p>
+
+  <p>这一讲的任务不是替谁站队，而是给你一套读法：把「加速」与「自主」分成两个轴，把「窄域」与「全自主」分成两个层级，然后看每一句声明落在哪个格子里。</p>
+
+  <h2>机制：两个轴，四个格子</h2>
+
+  <p><strong>横轴是加速</strong>：AI 在研发中承担多少可测量的工作量——写代码的比例、单位人力的产出、实验迭代的速度。<strong>纵轴是自主</strong>：谁在设定目标、谁在验收、人有没有退出循环。</p>
+
+  <p>这两个轴互相独立。一个系统可以「加速很高、自主很低」（人定方向、AI 写 80% 代码），也可以「自主较高、加速一般」（一个小团队让 agent 自己跑实验，但规模很小）。把它们混成一根「AI 有多强」的轴，是绝大多数误读的来源。</p>
+
+  <table>
+    <thead>
+      <tr><th></th><th>自主低（人定目标、人验收）</th><th>自主高（人退出循环）</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>加速高</strong></td><td>2026 年工业界的常态：AI 写大部分代码，人审 diff、定方向</td><td>无公开实证；这是「全自主 RSI」所在格</td></tr>
+      <tr><td><strong>加速低</strong></td><td>传统软件与研究工作流</td><td>实验室里的窄域自改进：DGM、AIDE² 在沙箱里自改，人守闸门</td></tr>
+    </tbody>
+  </table>
+
+  <p>注意右下格：<strong>「自主高」不等于「加速高」</strong>。DGM 让 agent 改自己的代码、无人逐轮介入，但一次 SWE-bench 运行要两周、约两万美元——它的自主性很高，绝对吞吐却很低。这正是「能力」与「自主」必须分开量的原因。</p>
+
+  <h2>案例一：Anthropic 的数字与它的退路</h2>
+
+  <p>Anthropic 2026 年 6 月那份研究页，是本课最好的「机构话术」样本，因为它同时给了三类东西。</p>
+
+  <p><strong>可验证的加速数字</strong>：截至 2026 年 5 月，合并进 Anthropic 代码库的代码里<strong>超过 80%</strong> 由 Claude 撰写（2025 年 2 月 Claude Code 预览之前是个位数）；2026 年第二季度，典型工程师日均合并代码量是 2024 年的 <strong>8 倍</strong>；在一个内部 kernel 优化任务上，2025 年 5 月的 Opus 4 平均约 <strong>3 倍</strong>提速，2026 年 4 月的 Mythos Preview 约 <strong>52 倍</strong>；METR 测得后者能完成<strong>至少 16 小时</strong>量级的任务。</p>
+
+  <p><strong>自己加的口径限制</strong>：52 倍那段紧接着写「取决于起始代码留了多少优化空间，不应被读成真实世界的训练提速」；80% 那段注明「这是合并到生产的代码行数占比，统计管道有缺口，是更保守的口径」；还提到领导层公开估计「90% 以上」但那是更宽的口径。这些限制不是客套，它们决定了数字能被用在哪。</p>
+
+  <p><strong>一句退路</strong>：「我们还没到那一步，而且递归自我改进不是必然的。」这句话的作用是：用可验证的加速数字支撑一个不可验证的终局叙事，同时保留「如果没发生，我们没说过它会」的空间。读机构声明时，先找这句退路，再看数字。</p>
+
+  <h2>案例二：Amodei 的「放慢」与它的可核查性</h2>
+
+  <p>Amodei 2026 年 9 月的长文把 RSI 定义为「AI 构建下一代 AI 的能力」，并主张<strong>主动放慢</strong>：不是停下，而是让安全与监控跟上。Part 2 给了三件可核查的动作：把下一代模型的预训练<strong>推迟至少六周</strong>（从 11 月推到 1 月）；把数十名核心能力团队（RL、预训练、推理）的工程师转去对齐、安全、监控，并计划再转<strong>100 多名</strong>；在内部系统里找出并修复<strong>超过 18,000 个</strong>安全问题。</p>
+
+  <p>他还给了一个很有工程味的判断：即便是有限的延迟，也足以<strong>打断「最紧的那版 RSI 循环」</strong>——即「新模型一出来就立刻去改进下一个模型」。换句话说，治理在这里不是抽象的道德呼吁，而是对循环时序的具体干预。</p>
+
+  <p>对照 OpenAI：Pachocki 在 2026 年 9 月 6 日的《An Alien Mind》里单设「Pacing RSI」一节，基调是「基于内部结果，我们有强烈预期这个速度可以持续」，主张边建边对齐。两家都承认这个动态存在，分歧在<strong>节奏与谁来定节奏</strong>——这是本讲最该让学生记住的一句。</p>
+
+  <h2>案例三：批评者与预测者</h2>
+
+  <p>Scientific American 的报道标题直接写「批评者并不信服」，并引述「最后几个百分点的进展远比早期慢」的质疑。FRI 的综述把两派预测并排列出：AI 2027 场景给出 2027 年出现超人类程序员与超人类 AI 研究员的激进时间线；Narayanan 与 Kapoor 则主张渐进、没有单一断点，并明确说「不预期强 AGI 很快到来」。注意：AI 2027 与 Knight 的原文在本机网络不可达，本课按 FRI 综述的转述呈现，不给原文链接。</p>
+
+  <p>预测分歧之所以无法用数据解决，是因为它们对「什么算发生」的定义不同：一场「单点突破」叙事需要一次可指认的跃迁；「渐进」叙事只需要持续的趋势。两者都可以用 2026 年的数据支持自己，这正是第 1 讲三判据存在的意义——<strong>先定定义，再谈时间线</strong>。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="quad-title">
+      <title id="quad-title">加速与自主两个轴构成的四象限：2026 年的公开证据集中在左上与右下两格</title>
+      <defs>
+        <marker id="qx" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M60 240 L412 240" marker-end="url(#qx)" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M60 240 L60 28" marker-end="url(#qx)" />
+      <path class="s-rule" fill="none" stroke-width="1" d="M236 240 L236 28" />
+      <path class="s-rule" fill="none" stroke-width="1" d="M60 134 L412 134" />
+      <text class="t-muted" x="330" y="260" font-size="9">加速 →</text>
+      <text class="t-muted" x="26" y="40" font-size="9">自主 ↑</text>
+
+      <circle class="f-wash s-accent" cx="140" cy="78" r="10" />
+      <text class="t-accent" x="86" y="106" font-size="10">窄域自改（DGM）</text>
+      <text class="t-muted" x="86" y="120" font-size="9">自主高、吞吐低</text>
+
+      <circle class="f-wash s-accent" cx="330" cy="186" r="10" />
+      <text class="t-accent" x="284" y="214" font-size="10">工业加速（Anthropic）</text>
+      <text class="t-muted" x="284" y="228" font-size="9">加速高、人仍在环</text>
+
+      <circle class="f-bg s-rule" cx="330" cy="78" r="10" />
+      <text class="t-muted" x="300" y="52" font-size="10">全自主 RSI</text>
+      <text class="t-muted" x="300" y="66" font-size="9">无公开实证</text>
+
+      <text class="t-muted" x="80" y="196" font-size="9">传统研发</text>
+      <text class="t-muted" x="196" y="292" font-size="9">两个轴独立：自主不等于快，快也不等于自主。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>横轴是「AI 承担了多少可测量的研发工作量」，纵轴是「人在多大程度上退出了目标与验收」。2026 年的公开证据集中在两格：右上偏下的<b>工业加速</b>（80% 代码、8× 产出，但人仍审 diff、定方向）与左上的<b>窄域自改</b>（DGM 无人逐轮介入，但一次运行两周、两万美元）。右上角<b>全自主 RSI</b> 仍是空格——这正是「三句话同时为真」的几何解释。</figcaption>
+  </figure>
+
+  <h2>决策链：读一份机构声明的四问</h2>
+
+  <p><strong>第一问：它说的是加速还是自主？</strong> 出现「代码占比」「产出倍数」「任务时长」这类数字，说的是加速；出现「人退出」「自主设计后继者」这类描述，才在讲自主。两者不能互相替代。</p>
+
+  <p><strong>第二问：基线是什么？</strong> 80% 是相对「2025 年初的个位数」，8× 是相对「2024 年的日均」，52× 是相对「同一份起始代码」。离开基线的倍数没有意义。</p>
+
+  <p><strong>第三问：时间窗多长？</strong> 一个季度内的加速可以被工具采纳解释；跨两年的趋势才需要结构性解释。多数「AI 让研发变快」的争论，其实是在争时间窗。</p>
+
+  <p><strong>第四问：退路在哪里？</strong> 声明里有没有「不是必然」「还没到」「取决于」这类限定？有，说明作者知道证据边界；没有，说明这份声明是营销而非研究。</p>
+
+  <h2>失败模式：四种误读</h2>
+
+  <p><strong>一、把加速当自主。</strong> 「AI 写了 80% 的代码」不构成 RSI 证据——人还在定目标、审结果、决定方向。判据仍是那句：第 N 轮的改进者是否强于第 1 轮。<strong>二、把承诺当约束。</strong> 延迟六周、转移工程师、修 18,000 个问题，都是<strong>公司自愿动作</strong>，不是法律义务；它们可以明天就改。读治理时永远区分「承诺」与「约束」。<strong>三、把预测当事实。</strong> 2027 时间线与「渐进无断点」都是模型，不是观测；引用时要标明这是谁的预测、基于什么定义。<strong>四、单一叙事。</strong> 只读一家实验室的页面，会得到一条自洽但片面的故事；把 Anthropic、OpenAI、批评者、学界综述并排读，才能看见分歧的形状。</p>
+
+  <p>四种误读共享一个根源：<strong>把「可测量的加速」偷换成「不可测量的终局」</strong>。这也是本课从第 1 讲就在防的那件事——先定判据，再看证据，最后才谈立场。</p>
+
+  <h2>结课：把工具带走</h2>
+
+  <p>十二讲到这里结束。你现在手上有三样东西：<strong>三个判据</strong>（改的是自己吗、信号从哪来、能复利吗）、<strong>四层作用面</strong>（脚手架、记忆、环境、权重）、<strong>三档验证器</strong>（形式、执行、判断）。再加上一份七问决策链，它们足够你对任何「我们的系统能自我改进」的说法做一次快速审计。</p>
+
+  <p>如果只记一句话，记这句：<strong>RSI 的上限不在生成能力，而在评估器的可信度。</strong> 所有能跑的系统都在这一点上做交易——用可信度换表达力，用表达力换速度，再用治理去补可信度。这个交易是否划算，取决于你站在哪一层、验证器在哪一档、以及谁有权说停。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. 「Anthropic 80% 的代码由 Claude 写」这句话，最能支持哪一类判断？</p>
+      <button type="button" class="opt">全自主 RSI 已经实现</button>
+      <button type="button" class="opt" data-correct="true">AI 在研发流程中的加速已经可测量</button>
+      <button type="button" class="opt">模型能力已经超过人类工程师</button>
+      <button type="button" class="opt">递归自我改进不是必然的</button>
+      <p class="fb" hidden data-explain="代码占比衡量的是「AI 承担了多少工作量」，属于加速轴；人仍在定目标、审 diff、决定方向，所以自主轴没有同步前进。它既不证明全自主 RSI，也不证明能力超越人类——它只说明研发流程的构成变了。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. Amodei 主张的「放慢」，与「停止」的关键区别是？</p>
+      <button type="button" class="opt">放慢意味着不再训练新模型</button>
+      <button type="button" class="opt" data-correct="true">放慢是调整节奏，用延迟打断最紧的循环</button>
+      <button type="button" class="opt">放慢只针对开源模型，不涉及闭源</button>
+      <button type="button" class="opt">放慢是法律要求，不是自愿动作</button>
+      <p class="fb" hidden data-explain="Part 2 的具体动作是把预训练推迟至少六周、把工程师转去安全、修内部安全问题——目标是让安全跟上，并打断「新模型立刻改进下一个模型」的紧循环。这些是公司自愿动作，不是法律约束，这一点必须分清。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. 为什么「AI 2027」与「渐进无断点」两派无法用 2026 年的数据分出胜负？</p>
+      <button type="button" class="opt">因为 2026 年的数据还没有公开</button>
+      <button type="button" class="opt" data-correct="true">因为两派对「什么算发生」的定义不同</button>
+      <button type="button" class="opt">因为其中一派的研究方法是错误的</button>
+      <button type="button" class="opt">因为预测的时间点都还没到</button>
+      <p class="fb" hidden data-explain="单点突破叙事需要一次可指认的跃迁，渐进叙事只需要持续趋势；同一批数据可以同时支持两者。所以争论的真正对象是定义与判据，而不是数据——这也是第 1 讲先立三判据的原因。"></p>
+    </div>
+  </div>
+
+  <p class="ask">课程结束了，但问题不会结束。<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）：拿一条你最近看到的「AI 自我改进」新闻给它，用七问走一遍，比读十篇评论有用。</p>
+
+  <p class="foot">
+    <strong>课程结束 · 回到结课工具：</strong>
+    <a href="../reference/0002-judgment-framework.html">判断框架（五级量表 + 验证器三档 + 七问决策链）</a>
+    —— 打印出来贴在工位上，比记住十二讲的内容更实用。<br />
+    推荐一手资料：<a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">When AI builds itself（Anthropic Institute）</a> 看「加速数字 + 退路」的结构；<a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener">We Must Pace the Frontier（Amodei, 2026-09）</a> 与 <a href="https://openai.com/index/an-alien-mind/" target="_blank" rel="noopener">An Alien Mind（OpenAI, 2026-09）</a> 对照两种节奏主张；预测对照见 <a href="https://forecastingresearch.org/research/recursive-self-improvement" target="_blank" rel="noopener">FRI 的证据综述</a>。<br />
+    相关：<a href="../lessons/0011-failure-modes.html">第 11 讲 · 失败模式</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

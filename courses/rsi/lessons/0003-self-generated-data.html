@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 3 讲 · 自生成数据：自举的燃料与刹车</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0002-four-surfaces.html">← 第 2 讲 · 四个作用面</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 3 讲</p>
+  <h1>自生成数据：自举的燃料与刹车</h1>
+  <p class="lede">一句话目标：读完这一讲，你能说清「用模型自己的输出训练自己」在什么条件下真的有效、为什么「答案对」不等于「推理对」，以及数据墙与模型崩溃这对力量如何决定合成数据管线的设计。</p>
+
+  <h2>引子：燃料快用完了，于是开始烧自己</h2>
+
+  <p>大模型的训练数据来自人类写下的文本。这件事有一个物理上限：人类写下的高质量文本是有限的，而模型的胃口是指数增长的。2022 年 11 月，Epoch AI 给出了一组至今仍被反复引用的投影：按当时的趋势，<strong>高质量语言数据的存量会在 2026 年前耗尽</strong>（中位估计 2024.5，90% 区间 2023.5–2025.7），低质量语言数据在 2030–2050 之间，图像数据在 2030–2060 之间。他们的结论说得很克制：这可能拖慢 ML 的进展，而所有结论都建立在「趋势不变、数据效率没有突破」这两个强假设上。</p>
+
+  <p>如果这个投影大致成立，那么「用模型自己生成的数据继续训练」就从可选项变成了必选项——这就是「自生成数据」（self-generated data）这条路线的现实背景。它不是一种巧妙的小技巧，而是<strong>数据墙给出的唯一出口之一</strong>。</p>
+
+  <p>但出口后面是悬崖。同一批研究者后来在 Nature 上证明：模型在自己生成的数据上反复训练，会发生<strong>模型崩溃</strong>——原始分布的<strong>尾部先消失</strong>，方差持续收缩，最后收敛到一个点估计，跟真实分布几乎无关。换句话说，自生成数据既是 RSI 叙事的燃料，也是它的刹车。这一讲要把这两件事讲清楚。</p>
+
+  <h2>机制：一台四步的飞轮</h2>
+
+  <p>最经典的自生成数据循环来自 <strong>STaR</strong>（Self-Taught Reasoner，arXiv:2203.14465，2022）。它解决的是一个很具体的窘境：想让模型学会「写推理过程」，但人类标注的推理链太贵；只给少量带推理链的样例做 few-shot，效果又太差。</p>
+
+  <p>STaR 的循环有四步：</p>
+
+  <ol class="flow">
+    <li><strong>生成</strong>：用少量带推理链的样例作为提示，让模型对大量没有推理链的题目生成「理由 + 答案」。</li>
+    <li><strong>过滤</strong>：只保留<strong>最终答案正确</strong>的那些样本。答案错的，理由一律丢掉。</li>
+    <li><strong>补救（rationalization）</strong>：对做错的题，把<strong>正确答案</strong>作为提示的一部分喂回去，让它「在已知答案的前提下」重新生成一条能推出该答案的理由。</li>
+    <li><strong>微调</strong>：用「本来答对的理由」加上「被提示后编出来的理由」一起微调模型，回到第 1 步，用更强的自己重新生成。</li>
+  </ol>
+
+  <p>第三步是整个方法最聪明也最危险的地方。聪明在于：它把「不会做的题」变成了训练信号，而不是丢掉。危险在于：<strong>它在训练模型「为给定答案编理由」</strong>。如果答案本身来自数据集标注，这没问题；如果答案来自模型自己（在更激进的自我训练设定里），那你就在训练一个「善于自圆其说」的模型。这个隐患在后面几讲会反复出现，第 11 讲会把它命名为规格博弈。</p>
+
+  <p>整个循环依赖一个核心假设：<strong>答案对 ⇒ 推理过程大致可信</strong>。这个假设在很多任务上成立（数学题、代码题），在另一些任务上完全不成立（多选题可以蒙对，判断题有一半靠猜）。一旦它不成立，你训练出来的就是「会猜且会编」的模型，而不是「会推理」的模型。</p>
+
+  <h2>真实案例：STaR 用 6B 追平 30 倍大的模型</h2>
+
+  <p>STaR 的实验用 GPT-J（6B）作为基座，在 CommonsenseQA 这个常识推理数据集上跑上面那套循环。结果相当漂亮：</p>
+
+  <table>
+    <thead>
+      <tr><th>设定</th><th>CommonsenseQA 准确率</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>few-shot 提示基线</td><td>论文报告 STaR 比它高 35.9 个百分点</td></tr>
+      <tr><td>只用答案微调（不训练推理）</td><td>论文报告 STaR 比它高 12.5 个百分点</td></tr>
+      <tr><td><strong>STaR（自生成理由 + 答案过滤 + 补救）</strong></td><td><strong>72.5%</strong></td></tr>
+      <tr><td>大 30 倍的 GPT-3 直接用答案微调</td><td>73.0%</td></tr>
+    </tbody>
+  </table>
+
+  <p>72.5% 对 73.0%——一个 6B 模型，靠自己生成的理由，追平了一个大 30 倍的模型直接微调的效果。这是「自举」最有说服力的一次演示：模型并没有获得基座分布之外的新能力，它只是把<strong>已经潜藏在基座里的推理能力</strong>激发出来，固化成了可复用的行为。</p>
+
+  <p>同一年还有 <strong>Self-Instruct</strong>（arXiv:2212.10560），它把同一套思路用在指令数据上：让模型自己生成指令、输入、输出，过滤掉无效与高度相似的样本，再拿去微调自己。在原始 GPT-3 上，这个方法在 Super-NaturalInstructions 上带来 33 个百分点的绝对提升，效果与用人类标注数据训练的 InstructGPT-001 相当。它后来成了整个「合成数据管线」的模板：<strong>生成、过滤、去重、再训练</strong>。</p>
+
+  <p>但请注意这两项工作的共同点：它们都<strong>没有产生新的推理模式</strong>。变强的是「把已有的能力稳定地用出来」，而不是「学会了以前不会的推理」。这个区别在 2025 年被一篇论文变成了硬结论。</p>
+
+  <h2>上界：自举到底放大了什么</h2>
+
+  <p>2025 年的 <strong>RLVR 研究</strong>（arXiv:2504.13837）做了一个很干净的实验：用可验证奖励（答案对错、单测通过）做强化学习，然后在不同 k 值下测 pass@k。结论是刺眼的：RL 训练后的模型在 pass@1 上更好，但在<strong>大 k 的 pass@k 上反而不如基座模型</strong>。作者的解释是，这些推理路径本来就存在于基座的分布里，RL 只是提高了采样效率——让你更快地抽到它，而不是让模型学会新的东西。他们进一步指出，要引入基座里没有的推理模式，得靠蒸馏。</p>
+
+  <p>这篇论文立刻引来反方。几个月后，另一组研究者（arXiv:2506.14245）提出 <strong>CoT-Pass@k</strong> 这个更细的指标：不只看最终答案，也看中间推理步骤是否成立。用这个指标，他们得出相反结论——RLVR 确实扩展了推理边界，而不只是提高采样效率。</p>
+
+  <p>这场争论至今没有定论，而它对自生成数据的含义非常直接：<strong>如果你的提升只是「更会采样」，那么再多的自生成数据也只是在同一个能力圈里打转。</strong> 判断方法是看大 k 的覆盖率和跨分布迁移，而不是看 pass@1。这也是本课坚持并列呈现双方立场的原因——争议本身比任何一方的结论都更有教学价值。</p>
+
+  <h2>刹车：模型崩溃与数据墙</h2>
+
+  <p>自生成数据还有第二个问题，和「能力上界」无关，纯粹是分布问题。Shumailov 等人在 Nature（2024）证明：当模型生成的内容<strong>替换</strong>了真实数据、并反复用于训练时，会发生模型崩溃——先是分布的<strong>尾部消失</strong>（罕见但真实的样本被抹掉），然后是方差收缩，最后模型收敛到一个跟原始分布几乎无关的点估计。他们区分了「早期崩溃」（开始丢失尾部信息）与「晚期崩溃」（收敛到极低方差），并强调：在依赖尾部的任务上，必须能接触到真实的人类数据。</p>
+
+  <p>好消息是，崩溃不是不可避免的。Gerstgrasser 等人（arXiv:2404.01413）做了对照实验：如果每一代都把<strong>新合成的数据累积</strong>在旧数据之上，而不是替换它，崩溃可以被显著缓解。他们的结论可以压缩成一句工程规则：<strong>合成数据只能做加法，不能做替换。</strong></p>
+
+  <p>把这两条放在一起，合成数据管线的设计目标就清楚了：它要同时做两件互相拉扯的事——<strong>扩大数据量（对抗数据墙）</strong>，同时<strong>保住分布的尾部（对抗崩溃）</strong>。前者要求生成得多，后者要求生成得准、且必须混合真实数据。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 286" role="img" aria-labelledby="flywheel-title">
+      <title id="flywheel-title">自生成数据飞轮：生成、过滤、训练三节点闭环，右侧是尾部消失的崩溃回路</title>
+      <defs>
+        <marker id="fw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" style="stroke:var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="24" y="34" width="118" height="40" rx="7" />
+      <text x="38" y="52" font-size="11">① 生成</text>
+      <text class="t-muted" x="38" y="66" font-size="9">理由 + 答案</text>
+
+      <rect class="f-bg s-rule" x="24" y="112" width="118" height="40" rx="7" />
+      <text x="38" y="130" font-size="11">② 过滤</text>
+      <text class="t-muted" x="38" y="144" font-size="9">只留答案对的</text>
+
+      <rect class="f-bg s-rule" x="24" y="190" width="118" height="40" rx="7" />
+      <text x="38" y="208" font-size="11">③ 微调</text>
+      <text class="t-muted" x="38" y="222" font-size="9">更新基座</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M83 76 L83 106" marker-end="url(#fw)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M83 154 L83 184" marker-end="url(#fw)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M142 210 L176 210 L176 54 L146 54" marker-end="url(#fw)" />
+      <text class="t-muted" x="182" y="130" font-size="9">用更强的自己</text>
+      <text class="t-muted" x="182" y="144" font-size="9">重新生成</text>
+
+      <path class="s-accent" fill="none" stroke-width="1.2" stroke-dasharray="4 4" d="M262 54 L262 236" />
+      <text class="t-accent" x="272" y="46" font-size="10">合成数据比例上升 →</text>
+
+      <path class="s-accent" fill="none" stroke-width="1.4" d="M272 178 C300 178 306 92 336 92" />
+      <path class="s-accent" fill="none" stroke-width="1.4" d="M272 196 C308 196 318 130 348 130" />
+      <path class="s-accent" fill="none" stroke-width="1.4" d="M272 214 C316 214 330 168 360 168" />
+
+      <circle class="f-accent" cx="340" cy="92" r="2.5" />
+      <circle class="f-accent" cx="352" cy="130" r="2.5" />
+      <circle class="f-accent" cx="364" cy="168" r="2.5" />
+      <text class="t-muted" x="300" y="256" font-size="9">尾部变短 → 方差收缩</text>
+      <text class="t-muted" x="300" y="270" font-size="9">= 模型崩溃</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>左边是飞轮：生成、过滤、微调、再用更强的自己重新生成。右边是它的副作用：合成数据占比越高，原始分布的长尾就被切得越短（三条曲线），最终模型只剩下最常见的那几种模式。两条设计杠杆分别作用在两边——<b>过滤</b>决定飞轮转得快不快，<b>混入真实数据</b>决定尾部能不能保住。</figcaption>
+  </figure>
+
+  <h2>决策链：设计一条合成数据管线</h2>
+
+  <p><strong>第一问：过滤用什么信号？</strong> 只有「最终答案对错」可用时，接受 STaR 的假设，但要额外抽检理由；如果任务允许<strong>过程验证</strong>（单测、形式检查、执行结果），优先用过程信号——它比答案更难伪造。</p>
+
+  <p><strong>第二问：错误样本怎么处理？</strong> 用正确答案做提示重生成（rationalization）能扩大数据量，但会把「为答案编理由」写进训练目标。更稳的做法是只对<strong>答案可信</strong>的题做补救，并保留一批「未补救」的对照，观察模型是否变得过度自洽。</p>
+
+  <p><strong>第三问：合成与真实怎么配比？</strong> 累积，不替换。每一轮都把新合成数据<strong>叠加</strong>在真实数据上，而不是拿它替换。配比要记录、要能回滚——这是唯一能在崩溃发生时定位到「哪一轮加了什么」的办法。</p>
+
+  <p><strong>第四问：怎么知道自己没在自欺？</strong> 三个检查：一是<strong>留出集绝不进入生成或过滤</strong>；二是用<strong>大 k 的 pass@k</strong> 而不是只看 pass@1，判断是「更会采样」还是「真的变强」；三是定期用一批<strong>人类新写的</strong>题做外测，观察跨分布表现。</p>
+
+  <p>这四问的顺序不能反。先定信号，再谈数据量；先保尾部，再谈比例；先有外测，再宣布提升。</p>
+
+  <h2>失败模式：四种典型的自欺</h2>
+
+  <p><strong>一、答案对而推理错。</strong> 多选题蒙对、代码碰巧过测、数学题抄了相似解——这些样本进了训练集，模型学到的是「怎么让答案看起来对」。防线是过程验证与人工抽检。</p>
+
+  <p><strong>二、多样性坍缩。</strong> 模型自己生成的数据天然偏向它熟悉的表达与解法，反复训练后，输出越来越像模板。这与模型崩溃是同一件事的两个视角：崩溃说的是分布，坍缩说的是行为。</p>
+
+  <p><strong>三、把提升记在能力账上，其实是采样效率。</strong> pass@1 涨了，但大 k 的覆盖率没涨。这个误判会让团队持续投入合成数据，却始终拿不到跨分布迁移。</p>
+
+  <p><strong>四、污染了留出集。</strong> 生成数据时不小心把评测题的原题或近义改写带了进去，之后的「提升」全是记忆。防线是题目指纹去重，以及用训练截止之后的新题做动态基准。</p>
+
+  <p>这四种自欺共享同一个结构：<strong>你用一个自己也能产生的信号，去证明自己变强了。</strong> 第 5 讲会把这个结构推到极致——当验证器本身就是模型时，循环还剩多少可信度。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. STaR 的「rationalization」这一步在做什么？</p>
+      <button type="button" class="opt">把模型答错的题从训练集中删掉</button>
+      <button type="button" class="opt" data-correct="true">给出正确答案，让模型补一条能推出它的理由</button>
+      <button type="button" class="opt">让另一个更强的模型来标注错误样本</button>
+      <button type="button" class="opt">把正确答案直接拼在理由后面当标签</button>
+      <p class="fb" hidden data-explain="做法是把正确答案作为提示的一部分喂回去，让模型在「已知答案」的条件下重写推理链，然后把这条链当作训练样本。它扩大了数据量，也埋下「为给定答案编理由」的隐患——如果答案来源不可靠，模型学到的是自圆其说。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. 为什么「合成数据要累积而不是替换」这条规则重要？</p>
+      <button type="button" class="opt">因为累积能让训练集更大，收敛更快</button>
+      <button type="button" class="opt" data-correct="true">因为替换真实数据会让分布尾部消失</button>
+      <button type="button" class="opt">因为累积可以完全避免数据墙问题</button>
+      <button type="button" class="opt">因为替换会让模型学到错误的标签</button>
+      <p class="fb" hidden data-explain="模型崩溃的核心机制是：反复用生成数据替换真实数据，罕见样本被逐步抹掉，方差收缩。累积真实数据与合成数据能显著缓解这一点。它解决的是分布保真，不是数据量或标签正确性——数据墙仍然存在，只是不再必然导致崩溃。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. 一个团队说「合成数据让模型在数学上提升了 8 分」。最该先追问什么？</p>
+      <button type="button" class="opt">用了多少张 GPU、训练了多久</button>
+      <button type="button" class="opt" data-correct="true">留出集是否隔离、大 k 覆盖率是否也涨</button>
+      <button type="button" class="opt">合成数据是哪个模型生成的</button>
+      <button type="button" class="opt">有没有用更强的模型做蒸馏</button>
+      <p class="fb" hidden data-explain="先问测量是否可信：留出集有没有被生成或过滤过程污染，评测题是否与训练数据重叠；再问提升的性质：pass@1 涨不等于能力扩展，要看大 k 的 pass@k 与跨分布迁移。其余三问是成本与实现细节，重要，但排在测量之后。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你手上有具体的合成数据比例、过滤规则或外测方案，贴给它，让它按这一讲的四问帮你挑毛病。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2203.14465" target="_blank" rel="noopener">STaR: Bootstrapping Reasoning With Reasoning（2022）</a>
+    —— 读第 4 节的实验协议与 CommonsenseQA 结果表，重点看「72.5% vs 73.0%」这组对照是怎么构造的；它是「自举能走多远」最干净的一次测量。<br />
+    刹车那一侧：<a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">AI models collapse when trained on recursively generated data（Nature, 2024）</a>
+    —— 看摘要与「early / late collapse」的定义；缓解方案见 <a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener">Is Model Collapse Inevitable?（2024）</a>。<br />
+    数据墙的原始投影：<a href="https://epoch.ai/publications/will-we-run-out-of-ml-data-evidence-from-projecting-dataset" target="_blank" rel="noopener">Epoch AI（2022-11-10）</a>——注意它的两个强假设，别把中位数当成确定日期。<br />
+    相关：<a href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

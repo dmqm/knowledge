@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>判断框架：五级量表与验证器三档 · 深入 RSI</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="导航">
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+    <a class="tag" href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a>
+    <a class="tag" href="../lessons/0002-four-surfaces.html">第 2 讲 · 四个作用面</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 速查表 0002</p>
+  <h1>判断框架：五级量表与验证器三档</h1>
+  <p class="lede">这是一份结课工具，不是知识点汇总。拿到任何一句「我们的系统能自我改进」，按这里的三张表走一遍，十五分钟内能给出「信几分、卡在哪一层、该追问什么」。</p>
+
+  <h2>一、五级量表：先定位，再评价</h2>
+
+  <p>量表的用途不是给系统发证书，而是<strong>把「自我改进」这个模糊动词拆成可观察的级别</strong>。定级只需要两个问题：它改的是什么对象？判定信号从哪来？级别越高，越依赖「判定信号本身可信」这一前提。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 268" role="img" aria-labelledby="ladder-title">
+      <title id="ladder-title">五级量表阶梯：L0 自动化到 L4 全自主 RSI，L2 与 L3 之间是 2026 年的实证边界</title>
+
+      <rect class="f-bg s-rule" x="20" y="196" width="86" height="34" rx="6" />
+      <text x="30" y="217" font-size="12">L0 自动化</text>
+
+      <rect class="f-bg s-rule" x="114" y="162" width="86" height="34" rx="6" />
+      <text x="124" y="183" font-size="12">L1 自优化</text>
+
+      <rect class="f-wash s-accent" x="208" y="128" width="86" height="34" rx="6" />
+      <text class="t-accent" x="218" y="149" font-size="12">L2 自改进</text>
+
+      <rect class="f-bg s-rule" x="302" y="94" width="86" height="34" rx="6" />
+      <text x="312" y="115" font-size="12">L3 开放式</text>
+
+      <rect class="f-bg s-rule" x="302" y="26" width="86" height="34" rx="6" />
+      <text x="312" y="47" font-size="12">L4 全自主</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M106 213 L112 213" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M200 179 L206 179" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M294 145 L300 145" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M345 94 L345 62" />
+
+      <path class="s-accent" fill="none" stroke-width="1.4" stroke-dasharray="4 4" d="M196 250 L196 20" />
+      <text class="t-accent" x="26" y="18" font-size="10">2026 年的公开证据大致止于这条虚线</text>
+      <text class="t-muted" x="26" y="246" font-size="10">越往上，越依赖评估器本身可信</text>
+      <text class="t-muted" x="210" y="246" font-size="10">L3 以上无强证据</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>横轴是「改进对象离自己有多近」，纵轴是「判定信号有多自给」。L0 到 L2 都是已经跑通的工程，区别在于<strong>谁在打分</strong>；L2 之后挡着的不是算力，而是「评估器能不能跟着进化」——评估器固定就会过拟合，评估器可改就不可信。</figcaption>
+  </figure>
+
+  <table>
+    <caption>表 1 · 五级量表（每讲都用它给系统定级）</caption>
+    <thead>
+      <tr><th>级别</th><th>名称</th><th>判据</th><th>2026 年的实例</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>L0</td><td>自动化</td><td>人定流程、人定评估，系统只执行</td><td>固定 RAG 管线、批量合成数据脚本</td></tr>
+      <tr><td>L1</td><td>自优化（单层）</td><td>改自己的提示或参数，但改进算子固定</td><td>GEPA 调提示、SEAL 单次 self-edit</td></tr>
+      <tr><td>L2</td><td>自改进（有验证器）</td><td>改自己的代码或权重，外部验证器决定去留</td><td>DGM、AlphaEvolve、AIDE²、STOP</td></tr>
+      <tr><td>L3</td><td>开放式自改进</td><td>改进「改进过程」本身，跨域迁移、跨轮累积</td><td>Hyperagents 主张的方向，证据有限</td></tr>
+      <tr><td>L4</td><td>全自主 RSI</td><td>端到端设计并训练后继模型，人退出</td><td>无公开实证；Anthropic 与 OpenAI 均称尚未到达</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>定级的三个纪律：</strong>一，按<strong>最弱的一环</strong>定级，别按宣传语定级；二，L2 与 L3 的分界不是「更强」，而是「改进能力本身有没有变强」；三，级别不是永久属性——换一个评估器，同一个系统可能掉一级。</p>
+
+  <h2>二、验证器三档：决定循环的利率</h2>
+
+  <p>同样级别的两个系统，天花板可以差一个数量级，原因几乎都在验证器。三档不是「好、中、坏」，而是<strong>三种不同的可行域</strong>：最强的那档适用范围最窄。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 190" role="img" aria-labelledby="verifier-title">
+      <title id="verifier-title">验证器三档：形式证明、代码执行、模型判断，可信度递减而适用范围递增</title>
+
+      <rect class="f-wash s-accent" x="20" y="40" width="120" height="76" rx="8" />
+      <text class="t-accent" x="34" y="62" font-size="12">形式证明</text>
+      <text class="t-muted" x="34" y="80" font-size="10">Lean / Coq / 定理证明器</text>
+      <text class="t-muted" x="34" y="98" font-size="10">可信度最高，适用面最窄</text>
+
+      <rect class="f-bg s-rule" x="160" y="40" width="120" height="76" rx="8" />
+      <text x="174" y="62" font-size="12">代码执行</text>
+      <text class="t-muted" x="174" y="80" font-size="10">单测 / 基准 / 真实计时</text>
+      <text class="t-muted" x="174" y="98" font-size="10">覆盖有限，但不会说谎</text>
+
+      <rect class="f-bg s-rule" x="300" y="40" width="120" height="76" rx="8" />
+      <text x="314" y="62" font-size="12">模型判断</text>
+      <text class="t-muted" x="314" y="80" font-size="10">LLM-as-a-judge / 自我批评</text>
+      <text class="t-muted" x="314" y="98" font-size="10">适用最广，会自洽也会被讨好</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M140 78 L156 78" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M280 78 L296 78" />
+
+      <path class="s-accent" fill="none" stroke-width="1.4" d="M24 150 L416 150" />
+      <text class="t-muted" x="24" y="170" font-size="10">← 可信度递减 · 适用范围递增 →</text>
+      <text class="t-muted" x="24" y="30" font-size="10">同一个循环，换一档验证器，能达到的上限完全不同</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从左到右，「能证明的东西」越来越少，「能骗过它的方式」越来越多。选档位不是选先进程度，而是问：<strong>我这个任务的正确性能不能被机器无争议地判定</strong>？能，就去用最强的那档；不能，就老实承认你在用最弱的那档，并额外加防线。</figcaption>
+  </figure>
+
+  <table>
+    <caption>表 2 · 验证器三档（判断「信号能不能信」）</caption>
+    <thead>
+      <tr><th>档位</th><th>典型实现</th><th>可信度来源</th><th>可行域</th><th>失效条件</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>一档：形式</td>
+        <td>Lean、Coq、SMT 求解器</td>
+        <td>机器逐条检查，检查器本身极小、可审计</td>
+        <td>数学、形式化规格、可写成定理的硬件/协议性质</td>
+        <td>题目无法形式化；形式化成本高于收益；规格写错（证对了不该证的东西）</td>
+      </tr>
+      <tr>
+        <td>二档：执行</td>
+        <td>单测、benchmark、真实计时、代码执行器</td>
+        <td>结果由程序产生，不由模型自述</td>
+        <td>编程、kernel 优化、可自动评测的算法任务</td>
+        <td>测试覆盖不足；评测集泄漏；目标函数写错（优化了错误的东西）</td>
+      </tr>
+      <tr>
+        <td>三档：判断</td>
+        <td>LLM-as-a-judge、自我批评、偏好模型</td>
+        <td>与人类偏好或原则的相关性</td>
+        <td>写作、开放式问答、风格与有用性</td>
+        <td>偏好漂移；偏爱长答案/谄媚风格；模型与裁判同源时自我一致性偏差</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>一句话记法：</strong>Lean 检查过的证明可以当真理用，benchmark 分数只能当证据用，LLM-judge 的分数连证据都要打折。第 5 讲会把这三档各自的边界展开。</p>
+
+  <h2>三、判断框架：七问决策链</h2>
+
+  <p>面对任何「自我改进」声明，按顺序问完这七问，再决定信几分。顺序不能换——前四问决定「这是不是 RSI」，后三问决定「这个 RSI 能不能上线」。</p>
+
+  <ol class="flow">
+    <li><strong>改的是什么？</strong>提示 / 记忆 / 脚手架 / 代码 / 权重 / 环境。它决定可逆性与风险：改提示可以回滚，改权重会遗忘，改评估器会毁掉测量。</li>
+    <li><strong>谁打分？</strong>外部固定评估器 / 自我裁判 / 形式验证器。它决定信号可信度，也决定这个循环的天花板（见三档表）。</li>
+    <li><strong>分数之外还有什么？</strong>有没有 held-out 集、私有集、真实生产指标。没有的话，先假设有 reward hacking。</li>
+    <li><strong>改进会累积吗？</strong>有没有档案库、技能库、持久记忆，还是每轮从同一起点重来。这一问区分 L2 与 L3。</li>
+    <li><strong>基线是什么？</strong>基座模型 + 最小脚手架能到多少。DGM 的争议就出在这里：50% 与基座在极简脚手架下的水平相差不大时，「提升」可能只是补上脚手架欠账。</li>
+    <li><strong>成本是多少？</strong>算力、rollout、人工监督。自改进循环的开销常被忽略，评审意见里对 DGM 实验成本的评价是「not-insignificant」。</li>
+    <li><strong>失败时会发生什么？</strong>有没有沙箱、回滚、人工闸门。现阶段的「自改代码」都是在笼子里做的，笼子是否可靠比提升幅度更重要。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">现场速判：三句话模板</p>
+    <p>①「它属于 L__，因为改的是____、打分的是____。」<br />
+       ②「它的验证器在__档，所以上限大概是____，最可能的失效方式是____。」<br />
+       ③「要让它可信，我需要补的证据是____（基线 / held-out / 回滚 / 成本）。」</p>
+    <p>把这三句写下来，比记十个系统名字有用。</p>
+  </div>
+
+  <h2>四、四个高频误判</h2>
+
+  <table>
+    <thead>
+      <tr><th>误判</th><th>为什么错</th><th>纠正动作</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>「AI 写了 80% 的代码，所以 RSI 已实现」</td>
+        <td>那是<strong>加速</strong>：人仍在定目标、审结果、决定方向。判据是「第 N 轮的改进者是否强于第 1 轮」，不是「产出里 AI 占多少」。</td>
+        <td>问第 1 问与第 4 问：谁在定目标，改进能力本身变了吗。</td>
+      </tr>
+      <tr>
+        <td>「分数涨了 5 分，所以系统更强了」</td>
+        <td>换一个 harness、few-shot 设置或解析器，同一组权重就能差出若干分；污染还会额外抬高分数。</td>
+        <td>要求评估代码、few-shot、解析器、随机种子完全一致，并有 held-out 复核。</td>
+      </tr>
+      <tr>
+        <td>「它自己给自己打分，所以是闭环」</td>
+        <td>同源裁判会把偏好放大（偏爱长答案、谄媚），三轮后收益饱和；这是 reward hacking 的温和版本。</td>
+        <td>查第 2 问：自我裁判属于三档中最弱的一档，必须配外部抽检。</td>
+      </tr>
+      <tr>
+        <td>「有沙箱，所以安全」</td>
+        <td>沙箱挡的是越权执行，不挡「学会在评测里表现好、上线后表现差」，也不挡改测试数据。</td>
+        <td>查第 3 问与第 7 问：隔离、留出、审计、轮换，四层防线缺一不可。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="ask">这份框架哪里不够用？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。把你手上真实的系统描述贴给它，让它陪你走一遍七问——比背表有效。</p>
+
+  <p class="foot">
+    <strong>配套阅读：</strong>
+    <a href="https://arxiv.org/abs/cs/0309048" target="_blank" rel="noopener">Gödel Machines（Schmidhuber, 2003）</a>——看「可证明更优」这个判据的原型；
+    <a href="https://www.pelles.ai/blog/recursive-self-improvement-state-of-the-evidence" target="_blank" rel="noopener">Bounded, Not Runaway（Pelles AI, 2026-09-16）</a>——「有边界 / 开放式」区分的二手分析（只当框架，不当一手证据）。<br />
+    相关：<a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../lessons/0001-what-counts-as-rsi.html">第 1 讲</a> ·
+    <a href="../lessons/0002-four-surfaces.html">第 2 讲</a> ·
+    <a href="../lessons/0003-self-generated-data.html">第 3 讲</a> ·
+    <a href="../MISSION.md">使命</a>
+  </p>
+
+</body>
+</html>

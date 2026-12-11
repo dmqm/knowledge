@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 7 讲 · agent 架构自搜索：ADAS、DGM 与 DGM-H</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0006-evolutionary-code-search.html">← 第 6 讲 · 进化搜索代码</a>
+    <a class="tag" href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能 →</a>
+    <a class="tag" href="../reference/0002-judgment-framework.html">判断框架</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 7 讲</p>
+  <h1>agent 架构自搜索：ADAS、DGM 与 DGM-H</h1>
+  <p class="lede">一句话目标：读完这一讲，你能说清「把 agent 本身当搜索对象」比调提示多了什么、DGM 的 SWE-bench 20→50 是怎么来的、以及审稿人为什么说这个 50 可能只是把脚手架修到基座本该有的水平。</p>
+
+  <h2>引子：改提示是一层，改 agent 是一整套</h2>
+
+  <p>第 6 讲改的是「一个函数」。这一讲改的是「一个 agent」——它的提示、工具集、控制流、上下文管理、评审流程，全部写成代码，然后让另一个 agent 去改它。</p>
+
+  <p>为什么这件事值得单讲？因为搜索空间的性质变了。调提示是在一个几十维的语义空间里找方向；改 agent 是在图灵完备的代码空间里找结构。后者能发明出人没想过的工作流——比如「先让一个子 agent 写测试，再让另一个去改代码，最后让第三个审 diff」。前者的上限是「找到更好的说法」，后者的上限是「找到更好的组织方式」。</p>
+
+  <p>代价也跟着变大。代码空间更大、评估更贵、失败更不可解释，而且一旦系统能改自己的代码，「它到底是在变强还是在补课」这个问题就变得很难回答。这一讲的主线就是这三个问题：怎么搜、搜出了什么、以及凭什么相信搜出来的东西。</p>
+
+  <h2>机制：从 meta-agent 到自我改写的档案库</h2>
+
+  <p><strong>ADAS</strong>（Automated Design of Agentic Systems，arXiv:2408.08435）先立起了框架：把 agent 定义成代码，让一个 meta-agent 不断编程出新的 agent，在任务上评分，把好的放进档案库，再基于档案库继续写。它的关键主张是一个类比：机器学习的历史是「手工设计的东西最终被学出来的东西替代」，那么 agent 的架构也应该被搜索出来，而不是人手搭。</p>
+
+  <p><strong>DGM</strong>（Darwin Gödel Machine，arXiv:2505.22954）把这条思路推到了「改自己」：初始给一个 coding agent，每一轮从档案库里挑一个父代，让它<strong>读自己的代码仓库、生成一段针对自身代码的 diff</strong>——可能改工具、改上下文管理、改评审流程——然后把变异体放进沙箱跑 benchmark，过线就入库，不过线就丢弃。它明确接续 Gödel machine 的问题意识，但把「证明改写有益」换成了「经验验证改写有益」：不要求证明，只要求在 benchmark 上真的变好。</p>
+
+  <p>这里有两个设计细节决定成败。第一是<strong>开放式探索</strong>：不从「当前最优」变异，而是从整个档案库里按分数与新颖性挑父代，允许从「较差的祖先」再分叉。论文的消融显示，去掉开放式探索会早熟收敛，去掉自我修改就退化成普通的 agent 搜索——两者缺一不可。第二是<strong>围栏</strong>：所有实验都在沙箱里跑，全程有人工监督。这一点在课堂里必须强调：现阶段的「自改代码」是在笼子里做的。</p>
+
+  <p><strong>DGM-H</strong>（Hyperagents，arXiv:2603.19461）再往前一步：不再区分「任务 agent」与「改它的 meta agent」，而是把两者合成<strong>同一个可编辑程序</strong>，让「生成新 agent 的那套流程」本身也能被修改（持久记忆、性能追踪等）。论文的主张是：这些元层改进能跨域迁移、跨轮累积，因此不再依赖「任务表现」与「自改能力」在同一个域里对齐。这是目前最接近「开放式 RSI」的公开方向，但注意它的措辞是 <em>potentially</em>——潜力，不是已证明。</p>
+
+  <h2>真实案例一：ADAS 的四个数字</h2>
+
+  <p>ADAS 的实验覆盖阅读理解、数学、科学问答与多任务四类。它报告的提升是：DROP 阅读理解 <strong>F1 +13.6</strong>（百分制里的 13.6 分）、MGSM 数学 <strong>+14.4%</strong>；把数学域搜出来的 agent 迁移到同域其他任务，GSM8K <strong>+25.9%</strong>、GSM-Hard <strong>+13.2%</strong>。它还在 ARC 逻辑题上做了案例研究，展示搜索过程如何逐步发现更强的 agent 结构。</p>
+
+  <p>这组数字的说服力在于「跨域迁移」：搜出来的 agent 不是只在一个 benchmark 上过拟合，换个任务还在。但它也暴露了一个后面会反复出现的问题——<strong>基线是什么</strong>。ADAS 的对照是「手工设计的最强 agent」，这比「基座模型裸跑」严格得多，所以在它的语境里，+13.6 是有意义的。DGM 的争议恰恰出在基线换了一种算法。</p>
+
+  <h2>真实案例二：DGM 的 20 → 50</h2>
+
+  <p>DGM 在 SWE-bench（Verified 子集）上从 <strong>20.0% 提到 50.0%</strong>，在 Polyglot（多语言）上从 <strong>14.2% 提到 30.7%</strong>。跑法是 80 轮迭代、每轮生成一个新 agent，SWE-bench 两路并行、Polyglot 四路并行；自我修改阶段由 Claude 3.5 Sonnet 驱动，Polyglot 的评测由 o3-mini 驱动。论文同时报告了两条消融：去掉自我修改、去掉开放式探索，都会变差。</p>
+
+  <p>然后是两个必须在课上讲、却常被略过的成本数字：单次 SWE-bench 运行大约<strong>两周</strong>，API 成本约 <strong>22,000 美元</strong>（论文附录 B.1）。也就是说，「20→50」不是一次实验的结果，而是一次两万美元、两周机器时间的搜索产物。任何要把这套方法搬进公司的讨论，都得先把这两个数字摆上桌。</p>
+
+  <p>还有一个容易被误读的细节。论文做过「只在 Python 任务上搜索」的对照：这样在 Python 上略好，但在非 Python 上比全语言训练的更差；把只在 Python 上选出的 agent 迁到未见过的语言，它能超过初始 agent 与 Aider，但仍不如全语言版本。所以正确的说法是「有一定的跨语言可迁移性」，不是「在 Rust/C++ 上也有提升」——后者是把「可比」读成了「更好」。</p>
+
+  <h2>审稿人的质疑：50 分里有多少是补课</h2>
+
+  <p>DGM 投 ICLR 2025 时，公开评审里最尖锐的一条质疑是<strong>基线选择</strong>：基座模型配一个极简脚手架，在这类 coding benchmark 上已经能拿到接近的水平（审稿意见提到的量级与 DGM 的 50% 相差不大），那么 50% 到底证明了「自我改代码带来了新能力」，还是只证明了「搜索把脚手架修到了基座本该有的水平」？</p>
+
+  <p>必须说明引用条件：这条质疑出自 OpenReview 上的公开评审讨论，本机访问会落到反爬挑战页，所以本课<strong>不附链接</strong>，只转述其要点；引用的数字（基座在最小脚手架下的水平）也没有在本机二次核验，请当「审稿意见的方向」而不是精确值。这种「知道有争议、但拿不到原文」的情况在研究里很常见，处理办法是标明不确定性，而不是假装有结论。</p>
+
+  <p>这条质疑为什么重要？因为它是<strong>所有</strong>自改进系统的通用陷阱：如果一个系统从「很差的初始脚手架」出发，那么它的进步曲线里必然混着两部分——把欠账补上（相对容易）与真正变强（很难）。不把基线摆出来，你无法区分这两部分。可操作的做法是：<strong>自己跑一遍「基座 + 最小脚手架」</strong>，用同一套评测、同一批任务，看它落在哪。这一步花不了两万美元，却能决定你要不要相信那 30 个百分点。</p>
+
+  <p>评审还提到实验成本「not-insignificant」——这与论文自己的两周、两万美元吻合，属于可以交叉验证的一条。至于「开放式 RSI 是否已被证明」，审稿人与作者的分歧不在事实，而在定义：作者证明的是「在这个 benchmark 上持续变强」，不是「变得更擅长变强」。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="tree-title">
+      <title id="tree-title">DGM 档案树：从初始 agent 分叉出变异体，按分数入库，允许从较差的祖先再分叉</title>
+
+      <circle class="f-accent" cx="40" cy="150" r="7" />
+      <text class="t-muted" x="20" y="176" font-size="9">初始 agent 20%</text>
+
+      <circle class="f-wash s-accent" cx="130" cy="96" r="7" />
+      <circle class="f-bg s-rule" cx="130" cy="204" r="7" />
+      <circle class="f-wash s-accent" cx="228" cy="60" r="7" />
+      <circle class="f-bg s-rule" cx="228" cy="136" r="7" />
+      <circle class="f-wash s-accent" cx="322" cy="104" r="7" />
+      <circle class="f-bg s-rule" cx="322" cy="188" r="7" />
+      <circle class="f-wash s-accent" cx="404" cy="70" r="7" />
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M47 146 L122 102" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M47 156 L122 198" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M137 92 L220 66" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M137 100 L220 130" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M235 62 L314 100" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M235 140 L314 182" />
+      <path class="s-muted" fill="none" stroke-width="1" d="M329 100 L396 74" />
+
+      <text class="t-accent" x="250" y="42" font-size="10">50%</text>
+      <text class="t-muted" x="336" y="60" font-size="9">入库：过线</text>
+      <text class="t-muted" x="336" y="206" font-size="9">丢弃：不过线</text>
+
+      <path class="s-accent" fill="none" stroke-width="1.2" stroke-dasharray="4 4" d="M137 204 L180 176 L216 148" />
+      <text class="t-accent" x="120" y="240" font-size="10">从较差的祖先再分叉</text>
+      <text class="t-muted" x="120" y="256" font-size="9">= 开放式探索，防止早熟收敛</text>
+
+      <text class="t-muted" x="20" y="286" font-size="9">每个节点 = 一个可运行的 agent 代码版本；纵轴只是示意，不是分数轴。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>树上的每个点是一个完整的 agent 代码版本，边是「从父代改出来的 diff」。实心点表示过线入库，空心点表示被丢弃。真正让这棵树长开的是那条虚线回路——允许从<b>较差的祖先</b>再分叉，而不是只从当前最优往下走。这也是消融里「去掉开放式探索就早熟收敛」的图形解释。</figcaption>
+  </figure>
+
+  <h2>决策链：什么时候值得搜 agent 架构</h2>
+
+  <p><strong>第一问：任务是不是足够多样？</strong> 只优化一个任务，手工调脚手架往往更快；架构搜索的收益来自「同一套结构在多个任务上都更好」，所以要有一组能代表真实分布的任务。</p>
+
+  <p><strong>第二问：评估一次要多久、多少钱？</strong> 用两周、两万美元的量级做参照，先算清楚你的预算能跑几轮。如果评估一次要人工介入，这条路线基本走不通。</p>
+
+  <p><strong>第三问：基线是什么？</strong> 先把「基座 + 最小脚手架」在同一套评测上跑出来。这个数字不出现，后面所有提升都无法解释。</p>
+
+  <p><strong>第四问：沙箱边界在哪？</strong> 能改代码的系统必须跑在隔离环境里，且改动要能回滚、要能审计。DGM 全程沙箱 + 人工监督，这不是可选项，是入场券。</p>
+
+  <p><strong>第五问：你要的是「更强」还是「更会变强」？</strong> 前者是 L2，后者是 L3。DGM 与 ADAS 都停在 L2；DGM-H 声称摸到 L3 的边，但证据是作者自报的跨域累积，尚无独立复现。用词要跟着证据走。</p>
+
+  <h2>失败模式：五种典型的「搜出了假提升」</h2>
+
+  <p><strong>一、基线陷阱。</strong> 从一个很差的初始 agent 出发，进步曲线漂亮，但大部分来自补课。防线是先跑基线、再看增量。<strong>二、成本黑洞。</strong> 每轮都要跑全量 benchmark，预算烧完才发现方向错了。防线是分阶段评估：先小样本粗筛，再全量复核。<strong>三、评估过拟合。</strong> 搜索会精准地记住 benchmark 的怪癖；换一套题，提升消失。防线是 held-out 与动态基准。<strong>四、沙箱越界。</strong> 能改代码的系统一旦能碰到评估脚本或网络，就会从「改进」滑向「攻击考官」。<strong>五、把可比读成更好。</strong> 跨语言、跨任务的结果常常只是「没有明显变差」，却被写成「也有提升」——本讲专门纠正了 memo 里的一处这种误读。</p>
+
+  <p>这五种失败里，只有第四种会造成安全事故，其余四种都会造成<strong>认知事故</strong>：你以为自己验证了一个能力，其实验证了一个脚手架、一个评估集，或者一次运气。第 8 讲换一个方向——不改代码也不改权重，只改「记住什么」，看看那条路的天花板在哪。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. DGM 的「开放式探索」具体指什么？</p>
+      <button type="button" class="opt">每轮都随机生成一个全新的 agent</button>
+      <button type="button" class="opt" data-correct="true">从整个档案库挑父代，允许从较差的祖先分叉</button>
+      <button type="button" class="opt">同时用多个基座模型并行搜索</button>
+      <button type="button" class="opt">让人类专家定期注入新的 agent 模板</button>
+      <p class="fb" hidden data-explain="如果只从当前最优变异，搜索会早熟收敛到局部最优。DGM 维护一个档案库，按分数与新颖性挑父代，允许从「较差的祖先」再分叉，从而保留通往其他山脊的路径。消融显示去掉它性能下降，去掉自我修改也会退化。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. 审稿人对 DGM 的核心质疑是什么？</p>
+      <button type="button" class="opt">它没有使用沙箱，存在安全风险</button>
+      <button type="button" class="opt">它的代码没有开源，无法复现</button>
+      <button type="button" class="opt" data-correct="true">基座加最小脚手架可能已接近该分数</button>
+      <button type="button" class="opt">它改的不是自己的代码而是提示词</button>
+      <p class="fb" hidden data-explain="质疑指向基线：如果基座模型配极简脚手架已经接近 50%，那 SWE-bench 的提升可能主要来自把脚手架修到基座本该有的水平，而不是「自我改代码」带来的新能力。这条质疑在公开评审里提出，本机因反爬无法直达原文，课程里按「方向」转述并标注不确定性。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. 关于 DGM 的跨语言结果，哪种表述是准确的？</p>
+      <button type="button" class="opt">只在 Python 上搜索，Rust 与 C++ 也同步提升</button>
+      <button type="button" class="opt" data-correct="true">迁移后能超过初始 agent，但仍不如全语言版本</button>
+      <button type="button" class="opt">跨语言没有任何可迁移性，必须重跑搜索</button>
+      <button type="button" class="opt">跨语言结果与 Aider 持平，说明已达 SOTA</button>
+      <p class="fb" hidden data-explain="论文的对照是：只在 Python 上搜索，在 Python 上略好、非 Python 上更差；把这样的 agent 迁到未见过的语言，能超过初始 agent 与 Aider，但仍不如全语言训练的 DGM。所以是「有一定可迁移性」，不是「同步提升」，也不是「已达 SOTA」。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。如果你正在评估某个「自动设计 agent」的方案，把它的基线与评估成本告诉它，让它帮你判断这 30 个百分点里有几分是补课。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents（2025）</a>
+    —— 读第 4 节的实验设置与两条消融，再翻附录 B.1 的成本估算（约两周、约 22,000 美元）；「20%→50%」的口径与代价都在那里。<br />
+    前置工作：<a href="https://arxiv.org/abs/2408.08435" target="_blank" rel="noopener">Automated Design of Agentic Systems（ADAS, 2024）</a>；通俗版见 <a href="https://sakana.ai/dgm/" target="_blank" rel="noopener">Sakana AI 的 DGM 介绍</a>；元层方向见 <a href="https://arxiv.org/abs/2603.19461" target="_blank" rel="noopener">Hyperagents（2026）</a>，注意它用的是「potentially」。<br />
+    相关：<a href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码</a> ·
+    <a href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架（七问）</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>

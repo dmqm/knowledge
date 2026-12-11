@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 2 讲 · 四个作用面：权重、脚手架、记忆、环境</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0001-what-counts-as-rsi.html">← 第 1 讲 · 什么叫 RSI</a>
+    <a class="tag" href="../lessons/0003-self-generated-data.html">第 3 讲 · 自生成数据 →</a>
+    <a class="tag" href="../reference/0001-glossary.html">术语速查表</a>
+  </nav>
+
+  <p class="kicker">深入 RSI · 第 2 讲</p>
+  <h1>四个作用面：权重、脚手架、记忆、环境</h1>
+  <p class="lede">一句话目标：读完这一讲，你能把任何一个「自我改进」系统归到四层中的某一层，并说出这一层的成本、可逆性、验证难度与典型失效方式——因为风险由「改哪一层」决定，不由「有多强」决定。</p>
+
+  <h2>机制：为什么先分层，再谈能力</h2>
+
+  <p>第 1 讲把「是不是 RSI」拆成了三个判据。但判据只回答「是不是」，不回答「危不危险、可不可逆、值不值得做」。两个系统可以都满足三判据，风险却差一个量级：一个在改自己的提示模板，改坏了回滚一行配置；另一个在改自己的权重，改坏了会把上一轮学会的东西抹掉，而且没有 diff 可看。</p>
+
+  <p>所以第二个坐标是<strong>作用面</strong>：系统到底在改自己的哪一部分。本课把可改的部分分成四层，从外到内是脚手架、记忆、环境、权重。层次顺序不是随意排的——它同时是<strong>成本从低到高、可逆性从高到低、验证难度从易到难</strong>的顺序。</p>
+
+  <table>
+    <thead>
+      <tr><th>层</th><th>改什么</th><th>成本</th><th>可逆性</th><th>验证难度</th><th>典型风险</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>脚手架</td><td>提示、示例、分解策略、工具调用顺序、控制流</td><td>最低（几十到几千次调用）</td><td>高（换回旧模板即可）</td><td>低（跑了就知道）</td><td>过拟合评估集；收益很快见顶</td></tr>
+      <tr><td>记忆</td><td>技能库、经验条目、检索索引、上下文压缩策略</td><td>低到中</td><td>中（可删条目，但污染会扩散）</td><td>中（要跨任务回归）</td><td>技能腐化；检索错了比没有更糟</td></tr>
+      <tr><td>环境</td><td>训练数据配比、评估器、工具与运行时、调度与硬件</td><td>高</td><td>低（数据一旦混入就难剥离）</td><td>高（要防污染与共谋）</td><td>污染评估器；把测量一起优化掉</td></tr>
+      <tr><td>权重</td><td>参数（SFT / LoRA / RL）、训练配方</td><td>最高（要 GPU 与数据）</td><td>最低（只能回到上一个快照）</td><td>最高（要 held-out 与遗忘测试）</td><td>灾难性遗忘；偏好漂移；不可解释</td></tr>
+    </tbody>
+  </table>
+
+  <p>这张表能直接推出 2026 年的工程共识：<strong>先做脚手架层，收益见顶再往上走</strong>。不是因为上面三层不先进，而是因为下面三层的每一次失败都要用真金白银和不可逆的状态去换。</p>
+
+  <h2>真实案例：四层各有一个锚点</h2>
+
+  <p>下面四节按「从外到内」排，每层给一个真实系统作为锚点。读的时候注意同一件事在四层里的不同形态：同样是「让系统变强」，在脚手架层是换一段提示，在权重层是一次不可逆的手术。</p>
+
+  <h3>第一层：脚手架——最便宜，也最容易被高估</h3>
+
+  <p>脚手架是包在模型外面的程序：怎么提问、给几个例子、要不要先分解再求解、工具按什么顺序调、候选怎么选。模型权重冻结，能被改进的几乎都是这一层。</p>
+
+  <p>代表工作是 <strong>GEPA</strong>（Genetic-Pareto，arXiv:2507.19457）。它的做法不是调数值超参，而是让模型<strong>用自然语言反思失败轨迹</strong>：把一次任务的推理、工具调用与输出摆出来，诊断「哪里错了、为什么错」，提出提示修改，再拿修改后的提示去跑，把有效的修改放进一个帕累托前沿，从互补的几条经验里再做组合。整个过程模型是冻结的，只有提示在进化。</p>
+
+  <p>它的数字很有说服力：在四个任务上，相对 GRPO（需要成千上万次 rollout 的强化学习）<strong>平均高 10%、最高高 20%，而 rollout 最多少 35 倍</strong>；在其中一个任务（IFBench）上，GEPA 只用了 678 次 rollout，而对照组 GRPO 用了 24,000 次。这不是「提示工程的手艺活」，而是把提示当成可搜索的产物。</p>
+
+  <p>但脚手架层的天花板来得很快。原因不是模型不够强，而是<strong>评估集是固定的</strong>：优化器会朝着那个固定集合猛冲，冲到一定程度就开始记住它的怪癖。所以这一层的正确用法是「用一批任务调，用另一批任务验收」，并且准备好接受「调完只涨几个点」。</p>
+
+  <h3>第二层：记忆——不改参数也能复利</h3>
+
+  <p>记忆层不改模型，而是把「会做的事」存成可复用的资产：可执行代码、经验条目、检索索引、上下文压缩后的摘要。它最诱人的地方是<strong>可解释</strong>——每一条技能都是一段能读的代码或一句能查的话。</p>
+
+  <p>原型是 <strong>Voyager</strong>（arXiv:2305.16291），它在 Minecraft 里做终身学习：一个自动课程决定下一步学什么，一个<strong>可执行代码技能库</strong>存下学会的行为，一套带环境反馈与执行错误的迭代提示负责调试。相对此前的最好结果，它拿到 3.3 倍的独特物品、2.3 倍的探索距离，关键科技树节点最快 15.3 倍。注意它没有微调任何参数——变强的是「库」。</p>
+
+  <p>记忆层的代价在维护。技能库会<strong>腐化</strong>：环境一变（游戏版本更新、API 改签名、依赖升级），旧技能从资产变成负资产，而检索系统还会热情地把它们端上来。更麻烦的是「检索错了比没有更糟」——一个过时的技能被执行，产生的错误比空白更难诊断。所以记忆层的设计重点不是「存得多」，而是「怎么验证一条记忆还成立」。</p>
+
+  <h3>第三层：环境——改的是「自己所处的世界」</h3>
+
+  <p>环境层常被忽略，因为它的名字不像「改进自己」。但系统所处的世界——训练数据配比、评估器、工具链、运行时、调度与硬件——决定了它能在什么条件下变强。改这些，等于改自己的跑道。</p>
+
+  <p><strong>AlphaEvolve</strong>（arXiv:2506.13131）是这一层最硬的案例，而且它改的正是「训练自己的那套基础设施」：它进化的调度启发式在 Google 全球数据中心<strong>平均回收 0.7% 的算力</strong>，已生产部署一年多；它优化出的 kernel 让 Gemini 架构里的关键运算<strong>提速 23%</strong>，进而让 Gemini 的训练时间<strong>减少 1%</strong>；FlashAttention 的实现最高<strong>提速 32.5%</strong>。这些改进不改变模型的智能，但改变了「下一代模型能用多少算力」——在 RSI 的账本上，这是实打实的复利。</p>
+
+  <p>工业界更完整的形态是门控闭环。XYZ AI Lab 的 AI4AI 写得非常直白：人设定目标、代理指标、资源上限、风险边界与<strong>验收门</strong>；AI 在门内诊断失败、改数据、改后训练、改运行时、改基础设施。他们给这条流水线加了一条关键约束——<strong>每个候选在每个周期边界只拿一次门查询</strong>，外部测试集不参与日常优化。原话是「the loop is recursive, but not open-ended」。这句话值得记：环境层的正确姿势不是「让系统随便改世界」，而是「让它在围栏里改，且围栏的门只开一条缝」。</p>
+
+  <h3>第四层：权重——能改，但代价最贵</h3>
+
+  <p>「模型能不能改自己的权重」这个问题，2025 年的 <strong>SEAL</strong>（Self-Adapting Language Models，arXiv:2506.10943）给了明确答案：<strong>能，但是以「学会写训练配方」的方式，不是以「直接编辑神经元」的方式。</strong></p>
+
+  <p>机制：给模型一段新文本，它生成一份 <em>self-edit</em>——可以重写信息、指定优化超参、调用数据增强，然后执行一次 SFT，把这份编辑变成<strong>持久</strong>的权重更新。为了让模型学会写出有效的 self-edit，用一个 RL 循环，奖励就是「更新后的模型在下游任务上表现如何」。也就是说，它优化的不是答案，而是「怎么改自己」这件事。</p>
+
+  <p>结果：在少样本抽象推理（ARC 子集）上，SEAL 的成功率是 <strong>72.5%</strong>，对照组的 in-context learning 是 <strong>0%</strong>、没经过 RL 训练的测试时训练（TTT + self-edit）是 <strong>20%</strong>，而用人工最优配置的 oracle TTT 是 100%。换成更难的持续预训练设定（200 篇 passage），SEAL 是 <strong>43.8%</strong>，基座模型 32.7%。</p>
+
+  <p>但同一篇论文的 Figure 6 画了另一条曲线：连续做多次 self-edit 之后，<strong>先前任务的性能逐步下降</strong>——灾难性遗忘。作者的原话是「SEAL 仍然容易受到灾难性遗忘的影响」。这就是权重层的本质：它给你最大的表达力，也拿走你最贵的东西——已经学会的能力。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="stack-title">
+      <title id="stack-title">四个作用面的堆栈：从脚手架到权重，表达力上升，可逆性下降</title>
+
+      <rect class="f-bg s-rule" x="36" y="34" width="300" height="46" rx="7" />
+      <text x="50" y="54" font-size="12">脚手架 · scaffold</text>
+      <text class="t-muted" x="50" y="70" font-size="10">提示 / 示例 / 分解 / 工具顺序 · 便宜、可回滚</text>
+
+      <rect class="f-bg s-rule" x="36" y="92" width="300" height="46" rx="7" />
+      <text x="50" y="112" font-size="12">记忆 · memory</text>
+      <text class="t-muted" x="50" y="128" font-size="10">技能库 / 经验条目 / 检索 · 可读、会腐化</text>
+
+      <rect class="f-bg s-rule" x="36" y="150" width="300" height="46" rx="7" />
+      <text x="50" y="170" font-size="12">环境 · environment</text>
+      <text class="t-muted" x="50" y="186" font-size="10">数据配比 / 评估器 / 运行时 / 调度 · 难剥离</text>
+
+      <rect class="f-wash s-accent" x="36" y="208" width="300" height="46" rx="7" />
+      <text class="t-accent" x="50" y="228" font-size="12">权重 · weights</text>
+      <text class="t-muted" x="50" y="244" font-size="10">SFT / RL / 训练配方 · 表达力最大、不可逆</text>
+
+      <path class="s-accent" fill="none" stroke-width="1.4" d="M368 250 L368 40" />
+      <text class="t-accent" x="376" y="150" font-size="10">表达力 ↑</text>
+      <text class="t-muted" x="376" y="172" font-size="10">可逆性 ↓</text>
+      <text class="t-muted" x="376" y="192" font-size="10">成本 ↑</text>
+
+      <path class="s-muted" fill="none" stroke-width="1" d="M20 250 L20 40" />
+      <text class="t-muted" x="8" y="150" font-size="10">先</text>
+      <text class="t-muted" x="8" y="200" font-size="10">后</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>竖着读是「工程推进顺序」：先调脚手架，收益见顶再考虑记忆与环境，最后才动权重。横着读是「代价递增」：越往下，改一次越贵、越难回滚、越难验证。真正的风险不在系统多强，而在<b>它站在哪一层</b>——同一句「自我改进」，在第 1 层是配置变更，在第 4 层是不可逆手术。</figcaption>
+  </figure>
+
+  <h2>决策链：给定一个任务，先动哪一层</h2>
+
+  <p><strong>第一问：有没有可靠的任务指标？</strong> 没有就先别谈自改进——你无法判断改完是否更好，任何循环都会漂移。先去把评估做出来，这一步不做，后面全是赌博。</p>
+
+  <p><strong>第二问：瓶颈在「怎么说」还是在「会不会」？</strong> 如果基座模型其实会做，只是没被问对，那脚手架层就够，几小时能出结果；如果它确实不会（例如需要新的推理模式），脚手架调到顶也上不去，这时才考虑权重。</p>
+
+  <p><strong>第三问：改动要不要跨会话保留？</strong> 要保留且要求可读，就用记忆层（技能库 + 检索）；要保留且可接受不可解释，才用权重。</p>
+
+  <p><strong>第四问：这个循环会不会改到自己的测量工具？</strong> 会，就必须先把评估器挪出可写路径，再谈环境层。这是四层里唯一一条「不做就不能上线」的硬约束。</p>
+
+  <p>把这四问串起来，就是一条成本递增的路线：<strong>脚手架 → 记忆 → 环境 → 权重</strong>。跳过前面的层直接动权重，通常会得到两个结果：一是花了钱，二是不知道收益来自哪一层。</p>
+
+  <h2>失败模式：每一层各有一种「经典死法」</h2>
+
+  <p><strong>脚手架层：过拟合评估集。</strong> 优化器没有恶意，它只是忠实地把分数推高。评估集固定，它就会记住评估集的怪癖；换一批题，提升消失。防线是留出集与轮换。<strong>记忆层：技能腐化。</strong> 环境一变，旧技能变成陷阱，而检索还会优先命中它们。防线是给每条技能加「最后验证时间」与可执行的自检。<strong>环境层：把测量一起优化掉。</strong> 一旦评估器进入可改范围，系统优化的是「分数」而不是「能力」，这是第 11 讲的主题。<strong>权重层：灾难性遗忘与偏好漂移。</strong> SEAL 的 Figure 6 是前者；自我奖励的饱和与谄媚化是后者。</p>
+
+  <p>四种死法有一个共同结构：<strong>系统都在正确地优化你给它的东西</strong>。所以失败从来不是「模型不听话」，而是「你给的信号不等于你想要的东西」。这也是为什么本课反复强调验证器——它是四层里唯一能决定「这个循环是在变强还是在变巧」的部件。</p>
+
+  <div class="quiz" aria-label="回顾练习">
+    <span class="card-title">点选项，立刻看解析</span>
+
+    <div class="q">
+      <p class="stem">1. 一个团队想提升客服 agent 的表现，模型是闭源 API、不能微调。他们最该先动哪一层？</p>
+      <button type="button" class="opt">环境层，重做训练数据配比</button>
+      <button type="button" class="opt" data-correct="true">脚手架层，优化提示与工具调用顺序</button>
+      <button type="button" class="opt">权重层，用 LoRA 做持续预训练</button>
+      <button type="button" class="opt">什么都不动，等更强的基座模型</button>
+      <p class="fb" hidden data-explain="闭源 API 意味着权重层直接不可用；数据配比属于环境层，成本高且要先有可靠指标；脚手架层最便宜、可回滚，而且大多数「模型不会」其实是「没被问对」。正确顺序是先把评估指标做出来，再在脚手架上做搜索（GEPA 这类方法就是干这个的），收益见顶后再考虑记忆。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">2. SEAL 的 72.5% 与 GEPA 的「35× 更少 rollout」，最能说明四层之间的什么差别？</p>
+      <button type="button" class="opt">权重层的效果一定比脚手架层好</button>
+      <button type="button" class="opt">脚手架层的方法无法迁移到新任务</button>
+      <button type="button" class="opt" data-correct="true">同样提升，权重层代价更高也更难回滚</button>
+      <button type="button" class="opt">两个数字不能比较，因为任务完全不同</button>
+      <p class="fb" hidden data-explain="两个数字本来就不该直接比大小：SEAL 是改权重的成功率，GEPA 是改提示相对 RL 的采样效率。它们放在一起要说明的是「代价结构」——权重层要 GPU、要数据、失败会遗忘且只能回快照；脚手架层几十次调用就能试一版，坏了换回模板。选层看的是代价与可逆性，不是单看分数。"></p>
+    </div>
+
+    <div class="q">
+      <p class="stem">3. 为什么说「环境层」是最容易被忽略、又最危险的一层？</p>
+      <button type="button" class="opt">因为它需要最多的 GPU 预算</button>
+      <button type="button" class="opt" data-correct="true">因为评估器常在这一层，改了它测量就失效</button>
+      <button type="button" class="opt">因为它只能由人手工完成，无法自动化</button>
+      <button type="button" class="opt">因为它的改动不会影响系统表现</button>
+      <p class="fb" hidden data-explain="环境包含数据配比、评估器、工具链、运行时与调度。前三个一旦被系统改写，「自我改进」就变成「攻击自己的考官」：分数涨了，能力没涨。工业界的解法是把评估器挪出可写路径、外部测试集不参与日常优化、每个候选在每个周期边界只查一次门。"></p>
+    </div>
+  </div>
+
+  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把手上项目的实际约束（能不能微调、有没有私有评估集、能烧多少 GPU）告诉它，让它帮你排一遍「先动哪一层」。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2507.19457" target="_blank" rel="noopener">GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning（2025）</a>
+    —— 读摘要与实验设置，重点看它如何把「失败轨迹的自然语言反思」变成可搜索的提示变异；35× 的采样效率对比在摘要第一段。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2506.10943" target="_blank" rel="noopener">Self-Adapting Language Models（SEAL, 2025）</a>——看 self-edit 的定义、ARC 子集的 72.5% 对照表，以及 Figure 6 的遗忘曲线；<a href="https://jyopari.github.io/posts/seal" target="_blank" rel="noopener">SEAL 项目页</a> 有更适合速查的数字。<br />
+    相关：<a href="../lessons/0001-what-counts-as-rsi.html">第 1 讲 · 什么叫 RSI</a> ·
+    <a href="../lessons/0003-self-generated-data.html">第 3 讲 · 自生成数据</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+<script>
+(function () {
+  var questions = document.querySelectorAll('.quiz .q');
+  for (var i = 0; i < questions.length; i++) {
+    (function (q) {
+      var opts = q.querySelectorAll('.opt');
+      var fb = q.querySelector('.fb');
+      for (var j = 0; j < opts.length; j++) {
+        (function (opt) {
+          opt.addEventListener('click', function () {
+            if (q.dataset.answered === '1') return;
+            q.dataset.answered = '1';
+            for (var k = 0; k < opts.length; k++) {
+              opts[k].disabled = true;
+              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
+            }
+            var ok = opt.dataset.correct === 'true';
+            if (!ok) opt.classList.add('wrong');
+            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
+            fb.hidden = false;
+          });
+        })(opts[j]);
+      }
+    })(questions[i]);
+  }
+})();
+</script>
+</body>
+</html>
