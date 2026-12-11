@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 11 讲 · 谁能用这张图：版权、授权与平台规则</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0012-detection-and-ethics.html">第 12 讲 · 鉴别与伦理 →</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 11 讲</p>
+  <h1>谁能用这张图：版权、授权与平台规则</h1>
+  <p class="lede">一句话目标：读完这一讲，你能把「谁拥有、能不能商用、要不要标识」拆成可核实的问题，找到对应的法规与条款原文，并把核实过程留成记录；而不是背一条「AI 图有没有版权」的结论。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0010-commercial-workflows.html">← 上一讲 · 第 10 讲 · 商业交付</a>
+    &nbsp;·&nbsp; <a href="0012-detection-and-ethics.html">下一讲 · 第 12 讲 · 鉴别与伦理 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
+  </p>
+
+  <blockquote>
+    <p><strong>本讲是教育信息，不构成法律意见。</strong>版权归属、侵权认定与平台处罚取决于具体事实、合同与适用法域；有争议时请咨询执业律师。本讲也不提供规避审核、伪造身份或绕过检测的方法。</p>
+  </blockquote>
+
+  <h2>引子：三个问题，三种答案来源</h2>
+
+  <p>「这张图我能用吗？」通常包含三个不同的问题。<strong>谁拥有它</strong>，是著作权与合同问题；<strong>能不能商用</strong>，是许可与平台条款问题；<strong>发布要不要标注</strong>，是法规与平台规则问题。三者答案来源不同，混在一起就会得出错误结论。</p>
+
+  <p>比如「模型开源，所以图可以商用」——把许可问题当成了所有权问题；「平台没删，所以合规」——把平台审核当成了法律判断；「加了水印就不是 AI 图」——把标识义务当成了可以绕过的形式。这一讲把三个问题分开，各自给出核实路径。</p>
+
+  <p>先给一个预期：本讲不会告诉你「AI 图一定有/没有版权」。不同法域、不同人类参与程度、不同使用方式，结论都可能不同；课程能给的是<strong>问题清单、条文位置与记录方法</strong>，不是判决书。</p>
+
+  <h2>机制：著作权——人类创作与独创性</h2>
+
+  <p>中国《著作权法》第三条把「作品」定义为「文学、艺术和科学领域内具有独创性并能以一定形式表现的智力成果」（<a href="https://www.gov.cn/guoqing/2021-10/29/content_5647633.htm" target="_blank" rel="noopener">条文</a>）。第十一条规定「创作作品的自然人是作者」。把这两条放在一起，问题就清楚了：AI 生成物是否体现人的独创性表达、人在其中做了多少创作性选择，是判断的核心，而不是「用了哪个模型」。</p>
+
+  <p>美国版权局的立场可以作为对照。其 AI 专题页记录了三份报告：Part 1（2024-07-31）讨论数字复制品，Part 2（2025-01-29）讨论 AI 生成输出的可版权性，Part 3（2025-05-09 预发布版）讨论训练（<a href="https://www.copyright.gov/ai/" target="_blank" rel="noopener">专题页</a>）。Part 2 的核心框架是「人类作者身份」：纯机器生成的内容不受版权保护，人类对表达的控制程度决定可保护范围（<a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">报告 PDF</a>）。这是美国法下的分析，不是中国法结论，但问题结构可以借鉴。</p>
+
+  <p>实践含义有三点。第一，<strong>保留创作过程</strong>：提示词、迭代记录、参考图、后期修改，都是证明「人的创作性投入」的材料。第二，<strong>不要宣称纯 AI 输出等于人类作品</strong>：OpenAI 条款明确禁止「把输出表示为人类生成」（<a href="https://openai.com/policies/terms-of-use/" target="_blank" rel="noopener">条款</a>）。第三，<strong>具体归属看合同</strong>：客户委托、平台服务条款、雇佣关系，都可能改变权利的分配；这是合同问题，不是「AI 有没有版权」能回答的。</p>
+
+  <h2>机制：肖像、声音与真人素材</h2>
+
+  <p>《民法典》人格权编第 1018 条把肖像定义为「通过影像、雕塑、绘画等方式在一定载体上所反映的特定自然人可以被识别的外部形象」；第 1019 条规定，任何组织或个人不得以丑化、污损，或者利用信息技术手段伪造等方式侵害他人肖像权；未经同意，不得制作、使用、公开他人肖像，法律另有规定的除外（<a href="https://www.beijing.gov.cn/zhengce/zhengcefagui/202006/t20200602_1913330.html" target="_blank" rel="noopener">条文</a>）。第 1020 条列出合理使用情形，第 1023 条把声音保护参照肖像权。</p>
+
+  <p>对 AI 出图，这意味着三件事。第一，<strong>「像某个人」也可能构成可识别</strong>：不要求完全一致，只要公众能认出指向谁，就应按肖像问题处理。第二，<strong>同意要覆盖用途</strong>：同意拍一张照片，不等于同意用于广告、换脸、二次创作；范围、渠道、期限、是否允许 AI 修改，都应在授权里写清。第三，<strong>特殊主体门槛更高</strong>：未成年人需要监护人同意；逝者的肖像涉及近亲属权益；公众人物也不等于可以随意使用。</p>
+
+  <p>声音同理。用 AI 合成他人声音、用真人声音训练模型，可能落入第 1023 条的参照保护。平台上还有额外规则（例如冒充他人、误导性内容），见下一节。</p>
+
+  <h2>机制：平台条款与标识义务</h2>
+
+  <p>平台条款是合同，不是法律。它规定「你能用服务做什么、输出归谁、禁止哪些用途」。OpenAI 的 Usage Policies 禁止冒充、欺骗、侵权、规避审核等用途（<a href="https://openai.com/policies/usage-policies/" target="_blank" rel="noopener">政策</a>）；服务条款则写明输出归属与「输出可能不唯一」。不同平台的条款不同，商用前要逐条读，而不是看一篇二手总结。</p>
+
+  <p>中国的标识义务来自三部规章。《生成式人工智能服务管理暂行办法》（2023-08-15 施行）面向境内公众提供生成式 AI 服务，规定训练数据、内容治理与标识要求（<a href="https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm" target="_blank" rel="noopener">办法</a>）；《互联网信息服务深度合成管理规定》（2023-01-10 施行）要求深度合成服务添加标识，任何组织和个人不得删除、篡改、隐匿标识（<a href="https://www.cac.gov.cn/2022-12/11/c_1672221949318230.htm" target="_blank" rel="noopener">规定</a>）；《人工智能生成合成内容标识办法》（2025-09-01 施行）进一步区分<strong>显式标识</strong>（用户可明显感知的文字、声音、图形）与<strong>隐式标识</strong>（文件元数据中的技术标识），并要求传播平台核验元数据、用户主动声明（<a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener">办法</a>）。</p>
+
+  <p>面向欧盟受众时，还有《人工智能法案》第 50 条的透明度义务：深度伪造内容的部署者应披露内容为人工生成或操纵，艺术/创作类内容可以以不破坏观赏的方式披露；该条自 2026-08-02 起适用（<a href="https://artificialintelligenceact.eu/article/50/" target="_blank" rel="noopener">条文</a>）。这不是中国法的替代，而是「受众所在法域」的额外要求。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l11-svg-title">
+      <title id="l11-svg-title">发布前的五道门：模型许可、真人肖像、平台条款、标识义务、留档</title>
+      <defs>
+        <marker id="l11-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash s-accent" x="10" y="10" width="400" height="32" rx="6" />
+      <text class="t-accent" x="24" y="30" font-size="11">作品：用途 + 受众法域 + 是否商用 + 是否含真人</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 42 L210 56" marker-end="url(#l11-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="60" width="120" height="54" rx="6" />
+      <text x="20" y="78" font-size="10">① 模型许可</text>
+      <text class="t-muted" x="20" y="93" font-size="8">权重 LICENSE</text>
+      <text class="t-muted" x="20" y="106" font-size="8">服务条款</text>
+
+      <rect class="f-bg s-rule" x="150" y="60" width="120" height="54" rx="6" />
+      <text x="160" y="78" font-size="10">② 真人肖像</text>
+      <text class="t-muted" x="160" y="93" font-size="8">可识别？同意范围？</text>
+      <text class="t-muted" x="160" y="106" font-size="8">声音/未成年人</text>
+
+      <rect class="f-bg s-rule" x="290" y="60" width="120" height="54" rx="6" />
+      <text x="300" y="78" font-size="10">③ 平台条款</text>
+      <text class="t-muted" x="300" y="93" font-size="8">允许用途</text>
+      <text class="t-muted" x="300" y="106" font-size="8">类目与广告规则</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M70 114 L70 128" marker-end="url(#l11-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 114 L210 128" marker-end="url(#l11-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M350 114 L350 128" marker-end="url(#l11-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="132" width="190" height="54" rx="6" />
+      <text x="20" y="150" font-size="10">④ 标识义务</text>
+      <text class="t-muted" x="20" y="165" font-size="8">显式 / 隐式 / 主动声明</text>
+      <text class="t-muted" x="20" y="178" font-size="8">不得删除或篡改</text>
+
+      <rect class="f-surface s-rule" x="220" y="132" width="190" height="54" rx="6" />
+      <text x="230" y="150" font-size="10">⑤ 留档</text>
+      <text class="t-muted" x="230" y="165" font-size="8">条款截图 / 同意书 / 参数</text>
+      <text class="t-muted" x="230" y="178" font-size="8">发布版本 / 下架预案</text>
+
+      <text class="t-muted" x="12" y="216" font-size="10">顺序不能反：先排除「明显不能用」，再谈「怎么用得更稳」。</text>
+      <text class="t-muted" x="12" y="234" font-size="10">三条常见误判：开源=可商用；平台没删=合规；改元数据=没事。</text>
+      <text class="t-muted" x="12" y="252" font-size="10">本图是核实顺序，不是法律意见；具体结论请问专业人士。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>五道门里，①②决定「素材本身能不能用」，③④决定「在这个渠道怎么用」，⑤是「用完留下什么」。任何一道答不上来，就回到素材或方案，而不是找绕过办法。图下方三条误判，是这一讲要拆掉的主要错误。</figcaption>
+  </figure>
+
+  <h2>证据：法规、机构报告、平台条款、厂商宣称</h2>
+
+  <p>这四类证据的可信范围不同。法规原文（著作权法、民法典、三部规章）是「规则文本」，可以直接引用条文，但适用到具体事实需要解释；机构报告（美国版权局的 AI 报告、NIST 的合成内容报告）提供分析框架与政策取向，不是判决；平台条款是合同，约束你与该平台的关系；厂商宣称（如「商用安全」）只是承诺，不能替代条款与法律。</p>
+
+  <p>引用时的纪律是：<strong>能引原文就不引解读，能给日期就不给「最近」</strong>。例如「《标识办法》自 2025-09-01 施行」是可核对的；「现在管得很严」不是。课程里的每一条法规都附了官方链接，就是为了让你能回到原文，而不是记住我的转述。</p>
+
+  <p>还有一个常见混淆：把「平台允许」当成「法律允许」。平台条款可能比法律更严（例如禁止某些类目），也可能更松（例如不主动审查）。合规的做法是取交集：法律、平台规则、客户合同三者都满足，才发布。</p>
+
+  <h2>决策链：发布前的五步核实</h2>
+
+  <ol class="flow">
+    <li><strong>写清用途与法域。</strong>图用在哪里、给谁看、是否商用、受众在哪个国家或地区。用途决定适用哪套规则，法域决定要不要额外披露。</li>
+    <li><strong>核模型与素材许可。</strong>找 LICENSE 与服务条款原文，确认你的用途被允许；要求署名、使用追踪或单独授权的，确认你能履行。</li>
+    <li><strong>核真人肖像与声音。</strong>是否可识别、是否取得同意、同意是否覆盖当前用途与修改方式；未成年人、逝者、公众人物要额外谨慎。</li>
+    <li><strong>核平台规则与标识。</strong>发布渠道是否允许 AI 内容、是否要求标注、是否有类目限制；按《标识办法》判断显式/隐式标识与主动声明。</li>
+    <li><strong>留档并准备下架预案。</strong>保存条款截图、同意书、参数与工作流、发布版本；想好出现问题时的替换与下架方式。</li>
+  </ol>
+
+  <p>这五步与 <a href="../reference/0004-rights-checklist.html">授权清单速查</a> 一一对应。清单不是形式：它让你在客户或平台追问时，能拿出「我核实了什么、依据是哪一版」，而不是凭印象回答。</p>
+
+  <div class="card">
+    <p class="card-title">练习 11：给一个交付写 rights 记录</p>
+    <p><strong>输入：</strong>选一个你做过或想做的交付（例如「用 AI 生成的咖啡店开业海报，含店主肖像，投放在本地社交平台」）。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>列出三个问题：谁拥有、能不能商用、要不要标识；每个问题写出你的初步答案与依据来源。</li>
+      <li>按五道门逐项写「已核实 / 未核实 / 不适用」，未核实的写出下一步去哪里核。</li>
+      <li>写出至少三类风险（例如肖像同意范围不足、模型许可禁止商用、平台要求标注），并各给一句缓解措施。</li>
+      <li>做一张记录表：文件、来源、日期、核实人、下次复核时间。</li>
+    </ol>
+    <p><strong>完成判据：</strong>记录表里每个「已核实」都有可点开的来源或可查的条款位置；三类风险各有一个具体动作（换素材、补授权、加标识、改渠道），而不是「注意一下」。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：AI 图一律没有版权。</strong>不能一概而论。不同法域对人类创作的要求不同，人的参与程度、表达控制与后期修改都会影响结论；中国法下还要看是否构成「具有独创性的智力成果」。把它当常识口号，容易在 client 合同里吃亏。</p>
+
+  <p><strong>误区二：模型开源就能商用。</strong>开源的是代码或权重，许可可能限制商用、要求署名或单独授权。FLUX.1 [dev] 与 [schnell] 的许可就不同；看到「开源」先读 LICENSE。</p>
+
+  <p><strong>误区三：平台没删就是合规。</strong>平台审核是抽样与滞后的，不能替代法律与合同判断；被投诉后下架，损失仍然是你的。</p>
+
+  <p><strong>误区四：删掉元数据就没人知道是 AI。</strong>《标识办法》明确禁止恶意删除、篡改、伪造、隐匿标识；这类操作既不合规，也不是本课会教的内容。正确做法是按规则标识，而不是隐藏。</p>
+
+  <p><strong>误区五：拿到「商用授权」就万事大吉。</strong>授权可能只覆盖模型输出，不覆盖你用的参考图、字体、真人肖像与音乐；交付前要把所有素材的来源串起来看。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 为什么「AI 图有没有版权」不能一句话回答？</summary>
+      <p>它取决于法域、人的创作性投入、表达控制与后期修改等因素；不同国家的判断框架不同，具体案件还要看证据。课程能给的是问题清单与条文位置，不是统一结论。</p>
+    </details>
+
+    <details>
+      <summary>2. 用他人照片做参考图生成，但没有公开发布，需要同意吗？</summary>
+      <p>制作与使用他人肖像本身就可能落入肖像权范围，「不发布」不等于「不侵权」；合理使用情形有限。稳妥做法是先取得同意，并写清用途与范围；具体判断请咨询专业人士。</p>
+    </details>
+
+    <details>
+      <summary>3. 平台条款与法律冲突时，按哪个？</summary>
+      <p>两者都要满足：法律是底线，平台条款是合同约束。取交集执行；如果平台条款更严，就按平台条款；如果平台条款更松，也不能突破法律。拿不准时先停下核实。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的具体用途、受众法域与素材来源告诉它，它可以帮你把五道门逐项过一遍，指出哪些是需要补授权的、哪些是可以用替代素材绕开的——但它不会替你下法律结论。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.gov.cn/guoqing/2021-10/29/content_5647633.htm" target="_blank" rel="noopener">《中华人民共和国著作权法》（2020 年修正）</a>
+    —— 读第三条（作品定义）与第十一条（作者），再看第二十四条（合理使用）。这三处是判断 AI 生成物时最常被引用的条文；先读原文，再看解读。<br />
+    对照阅读：<a href="https://www.copyright.gov/ai/Copyright-and-Artificial-Intelligence-Part-2-Copyrightability-Report.pdf" target="_blank" rel="noopener">美国版权局 AI 报告 Part 2：Copyrightability</a>——看它如何分析「人类作者身份」，理解不同法域的问题结构差异。<br />
+    上一讲：<a href="0010-commercial-workflows.html">第 10 讲 · 商业交付</a> · 下一讲：<a href="0012-detection-and-ethics.html">第 12 讲 · 鉴别与伦理</a> ·
+    速查：<a href="../reference/0004-rights-checklist.html">授权清单</a> ·
+    <a href="../reference/0002-model-selection-matrix.html">选型矩阵</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

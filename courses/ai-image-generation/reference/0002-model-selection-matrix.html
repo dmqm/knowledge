@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型选型矩阵 · AI 图片生成速查</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="导航">
+    <a class="tag" href="../lessons/0002-models-and-selection.html">第 2 讲 · 模型与选型</a>
+    <a class="tag" href="../lessons/0011-rights-and-platform-rules.html">第 11 讲 · 授权与规则</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 速查 0002</p>
+  <h1>场景 × 模型选型矩阵</h1>
+  <p class="lede">选型不是选「最强模型」，而是先过四道闸：能不能商用、能不能离线、需不需要结构控制、交期与批量允不允许试错。这张卡把四道闸和常见场景放在一起。</p>
+
+  <blockquote>
+    <p>模型版本、许可与产品线变化很快。本卡事实口径为「截至 2026-12」，核实日期 2026-12-11；具体许可与条款以官方仓库/官网当前文本为准。本卡不构成法律意见。</p>
+  </blockquote>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="ms-svg-title">
+      <title id="ms-svg-title">四道选型闸门：商用许可、离线与数据、控制需求、交期与批量</title>
+      <defs>
+        <marker id="ms-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash s-accent" x="10" y="10" width="400" height="34" rx="8" />
+      <text class="t-accent" x="24" y="31" font-size="12">需求：用途 + 交付规格 + 可接受的风险</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#ms-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="62" width="196" height="40" rx="7" />
+      <text x="20" y="79" font-size="11">① 商用许可</text>
+      <text class="t-muted" x="20" y="94" font-size="9">开源权重 ≠ 可商用；逐条读 LICENSE</text>
+
+      <rect class="f-bg s-rule" x="214" y="62" width="196" height="40" rx="7" />
+      <text x="224" y="79" font-size="11">② 离线与数据</text>
+      <text class="t-muted" x="224" y="94" font-size="9">素材能否上传？断网能否跑？</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M108 102 L108 114" marker-end="url(#ms-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M312 102 L312 114" marker-end="url(#ms-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="118" width="196" height="40" rx="7" />
+      <text x="20" y="135" font-size="11">③ 控制需求</text>
+      <text class="t-muted" x="20" y="150" font-size="9">结构/一致性/LoRA 是否必须</text>
+
+      <rect class="f-bg s-rule" x="214" y="118" width="196" height="40" rx="7" />
+      <text x="224" y="135" font-size="11">④ 交期与批量</text>
+      <text class="t-muted" x="224" y="150" font-size="9">能否试错？要不要 API？</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 158 L210 172" marker-end="url(#ms-arrow)" />
+
+      <rect class="f-surface s-rule" x="10" y="176" width="400" height="54" rx="8" />
+      <text x="24" y="194" font-size="11">候选集：开源本地栈（SDXL / SD3.5 / FLUX.1 / Qwen-Image）</text>
+      <text x="24" y="209" font-size="11">对照集：闭源服务（Midjourney / ChatGPT Images / 可灵 / 即梦 / Firefly）</text>
+      <text class="t-muted" x="24" y="223" font-size="9">两边不必二选一：常见做法是闭源出方案，开源做交付与批量</text>
+
+      <text class="t-muted" x="12" y="250" font-size="10">闸门顺序不能反：先排除不可用的许可，再谈画质。</text>
+      <text class="t-muted" x="12" y="268" font-size="10">任何一步答不上来，就先做一轮小样测试，而不是直接投产。</text>
+      <text class="t-muted" x="12" y="286" font-size="10">本图是决策顺序，不是模型排名。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从上往下过四道闸。任何一道闸不通过，候选集就缩小；四道都通过后，才在同一条水平线上比较画质与价格。把「哪个模型最好看」放在第一位的选型，通常会在许可或交付环节返工。</figcaption>
+  </figure>
+
+  <h2>四个先决条件</h2>
+
+  <table>
+    <caption>先回答这四问，再打开任何模型</caption>
+    <thead>
+      <tr><th>闸门</th><th>要问的问题</th><th>不合格的后果</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>商用许可</strong></td>
+        <td>权重/服务条款是否允许我的用途（含客户转售、广告投放）？是否要求署名或使用追踪？</td>
+        <td>交付后无法合法使用，返工成本最高</td>
+      </tr>
+      <tr>
+        <td><strong>离线与数据</strong></td>
+        <td>参考图能否上传到第三方？断网时能否继续工作？数据是否含个人信息？</td>
+        <td>隐私与合规风险；网络中断即停产</td>
+      </tr>
+      <tr>
+        <td><strong>控制需求</strong></td>
+        <td>是否需要锁构图、锁角色、局部改、批量一致？对应模型是否有 ControlNet / LoRA / 编辑能力？</td>
+        <td>只能靠抽卡，交期不可控</td>
+      </tr>
+      <tr>
+        <td><strong>交期与批量</strong></td>
+        <td>需要多少张、多久交、是否要 API 与队列？试错预算多少？</td>
+        <td>选错成本模型：按张计费 vs 自建显卡</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>场景矩阵：首选与备选</h2>
+
+  <table>
+    <caption>「首选」是默认路径，「备选」是约束变化时的替代；不是能力排名</caption>
+    <thead>
+      <tr><th>场景</th><th>首选路径</th><th>备选</th><th>主要风险</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>电商主图 / 产品图</td>
+        <td>开源本地栈 + 结构控制（深度/边缘）+ 局部重绘</td>
+        <td>闭源服务出概念图，再回本地复刻</td>
+        <td>产品细节被「美化」到与实物不符；平台对 AI 图有标识要求</td>
+      </tr>
+      <tr>
+        <td>角色设定 / 多图一致</td>
+        <td>开源本地栈 + LoRA 或参考图适配 + 固定种子</td>
+        <td>支持多轮编辑的闭源对话式产品</td>
+        <td>身份漂移、服装漂移；真人参考涉及肖像授权</td>
+      </tr>
+      <tr>
+        <td>海报 / 文字排版</td>
+        <td>文字渲染较强的模型出底图，文字用设计软件叠加</td>
+        <td>直接生成含文字的图（需逐字校对）</td>
+        <td>错字、乱码；字体版权；印刷色差</td>
+      </tr>
+      <tr>
+        <td>风格化插画 / 概念草图</td>
+        <td>闭源服务快速探索方向</td>
+        <td>开源 + 风格 LoRA 做系列化</td>
+        <td>风格来源的版权与署名争议</td>
+      </tr>
+      <tr>
+        <td>隐私敏感 / 内网</td>
+        <td>完全离线的开源栈</td>
+        <td>私有化部署的商用服务</td>
+        <td>硬件成本；模型更新滞后</td>
+      </tr>
+      <tr>
+        <td>大批量 / 定时产出</td>
+        <td>开源栈 + 工作流 JSON + API 队列</td>
+        <td>闭源 API（按量计费）</td>
+        <td>成本随量线性上涨；失败重试与筛选成本</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>许可口径（截至 2026-12，逐条以官方文本为准）</h2>
+
+  <table>
+    <caption>只列已核实到官方仓库的条目；未列出的不等于可商用</caption>
+    <thead>
+      <tr><th>模型族</th><th>公开许可信息</th><th>核实来源</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>FLUX.1 [schnell]</td>
+        <td>Apache-2.0</td>
+        <td>FLUX 官方仓库 README 许可表</td>
+      </tr>
+      <tr>
+        <td>FLUX.1 [dev] 及 Fill / Canny / Depth / Redux / Kontext 等</td>
+        <td>FLUX.1-dev 非商用许可；商用需另行授权</td>
+        <td>FLUX 官方仓库 README 许可表</td>
+      </tr>
+      <tr>
+        <td>Qwen-Image</td>
+        <td>Apache-2.0（README 明确写出）</td>
+        <td>Qwen-Image 官方仓库</td>
+      </tr>
+      <tr>
+        <td>SD3.5</td>
+        <td>代码 MIT；模型权重许可另见仓库 LICENSE 与 Stability 条款</td>
+        <td>SD3.5 官方仓库</td>
+      </tr>
+      <tr>
+        <td>HunyuanImage-3.0 / Lumina-Image 2.0</td>
+        <td>仓库含 LICENSE，商用条件需逐条核对</td>
+        <td>各自官方仓库</td>
+      </tr>
+      <tr>
+        <td>闭源服务</td>
+        <td>以服务条款为准（输出归属、商用范围、内容限制）</td>
+        <td>各平台条款页</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>厂商宣称 vs 第三方基准</h2>
+
+  <div class="card">
+    <p class="card-title">看到「最强」先问三件事</p>
+    <ul>
+      <li><strong>谁说的？</strong>厂商发布页（如「文字渲染更强」「原生 8K」）是宣称；HEIM、GenEval、T2I-CompBench++、HPSv2 是第三方基准，但各有自己的提示集与评审方式。</li>
+      <li><strong>比的是什么？</strong>对齐、组合推理、文字、美感、速度是不同维度；一个总分不能替你决定「电商主图能不能用」。</li>
+      <li><strong>什么时候比的？</strong>基准跑在某个月份的版本上；模型迭代后结论可能失效。引用时带日期。</li>
+    </ul>
+  </div>
+
+  <p><strong>实操建议：</strong>用同一组 6–10 条提示词，在自己的硬件与交付规格下做 A/B；记录模型版本、参数、耗时与失败类型。这个小型测试比任何排行榜都更接近你的真实成本。</p>
+
+  <p class="foot">
+    <strong>配套讲义：</strong>
+    <a href="../lessons/0002-models-and-selection.html">第 2 讲 · 模型与产品格局及选型</a> ·
+    <a href="../lessons/0011-rights-and-platform-rules.html">第 11 讲 · 版权、授权与平台规则</a><br />
+    来源：<a href="https://github.com/black-forest-labs/flux" target="_blank" rel="noopener">FLUX 官方仓库（许可表）</a> ·
+    <a href="https://github.com/QwenLM/Qwen-Image" target="_blank" rel="noopener">Qwen-Image 官方仓库</a> ·
+    <a href="https://github.com/Stability-AI/sd3.5" target="_blank" rel="noopener">SD3.5 官方仓库</a> ·
+    <a href="https://arxiv.org/abs/2311.04287" target="_blank" rel="noopener">HEIM 评测框架</a><br />
+    其他速查：<a href="../reference/0001-prompt-template.html">提示词模板</a> ·
+    <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../reference/0004-rights-checklist.html">授权清单</a>
+  </p>
+
+</body>
+</html>

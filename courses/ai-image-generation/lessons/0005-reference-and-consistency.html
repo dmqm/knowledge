@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 5 讲 · 让同一个人出现两次：参考图与一致性</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0006-local-workflow.html">第 6 讲 · 本地工作流 →</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 5 讲</p>
+  <h1>让同一个人出现两次：参考图与一致性</h1>
+  <p class="lede">一句话目标：读完这一讲，你能判断「必须保持不变的是哪一项」，并在图生图、参考图适配、指令编辑与 LoRA 之间选出合适的一条，而不是把所有参考图一股脑丢给模型。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0004-aesthetic-control.html">← 上一讲 · 第 4 讲 · 审美控制</a>
+    &nbsp;·&nbsp; <a href="0006-local-workflow.html">下一讲 · 第 6 讲 · 本地工作流 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲涉及真人参考图与肖像使用，属教育信息，不构成法律意见。使用他人照片前请取得同意；具体授权与平台规则见第 11 讲与授权清单。</p>
+  </blockquote>
+
+  <h2>引子：三张图，三个不同的人</h2>
+
+  <p>你想做一个角色设定：正面、侧面、背面三张。第一张很满意，第二张脸变了，第三张连发型和衣服都换了。你加大提示词里的外貌描述，结果三张都变得更「标准」，却都不像第一张。</p>
+
+  <p>这不是提示词不够长，而是一致性本身有多个维度：<strong>身份</strong>（五官、脸型、肤色）、<strong>造型</strong>（发型、服装、配饰）、<strong>风格</strong>（渲染方式、色调）、<strong>构图</strong>（姿势、视角、背景）。不同方法锁住的是不同维度；用错方法，就会「锁住了风格，丢了身份」。</p>
+
+  <p>这一讲先讲机制，再给一张「保什么 → 用什么」的决策表。最后要建立一个现实预期：一致性是概率问题，不是开关；目标是让失败可发现、可修正，而不是承诺 100% 相同。</p>
+
+  <h2>机制：图生图——用「加噪再去噪」保留多少原图</h2>
+
+  <p>图生图（img2img）的机制来自 SDEdit：把参考图加噪到某个强度，再从那个强度开始反向去噪（<a href="https://arxiv.org/abs/2108.01073" target="_blank" rel="noopener">arXiv:2108.01073</a>）。加噪越少，模型能改的空间越小，结果越接近原图；加噪越多，自由度越大，越容易偏离。</p>
+
+  <p>这就是「重绘幅度」（denoising strength）的含义：它不是「风格强度」，而是<strong>保真度与自由度的交换</strong>。低幅度适合修色、换材质、轻微改光；高幅度适合换构图、换背景，但身份与造型也会跟着漂。很多人把幅度拉到 0.8 以上还想「保持这个人」，本质上是要求模型在几乎完全重画的情况下记住原图，失败是必然的。</p>
+
+  <p>图生图还有一个隐性变量：参考图本身的构图会「渗」进结果。参考图是正面半身，你要求背面全身，模型往往仍会保留正面姿态的痕迹。要换视角，单靠 img2img 不够，需要姿态或深度条件，或者换用支持多视角参考的方法。</p>
+
+  <h2>机制：参考图适配与指令编辑——两种不同的「看图」方式</h2>
+
+  <p>参考图适配（以 IP-Adapter 为代表）不是从参考图加噪，而是把参考图的特征抽出来，作为一种额外的条件注入文本条件（<a href="https://arxiv.org/abs/2308.06721" target="_blank" rel="noopener">arXiv:2308.06721</a>）。它更像「给模型看一张图，说照这个感觉来」，对风格与身份的迁移有效，但对精确构图与姿势的控制较弱。FLUX 的 Redux 属于同类思路：把参考图作为变体条件。</p>
+
+  <p>指令编辑（如 FLUX.1 Kontext、Qwen-Image-Edit）走的是另一条路：把「原图 + 一句修改指令」一起输入，模型只改指令涉及的部分，其余尽量保留。FLUX 官方文档把 Kontext 定位为图像编辑模型（<a href="https://github.com/black-forest-labs/flux/blob/main/docs/image-editing.md" target="_blank" rel="noopener">docs/image-editing.md</a>）；通义在 Qwen-Image-Edit 的发布说明里强调身份保持与指令跟随（<a href="https://qwen.ai/blog?id=qwen-image-edit-2511" target="_blank" rel="noopener">官方博客</a>，厂商宣称）。这类方法适合「换背景、换衣服颜色、去掉一个物体」，但不适合从零生成一个新姿势。</p>
+
+  <p>还有第三条路：LoRA。它不依赖参考图注入，而是用少量图训练一个低秩增量，把主体或风格「写进」模型权重。它的一致性通常最稳，但需要训练成本，且对数据集质量敏感——第 7 讲专门展开。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l5-svg-title">
+      <title id="l5-svg-title">四种一致性路径：图生图、参考图适配、指令编辑、LoRA，以及各自锁住的维度</title>
+      <defs>
+        <marker id="l5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash s-accent" x="10" y="10" width="400" height="30" rx="6" />
+      <text class="t-accent" x="24" y="30" font-size="11">先问：必须不变的是哪一项？</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 40 L210 52" marker-end="url(#l5-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="56" width="94" height="64" rx="6" />
+      <text x="20" y="74" font-size="10">图生图</text>
+      <text class="t-muted" x="20" y="90" font-size="8">锁：整体构图</text>
+      <text class="t-muted" x="20" y="104" font-size="8">弱：身份细节</text>
+      <text class="t-muted" x="20" y="118" font-size="8">调：重绘幅度</text>
+
+      <rect class="f-bg s-rule" x="112" y="56" width="94" height="64" rx="6" />
+      <text x="122" y="74" font-size="10">参考适配</text>
+      <text class="t-muted" x="122" y="90" font-size="8">锁：风格/气质</text>
+      <text class="t-muted" x="122" y="104" font-size="8">弱：精确姿势</text>
+      <text class="t-muted" x="122" y="118" font-size="8">调：适配强度</text>
+
+      <rect class="f-bg s-rule" x="214" y="56" width="94" height="64" rx="6" />
+      <text x="224" y="74" font-size="10">指令编辑</text>
+      <text class="t-muted" x="224" y="90" font-size="8">锁：未提及区域</text>
+      <text class="t-muted" x="224" y="104" font-size="8">弱：大改姿势</text>
+      <text class="t-muted" x="224" y="118" font-size="8">调：指令粒度</text>
+
+      <rect class="f-bg s-rule" x="316" y="56" width="94" height="64" rx="6" />
+      <text x="326" y="74" font-size="10">LoRA</text>
+      <text class="t-muted" x="326" y="90" font-size="8">锁：身份/风格</text>
+      <text class="t-muted" x="326" y="104" font-size="8">弱：未见姿势</text>
+      <text class="t-muted" x="326" y="118" font-size="8">调：强度/数据集</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 120 L210 138" marker-end="url(#l5-arrow)" />
+
+      <rect class="f-surface s-rule" x="10" y="142" width="400" height="52" rx="7" />
+      <text x="24" y="160" font-size="11">失败模式：身份漂移 / 服装漂移 / 风格渗入 / 背景污染 / 姿势锁死</text>
+      <text class="t-muted" x="24" y="176" font-size="9">判断方法：把「必须不变」列成 3–5 项，每张图逐项打勾，而不是整体感觉</text>
+
+      <text class="t-muted" x="12" y="214" font-size="10">没有一种方法能同时锁住所有维度；组合使用才是常态。</text>
+      <text class="t-muted" x="12" y="232" font-size="10">优先级：身份 > 造型 > 风格 > 背景；先保最重要的，再放次要的。</text>
+      <text class="t-muted" x="12" y="250" font-size="10">真人参考图：先取得同意，再谈技术。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>四列是四条路径，每列标了「锁住什么、弱在哪、调什么」。先确定必须不变的维度，再选路径：要保整体构图用图生图，要保气质用参考适配，要改一处用指令编辑，要长期稳定用 LoRA。组合使用很常见，但每加一条路径，就多一个要调的变量。</figcaption>
+  </figure>
+
+  <h2>证据：这些方法的边界在哪</h2>
+
+  <p>SDEdit 的论文把「加噪强度」与「保真度」的关系讲得很清楚：强度是连续谱，不是二值开关（<a href="https://arxiv.org/abs/2108.01073" target="_blank" rel="noopener">arXiv:2108.01073</a>）。这直接支持一个操作原则：想保身份，幅度就要低；想换构图，就要接受身份会变，并用别的条件补回来。</p>
+
+  <p>IP-Adapter 的论文显示，图像提示可以作为与文本兼容的额外条件，改善风格与主体相似度（<a href="https://arxiv.org/abs/2308.06721" target="_blank" rel="noopener">arXiv:2308.06721</a>）。但论文也展示了它的局限：精确空间控制仍要靠结构条件。DreamBooth 则证明少量主体照片可以绑定一个标识符，实现主体驱动生成（<a href="https://arxiv.org/abs/2208.12242" target="_blank" rel="noopener">arXiv:2208.12242</a>），代价是训练与过拟合风险。</p>
+
+  <p>指令编辑类模型的证据目前以厂商技术报告与发布说明为主。它们通常展示「改一处、其余不变」的样例，但样例是精选的；真实使用中，指令粒度、原图复杂度、文字区域都会影响成功率。本课把它们标为「厂商宣称」，建议你自己用 10 组真实素材做回归测试，再决定是否放进生产流程。</p>
+
+  <p>一致性评估没有统一标准。实践中可用「同一主体的多视角/多表情/多场景」小测试集，逐项检查身份、造型、风格、背景是否漂移；这比单看一张图可靠。第 7 讲会给出更完整的评估套件。</p>
+
+  <h2>决策链：保什么，用什么</h2>
+
+  <ol class="flow">
+    <li><strong>列出「必须不变」的 3–5 项。</strong>例如：脸型与五官、发色与发型、服装主色、整体画风。写下来，后面逐项验收。</li>
+    <li><strong>要保整体构图 → 图生图 + 低到中幅度。</strong>先用 0.3–0.5 试，观察身份是否还稳；不稳就继续降，或改用结构条件锁构图。</li>
+    <li><strong>要保气质/风格 → 参考图适配。</strong>用一张干净的参考图，避免背景杂乱；适配强度从中档开始，过强会让每张图都像参考图的复制。</li>
+    <li><strong>只改一处 → 指令编辑或局部重绘。</strong>指令要具体（「把外套换成深蓝色」而不是「换个风格」）；改完检查未提及区域是否被误改。</li>
+    <li><strong>要长期稳定 → LoRA。</strong>准备 15–40 张多角度、多表情、光照多样的图，训练后用一个独立测试集评估；不要用训练图自评。</li>
+    <li><strong>组合时只加一个变量。</strong>例如「LoRA + 固定种子」先跑通，再加姿态控制；一次加两个，失败无法归因。</li>
+    <li><strong>验收按清单打勾。</strong>身份、造型、风格、背景四项各自通过/不通过；不通过就回到对应路径，而不是整张重抽。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">练习 5：角色三视图</p>
+    <p><strong>输入：</strong>一张你自己拍摄或已获授权的角色参考图（不要用名人或未授权真人照片）；一段固定的角色描述（年龄、发型、服装、气质）。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>用参考图适配 + 固定种子，生成正面、侧面、背面各 2 张，共 6 张；提示词只改视角词，其他不动。</li>
+      <li>把 6 张按「脸型一致、发型一致、服装一致、画风一致」四项打勾，统计每项通过率。</li>
+      <li>对通过率最低的一项，只调整一个变量（适配强度或重绘幅度），再生成 3 张，观察是否改善。</li>
+      <li>写出结论：在这套素材下，哪种路径能把哪一项稳定住，哪一项仍然会漂。</li>
+    </ol>
+    <p><strong>完成判据：</strong>你能给出四项通过率的具体数字，并指出「哪一项是当前方法的瓶颈」；改善轮里只有一个变量发生变化。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：重绘幅度越高越有创意。</strong>幅度高确实更自由，但也更容易丢身份与造型。创意应该来自条件与提示词的变化，而不是单纯把保真度调低。</p>
+
+  <p><strong>误区二：参考图越多越好。</strong>多张风格冲突的参考图会让模型平均化，结果谁也不像。一张干净、光照均匀、主体明确的主参考，通常比五张杂图有效。</p>
+
+  <p><strong>误区三：指令编辑可以替代一切。</strong>指令编辑擅长局部修改，不擅长从零换姿势或大幅重构。需要新姿势时，姿态条件或重新生成更可靠。</p>
+
+  <p><strong>误区四：LoRA 训练完就一劳永逸。</strong>LoRA 会过拟合训练图的光照、角度与背景；换场景后仍可能漂移。要用独立测试集评估，并保留基座模型的回退方案。</p>
+
+  <p><strong>误区五：先用真人照片再说授权。</strong>肖像权与平台规则不因「只是练习」而消失；公开发布、商用、二次传播的门槛更高。先同意，后生成，是成本最低的顺序。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 为什么「重绘幅度 0.8 + 保持同一个人」通常失败？</summary>
+      <p>0.8 意味着大部分内容被重新生成，原图只提供很弱的结构约束；身份细节没有足够条件被保留。要保身份，应降低幅度，或用参考适配/LoRA 额外注入身份信息。</p>
+    </details>
+
+    <details>
+      <summary>2. 参考图适配与 LoRA，什么时候选哪个？</summary>
+      <p>临时项目、只需要「像这个气质」，用参考适配，零训练成本；长期系列、需要跨场景稳定身份，用 LoRA，但要做数据集与评估。两者也可以叠加，但要先分别跑通。</p>
+    </details>
+
+    <details>
+      <summary>3. 一致性验收为什么要列「必须不变」的清单？</summary>
+      <p>因为「像不像」是整体感觉，容易被风格与构图掩盖。列成身份、造型、风格、背景四项后，你能定位是哪一项漂移，并回到对应路径修正，而不是盲目重抽。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你手上的参考图与「必须不变清单」发给它，它可以帮你判断该走哪条路径，并设计一个只在单一变量上变化的对照实验。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2108.01073" target="_blank" rel="noopener">SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations（Meng 等, ICLR 2022）</a>
+    —— 读它对「加噪强度」的定义与实验。理解强度是连续谱，你就不会再问「为什么 0.8 保不住脸」这类问题。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2308.06721" target="_blank" rel="noopener">IP-Adapter</a>——看图像提示如何作为额外条件注入，以及它在空间控制上的局限。<br />
+    上一讲：<a href="0004-aesthetic-control.html">第 4 讲 · 审美控制</a> · 下一讲：<a href="0006-local-workflow.html">第 6 讲 · 本地工作流</a> ·
+    速查：<a href="../reference/0001-prompt-template.html">提示词模板</a> ·
+    <a href="../reference/0004-rights-checklist.html">授权清单</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

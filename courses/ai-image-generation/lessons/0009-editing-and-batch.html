@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 9 讲 · 改一张与出一批：局部重绘、扩图、超分与筛选</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0010-commercial-workflows.html">第 10 讲 · 商业交付 →</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 9 讲</p>
+  <h1>改一张与出一批：局部重绘、扩图、超分与筛选</h1>
+  <p class="lede">一句话目标：读完这一讲，你能判断一个问题该「局部改」还是「整张重抽」，能用蒙版与重绘幅度控制改动范围，并用接触表与失败分类把批量出图变成可验收的流程。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0008-structural-control.html">← 上一讲 · 第 8 讲 · 结构控制</a>
+    &nbsp;·&nbsp; <a href="0010-commercial-workflows.html">下一讲 · 第 10 讲 · 商业交付 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0003-workflow-map.html">工作流地图</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是操作方法，不构成法律意见；修改他人作品、真人肖像或平台内容前，请按第 11 讲核实授权与平台规则。</p>
+  </blockquote>
+
+  <h2>引子：整张重抽，是最贵的修图方式</h2>
+
+  <p>一张图九成满意，只有袖口多了一只手。你重新抽了二十张，终于有一张袖口对了，但脸又变了。时间花掉了，问题却没被「解决」，只是被「碰巧避开」。</p>
+
+  <p>局部重绘（inpainting）解决的正是这类问题：只在蒙版区域重新去噪，蒙版外尽量保留。扩图（outpainting）则把画布向外延展，让模型补全边缘。超分（super-resolution）在放大时补充细节。三者都属于「编辑」，与「从零生成」是两种工作方式。</p>
+
+  <p>批量则是另一个维度：当你需要几十张候选时，关键不再是单张技巧，而是<strong>筛选流程</strong>——怎样命名、怎样看接触表、怎样记录失败类型、怎样避免「越选越差」。</p>
+
+  <h2>机制：局部重绘——只让蒙版里重新去噪</h2>
+
+  <p>局部重绘的基本做法是：把原图编码到潜空间，在蒙版区域加入噪声，再以原图为条件去噪。RePaint 的工作说明了这条路线的核心难点：蒙版边界处容易出现不一致，需要用「重采样/回填」等策略让边缘过渡自然（<a href="https://arxiv.org/abs/2201.09865" target="_blank" rel="noopener">arXiv:2201.09865</a>）。工程上对应的操作就是：蒙版留余量、边缘羽化、重绘幅度适中。</p>
+
+  <p>三个参数决定结果。第一是<strong>蒙版范围</strong>：只框住问题本身，模型缺少上下文；框得略大，模型有足够信息衔接，但可能改动不该改的地方。第二是<strong>重绘幅度</strong>：太低改不动，太高会把周围也重画。第三是<strong>上下文</strong>：有些实现会把蒙版外的潜变量一起参与注意力计算，有些则只处理蒙版内；后者更快，但边缘更容易露馅。</p>
+
+  <p>FLUX Fill 把局部重绘与扩图放在同一个模型能力下：给一张图与一个蒙版，模型补全蒙版区域（<a href="https://github.com/black-forest-labs/flux/blob/main/docs/fill.md" target="_blank" rel="noopener">官方文档</a>）。扩图可以理解为「把蒙版扩展到画布外」的特例。不同工具对蒙版格式（黑白图、alpha 通道）要求不同，但逻辑一致：<strong>白色/不透明区域是要改的地方</strong>。</p>
+
+  <p>扩图还有一个常被忽略的约束：新画布的比例会改变构图重心。原图主体偏左，向右扩图会得到大量空白；向下扩图可能切断脚部。扩图前先想清楚「新增区域要放什么」，并在提示词里描述它，而不是让模型自由发挥。</p>
+
+  <h2>机制：超分是「生成细节」，不是「恢复真值」</h2>
+
+  <p>超分分两类。传统插值/滤波只是把像素放大，细节不会增加；基于学习的超分（如 Real-ESRGAN）会用训练学到的先验补出纹理，处理真实场景的模糊、噪点与压缩伪影（<a href="https://arxiv.org/abs/2107.10833" target="_blank" rel="noopener">arXiv:2107.10833</a>）；生成式恢复（如 SUPIR）进一步用大规模生成模型补细节（<a href="https://arxiv.org/abs/2401.13627" target="_blank" rel="noopener">arXiv:2401.13627</a>）。</p>
+
+  <p>关键区别是：<strong>补出来的细节不是原图里真实存在的</strong>。对设计稿、商品图、证件类素材，这意味着不能把超分结果当「原始证据」；对艺术创作，这通常没问题，但要检查是否改变了身份、文字与产品特征。人脸修复尤其危险：它会把不像的部分「修得像」，从而改变一个人的相貌。</p>
+
+  <p>工程上还有分块（tiled）超分：把大图切块分别放大再拼接，降低显存；代价是块与块之间可能出现接缝或纹理重复。验收时要看接缝、纹理重复、文字边缘与整体锐度，而不是只看「变清楚了」。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l9-svg-title">
+      <title id="l9-svg-title">局部重绘的闭环：蒙版、加噪、带上下文去噪、融合与验收；以及批量筛选漏斗</title>
+      <defs>
+        <marker id="l9-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="10" y="12" width="190" height="42" rx="6" />
+      <text x="20" y="30" font-size="10">原图 + 蒙版</text>
+      <text class="t-muted" x="20" y="44" font-size="8">蒙版略大于问题，边缘羽化</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 54 L105 70" marker-end="url(#l9-arrow)" />
+
+      <rect class="f-wash" x="10" y="74" width="190" height="42" rx="6" />
+      <text class="t-accent" x="20" y="92" font-size="10">蒙版区域加噪</text>
+      <text class="t-muted" x="20" y="106" font-size="8">幅度决定改动力度</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 116 L105 132" marker-end="url(#l9-arrow)" />
+
+      <rect class="f-surface s-rule" x="10" y="136" width="190" height="46" rx="6" />
+      <text x="20" y="154" font-size="10">带上下文去噪</text>
+      <text class="t-muted" x="20" y="168" font-size="8">蒙版外信息用于衔接</text>
+      <text class="t-muted" x="20" y="180" font-size="8">边界不一致是主要失败</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M105 182 L105 198" marker-end="url(#l9-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="202" width="190" height="38" rx="6" />
+      <text x="20" y="220" font-size="10">融合与验收</text>
+      <text class="t-muted" x="20" y="234" font-size="8">边缘、颜色、纹理、身份</text>
+
+      <rect class="f-surface s-rule" x="220" y="12" width="190" height="52" rx="7" />
+      <text x="232" y="30" font-size="10">批量漏斗</text>
+      <text class="t-muted" x="232" y="44" font-size="8">生成 N 张 → 接触表粗筛</text>
+      <text class="t-muted" x="232" y="56" font-size="8">→ 清单细评 → 定稿 1–2 张</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M315 64 L315 80" marker-end="url(#l9-arrow)" />
+      <rect class="f-bg s-rule" x="220" y="84" width="190" height="44" rx="7" />
+      <text x="232" y="102" font-size="10">失败分类</text>
+      <text class="t-muted" x="232" y="116" font-size="8">主体错 / 文字错 / 伪影 / 风格偏</text>
+      <text class="t-muted" x="232" y="126" font-size="8">每类计数，决定下一轮改什么</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M315 128 L315 144" marker-end="url(#l9-arrow)" />
+      <rect class="f-bg s-rule" x="220" y="148" width="190" height="44" rx="7" />
+      <text x="232" y="166" font-size="10">命名与元数据</text>
+      <text class="t-muted" x="232" y="180" font-size="8">日期/版本/种子/参数/用途</text>
+      <text class="t-muted" x="232" y="190" font-size="8">没有命名的批次等于没有发生</text>
+
+      <text class="t-muted" x="10" y="262" font-size="10">判断顺序：能局部改就不整张重抽；能改条件就不加步数。</text>
+      <text class="t-muted" x="10" y="280" font-size="10">超分与修复只改「看起来怎样」，不改「事实是什么」。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>左边是局部重绘闭环：蒙版 → 加噪 → 带上下文去噪 → 融合验收；右边是批量漏斗：先粗筛再细评，失败要分类计数，最后必须命名留档。两边共同的验收点是「边缘与身份有没有被改坏」，而不是「整体是否更清楚」。</figcaption>
+  </figure>
+
+  <h2>机制：批量不是「多抽几张」，而是可统计的流程</h2>
+
+  <p>批量出图的价值在于「用数量换信息」：同一提示词跑不同种子，能看出哪些特征稳定、哪些漂移；跑不同参数，能看出拐点。但如果只是把图堆在文件夹里，数量只会增加筛选负担。</p>
+
+  <p>一个可用的批量流程至少包含四件事。第一，<strong>命名规范</strong>：批次号、提示词版本、种子、关键参数写进文件名或 sidecar 文件。第二，<strong>接触表</strong>：把候选缩略图拼成一张总览，先按「主体对不对、有没有明显伪影」粗筛。第三，<strong>失败分类</strong>：把废片按「主体错、文字错、结构错、伪影、风格偏」计数，决定下一轮改哪一环。第四，<strong>元数据</strong>：保存工作流与参数，确保定稿可复现。</p>
+
+  <p>批量也可以通过 API 做：把工作流提交为任务，按参数列表循环，收集输出。ComfyUI 官方文档给出了 API 示例（<a href="https://docs.comfy.org/development/comfyui-server/api-examples" target="_blank" rel="noopener">docs.comfy.org</a>）。这适合「参数扫描」与「定时产出」，但需要自己实现失败重试、去重与质检；不要假设 API 返回的每张图都可用。</p>
+
+  <h2>证据：这些方法的边界</h2>
+
+  <p>RePaint 说明了局部重绘的机制与边界：蒙版边界的连续性需要额外处理，不是「框选后重画」就自动无缝（<a href="https://arxiv.org/abs/2201.09865" target="_blank" rel="noopener">arXiv:2201.09865</a>）。FLUX Fill 的官方文档给出 inpaint/outpaint 的输入约定（<a href="https://github.com/black-forest-labs/flux/blob/main/docs/fill.md" target="_blank" rel="noopener">文档</a>），但样例是精选的；真实素材的边缘、文字、透明物仍会失败。</p>
+
+  <p>超分方面，Real-ESRGAN 的贡献是把真实退化（模糊、噪点、压缩）纳入训练（<a href="https://arxiv.org/abs/2107.10833" target="_blank" rel="noopener">arXiv:2107.10833</a>）；SUPIR 展示了用生成模型做规模化恢复的可能（<a href="https://arxiv.org/abs/2401.13627" target="_blank" rel="noopener">arXiv:2401.13627</a>）。两者都支持「补细节」，也都不承诺「还原真值」。这两句话在验收时非常关键：你要检查的是「有没有编造」，而不只是「清不清晰」。</p>
+
+  <p>批量的证据主要来自工具文档与工程实践，没有统一的学术基准。ComfyUI 的 API 与工作流 JSON 能保证「同一流程可重复提交」，但筛选质量仍取决于你的清单与人工判断。</p>
+
+  <h2>决策链：先诊断，再决定改哪里</h2>
+
+  <ol class="flow">
+    <li><strong>先分类问题。</strong>主体错、结构错、文字错、伪影、风格偏——不同类型对应不同修法。主体错通常要重抽或换条件；局部伪影才适合重绘。</li>
+    <li><strong>能局部改就不整张重抽。</strong>框选问题区域，蒙版略大于问题，边缘羽化；先低幅度试，逐步加。</li>
+    <li><strong>要扩画布，先想新增区域放什么。</strong>扩图不是「自动补边」，是「生成新内容」；提示词要描述新增区域，画幅比例要一次定好。</li>
+    <li><strong>超分只用于「放大展示」。</strong>不要用它修复错误、恢复文字或改变身份；放大后逐项检查文字、五官、产品细节。</li>
+    <li><strong>批量先定筛选清单。</strong>粗筛看主体与伪影，细评看构图、光线、文字与用途；每类失败计数。</li>
+    <li><strong>定稿留三样：</strong>成片、工作流 JSON、参数与种子。没有这三样，下一批无法复用经验。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">练习 9：十二张批量与一张接触表</p>
+    <p><strong>输入：</strong>一条固定提示词，固定模型与参数，只变种子，生成 12 张。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>把 12 张缩略图拼成一张接触表（3×4），按顺序编号。</li>
+      <li>按「主体正确、构图成立、无明显伪影、可用于目标用途」四项做通过/不通过标记。</li>
+      <li>统计通过率，并把不通过的原因归入五类（主体/结构/文字/伪影/风格）。</li>
+      <li>选 2 张进入下一轮：一张直接可用，一张需要局部修；写出各自的下一步动作。</li>
+    </ol>
+    <p><strong>完成判据：</strong>你能给出 12 张的通过率与失败分类计数，并说明「下一轮该改提示词、改条件还是只换种子」；两张入选图各有明确的下一步，而不是「再抽抽看」。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：蒙版贴着问题边缘画。</strong>没有上下文，模型无法衔接颜色与纹理，边缘会露馅。蒙版要略大，并留羽化过渡。</p>
+
+  <p><strong>误区二：重绘幅度拉高才「改得动」。</strong>幅度过高会把周围一起重画，破坏未选区。先低后高，逐档试。</p>
+
+  <p><strong>误区三：超分能修复一切。</strong>超分补的是「看起来合理的细节」，可能编造文字、改变五官、扭曲产品标志。修复与放大是两件事。</p>
+
+  <p><strong>误区四：批量只看最好的一张。</strong>批量要算通过率与失败分布；只看最好的一张，会低估返工成本，也会掩盖系统性问题。</p>
+
+  <p><strong>误区五：文件名随手起。</strong>「final_final(3).png」无法追溯参数与版本；下一批想复用经验时，你找不到它对应的工作流。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 局部重绘为什么要在蒙版边缘留余量？</summary>
+      <p>模型需要蒙版外的上下文来衔接颜色、纹理与光照；蒙版贴边会让过渡区缺少信息，产生硬边或色差。留余量 + 羽化是让边缘自然的最低成本做法。</p>
+    </details>
+
+    <details>
+      <summary>2. 超分把一张模糊的人像「修清楚」了，可以直接当原图使用吗？</summary>
+      <p>不能。超分补出的细节不是原始信息，可能改变五官、文字与产品特征。它适合展示与印刷放大，不适合作为证据、证件或需要保真的交付；涉及真人时还要考虑肖像与同意范围。</p>
+    </details>
+
+    <details>
+      <summary>3. 批量筛选为什么要做失败分类？</summary>
+      <p>分类能把「废片多」变成「哪一环出了问题」：主体错多说明提示词/条件不足，文字错多说明模型不擅长，伪影多说明参数或模型版本有问题。没有分类，下一轮只能盲目重抽。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你那张「九成满意」的图和问题区域发给它，它可以帮你判断该用局部重绘、扩图还是重抽，并给出蒙版范围与重绘幅度的起始值。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2201.09865" target="_blank" rel="noopener">RePaint: Inpainting using Denoising Diffusion Probabilistic Models（Lugmayr 等, CVPR 2022）</a>
+    —— 读它关于蒙版边界与重采样的部分。理解「为什么边缘会不一致」，你就不会再把蒙版贴着问题画。<br />
+    对照阅读：<a href="https://github.com/black-forest-labs/flux/blob/main/docs/fill.md" target="_blank" rel="noopener">FLUX Fill 文档</a>——看 inpaint / outpaint 的输入约定，理解「扩图也是局部生成」。<br />
+    上一讲：<a href="0008-structural-control.html">第 8 讲 · 结构控制</a> · 下一讲：<a href="0010-commercial-workflows.html">第 10 讲 · 商业交付</a> ·
+    速查：<a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../reference/0001-prompt-template.html">提示词模板</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

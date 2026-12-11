@@ -69,6 +69,12 @@
       ]
     },
     {
+      "name": "生活与宠物",
+      "description": "从机制到决策,学会负责地养猫养狗",
+      "order": 10,
+      "courses": ["pets"]
+    },
+    {
       "name": "影视与创作",
       "description": "把短剧从选题做到投流发行",
       "order": 11,
@@ -82,10 +88,11 @@
       "courses": ["ai-novel-writing"]
     },
     {
-      "name": "生活与宠物",
-      "description": "从机制到决策,学会负责地养猫养狗",
-      "order": 10,
-      "courses": ["pets"]
+      "name": "AI 创作",
+      "description": "把 AI 出图从抽卡变成可控流程",
+      "order": 12,
+      "color": "aesthetic",
+      "courses": ["ai-image-generation"]
     }
   ],
   "series": [
@@ -193,6 +200,11 @@
     "ai-novel-writing": {
       "tags": ["AI写作", "小说", "创作", "工作流"],
       "summary": "从构思到改稿的 AI 小说实战流水线"
+    },
+    "ai-image-generation": {
+      "tags": ["AI 绘画", "提示词", "工作流"],
+      "summary": "把 AI 出图从抽卡变成可复现的流程",
+      "related": ["photography"]
     }
   }
 }

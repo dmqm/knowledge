@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 4 讲 · 审美不是形容词：构图、光线、色彩的可用控制</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0005-reference-and-consistency.html">第 5 讲 · 参考图与一致性 →</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 4 讲</p>
+  <h1>审美不是形容词：构图、光线、色彩的可用控制</h1>
+  <p class="lede">一句话目标：读完这一讲，你能把「高级感」拆成构图、光线、色彩与风格四层可指认的控制项，用一张评分清单挑图，而不是靠「哪张顺眼」。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0003-prompt-structure.html">← 上一讲 · 第 3 讲 · 提示词结构</a>
+    &nbsp;·&nbsp; <a href="0005-reference-and-consistency.html">下一讲 · 第 5 讲 · 参考图与一致性 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-template.html">提示词模板</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是教育与操作方法，不构成法律意见；涉及风格参考、真人肖像与商用发布，请按第 11 讲核实授权与平台规则。</p>
+  </blockquote>
+
+  <h2>引子：「高级感」是一个无法执行的要求</h2>
+
+  <p>客户说「要高级一点」，你加了「cinematic、minimal、luxury、8k、masterpiece」，图确实变了，但没人能说清是哪里变高级了。下一次换一个主体，同一串词又失效。问题不在词不够多，而在于「高级感」没有被拆成可指认的视觉变量。</p>
+
+  <p>审美的可用控制至少分四层：<strong>画幅与用途</strong>决定构图边界，<strong>构图</strong>决定视线落在哪里，<strong>光线</strong>决定体积与情绪，<strong>色彩与风格</strong>决定整体质感。四层里，前三层相对客观、可检查；第四层最主观，也最容易被风格词带偏。这一讲按这个顺序拆。</p>
+
+  <h2>机制：构图——先决定视线落在哪里</h2>
+
+  <p>构图不是「三分法」这一条规则，而是一组可描述的变量：景别（特写/中景/全景）、视角（平视/俯视/低角度/鸟瞰）、主体位置（中心/三分点/边缘）、前中后景的层次、引导线、留白比例。这些变量在提示词里都能写成具体短语，也都能在出图后逐项检查。</p>
+
+  <p>为什么它们有效？因为模型在训练中见过大量「同一语义、不同构图」的图文对，构图词会把生成推向某一类空间布局。但它们不是精确指令：你写「主体在右三分之一」，模型可能只做到「偏右」。所以构图控制的可靠做法是「提示词给方向 + 结构图给硬约束」：需要精确时，用边缘图或深度图锁定，而不是反复改词。</p>
+
+  <p>画幅先于构图。4:5 竖幅适合人像与商品详情页，16:9 适合横幅与视频封面，1:1 适合头像与社交卡片。画幅一变，同样的「中景 + 留白」可能立刻不成立；很多「构图不对」其实是画幅选错。生成前先定画幅，再谈构图。</p>
+
+  <h2>机制：光线——方向、软硬、色温</h2>
+
+  <p>光线至少有四个可写变量。方向：顺光（平、细节多）、侧光（体积与纹理）、逆光（轮廓与氛围）、顶光（压抑或戏剧）、底光（不安）。性质：硬光（明确阴影、高对比）与柔光（过渡平缓、皮肤友好）。色温：冷白、暖黄、混合光。光源：窗光、棚灯、霓虹、烛光、屏幕光。</p>
+
+  <p>写「灯光很美」等于没写，因为模型只能取一个平均解。写「左侧窗光，硬光，冷白，桌面有长阴影」，模型至少知道方向、性质、色温与可见结果。这里有一个实用技巧：<strong>把光线的结果写出来</strong>（长阴影、高光位置、轮廓光），比只写光源名称更有效，因为结果是可观察的。</p>
+
+  <p>光线也决定「这张图能不能后期」。硬光 + 高对比的图，暗部细节少，后期空间小；柔光 + 低对比的图，细节多但容易平。商业交付里，通常宁可选一张光线平一点但主体完整的图，也不选一张氛围好但产品细节丢失的图。</p>
+
+  <h2>机制：色彩与风格——最容易过拟合的一层</h2>
+
+  <p>色彩可以拆成色相搭配（互补、类似、单色）、饱和度、明度对比与冷暖关系。提示词里可写「低饱和、暖灰、深棕与米白」「高饱和、青橙对比」，但模型对具体色值的控制很弱；要精确品牌色，后期校色比提示词可靠。</p>
+
+  <p>风格词更像「聚类标签」：胶片、水彩、版画、3D 渲染、赛博朋克、极简主义，每个词背后是一大片视觉分布，方差很大。堆五个风格词，模型会在分布之间平均，结果往往是谁都不像。更稳的做法是选一个主风格 + 一个质感修饰（例如「35mm 胶片质感，轻微颗粒」），而不是把风格当调味料。</p>
+
+  <p>风格参考还涉及边界。用「某位在世艺术家的风格」作为提示，可能卷入署名、风格挪用与版权争议；本课不建议把具体艺术家姓名当风格开关。可以用<strong>媒介、年代、工艺、视觉特征</strong>来描述你想要的质感，例如「1970 年代彩色印刷的网点感」「湿版摄影的边界不规则」，既具体又少一层人身依附。涉及商用发布时，风格来源的说明与授权核实见第 11 讲。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l4-svg-title">
+      <title id="l4-svg-title">审美控制的四层：画幅、构图、光线、色彩与风格，从外到内逐层收窄</title>
+      <defs>
+        <marker id="l4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="10" y="12" width="400" height="46" rx="7" />
+      <text x="24" y="31" font-size="11">① 画幅与用途：4:5 / 16:9 / 1:1，决定留白与裁切</text>
+      <text class="t-muted" x="24" y="47" font-size="9">先定画幅，再谈构图；画幅错了，构图怎么调都不对</text>
+
+      <rect class="f-bg s-rule" x="10" y="66" width="400" height="56" rx="7" />
+      <text x="24" y="85" font-size="11">② 构图：景别 / 视角 / 主体位置 / 层次 / 引导线</text>
+      <text class="t-muted" x="24" y="101" font-size="9">给方向；要精确就上结构图，不要靠形容词</text>
+      <path class="s-accent" fill="none" stroke-width="1" d="M24 108 L120 108" />
+      <path class="s-accent" fill="none" stroke-width="1" d="M150 108 L246 108" />
+      <text class="t-muted" x="254" y="112" font-size="9">主体偏右 + 左侧留白</text>
+
+      <rect class="f-bg s-rule" x="10" y="130" width="400" height="56" rx="7" />
+      <text x="24" y="149" font-size="11">③ 光线：方向 / 软硬 / 色温 / 光源</text>
+      <text class="t-muted" x="24" y="165" font-size="9">把结果写出来：长阴影、高光位置、轮廓光</text>
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M40 176 L110 150" marker-end="url(#l4-arrow)" />
+      <rect class="f-wash" x="130" y="168" width="34" height="12" rx="2" />
+
+      <rect class="f-wash s-accent" x="10" y="194" width="400" height="46" rx="7" />
+      <text class="t-accent" x="24" y="213" font-size="11">④ 色彩与风格：色相搭配 / 饱和 / 明度 / 媒介与年代</text>
+      <text class="t-muted" x="24" y="229" font-size="9">一个主风格 + 一个质感修饰；不要堆五个风格词</text>
+
+      <text class="t-muted" x="12" y="262" font-size="10">越往上越客观、越可检查；越往下越主观、越容易过拟合。</text>
+      <text class="t-muted" x="12" y="280" font-size="10">验收顺序：先用途与构图，再光线，最后风格。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>四层从外到内，不是四个并列形容词，而是四道依次收窄的约束。上层错了，下层再精致也救不回来：画幅不对，构图就是白调；光线不对，色彩风格只是滤镜。评审时也按这个顺序看，先排除「用途不成立」的图。</figcaption>
+  </figure>
+
+  <h2>证据：偏好模型能测什么，不能测什么</h2>
+
+  <p>「审美能不能量化」有两条研究线。一条是人类偏好模型：HPSv2 用大规模人类偏好数据训练评分器（<a href="https://arxiv.org/abs/2306.09341" target="_blank" rel="noopener">arXiv:2306.09341</a>），ImageReward 把偏好用于训练与评估（<a href="https://arxiv.org/abs/2304.05977" target="_blank" rel="noopener">arXiv:2304.05977</a>）。它们能较稳定地区分「明显更好/更差」的图，适合粗筛与回归测试。</p>
+
+  <p>另一条是多维评估：HEIM 把对齐、质量、美感、公平、安全等维度分开（<a href="https://arxiv.org/abs/2311.04287" target="_blank" rel="noopener">arXiv:2311.04287</a>），提醒我们「美感」只是其中一维。Imagen 的工作则说明，更好的语言理解能显著改善提示词跟随（<a href="https://arxiv.org/abs/2205.11487" target="_blank" rel="noopener">arXiv:2205.11487</a>）——先听懂，再谈好看。</p>
+
+  <p>这些工具的共同局限是：偏好模型学的是「多数人的平均偏好」，不是你的客户、你的品牌、你的用途。它们会把「高饱和、高对比、浅景深」的图打高分，但这未必适合一张需要展示产品细节的电商主图。所以正确用法是：<strong>用自动评分做粗筛，用项目验收清单做终审</strong>。两者不能互相替代。</p>
+
+  <h2>决策链：从 brief 到终审</h2>
+
+  <ol class="flow">
+    <li><strong>写用途与画幅。</strong>这张图用在哪里、被谁看、需要留多少文字区？先定画幅与安全区，再谈构图。</li>
+    <li><strong>写构图句。</strong>景别、视角、主体位置、层次各一项。不要写「构图精美」，写「中景，略低视角，主体在右三分之一，前景有虚化叶片」。</li>
+    <li><strong>写光线句。</strong>方向、软硬、色温、可见结果。宁可少写一个光源，也要把阴影与高光写出来。</li>
+    <li><strong>选一个主风格。</strong>媒介 + 年代 + 质感，一个主风格即可；第二个词只做修饰，不做竞争。</li>
+    <li><strong>生成 6–8 张，按清单打分。</strong>清单至少含：主体完整、构图符合、留白够用、光线一致、色彩不脏、无明显伪影。每项 1–5 分。</li>
+    <li><strong>只改最低分项，复跑一轮。</strong>例如「留白不够」就只改构图或画幅，不要同时换风格。</li>
+    <li><strong>终审看用途。</strong>把图放回真实尺寸与真实背景里看：缩到手机屏、加上文字、裁成平台比例，是否还成立。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">练习 4：三光两构图，盲评六张</p>
+    <p><strong>输入：</strong>同一主体（例如一只白色陶瓷杯），同一画幅（4:5），同一风格（低饱和、胶片质感）。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>光线做三档：左侧硬光 / 右侧柔光 / 逆光轮廓。构图做两档：中景偏右 / 特写居中。共 6 张，其余参数固定。</li>
+      <li>把 6 张打乱顺序、去掉文件名，请一位没参与生成的人按「主体清楚、光线可信、留白够用、色彩舒服」四项各打 1–5 分。</li>
+      <li>统计哪一档光线在「光线可信」上得分最高，哪一档构图在「留白」上得分最高。</li>
+      <li>选 2 张，各写一句「它适合什么用途、不适合什么用途」。</li>
+    </ol>
+    <p><strong>完成判据：</strong>你能说出「某种光线 + 某种构图」的组合在哪个用途上成立、在哪个用途上不成立；评审记录里四项分数齐全，而不是只有一句「这张好看」。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：把「电影感」当构图。</strong>电影感是一个包含景深、色彩、光线、画幅的复合标签，方差极大。拆成「2.39:1 画幅、侧逆光、青橙对比、浅景深」才有可操作性。</p>
+
+  <p><strong>误区二：风格词越多越「高级」。</strong>多个风格词会让模型在分布之间平均，结果常常是「什么都不像」。一个主风格 + 一个质感修饰，比五个风格名更稳定。</p>
+
+  <p><strong>误区三：审美等于质量。</strong>一张氛围很好但主体错误、文字乱码、产品变形的图，在交付里是废片。先对齐，再审美，最后才是风格。</p>
+
+  <p><strong>误区四：只看大图，不看使用场景。</strong>大图好看，缩到手机屏可能糊；横图好看，裁成竖版可能丢主体。终审必须放回真实尺寸与真实版式。</p>
+
+  <p><strong>误区五：把评分模型当裁判。</strong>偏好模型有训练集偏差，会给高对比、浅景深、特定肤色倾向打高分。它适合粗筛，不适合替你向客户解释「为什么选这张」。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 客户说「要更高级」，你先改哪一层？</summary>
+      <p>先确认用途与画幅是否成立，再看构图是否聚焦、光线是否可信；风格放最后。很多「不够高级」其实是构图散、光线平，而不是缺一个风格词。</p>
+    </details>
+
+    <details>
+      <summary>2. 为什么偏好模型给高分的图，客户可能不满意？</summary>
+      <p>偏好模型学的是平均审美，不包含客户的品牌约束、用途与禁忌。它能把「明显更讨喜」的图排前面，但不能替代「主体是否对、留白是否够、文字区是否可用」的验收。</p>
+    </details>
+
+    <details>
+      <summary>3. 想精确控制主体位置，最可靠的做法是什么？</summary>
+      <p>用结构图（边缘/深度/姿态）锁定，或在后期用蒙版合成；提示词只能给方向，不能保证像素级位置。把「精确」交给条件图，把「氛围」交给提示词。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你手头一张「说不出哪里不对」的图发给它，它可以按四层逐项指出问题：是画幅、构图、光线，还是风格过拟合——并给你一个只改一处的下一轮方案。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2311.04287" target="_blank" rel="noopener">Holistic Evaluation of Text-to-Image Models（HEIM, 2023）</a>
+    —— 读它的评估维度设计，而不是只看排名。你会看到「美感」只是众多维度之一，这能帮你抵抗「一张图好看就是好图」的直觉。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2306.09341" target="_blank" rel="noopener">Human Preference Score v2</a>——看偏好模型如何训练、它的数据来自谁，理解「平均偏好」与「你的客户」之间的差距。<br />
+    上一讲：<a href="0003-prompt-structure.html">第 3 讲 · 提示词结构</a> · 下一讲：<a href="0005-reference-and-consistency.html">第 5 讲 · 参考图与一致性</a> ·
+    速查：<a href="../reference/0001-prompt-template.html">提示词模板</a> ·
+    <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

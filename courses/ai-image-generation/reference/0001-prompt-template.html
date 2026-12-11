@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>提示词结构模板 · AI 图片生成速查</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="导航">
+    <a class="tag" href="../lessons/0003-prompt-structure.html">第 3 讲 · 提示词结构</a>
+    <a class="tag" href="../lessons/0004-aesthetic-control.html">第 4 讲 · 审美控制</a>
+    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 速查 0001</p>
+  <h1>提示词结构模板</h1>
+  <p class="lede">这张卡把「写提示词」拆成七个可替换的槽位，并给出一份负向提示清单。它不保证一次出好图，但保证你每次只改一个变量，知道是哪一处改动起了作用。</p>
+
+  <blockquote>
+    <p>本卡是操作参考，不是模型说明书。不同模型对词序、权重语法与负向提示的支持不同（截至 2026-12），以你所用模型的官方文档为准。</p>
+  </blockquote>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="pt-svg-title">
+      <title id="pt-svg-title">提示词的七个槽位，以及单变量迭代回路</title>
+      <defs>
+        <marker id="pt-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <text class="t-muted" x="12" y="18" font-size="10">槽位（从左到右，越靠前通常权重越高）</text>
+
+      <rect class="f-wash" x="10" y="28" width="190" height="26" rx="6" />
+      <text class="t-accent" x="20" y="45" font-size="11">① 主体：谁 / 什么</text>
+      <rect class="f-bg s-rule" x="210" y="28" width="200" height="26" rx="6" />
+      <text x="220" y="45" font-size="10">② 动作与关系：在做什么、和谁</text>
+
+      <rect class="f-bg s-rule" x="10" y="62" width="190" height="26" rx="6" />
+      <text x="20" y="79" font-size="10">③ 环境：地点、时间、天气</text>
+      <rect class="f-bg s-rule" x="210" y="62" width="200" height="26" rx="6" />
+      <text x="220" y="79" font-size="10">④ 构图：景别、视角、留白</text>
+
+      <rect class="f-bg s-rule" x="10" y="96" width="190" height="26" rx="6" />
+      <text x="20" y="113" font-size="10">⑤ 光线：方向、软硬、色温</text>
+      <rect class="f-bg s-rule" x="210" y="96" width="200" height="26" rx="6" />
+      <text x="220" y="113" font-size="10">⑥ 风格与媒介：照片/插画/胶片</text>
+
+      <rect class="f-wash s-accent" x="10" y="130" width="400" height="26" rx="6" />
+      <text class="t-accent" x="20" y="147" font-size="11">⑦ 约束：不要什么、必须保留什么、画幅与用途</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 162 L210 180" marker-end="url(#pt-arrow)" />
+      <rect class="f-surface s-rule" x="60" y="186" width="300" height="42" rx="8" />
+      <text x="76" y="204" font-size="11">生成 4–8 张 → 按验收清单挑 1–2 张</text>
+      <text class="t-muted" x="76" y="220" font-size="10">只记录「哪一句改了什么、结果变了什么」</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M60 207 L24 207 L24 145" marker-end="url(#pt-arrow)" />
+      <text class="t-muted" x="30" y="176" font-size="9">只改一个槽位</text>
+
+      <text class="t-muted" x="12" y="256" font-size="10">常见失败：一次改五个词 → 不知道哪句有效；只堆形容词 → 缺构图与光线。</text>
+      <text class="t-muted" x="12" y="274" font-size="10">可复现：同模型、同种子、同参数下，才谈得上「这句改动导致差异」。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>上半部分是七个槽位，从主体到约束逐层收窄；下半部分是回路——每次只改一个槽位，生成一组，按清单挑选并记录。图里没有「加更多形容词」这一步，因为那不是控制。</figcaption>
+  </figure>
+
+  <h2>七个槽位：写什么、别写什么</h2>
+
+  <table>
+    <caption>模板用法：先写①③④，再补⑤⑥，最后用⑦收口</caption>
+    <thead>
+      <tr><th>槽位</th><th>写什么</th><th>示例片段</th><th>常见错法</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>① 主体</strong></td>
+        <td>可数名词 + 关键特征（年龄、材质、状态）</td>
+        <td>「一只湿漉漉的橘猫，左耳有缺口」</td>
+        <td>只写「猫」，把特征全丢给风格词</td>
+      </tr>
+      <tr>
+        <td><strong>② 动作与关系</strong></td>
+        <td>一个主要动作，最多一个次要动作</td>
+        <td>「正从纸箱里探头，前爪搭在箱沿」</td>
+        <td>塞三四个动作，模型只画出一个</td>
+      </tr>
+      <tr>
+        <td><strong>③ 环境</strong></td>
+        <td>地点 + 时间 + 天气/氛围，具体到可画</td>
+        <td>「清晨的旧厨房，窗台有水汽」</td>
+        <td>写抽象情绪（「孤独感」）而不给可见线索</td>
+      </tr>
+      <tr>
+        <td><strong>④ 构图</strong></td>
+        <td>景别（特写/中景/全景）、视角（平视/俯视/低角度）、主体位置、留白</td>
+        <td>「中景，略低视角，主体在画面右侧三分之一，左侧留白」</td>
+        <td>只写「电影感」，不写景别与位置</td>
+      </tr>
+      <tr>
+        <td><strong>⑤ 光线</strong></td>
+        <td>方向（顺/侧/逆）、性质（硬/软）、色温、光源</td>
+        <td>「左侧窗光，柔和，冷白，桌面有长阴影」</td>
+        <td>写「灯光很美」，模型只能平均化</td>
+      </tr>
+      <tr>
+        <td><strong>⑥ 风格与媒介</strong></td>
+        <td>媒介（照片/水彩/3D/版画）、质感、参考年代</td>
+        <td>「35mm 胶片质感，轻微颗粒，低饱和」</td>
+        <td>堆五个艺术家名，风格互相打架</td>
+      </tr>
+      <tr>
+        <td><strong>⑦ 约束</strong></td>
+        <td>画幅比例、用途、必须保留/必须去掉的元素</td>
+        <td>「4:5 竖幅，用于商品详情页，保留包装上的中文品名」</td>
+        <td>把否定写成肯定（「不要模糊」→ 模型只看到「模糊」）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>负向提示清单：先问「有没有用」</h2>
+
+  <p><strong>机制提醒：</strong>负向提示依赖无分类器引导（CFG）。当 CFG 接近 1、或模型是蒸馏/加速版本时，负向条件常被弱化甚至忽略；部分闭源 API 根本不暴露负向提示。写之前先确认你的模型与参数是否支持，否则清单再长也只是自我安慰。</p>
+
+  <div class="card">
+    <p class="card-title">按类别取用，不要整份照抄</p>
+    <ul>
+      <li><strong>解剖：</strong>extra fingers, fused fingers, deformed hands, extra limbs, distorted face</li>
+      <li><strong>文字：</strong>garbled text, watermark, signature, logo（需要文字时不要加，改用支持文字渲染的模型）</li>
+      <li><strong>构图：</strong>cropped, out of frame, duplicate subject, cluttered background</li>
+      <li><strong>质感：</strong>oversaturated, plastic skin, blurry, low resolution, jpeg artifacts</li>
+      <li><strong>内容边界：</strong>nsfw, violence（按平台规则与用途设置，不用于规避审核）</li>
+    </ul>
+  </div>
+
+  <h2>迭代记录：让下一次能复现</h2>
+
+  <pre><code>日期 / 用途：2026-12-11 / 咖啡豆详情页主图
+模型与版本：SDXL base 1.0（本地）
+采样：DPM++ 2M Karras · 28 步 · CFG 6.5 · 832×1216
+种子：1234567890
+提示词 v3：中景，俯拍 45°，浅木桌面，右侧窗光，硬光，深棕色调；
+            主体为一只陶杯，杯口有热气，背景留白用于放文案
+本次只改：④ 构图（v2 平视 → v3 俯拍 45°）
+结果：杯口椭圆更完整，热气方向更自然；背景仍偏满，下次只改「留白」
+负向：garbled text, watermark, extra fingers
+</code></pre>
+
+  <p>记录不必长，但六个字段不能少：<strong>模型、种子、步数/CFG、画幅、提示词版本、本次唯一改动</strong>。少了任何一个，「上次那张更好」就无法复现。</p>
+
+  <h2>出图前的 30 秒检查</h2>
+
+  <ul class="flow">
+    <li>主体是否可数、特征是否具体？</li>
+    <li>构图是否给了景别、视角与主体位置？</li>
+    <li>光线是否给了方向与软硬？</li>
+    <li>否定是否写成了负向提示或约束，而不是塞进正向句？</li>
+    <li>画幅与用途是否写清（决定构图与留白）？</li>
+    <li>本次是否只改了一个槽位？</li>
+  </ul>
+
+  <p class="foot">
+    <strong>配套讲义：</strong>
+    <a href="../lessons/0003-prompt-structure.html">第 3 讲 · 提示词结构与负向提示</a> ·
+    <a href="../lessons/0004-aesthetic-control.html">第 4 讲 · 审美控制</a><br />
+    来源：<a href="https://docs.comfy.org/tutorials/basic/text-to-image" target="_blank" rel="noopener">ComfyUI 文生图教程</a> ·
+    <a href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">Classifier-Free Diffusion Guidance</a> ·
+    <a href="https://arxiv.org/abs/2307.06350" target="_blank" rel="noopener">T2I-CompBench++</a><br />
+    其他速查：<a href="../reference/0002-model-selection-matrix.html">选型矩阵</a> ·
+    <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../reference/0004-rights-checklist.html">授权清单</a>
+  </p>
+
+</body>
+</html>

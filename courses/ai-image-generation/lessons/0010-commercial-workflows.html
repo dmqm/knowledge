@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 10 讲 · 从 brief 到交付：商业场景的验收标准</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0011-rights-and-platform-rules.html">第 11 讲 · 版权与平台规则 →</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 10 讲</p>
+  <h1>从 brief 到交付：商业场景的验收标准</h1>
+  <p class="lede">一句话目标：读完这一讲，你能把一个模糊的商业需求写成可验收的 brief，按场景定交付规格，并在交付包里同时给出成片、工作流、参数、授权与标识记录。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0009-editing-and-batch.html">← 上一讲 · 第 9 讲 · 局部编辑与批量</a>
+    &nbsp;·&nbsp; <a href="0011-rights-and-platform-rules.html">下一讲 · 第 11 讲 · 版权与平台规则 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是交付方法与流程参考，不构成法律意见。平台规范、广告规则与标识义务请以发布渠道当前文本为准；授权与合规核实见第 11 讲与授权清单。</p>
+  </blockquote>
+
+  <h2>引子：出图能力不等于交付能力</h2>
+
+  <p>你能生成一张好看的图，和你能交付一个客户敢用的文件，是两件事。前者解决「有没有画面」，后者解决「能不能用、用完会不会出事、下次能不能复现」。商业项目里，后者的权重往往更高。</p>
+
+  <p>交付能力可以拆成四块：<strong>需求翻译</strong>（把「高级感」变成可检查项）、<strong>规格控制</strong>（画幅、分辨率、色彩空间、格式）、<strong>验收流程</strong>（谁按什么清单确认）、<strong>权利与记录</strong>（模型许可、素材授权、标识、工作流）。这一讲按这三类场景展开：电商主图、自媒体配图、海报与头像。</p>
+
+  <h2>机制：三类场景，三种约束</h2>
+
+  <p><strong>电商主图</strong>的第一约束是产品保真，不是氛围。消费者按图收货，颜色、材质、形状、配件数量都必须与实物一致；「美化」到改变产品特征，会带来退货与投诉。第二约束是平台规范：白底或场景图的要求、尺寸与比例、文字占比、类目限制，各平台不同且会更新，正确做法是去商家后台查当前规则，而不是抄旧教程。第三约束是文字与标识：包装上的中文品名、规格、卖点，最好用设计软件叠加，生成文字只做底图参考。</p>
+
+  <p><strong>自媒体配图</strong>的第一约束是版式，不是单图。图会被裁成封面、卡片、竖屏，必须留安全区；同一组内容需要风格一致，否则信息流里像拼贴。第二约束是信息层级：主标题、副标题、来源标识要有明确位置，不能让生成元素抢占文字区。第三约束是产能：日更场景下，流程的可重复性比单张惊艳更重要。</p>
+
+  <p><strong>海报与头像</strong>的约束又不同。海报涉及印刷：分辨率、出血、色彩空间（印刷常用 CMYK，屏幕用 sRGB）、字体授权；生成图通常只做底图或插画元素，文字与 logo 用矢量叠加。头像涉及身份：如果是真人头像，必须取得同意；如果是品牌吉祥物，要保持跨平台一致，最好有角色设定与 LoRA 或参考图方案。</p>
+
+  <p>三类场景的共性是一条链：<strong>需求 → 方向 → 小样 → 定稿 → 规格导出 → 标识与授权 → 交付包</strong>。差别只在每一环的验收项。把这条链写成模板，下一次项目只需替换参数，而不是重新发明流程。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l10-svg-title">
+      <title id="l10-svg-title">商业交付包的五件套，以及 brief 与验收之间的回环</title>
+      <defs>
+        <marker id="l10-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash s-accent" x="10" y="10" width="400" height="34" rx="6" />
+      <text class="t-accent" x="24" y="31" font-size="11">brief：用途 / 画幅 / 必须保留 / 不能出现 / 交付格式</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#l10-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="62" width="400" height="34" rx="6" />
+      <text x="24" y="83" font-size="11">方向与小样：2–3 个方向，每个方向 2 张，先对齐再谈细节</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 96 L210 110" marker-end="url(#l10-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="114" width="400" height="34" rx="6" />
+      <text x="24" y="135" font-size="11">定稿与规格：分辨率 / 色彩空间 / 格式 / 文字叠加 / 出血</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 148 L210 162" marker-end="url(#l10-arrow)" />
+
+      <rect class="f-surface s-rule" x="10" y="166" width="400" height="56" rx="7" />
+      <text x="24" y="184" font-size="10">交付包五件套</text>
+      <text class="t-muted" x="24" y="199" font-size="9">① 成片 ② 工作流 JSON ③ 参数与种子 ④ 授权/素材来源 ⑤ 标识方式与版本说明</text>
+      <text class="t-muted" x="24" y="214" font-size="9">缺任何一件，下一次复现或回应质疑都会变慢</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M10 194 L4 194 L4 27 L8 27" marker-end="url(#l10-arrow)" />
+      <text class="t-muted" x="6" y="100" font-size="8" transform="rotate(-90 6 100)">验收不通过 → 回 brief</text>
+
+      <text class="t-muted" x="12" y="248" font-size="10">验收顺序：用途成立 → 主体/产品保真 → 文字可读 → 规格正确 → 权利与标识。</text>
+      <text class="t-muted" x="12" y="266" font-size="10">「好看」不是验收项；「能不能用」才是。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从上到下是交付流程：brief 定义验收，方向与小样先对齐，定稿后做规格，最后打包五件套。左侧回环表示验收不通过时回到 brief，而不是在定稿上反复微调。右侧没有「再抽几张」这一格——商业交付靠流程收敛，不靠运气。</figcaption>
+  </figure>
+
+  <h2>机制：交付规格是硬约束，不是后期再说</h2>
+
+  <p>分辨率与画幅要在生成前确定。生成时用错比例，后期裁切会丢主体或留白；放大补救又会引入超分的「编造细节」问题。正确顺序是：先按最终用途定画幅，再按输出尺寸决定生成分辨率与是否放大。</p>
+
+  <p>色彩空间要分清屏幕与印刷。屏幕交付通常用 sRGB；印刷常用 CMYK，且需要出血与安全边距。生成模型输出的是 RGB 图像，转 CMYK 后颜色会变，尤其是高饱和的荧光色与深色渐变。印刷项目应在打样后再定稿，而不是只看屏幕。</p>
+
+  <p>文字与 logo 不要交给生成模型。即使模型能渲染文字，逐字校对、字体授权、排版层级仍然是设计工作；把文字做成独立图层叠加，既可控又可改。生成图里出现「疑似文字」的区域，验收时要放大检查，避免交付后发现乱码。</p>
+
+  <p>元数据与标识是交付的一部分。C2PA 的 Content Credentials 可以记录来源与编辑历史（<a href="https://c2pa.org/" target="_blank" rel="noopener">c2pa.org</a>），适合需要溯源的商业链路；在中国大陆发布 AI 生成内容，还要按《人工智能生成合成内容标识办法》确认显式/隐式标识义务（<a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener">办法</a>）。这两件事不影响「图好不好看」，但影响「能不能安心发布」。</p>
+
+  <h2>证据：平台条款、法规与厂商承诺</h2>
+
+  <p>平台对输出归属的表述是交付链路的一环。OpenAI 的服务条款写明：在适用法律允许范围内，用户拥有 Output，平台将其可能拥有的权利转让给用户；同时提示输出可能不唯一（<a href="https://openai.com/policies/terms-of-use/" target="_blank" rel="noopener">条款</a>）。这类条款是合同文本，不是法律结论；它说明「平台怎么承诺」，不解决「第三方是否主张权利」。</p>
+
+  <p>Adobe Firefly 的产品页宣称「不用用户内容训练」「生成内容可商用」（<a href="https://www.adobe.com/products/firefly.html" target="_blank" rel="noopener">产品页</a>）。这是厂商承诺，商用前仍要读当前条款、确认覆盖范围，并保留记录。把厂商承诺当免责，是常见误判。</p>
+
+  <p>标识义务来自法规，不来自厂商。中国的《标识办法》定义了显式标识与隐式标识，并要求传播平台核验元数据、用户主动声明（2025-09-01 施行）。本讲只要求「发布前确认」，具体适用与豁免请咨询专业人士。</p>
+
+  <h2>决策链：把项目跑成一条可验收的线</h2>
+
+  <ol class="flow">
+    <li><strong>写 brief，先写「不能出现什么」。</strong>用途、画幅、必须保留项（产品形状、包装文字、品牌色）、禁止项（竞品元素、错误文字、真人肖像）、交付格式与截止时间。</li>
+    <li><strong>给 2–3 个方向，不给 10 个随机图。</strong>每个方向 2 张，附一句「这个方向解决什么」。让客户在方向上做选择，而不是在细节上反复。</li>
+    <li><strong>定稿前先过用途测试。</strong>缩到手机尺寸、加上文字、裁成平台比例，是否仍成立？不成立就回到方向，不要硬修。</li>
+    <li><strong>按规格导出。</strong>分辨率、色彩空间、格式、命名一次到位；文字与 logo 用图层；印刷项目留出血。</li>
+    <li><strong>做权利与标识核查。</strong>模型许可、素材授权、真人同意、平台规则、标识方式；按授权清单逐项打勾。</li>
+    <li><strong>打包交付。</strong>成片 + 工作流 JSON + 参数 + 授权记录 + 标识说明 + 版本说明；写清修订次数与范围。</li>
+    <li><strong>复盘。</strong>记录本轮失败类型与客户反馈，更新自己的 brief 模板与验收清单。</li>
+  </ol>
+
+  <h2>验收清单（按场景取用）</h2>
+
+  <table>
+    <caption>每项都要能回答「是/否」，而不是「还行」</caption>
+    <thead>
+      <tr><th>类别</th><th>检查项</th><th>常见失败</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>用途</td>
+        <td>画幅、分辨率、安全区、裁切后主体是否完整</td>
+        <td>横图裁竖版丢主体；文字压在主视觉上</td>
+      </tr>
+      <tr>
+        <td>保真</td>
+        <td>产品形状、颜色、材质、配件数量是否与实物一致</td>
+        <td>「美化」到颜色偏差、logo 变形</td>
+      </tr>
+      <tr>
+        <td>文字</td>
+        <td>文字是否可读、无乱码、字体授权是否清楚</td>
+        <td>生成文字缺笔画；字体商用未授权</td>
+      </tr>
+      <tr>
+        <td>质感</td>
+        <td>光线是否一致、阴影方向是否合理、边缘是否干净</td>
+        <td>多光源冲突；抠图边缘发白</td>
+      </tr>
+      <tr>
+        <td>规格</td>
+        <td>色彩空间、格式、文件大小、命名是否符合交付约定</td>
+        <td>屏幕稿直接送印；CMYK 后偏色</td>
+      </tr>
+      <tr>
+        <td>权利</td>
+        <td>模型许可、素材来源、真人同意、平台规则是否核实</td>
+        <td>开源权重被当可商用；参考图未授权</td>
+      </tr>
+      <tr>
+        <td>标识</td>
+        <td>是否需要显式/隐式标识，是否已按平台要求声明</td>
+        <td>发布后才想起标识；元数据被清理</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card">
+    <p class="card-title">练习 10：为一个场景写 brief 与验收单</p>
+    <p><strong>输入：</strong>选一个场景（电商主图 / 自媒体封面 / 活动海报 / 品牌头像），写一段 100–200 字的需求描述。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>把需求翻译成 brief：用途、画幅、必须保留、不能出现、交付格式、截止时间。</li>
+      <li>按上面的验收清单，删掉不适用的项，补 2 条本场景特有的检查项。</li>
+      <li>生成 1 张定稿（或 3 张候选选 1 张），按清单逐项打勾，记录不通过项。</li>
+      <li>写出交付包清单：成片、工作流、参数、授权、标识，各写一句「本次怎么处理」。</li>
+    </ol>
+    <p><strong>完成判据：</strong>验收单里每一项都能用「是/否 + 证据」回答；交付包五件套齐全；至少有一项在自评中「不通过」，并写明下一轮怎么改——全过的自评通常说明清单太松。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：把「好看」当验收。</strong>好看是主观的，无法复现也无法交接。把「主体是否对、留白是否够、文字是否可读」写成可检查项，才是验收。</p>
+
+  <p><strong>误区二：让模型生成文字。</strong>即使能生成，逐字校对与字体授权仍是负担；文字用图层叠加更可控。生成文字只适合做「氛围参考」，不适合做最终交付。</p>
+
+  <p><strong>误区三：忽略印刷与色彩空间。</strong>屏幕上的高饱和色，转 CMYK 后可能发灰；深色渐变可能出现断层。印刷项目要打样，不要只看屏幕。</p>
+
+  <p><strong>误区四：交付不带授权记录。</strong>客户问「这图能商用吗」，你只能凭记忆回答；出了问题也无法证明你核实过。授权记录是交付包的一部分。</p>
+
+  <p><strong>误区五：没有修订上限。</strong>「再改一版」没有边界，项目会无限延长。brief 里写清修订次数与范围，是专业的一部分。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 为什么电商主图的第一验收项是「产品保真」而不是「好看」？</summary>
+      <p>消费者按图收货，颜色、材质、形状与配件数量不一致会直接导致退货与投诉。氛围可以后期调整，产品特征不能「美化」到失真。</p>
+    </details>
+
+    <details>
+      <summary>2. 交付包里为什么要放工作流 JSON？</summary>
+      <p>它让同一流程可复现、可交接、可审计；客户换人、换机器或半年后要改版时，不用从零开始。没有工作流，参数与种子也失去上下文。</p>
+    </details>
+
+    <details>
+      <summary>3. 厂商说「生成内容可商用」，我还需要做什么？</summary>
+      <p>读当前条款，确认覆盖你的用途与法域；确认素材与真人肖像的授权；核对平台规则与标识义务；保留条款与核实记录。厂商承诺不能替代你自己的合规核实。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的场景与交付要求发给它，它可以帮你把 brief 改成可验收的清单，并指出哪些项应该在生成前确定、哪些可以留到后期。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank" rel="noopener">《人工智能生成合成内容标识办法》（2025-09-01 施行）</a>
+    —— 读第三条、第四条与第十条，弄清显式标识、隐式标识与用户主动声明分别是什么。它决定你交付后能不能直接发布。<br />
+    对照阅读：<a href="https://openai.com/policies/terms-of-use/" target="_blank" rel="noopener">OpenAI 服务条款</a>——看它对输出归属与「输出可能不唯一」的表述，理解平台条款在交付链路中的位置。<br />
+    上一讲：<a href="0009-editing-and-batch.html">第 9 讲 · 局部编辑与批量</a> · 下一讲：<a href="0011-rights-and-platform-rules.html">第 11 讲 · 版权与平台规则</a> ·
+    速查：<a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../reference/0004-rights-checklist.html">授权清单</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

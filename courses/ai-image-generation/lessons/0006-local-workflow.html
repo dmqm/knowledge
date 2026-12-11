@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 6 讲 · 把出图变成管线：ComfyUI 最小工作流</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0007-lora-and-fine-tuning.html">第 7 讲 · LoRA 与微调 →</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 6 讲</p>
+  <h1>把出图变成管线：ComfyUI 最小工作流</h1>
+  <p class="lede">一句话目标：读完这一讲，你能画出一条从模型加载到保存图片的最小节点链，说清采样步数、CFG、种子与显存各自作用在哪，并能把整条链保存成可复现的文件。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0005-reference-and-consistency.html">← 上一讲 · 第 5 讲 · 参考图与一致性</a>
+    &nbsp;·&nbsp; <a href="0007-lora-and-fine-tuning.html">下一讲 · 第 7 讲 · LoRA 与微调 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0003-workflow-map.html">工作流地图</a>
+  </p>
+
+  <blockquote>
+    <p>本讲讲机制与最小结构，不绑定具体界面版本。ComfyUI 的菜单与节点名会随版本变化（截至 2026-12），操作时以官方文档为准。</p>
+  </blockquote>
+
+  <h2>引子：为什么要把出图变成管线</h2>
+
+  <p>在网页里出图很方便：写提示词、点生成、挑一张。但当你需要「同一套参数出 40 张」「下周还能复现今天的效果」「把流程交给同事」时，网页的便利就变成了障碍——参数散落在界面里，版本由平台决定，流程无法导出。</p>
+
+  <p>节点式工作流解决的正是这三件事：把每一步显式化（你能看到条件从哪来、去哪了）、把参数文件化（工作流 JSON 可保存、可版本管理）、把执行批量化（同一张图可以排队跑不同参数）。代价是学习曲线：你需要理解节点之间的数据流，而不只是填表单。</p>
+
+  <p>这一讲只搭「最小可用」的一条链。不追求覆盖所有高级节点，而是让你先拥有一个能复现、能修改、能解释的基线；后面的 LoRA、结构控制、局部重绘都是往这条链上接。</p>
+
+  <h2>机制：一条最小链由哪些节点组成</h2>
+
+  <p>文生图的核心数据流可以写成七步：<strong>加载模型 → 编码正向文本 → 编码负向文本 → 建空 latent → 采样 → 解码 → 保存</strong>。在 ComfyUI 里，它们对应 Checkpoint 加载（或分离的 diffusion model + CLIP + VAE 加载）、两个 CLIPTextEncode、EmptyLatentImage、KSampler、VAEDecode、SaveImage。官方文生图教程给的就是这条最小链（<a href="https://docs.comfy.org/tutorials/basic/text-to-image" target="_blank" rel="noopener">docs.comfy.org</a>）。</p>
+
+  <p>需要理解三个「不是显然」的点。第一，采样发生在<strong>潜空间</strong>，不是像素空间；EmptyLatentImage 的宽高是潜空间尺寸，最终像素由 VAE 解码决定。第二，KSampler 的输入是「模型 + 正条件 + 负条件 + latent」，输出仍是 latent；它不直接出图。第三，种子（seed）控制初始噪声，固定种子 + 固定参数 + 固定模型版本才可能复现；换一个模型或精度，结果就会变。</p>
+
+  <p>KSampler 里有五个常被问到的参数。步数（steps）是去噪迭代次数；CFG 是条件引导强度；采样器（sampler）决定每步如何更新；调度器（scheduler）决定噪声日程；重绘幅度（denoise）在文生图里通常为 1，在图生图里才需要调低。它们的组合决定「细节、贴合度、耗时」，但没有一组「万能最优值」——同一组参数在不同模型上效果不同。</p>
+
+  <p>模型加载有两种常见形态：一体式 checkpoint（包含 UNet/DiT、CLIP、VAE），或分离加载（diffusion model + 文本编码器 + VAE 分别加载）。SDXL、SD3.5、FLUX、Qwen-Image 的加载方式不完全相同，具体以各模型仓库与 ComfyUI 文档为准；不要把一个模型的加载节点硬套到另一个模型上。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l6-svg-title">
+      <title id="l6-svg-title">ComfyUI 最小文生图节点链：模型、文本条件、空 latent、采样、解码、保存</title>
+      <defs>
+        <marker id="l6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-bg s-rule" x="10" y="10" width="120" height="38" rx="6" />
+      <text x="20" y="28" font-size="10">加载模型</text>
+      <text class="t-muted" x="20" y="41" font-size="8">checkpoint / 分离加载</text>
+
+      <rect class="f-bg s-rule" x="150" y="10" width="120" height="38" rx="6" />
+      <text x="160" y="28" font-size="10">正向文本编码</text>
+      <text class="t-muted" x="160" y="41" font-size="8">CLIPTextEncode</text>
+
+      <rect class="f-bg s-rule" x="290" y="10" width="120" height="38" rx="6" />
+      <text x="300" y="28" font-size="10">负向文本编码</text>
+      <text class="t-muted" x="300" y="41" font-size="8">可为空</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M70 48 L70 66" marker-end="url(#l6-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 48 L210 66" marker-end="url(#l6-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M350 48 L350 66" marker-end="url(#l6-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="70" width="120" height="38" rx="6" />
+      <text x="20" y="88" font-size="10">空 latent</text>
+      <text class="t-muted" x="20" y="101" font-size="8">宽 / 高 / batch</text>
+
+      <rect class="f-wash s-accent" x="150" y="70" width="260" height="38" rx="6" />
+      <text class="t-accent" x="162" y="88" font-size="10">KSampler：steps / cfg / sampler / scheduler / seed / denoise</text>
+      <text class="t-muted" x="162" y="101" font-size="8">输入：模型 + 正条件 + 负条件 + latent</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M70 108 L70 126" marker-end="url(#l6-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M280 108 L280 126" marker-end="url(#l6-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="130" width="120" height="38" rx="6" />
+      <text x="20" y="148" font-size="10">VAE 解码</text>
+      <text class="t-muted" x="20" y="161" font-size="8">latent → 像素</text>
+
+      <rect class="f-bg s-rule" x="150" y="130" width="120" height="38" rx="6" />
+      <text x="160" y="148" font-size="10">保存图片</text>
+      <text class="t-muted" x="160" y="161" font-size="8">PNG + 内嵌工作流</text>
+
+      <rect class="f-surface s-rule" x="10" y="184" width="400" height="48" rx="7" />
+      <text x="24" y="202" font-size="10">可复现三件套：工作流 JSON + 模型版本/哈希 + 种子与全部参数</text>
+      <text class="t-muted" x="24" y="218" font-size="9">换机器、换版本、换精度，都可能让「同种子同图」失效</text>
+
+      <text class="t-muted" x="12" y="252" font-size="10">调试顺序：先确认模型能加载 → 再确认文本条件接通 → 最后调采样参数。</text>
+      <text class="t-muted" x="12" y="270" font-size="10">显存不足先降分辨率/换量化/卸载，不要先换卡。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>三个上游（模型、正向条件、负向条件）汇入 KSampler，空 latent 提供画布，输出还是 latent，经 VAE 解码才成为像素。右下角那格是这一讲的核心：工作流只有被保存成文件，才谈得上复现；界面里的参数不算交付物。</figcaption>
+  </figure>
+
+  <h2>机制：显存、精度与模型管理</h2>
+
+  <p>显存占用主要由四块构成：模型权重、文本编码器、VAE 与激活值。分辨率越高、batch 越大、模型参数越多，激活值越大。ComfyUI 官方系统要求页给出了按模型规模与平台的建议（<a href="https://docs.comfy.org/installation/system_requirements" target="_blank" rel="noopener">ComfyUI 官方系统要求</a>），但这些是「能跑」的基线，不是「跑得快」的保证。</p>
+
+  <p>显存不足时，优先级应该是：降分辨率 → 减小 batch → 用 fp8/GGUF 等量化权重 → 开启模型卸载/分块 VAE → 最后才考虑换硬件。量化会带来质量损失，但对「先跑通流程」通常够用；把量化当默认、再在关键交付时换回高精度，是更经济的策略。</p>
+
+  <p>模型管理常被忽略，却是复现失败的高发区。建议按「模型族/版本」建目录，文件名带来源与哈希；用 ComfyUI 的 <code>extra_model_paths.yaml</code> 把共享目录映射进来，避免同一份权重拷三份（<a href="https://github.com/Comfy-Org/ComfyUI/blob/master/extra_model_paths.yaml.example" target="_blank" rel="noopener">示例文件</a>）。切换模型时记录「哪个文件、哪个版本、什么精度」，不要只写「用了 SDXL」。</p>
+
+  <p>另一个现实问题是自定义节点。ComfyUI 的扩展生态很大，但第三方节点可能引入依赖冲突或安全风险。原则是：生产流程只用必要节点，安装前看仓库活跃度与 issue，升级前先在副本环境验证；不要把来路不明的节点装进处理客户素材的机器。</p>
+
+  <h2>证据：官方文档能确认什么</h2>
+
+  <p>ComfyUI 官方 README 明确列出：节点图、队列、显存/RAM 管理、模型卸载、量化模型支持、工作流 JSON、把生成图拖回画布即可恢复工作流（含种子）等能力（<a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener">仓库</a>）。这些是「工具能做什么」的可靠来源，比教程视频准确。系统要求页则给出硬件基线；注意它是官方建议，实际表现随模型、分辨率与节点复杂度变化。</p>
+
+  <p>AUTOMATIC1111 的 WebUI 是另一条常见路径：表单式界面，上手更快，插件生态成熟（<a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener">仓库</a>）。它和 ComfyUI 不是替代关系，而是两种心智模型：表单适合单张调试，节点图适合把流程固化与批量。你可以两者都用，但交付时最好统一到一种可导出的工作流。</p>
+
+  <p>关于「步数越多越好」：论文与官方文档都没有这个结论。扩散采样在足够步数后收益递减，蒸馏/流匹配模型则用更少步数达到可用质量。步数的作用是「让去噪更充分」，不是「无限提升细节」；超过某个点，增加的是时间，不是质量。具体拐点因模型而异，需要自己测。</p>
+
+  <h2>决策链：从安装到可复现</h2>
+
+  <ol class="flow">
+    <li><strong>先跑通官方最小示例。</strong>不要一上来就装十个节点；用官方教程的默认工作流确认模型能加载、能出图。</li>
+    <li><strong>建立模型目录与映射。</strong>按模型族分目录，配置 <code>extra_model_paths.yaml</code>，记录每个文件的来源与哈希。</li>
+    <li><strong>固定一组基线参数。</strong>选一个分辨率、一个采样器、一组步数/CFG，先不改；把它当作后续对比的参照。</li>
+    <li><strong>做一次单变量测试。</strong>只改步数或 CFG，记录耗时与可见差异；确认你对参数的手感。</li>
+    <li><strong>保存工作流并命名。</strong>文件名含用途与日期（如 <code>t2i-baseline-20261211.json</code>），提交到项目目录，而不是只留在界面历史里。</li>
+    <li><strong>验证可复现。</strong>换一个会话/重启后重新加载工作流，用同种子跑一张，与之前对比；不一致就查模型版本、精度、节点版本。</li>
+    <li><strong>再接高级能力。</strong>LoRA、ControlNet、局部重绘都往这条基线上加；每加一项，重新验证一次可复现。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">练习 6：步数三档，固定其余</p>
+    <p><strong>输入：</strong>一条最小文生图工作流，固定模型、采样器、CFG、分辨率、种子与提示词。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>把步数设为低、中、高三档（例如 12 / 20 / 30），各生成 1 张，记录耗时。</li>
+      <li>把三张图并排，按「噪点/伪影、细节、整体贴合度」三项比较，写出差异。</li>
+      <li>保存工作流 JSON，并在文件名里标注三档步数所用的版本。</li>
+      <li>重启应用后重新加载 JSON，用中档参数再跑一张，确认与之前一致。</li>
+    </ol>
+    <p><strong>完成判据：</strong>你能给出三档的耗时与差异结论（哪一档之后收益明显递减），并成功用保存的 JSON 复现同一张图；若不能复现，能指出差在模型版本、精度还是节点。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：步数拉满就更好。</strong>超过收益拐点只增加时间；某些采样器在高步数下还会出现过度锐化。先用中档建立基线，再按需微调。</p>
+
+  <p><strong>误区二：显存不够就换卡。</strong>多数「显存不足」可以通过降分辨率、减 batch、量化、卸载解决。先确认瓶颈在哪，再决定是否值得升级硬件。</p>
+
+  <p><strong>误区三：工作流留在界面里就行。</strong>界面历史会丢，版本会变；只有导出的 JSON + 模型记录才是可交付的流程。团队协作时，工作流文件应该和成片一起提交。</p>
+
+  <p><strong>误区四：节点装得越多越专业。</strong>每个第三方节点都是依赖与风险。生产流程应尽量小，把复杂度留给必要时再加。</p>
+
+  <p><strong>误区五：模型文件名不重要。</strong>「sdXL_final_v2_new.safetensors」这种命名无法追溯来源与版本；复现失败时，你连自己用的是哪个权重都不知道。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. KSampler 的输出是什么？为什么还需要 VAE？</summary>
+      <p>输出是潜空间的 latent，不是像素。VAE 解码器把 latent 还原成像素图；没有解码这一步，得到的只是潜表示。潜空间尺寸与最终像素尺寸也不是一一对应。</p>
+    </details>
+
+    <details>
+      <summary>2. 同种子为什么换机器后可能不复现？</summary>
+      <p>模型版本/精度、采样器实现、显卡与后端差异、节点版本、甚至批大小都可能改变计算路径。复现要求「同模型、同精度、同参数、同实现」，不只是同种子。</p>
+    </details>
+
+    <details>
+      <summary>3. 显存不足时，第一件事做什么？</summary>
+      <p>降分辨率或减小 batch，这是最直接且无损（相对量化）的手段；其次才是量化、卸载、分块解码。先定位是权重占满还是激活值占满，再选对策。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你的显卡型号、模型规模与报错信息发给它，它可以帮你判断是分辨率、精度还是节点配置的问题，并给出一条逐步降载的路线。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://docs.comfy.org/tutorials/basic/text-to-image" target="_blank" rel="noopener">ComfyUI 官方文生图教程</a>
+    —— 照着走一遍最小链，重点看每个节点的输入/输出类型，而不是记按钮位置。界面会变，数据流不会。<br />
+    对照阅读：<a href="https://docs.comfy.org/installation/system_requirements" target="_blank" rel="noopener">ComfyUI 系统要求</a>——看官方对显存/内存的建议口径，理解「能跑」与「跑得快」的差别。<br />
+    上一讲：<a href="0005-reference-and-consistency.html">第 5 讲 · 参考图与一致性</a> · 下一讲：<a href="0007-lora-and-fine-tuning.html">第 7 讲 · LoRA 与微调</a> ·
+    速查：<a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../reference/0001-prompt-template.html">提示词模板</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

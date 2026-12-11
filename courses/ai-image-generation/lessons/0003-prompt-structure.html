@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 3 讲 · 把愿望写成条件：提示词的结构</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0004-aesthetic-control.html">第 4 讲 · 审美控制 →</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 3 讲</p>
+  <h1>把愿望写成条件：提示词的结构</h1>
+  <p class="lede">一句话目标：读完这一讲，你能把一句模糊愿望拆成七个可替换的槽位，知道负向提示什么时候有效，并用「一次只改一个变量」的方法把抽卡变成可归因的迭代。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0002-models-and-selection.html">← 上一讲 · 第 2 讲 · 模型与选型</a>
+    &nbsp;·&nbsp; <a href="0004-aesthetic-control.html">下一讲 · 第 4 讲 · 审美控制 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0001-prompt-template.html">提示词模板</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是操作方法与机制解释，不构成法律意见；涉及风格参考、真人肖像与商用发布，请按第 11 讲核实授权与平台规则。</p>
+  </blockquote>
+
+  <h2>引子：提示词不是咒语，是条件</h2>
+
+  <p>很多人对提示词的理解停留在「关键词越多越灵」。于是出现两种典型做法：一是把能想到的形容词全堆上去，二是抄一串「大师参数」加在句尾。结果往往是：图变好看了，但和需求无关；或者换一个模型，整套词完全失效。</p>
+
+  <p>更准确的模型是：提示词是给去噪过程的一组<strong>条件</strong>。它不直接画图，而是告诉模型「哪些方向更可能」。条件越具体、越可视化，可能性分布被缩得越窄；条件越抽象、越堆叠，分布几乎不变，你只能靠抽卡。这一讲要做的，就是把「愿望」翻译成「条件」。</p>
+
+  <p>先建立一个预期：没有任何提示词能保证一次出对。目标是让每次失败都能归因——是主体没写清、构图没给、光线冲突，还是模型本身不擅长——从而知道下一次改哪里。</p>
+
+  <h2>机制：文本怎样进入去噪过程</h2>
+
+  <p>文本先被分词（tokenize），再由文本编码器转成向量序列。Stable Diffusion 早期版本使用 CLIP 文本编码器，SDXL 用 CLIP-L 与 OpenCLIP bigG 双编码器，SD3.5 与 FLUX 系引入 T5 类编码器以处理更长、更复杂的描述（各模型结构见其官方仓库与论文）。CLIP 类编码器常见的上下文上限是 77 个 token，超出部分需要截断或分段处理；T5 类编码器上下文更长，但「能装下」不等于「每句都被同等重视」。</p>
+
+  <p>这些向量通过交叉注意力注入去噪网络：每一步预测噪声时，模型都会「看一眼」文本条件，决定当前噪声里哪些部分该被推向文本描述的方向。CLIP 的训练目标是图文匹配，不是精确的空间推理（<a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">arXiv:2103.00020</a>），这解释了为什么「左边第三个杯子」这类结构信息经常丢失：编码器擅长抓「有什么」，不擅长编码「在哪里、几个」。</p>
+
+  <p>负向提示走的是另一条路。无分类器引导（CFG）同时计算「有条件」与「无条件」两次预测，把差值放大（<a href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">arXiv:2207.12598</a>）；负向提示相当于把「不想要的方向」作为反向条件参与这一步。因此它有三个前提：模型支持负向条件、CFG 明显大于 1、负向词确实对应模型能识别的概念。三者缺一，负向提示就可能完全无效。</p>
+
+  <p>还有一层常被忽略：不同模型对「词序、权重语法、自然语言」的敏感度不同。早期 SD1.5 生态习惯用逗号分隔的标签与 <code>(word:1.2)</code> 权重；FLUX、SD3.5、Qwen-Image 更接近自然语言描述，权重语法未必被支持；ComfyUI 里则通过条件节点与区域控制实现类似效果。把 A1111 的写法直接搬到另一个模型，常常不是「效果差一点」，而是「根本没解析」。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l3-svg-title">
+      <title id="l3-svg-title">正向与负向文本条件如何汇入每一步去噪，以及 CFG 的作用位置</title>
+      <defs>
+        <marker id="l3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash" x="10" y="12" width="180" height="50" rx="7" />
+      <text class="t-accent" x="22" y="31" font-size="11">正向提示词</text>
+      <text class="t-muted" x="22" y="47" font-size="9">主体 / 构图 / 光线 / 风格</text>
+      <text class="t-muted" x="22" y="59" font-size="9">→ 文本编码器</text>
+
+      <rect class="f-bg s-rule" x="230" y="12" width="180" height="50" rx="7" />
+      <text x="242" y="31" font-size="11">负向提示词</text>
+      <text class="t-muted" x="242" y="47" font-size="9">不想要的方向</text>
+      <text class="t-muted" x="242" y="59" font-size="9">→ 同一编码器（反向条件）</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M100 62 L100 82" marker-end="url(#l3-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M320 62 L320 82" marker-end="url(#l3-arrow)" />
+
+      <rect class="f-surface s-rule" x="10" y="86" width="400" height="58" rx="8" />
+      <text x="24" y="105" font-size="11">每一步去噪：预测「有提示」与「无提示」两份噪声</text>
+      <text class="t-muted" x="24" y="121" font-size="9">CFG 放大两者差值 → 负向条件在差值里被推开</text>
+      <text class="t-accent" x="24" y="136" font-size="9">CFG≈1：条件几乎失效，负向提示也一起失效</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 144 L210 162" marker-end="url(#l3-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="166" width="400" height="44" rx="7" />
+      <text x="24" y="185" font-size="11">更新噪声 → 下一步；重复到采样结束</text>
+      <text class="t-muted" x="24" y="200" font-size="9">步数、采样器、CFG 与种子共同决定最终结果</text>
+
+      <text class="t-muted" x="12" y="232" font-size="10">条件的作用是「缩小可能范围」，不是「指定唯一答案」。</text>
+      <text class="t-muted" x="12" y="250" font-size="10">所以：具体条件 > 形容词堆叠；结构条件 > 语义暗示。</text>
+      <text class="t-muted" x="12" y="268" font-size="10">负向提示不是万能开关，先确认模型与 CFG 支持。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>上半部分两条文本流在每一步去噪时汇合，中间那格是 CFG 发生作用的位置；下半部分是循环。关键点：负向提示不是「告诉模型不要画什么」的独立指令，而是与正向条件在同一差值里被推开——所以它依赖 CFG，也依赖模型是否真的认识那个概念。</figcaption>
+  </figure>
+
+  <h2>机制：七个槽位，把愿望拆成可替换的部件</h2>
+
+  <p>把提示词写成七个槽位，不是为了凑格式，而是为了让「改哪一处」变得可指认。顺序建议是：主体 → 动作与关系 → 环境 → 构图 → 光线 → 风格与媒介 → 约束。越靠前的槽位通常权重越高，也越不应该被风格词淹没。</p>
+
+  <table>
+    <caption>每个槽位都要能回答「这句话在画面里对应什么」</caption>
+    <thead>
+      <tr><th>槽位</th><th>写什么</th><th>例子</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>主体</strong></td><td>可数名词 + 两三个关键特征</td><td>一只左耳有缺口的橘猫</td></tr>
+      <tr><td><strong>动作与关系</strong></td><td>一个主要动作，最多一个次要动作</td><td>从纸箱里探头，前爪搭在箱沿</td></tr>
+      <tr><td><strong>环境</strong></td><td>地点、时间、天气、可见道具</td><td>清晨的旧厨房，窗台有水汽</td></tr>
+      <tr><td><strong>构图</strong></td><td>景别、视角、主体位置、留白</td><td>中景，略低视角，主体在右三分之一</td></tr>
+      <tr><td><strong>光线</strong></td><td>方向、软硬、色温、光源</td><td>左侧窗光，硬光，冷白，桌面长阴影</td></tr>
+      <tr><td><strong>风格与媒介</strong></td><td>照片/插画/版画、质感、年代</td><td>35mm 胶片质感，轻微颗粒，低饱和</td></tr>
+      <tr><td><strong>约束</strong></td><td>画幅、用途、必须保留/去掉</td><td>4:5 竖幅，商品详情页，保留中文品名</td></tr>
+    </tbody>
+  </table>
+
+  <p>这张表与 <a href="../reference/0001-prompt-template.html">提示词模板速查</a> 是同一套模板。区别在于：速查卡给你填空，这一讲讲为什么这样填。比如「构图」槽位不是审美装饰，它直接决定模型把主体放在画面的哪里；「约束」槽位不是客套，它决定画幅与留白，而画幅又反过来影响构图是否成立。</p>
+
+  <p>权重语法要谨慎。<code>(word:1.2)</code> 这类写法在部分 WebUI 中有效，但不是通用语法；在自然语言模型里，它可能被当成普通文本，甚至引入噪声。更稳的做法是：把重要内容写成完整短句、放在前面，用具体名词替代抽象形容词，而不是靠括号数字硬拽。</p>
+
+  <h2>证据：组合性为什么难，基准测出了什么</h2>
+
+  <p>「模型听不懂数量与空间关系」不是感觉，而是被基准反复测出的现象。T2I-CompBench++ 把属性绑定、数量、空间关系、复杂组合拆成不同子任务，结果显示不同模型在不同子任务上的强弱并不一致（<a href="https://arxiv.org/abs/2307.06350" target="_blank" rel="noopener">arXiv:2307.06350</a>）。GenAI-Bench 进一步把「组合推理」与「视觉质量」分开评估（<a href="https://arxiv.org/abs/2406.13743" target="_blank" rel="noopener">arXiv:2406.13743</a>）。这些结论支撑的是一个务实判断：<strong>不要用一句长句同时要求五个对象、三种关系与精确数量</strong>；拆成可验证的小条件，成功率更高。</p>
+
+  <p>文本编码器的限制也有论文依据。CLIP 的对比学习目标让模型擅长整体语义匹配，但不直接优化词序与计数（<a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">arXiv:2103.00020</a>）。这解释了为什么「红杯子在蓝盘子左边」经常被画成「红杯子与蓝盘子」：颜色与物体都在，关系丢了。改用结构图、参考图或分区提示，往往比继续改词有效。</p>
+
+  <p>需要提醒的是：这些基准都有版本时点。2025 年后的模型在组合性上有进步，但「进步」是局部的；课程引用具体版本能力时都会带日期。你看到某篇测评说「某模型已完全解决计数」，先问它测了哪些数字范围、用什么提示集、什么版本。</p>
+
+  <h2>决策链：一次只改一个变量</h2>
+
+  <ol class="flow">
+    <li><strong>先写「可画」的初稿。</strong>主体、环境、构图、光线四件事必须落地；风格与约束先放一边。写完问自己：换一个没看过原图的人，能不能据此画出大致构图？</li>
+    <li><strong>固定复现条件。</strong>模型与版本、采样器、步数、CFG、分辨率、种子全部记录。没有这些，「上次那张更好」无法追查。</li>
+    <li><strong>生成一组，按清单挑选。</strong>先看对齐（主体、数量、关系），再看审美（光线、色彩、质感）。不要因为一张图好看就忽略主体错误。</li>
+    <li><strong>只改一个槽位，再生成一组。</strong>例如只把「平视」改成「俯拍 45°」，其他不动；对比两组，记录差异。这样你才知道是构图起了作用，而不是种子碰巧。</li>
+    <li><strong>条件不够就升级条件。</strong>提示词改了三轮仍不稳，说明文本条件已到上限：上参考图、结构图、蒙版或分区提示，而不是继续加形容词。</li>
+    <li><strong>把有效版本写回模板。</strong>把验证过的槽位组合存成模板，下次从模板改，而不是从零开始。</li>
+  </ol>
+
+  <div class="card">
+    <p class="card-title">练习 3：八张图的单变量矩阵</p>
+    <p><strong>输入：</strong>一句初稿，例如「一只白色陶瓷杯放在浅木桌上，右侧窗光，背景是虚化的绿植，4:5 竖幅」。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>固定模型、种子、步数、CFG、分辨率，先用初稿生成 2 张，确认基线。</li>
+      <li>只改构图槽位，做四档：平视中景 / 俯拍 45° / 特写 / 广角环境。每档 2 张，共 8 张。</li>
+      <li>给 8 张编号，按「主体是否完整、构图是否符合描述、留白是否够放文案」三项各打 1–5 分。</li>
+      <li>选出总分最高的 2 张，写出「它比其他档好在哪里」的一句可观察描述。</li>
+    </ol>
+    <p><strong>完成判据：</strong>你能指出四档构图中哪一档在「留白」项稳定得分最高，并说明这是构图槽位带来的差异；记录里只有一个变量（构图），其余参数完全一致。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：词越多越好。</strong>词多会稀释每个条件的影响，还可能互相冲突（「柔光」与「硬光」同时出现）。七个槽位各写一句，比二十个形容词更可控。</p>
+
+  <p><strong>误区二：把否定写成肯定。</strong>「不要模糊」在正向句里仍然出现「模糊」这个概念，模型可能照做。否定要放进负向提示或约束，且先确认 CFG 与模型支持。</p>
+
+  <p><strong>误区三：权重括号是通用语法。</strong>它只在一部分工具里有效；在自然语言模型里可能被当普通文本。跨模型迁移提示词时，先做一次「原文 vs 去括号」的对照。</p>
+
+  <p><strong>误区四：负向提示能解决一切。</strong>负向提示擅长推开整体风格与明显缺陷，不擅长精确删除画面里的某个物体。要删物体，用蒙版重绘比堆负向词可靠。</p>
+
+  <p><strong>误区五：一次改五个词，然后说「有效」。</strong>这样即使结果变好，你也不知道是哪一句起作用，下一次无法复用。单变量不是洁癖，是可归因的前提。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 为什么「左边第三个杯子」经常画不对？</summary>
+      <p>文本编码器擅长整体语义匹配，不直接编码精确计数与空间关系；去噪目标也不奖励「数对」。可改用结构图、分区提示或在后期用蒙版合成，而不是反复改这一句。</p>
+    </details>
+
+    <details>
+      <summary>2. 负向提示在什么情况下应当直接删掉？</summary>
+      <p>当模型是蒸馏/加速版本、CFG 设在 1 附近、或所用 API 不接受负向提示时。此时它不会起作用，保留只会让你误以为「已经排除了某个问题」，掩盖真正的失败原因。</p>
+    </details>
+
+    <details>
+      <summary>3. 单变量迭代时，种子要不要一起固定？</summary>
+      <p>要。种子不固定，构图与细节的差异可能来自随机初始噪声，而不是你改的那个槽位。只有在「专门测试种子多样性」时，才把种子当变量。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你正在写的那句提示词贴给它，它可以按七个槽位帮你重排，并指出哪一句其实是「不可画」的抽象词——然后陪你做一轮单变量对照。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://arxiv.org/abs/2207.12598" target="_blank" rel="noopener">Classifier-Free Diffusion Guidance（Ho &amp; Salimans, 2022）</a>
+    —— 读第 2–3 节即可，重点看「有条件/无条件预测如何组合」。理解这一步，你就明白负向提示为什么依赖 CFG，也不会再把负向词当万能开关。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2307.06350" target="_blank" rel="noopener">T2I-CompBench++</a>——看它如何把「属性、数量、空间关系」拆开测，理解提示词的哪些部分最难被模型接住。<br />
+    上一讲：<a href="0002-models-and-selection.html">第 2 讲 · 模型与选型</a> · 下一讲：<a href="0004-aesthetic-control.html">第 4 讲 · 审美控制</a> ·
+    速查：<a href="../reference/0001-prompt-template.html">提示词模板</a> ·
+    <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>

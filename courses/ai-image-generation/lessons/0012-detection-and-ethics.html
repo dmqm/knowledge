@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 12 讲 · 看出是 AI，然后呢：鉴别、伦理与个人工作流</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../MISSION.md">使命 · MISSION</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+    <a class="tag" href="../reference/0001-prompt-template.html">提示词模板</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 12 讲</p>
+  <h1>看出是 AI，然后呢：鉴别、伦理与个人工作流</h1>
+  <p class="lede">一句话目标：读完这一讲，你能用「来源 → 线索 → 检测器 → 语境」四层判断一张图的可信度，知道每种手段的误判风险，并把前面十一讲收成一套可复用的个人工作流。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0011-rights-and-platform-rules.html">← 上一讲 · 第 11 讲 · 版权与平台规则</a>
+    &nbsp;·&nbsp; <a href="../MISSION.md">回到使命</a>
+    &nbsp;·&nbsp; <a href="../reference/0004-rights-checklist.html">授权清单</a>
+  </p>
+
+  <blockquote>
+    <p>本讲是教育信息，不构成法律意见；鉴别结论只用于判断信息可信度，不用于给人定性或指控。本讲不提供规避检测、伪造身份或生成违法内容的方法。</p>
+  </blockquote>
+
+  <h2>引子：「一眼看出 AI」通常是错觉</h2>
+
+  <p>社交媒体上常见「这张图一看就是 AI」的断言：手指多了、文字糊了、皮肤太光滑。这些线索有时有效，但它们更像<strong>提示</strong>，不是证据。经过压缩、裁切、加滤镜的图，线索会被抹掉；新模型的短板也在变化，昨天的破绽今天可能已经补上。</p>
+
+  <p>更麻烦的是反向误判：真实照片也会出现六指（雕塑、角度、遮挡）、模糊文字（运动模糊、低光）、塑料感皮肤（美颜滤镜）。只凭一条线索就下结论，既可能冤枉真实照片，也可能放过高质量的合成图。</p>
+
+  <p>这一讲不给「识别 AI 的十个技巧」，而是给一个分层流程：先看来源与凭证，再看视觉线索，再用检测器作为参考，最后结合语境判断置信度。目标是「知道自己有多大把握」，而不是「一眼定性」。</p>
+
+  <h2>机制：鉴别为什么难——生成与检测在互相追赶</h2>
+
+  <p>检测器的基本思路是学习「生成器留下的统计痕迹」：频域特征、上采样伪影、颜色分布、噪声模式等。研究显示，这类方法在训练过的生成器上表现不错，但换一个生成器、经过压缩或再拍摄，性能会明显下降。UniversalFakeDetect 试图用预训练特征提升跨生成器泛化（<a href="https://arxiv.org/abs/2302.10174" target="_blank" rel="noopener">arXiv:2302.10174</a>）；GenImage 用百万级数据做基准（<a href="https://arxiv.org/abs/2306.08571" target="_blank" rel="noopener">arXiv:2306.08571</a>）；DFDC 则展示了深伪检测在真实视频上的难度（<a href="https://arxiv.org/abs/2006.07397" target="_blank" rel="noopener">arXiv:2006.07397</a>）。</p>
+
+  <p>更根本的问题是「分布漂移」：生成模型在更新，检测器训练时的痕迹可能消失；平台会对图片做二次压缩与缩放，进一步破坏细微特征。NIST 的 AI 100-4 报告因此强调「分层防御」：来源与凭证（provenance）、检测、水印、人工审核各有作用，没有任何单一手段足够（<a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf" target="_blank" rel="noopener">NIST AI 100-4</a>）。</p>
+
+  <p>水印与元数据也不是万能的。C2PA 的 Content Credentials 可以记录「谁、用什么工具、改了什么」（<a href="https://c2pa.org/specifications/specifications/2.1/index.html" target="_blank" rel="noopener">规范</a>），但元数据可以被剥离，截图会丢失；水印可能被裁切或压缩破坏。它们提高的是「有凭证的内容更可信」，不是「没凭证就一定是假的」。</p>
+
+  <p>人眼也有局限。人在低分辨率、快速浏览时，对合成人脸的判断并不稳定；训练与提示可以改善，但无法达到「一眼准」。所以本讲把「人眼线索」定位为初筛，而不是终审。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l12-svg-title">
+      <title id="l12-svg-title">四层鉴别流程：来源与凭证、视觉线索、检测器、语境与置信度</title>
+      <defs>
+        <marker id="l12-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <rect class="f-wash s-accent" x="10" y="10" width="400" height="34" rx="6" />
+      <text class="t-accent" x="24" y="31" font-size="11">先问：这张图从哪来？有没有来源与编辑凭证？</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 44 L210 58" marker-end="url(#l12-arrow)" />
+
+      <rect class="f-bg s-rule" x="10" y="62" width="196" height="52" rx="6" />
+      <text x="20" y="80" font-size="10">视觉线索（初筛）</text>
+      <text class="t-muted" x="20" y="95" font-size="8">光影 / 反射 / 解剖 / 文字</text>
+      <text class="t-muted" x="20" y="108" font-size="8">边缘 / 纹理重复 / 背景连续</text>
+
+      <rect class="f-bg s-rule" x="214" y="62" width="196" height="52" rx="6" />
+      <text x="224" y="80" font-size="10">检测器（参考）</text>
+      <text class="t-muted" x="224" y="95" font-size="8">分类器 / 频域 / 水印读取</text>
+      <text class="t-muted" x="224" y="108" font-size="8">看版本与适用范围，不看单一分数</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M108 114 L108 128" marker-end="url(#l12-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M312 114 L312 128" marker-end="url(#l12-arrow)" />
+
+      <rect class="f-surface s-rule" x="10" y="132" width="400" height="52" rx="7" />
+      <text x="24" y="150" font-size="10">语境：谁发布、为什么发布、有没有独立来源、是否与已知事实冲突</text>
+      <text class="t-muted" x="24" y="166" font-size="9">同一张图，出现在新闻机构与匿名账号，可信度不同</text>
+      <text class="t-muted" x="24" y="178" font-size="9">语境不能证明真假，但能决定你要不要继续核实</text>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M210 184 L210 198" marker-end="url(#l12-arrow)" />
+
+      <rect class="f-wash" x="10" y="202" width="400" height="48" rx="7" />
+      <text class="t-accent" x="24" y="220" font-size="10">输出：置信度 + 理由 + 不确定性</text>
+      <text class="t-muted" x="24" y="235" font-size="9">「高置信度：有凭证且元数据完整」/「低置信度：仅凭一条视觉线索」</text>
+      <text class="t-muted" x="24" y="246" font-size="9">不要输出「这是假的」这种没有范围的断言</text>
+
+      <text class="t-muted" x="12" y="272" font-size="9">误判代价不对称：指控真实照片为 AI，与放过合成图，后果不同，要按场景选择阈值。</text>
+      <text class="t-muted" x="12" y="288" font-size="9">本流程用于判断信息可信度，不用于给人定性。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>四层从上到下：来源与凭证最硬，视觉线索最软，检测器居中但受版本与压缩影响，语境决定你要不要继续查。最后输出的是「置信度 + 理由」，不是一个二元结论。图的最后两行提醒：不同场景的误判代价不同，阈值也应不同。</figcaption>
+  </figure>
+
+  <h2>机制：视觉线索与其失效条件</h2>
+
+  <p>可用的线索大致分五类。<strong>物理一致性</strong>：光源方向是否统一、阴影是否与物体接触、镜面反射是否合理、透明物折射是否连续。<strong>解剖与结构</strong>：手指数量与关节、牙齿排列、耳朵结构、眼镜腿是否接上。<strong>文字与符号</strong>：文字是否可读、笔画是否完整、logo 是否变形。<strong>边缘与纹理</strong>：头发与背景的交界、织物纹理是否重复、皮肤是否过度均匀。<strong>背景连续性</strong>：透视线、栅栏、人群、重复图案是否断裂。</p>
+
+  <p>每一类都有失效条件。低分辨率与压缩会抹掉细节；美颜与后期会制造「塑料感」；cosplay、雕塑、假人模型会造成解剖误判；运动模糊会让文字不可读；广角与反射会让物理看起来「不对」。所以线索只能用来<strong>提出假设</strong>，不能单独用来定论。</p>
+
+  <p>一个实用原则是「找一致性，而不是找破绽」：与其盯着一根手指，不如看整张图的光影、透视、材质是否自洽。合成图常在「整体协调」上露馅，而不是某个孤立的像素。</p>
+
+  <h2>机制：检测器、凭证与它们的边界</h2>
+
+  <p>检测器输出的是一个分数或标签，不是事实。使用时要问四个问题：它训练在哪些生成器上？对压缩、缩放、截图是否鲁棒？阈值对应的误报率是多少？最后一次更新是什么时候？没有这四个信息，一个「99% AI」的分数没有意义。</p>
+
+  <p>凭证（provenance）提供的是另一类证据：这张图是否带有 C2PA 清单、是否记录了生成工具与编辑历史、签名是否有效。凭证完整不等于内容真实（真实照片也可以被用来配假故事），但「无凭证」也不等于「假」——大多数相机与社交平台尚未普及凭证，截图会剥离元数据。</p>
+
+  <p>NIST AI 100-4 的立场值得记住：合成内容的风险管理要靠「来源、检测、水印、政策与人工」组合，而不是押注单一技术。这句话既适用于平台，也适用于个人：你能做的是<strong>多信号交叉</strong>，并明确自己的置信度。</p>
+
+  <h2>决策链：判断一张图的可信度</h2>
+
+  <ol class="flow">
+    <li><strong>先看来源。</strong>首发账号是谁、是否有历史记录、是否有原始文件与拍摄信息；转发链是否可追。来源不明时，先降低置信度，而不是先找破绽。</li>
+    <li><strong>再看凭证。</strong>文件是否带 C2PA/Content Credentials，签名是否有效，编辑历史是否连续；截图与二次上传通常会丢失这些信息。</li>
+    <li><strong>做视觉初筛。</strong>按光影、解剖、文字、边缘、背景五类找「不一致」，记录具体位置；不要只写「感觉不对」。</li>
+    <li><strong>用检测器做参考。</strong>选一个版本明确、说明适用范围与误报率的工具；把分数当作一条证据，而不是判决。</li>
+    <li><strong>回到语境。</strong>这张图是否被用来支持一个需要证据的主张？是否有独立来源可以交叉验证？语境越重要，核实门槛越高。</li>
+    <li><strong>输出置信度与理由。</strong>例如「中等置信度：光影有两处不一致，但图片经过压缩，检测器无结论；建议向发布者索取原图」。</li>
+  </ol>
+
+  <p>这条链也适用于「别人拿一张图来问你」。不要直接说「这是 AI」或「这是真的」，而是说「我有多大的把握、依据是什么、还缺什么信息」。这既更准确，也更负责任。</p>
+
+  <h2>机制：伦理不是附加题</h2>
+
+  <p>生成技术的伦理问题至少有四类。<strong>披露</strong>：观众有权知道内容是否由 AI 生成，尤其是在新闻、广告、政治与真人形象场景；中国与欧盟的标识/披露规则已在第 11 讲讨论。<strong>同意</strong>：用真人肖像、声音、作品训练或生成，需要授权；「技术上能做」不等于「可以这样做」。<strong>偏见</strong>：训练数据（如 LAION-5B 这类大规模图文数据集）会带来代表性偏差，生成结果可能强化刻板印象（<a href="https://arxiv.org/abs/2210.08402" target="_blank" rel="noopener">arXiv:2210.08402</a>）。<strong>劳动与风格</strong>：用他人作品训练、模仿在世创作者风格，涉及署名、报酬与市场竞争的争议；本课不建议把具体艺术家姓名当风格开关。</p>
+
+  <p>还有一层是「信任生态」。当合成内容大量进入信息流，观众会对所有图像产生怀疑，真实内容的可信度也被稀释。披露与凭证不能解决所有问题，但它们是维持信任的最低成本手段。</p>
+
+  <p>个人能做的不是「不用 AI」，而是<strong>用得可解释</strong>：知道自己在改什么、为什么改、对谁负责。这也是这门课从第 1 讲到现在的暗线。</p>
+
+  <h2>收口：一套可复用的个人工作流</h2>
+
+  <table>
+    <caption>把十二讲压缩成一张清单</caption>
+    <thead>
+      <tr><th>环节</th><th>你要留下的东西</th><th>对应讲次</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>需求</td><td>一页 brief：用途、画幅、必须保留、不能出现、交付格式</td><td>第 10 讲</td></tr>
+      <tr><td>选型</td><td>模型与许可、硬件、控制能力、成本估算</td><td>第 2 讲</td></tr>
+      <tr><td>条件</td><td>提示词版本、参考图/结构图、种子与参数</td><td>第 3–5、8 讲</td></tr>
+      <tr><td>生成</td><td>工作流 JSON、模型版本/哈希、批量命名</td><td>第 6、9 讲</td></tr>
+      <tr><td>修正</td><td>蒙版/重绘记录、失败分类、定稿理由</td><td>第 9 讲</td></tr>
+      <tr><td>交付</td><td>规格导出、授权记录、标识方式、版本说明</td><td>第 10、11 讲</td></tr>
+      <tr><td>复盘</td><td>通过率、返工原因、下一轮改动</td><td>本讲</td></tr>
+    </tbody>
+  </table>
+
+  <p>维护节奏建议：每月检查一次外链可达性；每季度复核模型版本与许可；每次平台规则变更后更新 brief 模板。课程里的「截至 2026-12」不是免责声明，而是提醒你：这些事实需要定期重测。</p>
+
+  <div class="card">
+    <p class="card-title">练习 12：三张图，两套检测，一份置信度记录</p>
+    <p><strong>输入：</strong>三张图：一张你确认由 AI 生成、一张你确认是真实照片、一张来源不明（可以是公开图片）。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>对每张图，按「光影、解剖、文字、边缘、背景」五类找线索，记录具体位置与你的判断。</li>
+      <li>用两个检测工具各跑一次，记录分数/标签、工具版本与适用范围（如果找不到版本信息，就写「未知」）。</li>
+      <li>给每张图写一个置信度（高/中/低）与理由，指出「还缺什么信息」。</li>
+      <li>对比你的判断与检测结果：哪一张出现了分歧？分歧可能来自压缩、版本还是线索误读？</li>
+    </ol>
+    <p><strong>完成判据：</strong>三张图都有「线索 + 检测 + 置信度」三段记录；至少指出一次误判风险（例如真实照片被线索误伤，或合成图检测器漏判）；结论里没有「一定是 AI」这种无范围断言。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：六根手指就是 AI。</strong>雕塑、遮挡、广角、低分辨率都可能造成手指异常；真实照片也会被美颜修坏。单一线索只能提出假设。</p>
+
+  <p><strong>误区二：检测器说 99% 就是定论。</strong>分数依赖训练分布、压缩与阈值；没有误报率与版本信息的分数，不能当证据。检测器是参考，不是判决。</p>
+
+  <p><strong>误区三：没有 C2PA 凭证就是假的。</strong>凭证尚未普及，截图会剥离元数据；没有凭证只说明「无法溯源」，不说明「内容虚假」。</p>
+
+  <p><strong>误区四：AI 内容只要标了就能随便发。</strong>标识解决「知情」，不解决「授权、诽谤、侵权、平台类目限制」。标识是必要条件，不是充分条件。</p>
+
+  <p><strong>误区五：学了鉴别就能免疫误导。</strong>鉴别是概率判断，不是护身符。更重要的是看来源、交叉验证、对需要证据的主张保持怀疑。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 为什么说「检测器在跨生成器时性能会下降」？</summary>
+      <p>检测器学的是特定生成器留下的统计痕迹；换一个生成器，痕迹分布变了，模型未必认得。压缩、缩放、截图也会破坏这些痕迹，所以跨模型、跨平台时性能下降是常态。</p>
+    </details>
+
+    <details>
+      <summary>2. 有 C2PA 凭证的图，是否一定真实？</summary>
+      <p>不一定。凭证记录的是「谁、用什么工具、改了什么」，不是「内容为真」。真实照片可以配假故事，合成图也可以带完整凭证。凭证提高可追溯性，不替代事实核查。</p>
+    </details>
+
+    <details>
+      <summary>3. 面对一张来源不明的图，最稳妥的第一步是什么？</summary>
+      <p>先查来源与首发上下文，再找独立来源交叉验证；视觉线索与检测器放在后面。来源不明的图，即使看起来「很像真的」，也应降低置信度。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把一张你不确定的图与它的来源链接发给它，它可以陪你按四层流程走一遍，并帮你把结论写成「置信度 + 理由 + 还缺什么」，而不是一句断言。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-4.pdf" target="_blank" rel="noopener">Reducing Risks Posed by Synthetic Content（NIST AI 100-4, 2025）</a>
+    —— 读它对「来源、检测、水印、人工审核」的分层讨论。它不会给你一个「识别 AI 的公式」，但会告诉你为什么没有单一公式。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2302.10174" target="_blank" rel="noopener">Towards Universal Fake Image Detectors that Generalize Across Generative Models</a>——看「泛化」为什么是检测的核心难题。<br />
+    上一讲：<a href="0011-rights-and-platform-rules.html">第 11 讲 · 版权与平台规则</a> ·
+    回到：<a href="../MISSION.md">课程使命</a> ·
+    速查：<a href="../reference/0004-rights-checklist.html">授权清单</a> ·
+    <a href="../reference/0003-workflow-map.html">工作流地图</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>
+

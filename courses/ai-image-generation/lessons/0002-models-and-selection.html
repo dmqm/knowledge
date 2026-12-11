@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 2 讲 · 模型不是排行榜：按约束选型</title>
+<link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+
+  <nav aria-label="讲义导航">
+    <a class="tag" href="../lessons/0003-prompt-structure.html">第 3 讲 · 提示词结构 →</a>
+    <a class="tag" href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+    <a class="tag" href="../reference/0004-rights-checklist.html">授权清单</a>
+    <a class="tag" href="../reference/0003-workflow-map.html">工作流地图</a>
+  </nav>
+
+  <p class="kicker">AI 图片生成 · 第 2 讲</p>
+  <h1>模型不是排行榜：按约束选型</h1>
+  <p class="lede">一句话目标：读完这一讲，你能先过「许可、离线、控制、交期」四道闸，再在剩下的候选里比较画质；并且能分清厂商宣称、第三方基准与自己的小样测试各自能证明什么。</p>
+
+  <p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
+    <a href="0001-generation-principles.html">← 上一讲 · 第 1 讲 · 生成原理</a>
+    &nbsp;·&nbsp; <a href="0003-prompt-structure.html">下一讲 · 第 3 讲 · 提示词结构 →</a>
+    &nbsp;·&nbsp; <a href="../reference/0002-model-selection-matrix.html">选型矩阵</a>
+  </p>
+
+  <blockquote>
+    <p>本讲涉及模型许可与产品条款，均为教育信息，不构成法律意见；商用前请按第 11 讲与授权清单逐条核对当前文本。模型版本与价格为易变事实，本讲口径为截至 2026-12。</p>
+  </blockquote>
+
+  <h2>引子：两种常见的选型失败</h2>
+
+  <p>第一种失败是「先选最强的，再看许可」。图做出来了，客户也满意，准备投放时才发现所用权重的许可禁止商用，或者服务条款要求标注、限制类目。返工的不只是图，还有排期与信任。</p>
+
+  <p>第二种失败是「先选最顺手的，再看控制」。用对话式产品十分钟出了概念图，但客户要求「同一个人、同一套服装、换三个姿势」，或者「产品包装上的字一个都不能错」。这时才发现手上的工具没有参考图一致性、没有结构控制、没有局部重绘，只能回到起点。</p>
+
+  <p>两种失败的共同点是：把「画质」放在了约束之前。画质当然重要，但它是一个<strong>在约束内比较</strong>的维度，而不是选型的起点。这一讲先建立约束框架，再谈模型地图。</p>
+
+  <h2>机制：开源权重与闭源服务，差在什么地方</h2>
+
+  <p>「开源模型」与「闭源服务」不是画质档位，而是两种交付结构。开源权重（open weights）意味着你拿到模型文件，可以在自己的机器上运行、微调、量化、离线部署；代价是硬件、环境与维护由你承担。闭源服务意味着模型跑在对方服务器上，你通过网页或 API 使用；代价是数据要出本地、行为受条款约束、版本由对方决定。</p>
+
+  <p>这个结构差异会传导到四个地方。第一是<strong>许可</strong>：开源不等于可商用，权重许可可能限制商用、要求单独授权或使用追踪；闭源则由服务条款规定输出归属与使用范围。第二是<strong>可复现性</strong>：本地权重 + 工作流 JSON + 固定种子，可以在一年后复现；闭源服务的模型版本可能随时更新，昨天的最优参数今天未必成立。第三是<strong>控制深度</strong>：LoRA、ControlNet、局部重绘、批量队列，在本地栈里是常规操作；闭源产品只开放它愿意开放的那部分。第四是<strong>成本模型</strong>：本地是一次性硬件 + 电费 + 时间；闭源是按订阅或按量计费，量越大越线性。</p>
+
+  <p>反过来，闭源服务也有真实优势：上手快、免运维、模型更新由对方负责、在文字渲染与指令跟随等方向常常投入更大。对「先出方向、再决定要不要自建」的项目，闭源往往是更合理的第一步。选型不是站队，而是把项目放进正确的结构里。</p>
+
+  <h2>机制：截至 2026-12 的模型地图</h2>
+
+  <p>先说明口径：下面只写到「模型族」与「许可文本能否查到」，不写能力排名。原因是模型迭代太快，任何「当前最强」的断言都会在几个月内过期；课程要留下的是判断方法，而不是一份会作废的榜单。</p>
+
+  <p><strong>开源权重一侧</strong>，可查到明确许可文本的代表有：FLUX.1 系列——官方仓库的许可表写明 <code>FLUX.1 [schnell]</code> 为 Apache-2.0，<code>FLUX.1 [dev]</code> 及 Fill / Canny / Depth / Redux / Kontext 等工具模型为非商用许可，商用需另行授权（<a href="https://github.com/black-forest-labs/flux" target="_blank" rel="noopener">仓库</a>）；Qwen-Image——README 明确写出 Apache-2.0，模型为 20B 级 MMDiT，主打中文文字渲染与图像编辑（<a href="https://github.com/QwenLM/Qwen-Image" target="_blank" rel="noopener">仓库</a>）；SD3.5——2024-10 发布 Large / Large-Turbo / Medium，代码 MIT，权重许可另见仓库 LICENSE 与 Stability 条款（<a href="https://github.com/Stability-AI/sd3.5" target="_blank" rel="noopener">仓库</a>）；HunyuanImage-3.0 于 2025-09 开源、2026-01 发布 Instruct 与蒸馏版本（<a href="https://github.com/Tencent-Hunyuan/HunyuanImage-3.0" target="_blank" rel="noopener">仓库</a>）；Lumina-Image 2.0 是 2B 级轻量模型，适合消费级硬件做 LoRA 实验（<a href="https://github.com/Alpha-VLLM/Lumina-Image-2.0" target="_blank" rel="noopener">仓库</a>）。此外，ComfyUI 官方 README 在 2026-12 列出的原生支持还包括 Flux.2、Z-Image、Hunyuan Image 2.1、HiDream、Ideogram 4 等——这说明生态仍在快速扩张，但「出现在支持列表」不等于「许可适合你的用途」，仍要回到各仓库文本。</p>
+
+  <p><strong>闭源服务一侧</strong>，常见类型包括：Midjourney（以订阅制与审美风格见长，但其官网与文档对本机自动请求返回 403，本课不引用其具体参数与价格）；OpenAI 的 DALL·E 3 与后续的 ChatGPT Images 产品线（DALL·E 3 发布页在 2026-12 标注当前图像体验为 ChatGPT Images 2.5）；可灵（官网标注 Kling 4.0 / Kling Image 4.0，强调真实感、8K 与文字表现）；即梦（强调中文提示词、局部重绘、扩图与智能画布）；Adobe Firefly（强调「不用用户内容训练」与「生成内容可商用」）。这些描述都来自厂商页面，属于<strong>厂商宣称</strong>，只能说明它自称什么，不能当作独立结论。</p>
+
+  <p>价格同样不写表。闭源产品的档位、额度与商用条款变化频繁，写进课程就会迅速过期；正确的做法是：在选型时打开官网当前价格页，按「每月生成量 × 单价 + 失败重试」估算，再与本地硬件折旧对比。课程只给这个算法，不给会过期的数字。</p>
+
+  <figure class="figure">
+    <svg viewBox="0 0 420 300" role="img" aria-labelledby="l2-svg-title">
+      <title id="l2-svg-title">开源权重与闭源服务的取舍：控制与复现，对上上手与托管</title>
+      <defs>
+        <marker id="l2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" class="s-muted" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+        </marker>
+      </defs>
+
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M40 20 L40 262" marker-end="url(#l2-arrow)" />
+      <path class="s-muted" fill="none" stroke-width="1.2" d="M40 262 L400 262" marker-end="url(#l2-arrow)" />
+      <text class="t-muted" x="12" y="140" font-size="9" transform="rotate(-90 12 140)">控制深度 / 可复现</text>
+      <text class="t-muted" x="250" y="282" font-size="9">上手速度 / 托管便利</text>
+
+      <rect class="f-wash" x="52" y="34" width="160" height="96" rx="8" />
+      <text class="t-accent" x="64" y="54" font-size="11">本地开源栈</text>
+      <text class="t-muted" x="64" y="72" font-size="9">LoRA / ControlNet / 批量</text>
+      <text class="t-muted" x="64" y="88" font-size="9">离线、可复现、许可需核对</text>
+      <text class="t-muted" x="64" y="104" font-size="9">硬件与维护自担</text>
+      <text class="t-muted" x="64" y="120" font-size="9">适合：交付、系列化、隐私</text>
+
+      <rect class="f-bg s-rule" x="228" y="34" width="160" height="96" rx="8" />
+      <text x="240" y="54" font-size="11">闭源对话式产品</text>
+      <text class="t-muted" x="240" y="72" font-size="9">上手快、免运维</text>
+      <text class="t-muted" x="240" y="88" font-size="9">版本由对方更新</text>
+      <text class="t-muted" x="240" y="104" font-size="9">控制点有限、数据出本地</text>
+      <text class="t-muted" x="240" y="120" font-size="9">适合：概念探索、快速出稿</text>
+
+      <rect class="f-bg s-rule" x="52" y="150" width="160" height="90" rx="8" />
+      <text x="64" y="170" font-size="11">本地 + 商用 API</text>
+      <text class="t-muted" x="64" y="188" font-size="9">用 API 补模型能力</text>
+      <text class="t-muted" x="64" y="204" font-size="9">仍受服务条款约束</text>
+      <text class="t-muted" x="64" y="220" font-size="9">适合：混合管线</text>
+
+      <rect class="f-bg s-rule" x="228" y="150" width="160" height="90" rx="8" />
+      <text x="240" y="170" font-size="11">闭源 API + 自建筛选</text>
+      <text class="t-muted" x="240" y="188" font-size="9">按量计费、易扩量</text>
+      <text class="t-muted" x="240" y="204" font-size="9">需要自己做质检与留档</text>
+      <text class="t-muted" x="240" y="220" font-size="9">适合：批量、活动制图</text>
+
+      <text class="t-muted" x="52" y="256" font-size="9">没有「最好」的象限，只有与项目约束匹配的象限。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>横轴往右是「省心」，纵轴往上是「可控」。四个象限不是互斥阵营，而是四种项目形态：概念探索偏右上，正式交付偏左上，批量活动可以右下。先把项目放进象限，再选具体模型；反过来做，通常会在许可或控制上返工。</figcaption>
+  </figure>
+
+  <h2>证据：厂商宣称、第三方基准、自己的小样</h2>
+
+  <p>三类证据的可信范围完全不同，混用就会得出错误结论。</p>
+
+  <p><strong>厂商宣称</strong>回答「它自称能做什么」。例如「原生 8K」「文字表现更强」「商用安全」，这些是产品定位，不是可复现的实验。它们有用——能告诉你产品想解决什么问题——但不能用来比较两个模型谁更强。</p>
+
+  <p><strong>第三方基准</strong>回答「在一组固定任务上，谁得分更高」。HEIM 把文本图像模型拆成对齐、质量、美感、公平、安全等维度分别评估（<a href="https://arxiv.org/abs/2311.04287" target="_blank" rel="noopener">arXiv:2311.04287</a>）；HPSv2 与 ImageReward 用人类偏好训练评分模型（<a href="https://arxiv.org/abs/2306.09341" target="_blank" rel="noopener">arXiv:2306.09341</a>、<a href="https://arxiv.org/abs/2304.05977" target="_blank" rel="noopener">arXiv:2304.05977</a>）；GenEval 与 T2I-CompBench++ 专测组合性。它们比单一总分可靠，但仍有提示集偏差、评审偏差与版本时点问题。</p>
+
+  <p><strong>自己的小样</strong>回答「在我的硬件、我的提示词、我的交付规格下，哪个更合适」。这是唯一直接对应你成本的证据。做法很简单：选 6–10 条覆盖你真实需求的提示词，固定参数，跑两个候选，记录成功、失败类型与耗时。它不完美，但比任何排行榜都更接近答案。</p>
+
+  <p>三者的关系可以这样记：<strong>厂商宣称用来发现候选，第三方基准用来排除明显不合适，小样测试用来做最终决定</strong>。跳过任何一层，都会把别人的结论当成自己的结论。</p>
+
+  <h2>决策链：四道闸与一次小样</h2>
+
+  <ol class="flow">
+    <li><strong>闸一：许可。</strong>列出候选模型的权重许可与服务条款，逐条核对「我的用途」是否被允许：客户交付、广告投放、转售、内部使用。要求署名或使用追踪的，确认你能履行。</li>
+    <li><strong>闸二：离线与数据。</strong>参考图、客户素材、人脸数据能否上传第三方？不能，就只剩本地或私有化部署。能，也要看服务方的数据保留与训练政策。</li>
+    <li><strong>闸三：控制。</strong>项目是否需要锁构图、锁角色、局部改、批量一致？把需求映射到能力：结构控制、参考图适配、LoRA、蒙版重绘、API 队列。候选模型缺哪一项，就要评估替代方案。</li>
+    <li><strong>闸四：交期与批量。</strong>需要多少张、多久交、失败重试的成本谁承担？按量计费在高批量下会迅速放大；本地栈则有硬件与学习成本。</li>
+    <li><strong>小样：</strong>四道闸都过的候选，才进入 6–10 条提示词的 A/B。记录模型版本、参数、耗时、失败类型与验收结论；不要只保存「最好看的那张」。</li>
+  </ol>
+
+  <p>这条链的关键是顺序：许可与数据是「一票否决」，控制和交期是「成本函数」，画质是「同条件下的比较」。把画质放回它该在的位置，选型就稳定了。</p>
+
+  <div class="card">
+    <p class="card-title">练习 2：为你的场景写一张选型卡</p>
+    <p><strong>输入：</strong>选一个真实场景（例如「网店新品主图，6 张，含包装文字，需保留产品形状」），写下用途、交付规格、可接受的时间与预算。</p>
+    <p><strong>步骤：</strong></p>
+    <ol class="flow">
+      <li>按四道闸逐项写：许可要求、数据能否出本地、必须的控制能力、交期与批量。</li>
+      <li>选两个候选（一个开源、一个闭源），各写一条「为什么可能合适」与一条「最大风险」。</li>
+      <li>用同一组 6 条提示词各跑一轮，记录：主体是否对、文字是否可读、产品形状是否保留、耗时、失败类型。</li>
+      <li>写一句结论：「在____约束下，选____，因为____；如果____变化，改选____。」</li>
+    </ol>
+    <p><strong>完成判据：</strong>结论句里同时出现「约束、选择、理由、切换条件」四项；小样记录里每个候选至少有 3 条可观察的失败类型，而不是「感觉不如另一个」。</p>
+  </div>
+
+  <h2>常见误区</h2>
+
+  <p><strong>误区一：开源就等于免费、可商用。</strong>开源通常指代码或许可证公开，权重许可可能限制商用。FLUX.1 [dev] 与 [schnell] 的许可就不同：前者非商用，后者 Apache-2.0。看到「开源」先找 LICENSE，而不是先下载。</p>
+
+  <p><strong>误区二：榜单第一就是最优选。</strong>榜单测的是特定任务集；你的任务是电商主图、角色一致性或中文海报，权重完全不同。把榜单当候选发现工具，而不是判决书。</p>
+
+  <p><strong>误区三：闭源一定不可控，开源一定可控。</strong>控制能力取决于产品开放了哪些接口，以及你是否愿意投入学习成本。一个不提供蒙版与结构控制的本地界面，未必比一个提供多轮编辑的闭源产品更可控。</p>
+
+  <p><strong>误区四：价格只比单价。</strong>真实成本包括失败重试、筛选人力、硬件折旧、学习时间与合规核对。按量计费看起来便宜，但废片率高时总成本会翻倍；本地看起来贵，但批量稳定后边际成本低。</p>
+
+  <p><strong>误区五：模型越新越好。</strong>新模型通常更强，但也可能缺 ControlNet、缺 LoRA 生态、缺量化版本。项目要的是「能力齐备的稳定版」，不是「发布最早的版本」。</p>
+
+  <div class="quiz">
+    <p class="card-title">自测：先自己想，再展开对照</p>
+
+    <details>
+      <summary>1. 客户要求「产品包装上的中文一个字都不能错」，选型时先看什么？</summary>
+      <p>先看控制与交付流程，而不是先看哪个模型文字最强。可行路径通常是：模型只出底图与材质，文字用设计软件叠加；若必须生成文字，选支持文字渲染的模型并逐字校对。文字准确性属于验收项，不属于「希望模型争气」。</p>
+    </details>
+
+    <details>
+      <summary>2. 为什么「厂商说可商用」不能直接当结论？</summary>
+      <p>厂商承诺是其条款的一部分，但能否覆盖你的具体用途、是否对第三方权利免责，要看条款原文与适用法域；厂商也可能更新条款。正确做法是保存条款文本与日期，必要时咨询专业人士。</p>
+    </details>
+
+    <details>
+      <summary>3. 小样测试至少要记录哪三样？</summary>
+      <p>模型与版本、完整参数（种子/步数/CFG/分辨率/工作流）、失败类型与耗时。只保存图片而不记录这些，下一次无法复现，也无法解释为什么换模型。</p>
+    </details>
+  </div>
+
+  <p class="ask">这一讲哪里没说清？<strong>回头直接问你的老师</strong>。把你手上的场景、预算与硬件告诉它，它可以陪你把四道闸逐条过一遍，并把候选缩到两个，再设计一组能真正区分它们的小样提示词。</p>
+
+  <p class="foot">
+    <strong>推荐一手资料：</strong>
+    <a href="https://github.com/black-forest-labs/flux" target="_blank" rel="noopener">FLUX 官方仓库的许可表</a>
+    —— 直接看 README 里那张 Name / Usage / License 表：同一个模型族里，schnell 是 Apache-2.0，dev 系列是非商用许可。它比任何「开源模型能不能商用」的二手总结都可靠。<br />
+    对照阅读：<a href="https://arxiv.org/abs/2311.04287" target="_blank" rel="noopener">Holistic Evaluation of Text-to-Image Models（HEIM）</a>——看它如何把「对齐」与「美感」拆开评估，理解为什么一个总分不够用。<br />
+    上一讲：<a href="0001-generation-principles.html">第 1 讲 · 生成原理</a> · 下一讲：<a href="0003-prompt-structure.html">第 3 讲 · 提示词结构</a> ·
+    速查：<a href="../reference/0002-model-selection-matrix.html">选型矩阵</a> ·
+    <a href="../reference/0004-rights-checklist.html">授权清单</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>
+
+</body>
+</html>
