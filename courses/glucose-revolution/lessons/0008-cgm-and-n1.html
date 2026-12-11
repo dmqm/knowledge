@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 8 讲 · 谁该监测，谁不必：CGM 与 n=1 实验</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0007-a-day-on-the-curve.html">← 上一讲 · 把一天排成曲线</a>
-    <a class="tag" href="../reference/0001-ten-hacks.html">十个方法速查</a>
-    <a class="tag" href="../reference/0002-metrics.html">指标与术语</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 第 8 讲</p>
+<!-- lc-lesson v1 -->
   <h1>谁该监测，谁不必：CGM 与 n=1 实验</h1>
-  <p class="lede">一句话目标：读完这一讲，你能判断自己属于「戴了有用」「戴了有害」还是「根本不必戴」，并且能设计一个不被单次读数骗到的自我实验。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能判断自己属于「戴了有用」「戴了有害」还是「根本不必戴」，并且能设计一个不被单次读数骗到的自我实验。</p>
 
   <h2>引子：一条半夜的「低血糖」警报</h2>
 
@@ -54,53 +38,53 @@
 
   <p>更隐蔽的风险是行为替代：为了让曲线好看，把橙子换成香肠，把米饭换成奶油，把水果全部戒掉。曲线确实平了，但饮食质量可能更差。<strong>血糖是中间指标，不是健康的全部。</strong>任何让曲线变好、却让整体饮食变差的改变，都不值得。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 300" role="img">
       <title>是否需要使用连续血糖监测的判断路径</title>
 
-      <rect class="f-surface s-rule" x="130" y="18" width="200" height="40" rx="8" />
-      <text x="230" y="43" text-anchor="middle" font-size="11.5">你属于哪一类？</text>
+      <rect x="130" y="18" width="200" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="230" y="43" text-anchor="middle" font-size="11.5" fill="currentColor">你属于哪一类？</text>
 
-      <line class="s-rule" x1="230" y1="58" x2="230" y2="80" />
-      <line class="s-rule" x1="90" y1="80" x2="370" y2="80" />
-      <line class="s-rule" x1="90" y1="80" x2="90" y2="100" />
-      <line class="s-rule" x1="230" y1="80" x2="230" y2="100" />
-      <line class="s-rule" x1="370" y1="80" x2="370" y2="100" />
+      <line x1="230" y1="58" x2="230" y2="80" stroke="currentColor" class="lc-svg-line" />
+      <line x1="90" y1="80" x2="370" y2="80" stroke="currentColor" class="lc-svg-line" />
+      <line x1="90" y1="80" x2="90" y2="100" stroke="currentColor" class="lc-svg-line" />
+      <line x1="230" y1="80" x2="230" y2="100" stroke="currentColor" class="lc-svg-line" />
+      <line x1="370" y1="80" x2="370" y2="100" stroke="currentColor" class="lc-svg-line" />
 
-      <rect class="f-wash s-accent" x="26" y="100" width="128" height="54" rx="8" />
-      <text class="t-accent" x="90" y="122" text-anchor="middle" font-size="10.5">糖尿病 / 用胰岛素</text>
-      <text class="t-muted" x="90" y="139" text-anchor="middle" font-size="9.5">证据最强</text>
+      <rect x="26" y="100" width="128" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="90" y="122" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-accent">糖尿病 / 用胰岛素</text>
+      <text x="90" y="139" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">证据最强</text>
 
-      <rect class="f-surface s-muted" x="166" y="100" width="128" height="54" rx="8" />
-      <text x="230" y="122" text-anchor="middle" font-size="10.5">糖尿病前期</text>
-      <text class="t-muted" x="230" y="139" text-anchor="middle" font-size="9.5">配合结构化干预</text>
+      <rect x="166" y="100" width="128" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-muted" />
+      <text x="230" y="122" text-anchor="middle" font-size="10.5" fill="currentColor">糖尿病前期</text>
+      <text x="230" y="139" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">配合结构化干预</text>
 
-      <rect class="f-bg s-rule" x="306" y="100" width="128" height="54" rx="8" />
-      <text class="t-muted" x="370" y="122" text-anchor="middle" font-size="10.5">血糖正常的健康人</text>
-      <text class="t-muted" x="370" y="139" text-anchor="middle" font-size="9.5">无额外血糖收益</text>
+      <rect x="306" y="100" width="128" height="54" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="370" y="122" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">血糖正常的健康人</text>
+      <text x="370" y="139" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">无额外血糖收益</text>
 
-      <line class="s-rule" x1="90" y1="154" x2="90" y2="180" />
-      <line class="s-rule" x1="230" y1="154" x2="230" y2="180" />
-      <line class="s-rule" x1="370" y1="154" x2="370" y2="180" />
+      <line x1="90" y1="154" x2="90" y2="180" stroke="currentColor" class="lc-svg-line" />
+      <line x1="230" y1="154" x2="230" y2="180" stroke="currentColor" class="lc-svg-line" />
+      <line x1="370" y1="154" x2="370" y2="180" stroke="currentColor" class="lc-svg-line" />
 
-      <rect class="f-surface s-accent" x="26" y="180" width="128" height="72" rx="8" />
-      <text x="90" y="202" text-anchor="middle" font-size="10">按医嘱使用</text>
-      <text class="t-muted" x="90" y="219" text-anchor="middle" font-size="9.5">看 TIR 与低血糖</text>
-      <text class="t-muted" x="90" y="235" text-anchor="middle" font-size="9.5">不自行调药</text>
+      <rect x="26" y="180" width="128" height="72" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent" />
+      <text x="90" y="202" text-anchor="middle" font-size="10" fill="currentColor">按医嘱使用</text>
+      <text x="90" y="219" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">看 TIR 与低血糖</text>
+      <text x="90" y="235" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">不自行调药</text>
 
-      <rect class="f-surface s-muted" x="166" y="180" width="128" height="72" rx="8" />
-      <text x="230" y="202" text-anchor="middle" font-size="10">可短期借用</text>
-      <text class="t-muted" x="230" y="219" text-anchor="middle" font-size="9.5">2–4 周，配合计划</text>
-      <text class="t-muted" x="230" y="235" text-anchor="middle" font-size="9.5">看趋势，不看单点</text>
+      <rect x="166" y="180" width="128" height="72" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-muted" />
+      <text x="230" y="202" text-anchor="middle" font-size="10" fill="currentColor">可短期借用</text>
+      <text x="230" y="219" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">2–4 周，配合计划</text>
+      <text x="230" y="235" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">看趋势，不看单点</text>
 
-      <rect class="f-surface s-rule" x="306" y="180" width="128" height="72" rx="8" />
-      <text class="t-muted" x="370" y="202" text-anchor="middle" font-size="10">通常不必</text>
-      <text class="t-muted" x="370" y="219" text-anchor="middle" font-size="9.5">先改顺序与活动</text>
-      <text class="t-muted" x="370" y="235" text-anchor="middle" font-size="9.5">一年查一次 HbA1c</text>
+      <rect x="306" y="180" width="128" height="72" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <text x="370" y="202" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">通常不必</text>
+      <text x="370" y="219" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">先改顺序与活动</text>
+      <text x="370" y="235" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-muted">一年查一次 HbA1c</text>
 
-      <line class="s-faint" x1="90" y1="252" x2="90" y2="272" stroke-dasharray="3 3" />
-      <line class="s-faint" x1="370" y1="252" x2="370" y2="272" stroke-dasharray="3 3" />
-      <text class="t-faint" x="230" y="278" text-anchor="middle" font-size="9.5">共同前提：有明确问题、明确期限、明确停用标准</text>
+      <line x1="90" y1="252" x2="90" y2="272" stroke-dasharray="3 3" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="370" y1="252" x2="370" y2="272" stroke-dasharray="3 3" stroke="currentColor" stroke-opacity="0.45" />
+      <text x="230" y="278" text-anchor="middle" font-size="9.5" fill="currentColor" fill-opacity="0.55">共同前提：有明确问题、明确期限、明确停用标准</text>
     </svg>
     <figcaption>读法：先定位人群，再决定工具。最左一列是证据最硬、也最需要医生参与的一列；中间一列可以短期借用 CGM 做行为反馈，但要提前定好「看什么、看多久」；最右一列不是「绝对不能用」，而是「没有证据表明用了会更好」，把钱和时间花在睡眠、运动、饮食结构上，回报更确定。</figcaption>
   </figure>
@@ -143,89 +127,57 @@
 
   <p>最后一句可能最重要：<strong>这本书的所有方法，都是「辅助」，不是「治疗」。</strong>它们能帮你把曲线变得平缓一点，但不能替代诊断、药物和随访。把工具放回工具的位置，你才不会既被数字绑架，又错过真正该处理的问题。</p>
 
-  <div class="card">
-    <span class="card-title">小练习：写一份 14 天实验计划</span>
+  <aside class="lc-card">
+    <b>小练习：写一份 14 天实验计划</b>
     <p>只选一个变量（例如「午餐先吃菜」），写清五件事：假设（我预计峰值会降低多少）、对照（哪几天按原样吃）、测量（峰值/达峰时间/两小时回落，或三个主观评分）、重复次数（至少三次）、停用标准。</p>
     <p>14 天后只回答一个问题：<strong>这个改变值得我长期保留吗？</strong>判断标准不是曲线好不好看，而是它有没有同时改善你的饱腹感、精力或睡眠。如果只有曲线变好，其他都没变，那它可能只是一个昂贵的数字游戏。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 对血糖正常的健康人，CGM 的主要问题是什么？</p>
-      <div class="options">
-        <button type="button">会让血糖本身变得更高</button>
-        <button type="button">设备价格过于低廉</button>
-        <button type="button" data-correct="true">有反馈但缺可验证的收益</button>
-        <button type="button">只能测组织间液不准确</button>
-      </div>
-      <p class="fb" hidden data-explain="2026 年的系统综述发现，CGM 对糖尿病前期有帮助，对血糖正常的健康人没有可察觉的血糖收益。它能提供反馈、促进行为改变，但没有证据表明这种监测能改善健康结局，还可能带来焦虑与过度限制。"></p>
-    </div>
+      <p>1. 对血糖正常的健康人，CGM 的主要问题是什么？</p>
 
-    <div class="q">
-      <p class="stem">2. 半夜 CGM 报警低血糖，最先应该考虑什么？</p>
-      <div class="options">
-        <button type="button">立刻吃糖并增加晚餐</button>
-        <button type="button" data-correct="true">可能是压迫传感器造成的假低值</button>
-        <button type="button">说明已经患上糖尿病</button>
-        <button type="button">马上停用所有降糖药物</button>
-      </div>
-      <p class="fb" hidden data-explain="CGM 测组织间液，存在 5–15 分钟延迟；睡眠压住传感器一侧手臂会造成局部血流下降，读数假性偏低。正确做法是换个姿势、十分钟后复测，必要时用指尖血确认，而不是直接按警报处理。"></p>
-    </div>
+        <ul>
+  <li>会让血糖本身变得更高</li>
+  <li>设备价格过于低廉</li>
+  <li><b>有反馈但缺可验证的收益</b></li>
+  <li>只能测组织间液不准确</li>
+</ul>
 
-    <div class="q">
-      <p class="stem">3. 一个合格的 n=1 实验，最关键的是哪一条？</p>
-      <div class="options">
-        <button type="button">尽可能同时改变多个习惯</button>
-        <button type="button">只记录最好看的那几天</button>
-        <button type="button">用别人的曲线作为对照</button>
-        <button type="button" data-correct="true">一次只改一个变量并重复</button>
-      </div>
-      <p class="fb" hidden data-explain="单次读数受睡眠、压力、活动、传感器位置影响。一次只改一个变量、同一条件重复至少三次、看方向是否一致，才能把信号从噪声里分出来。同时改多项，即使有效也不知道是哪一项的功劳。"></p>
-    </div>
-  </div>
+      <p class="lc-note"><b>答案解析：</b>2026 年的系统综述发现，CGM 对糖尿病前期有帮助，对血糖正常的健康人没有可察觉的血糖收益。它能提供反馈、促进行为改变，但没有证据表明这种监测能改善健康结局，还可能带来焦虑与过度限制。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它按你的年龄、体重、用药和作息，判断你属于图里的哪一类；也可以让它帮你把一份 14 天实验计划写成可打印的表格。</p>
+      <p>2. 半夜 CGM 报警低血糖，最先应该考虑什么？</p>
 
-  <p class="foot">
+        <ul>
+  <li>立刻吃糖并增加晚餐</li>
+  <li><b>可能是压迫传感器造成的假低值</b></li>
+  <li>说明已经患上糖尿病</li>
+  <li>马上停用所有降糖药物</li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>CGM 测组织间液，存在 5–15 分钟延迟；睡眠压住传感器一侧手臂会造成局部血流下降，读数假性偏低。正确做法是换个姿势、十分钟后复测，必要时用指尖血确认，而不是直接按警报处理。</p>
+
+      <p>3. 一个合格的 n=1 实验，最关键的是哪一条？</p>
+
+        <ul>
+  <li>尽可能同时改变多个习惯</li>
+  <li>只记录最好看的那几天</li>
+  <li>用别人的曲线作为对照</li>
+  <li><b>一次只改一个变量并重复</b></li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>单次读数受睡眠、压力、活动、传感器位置影响。一次只改一个变量、同一条件重复至少三次、看方向是否一致，才能把信号从噪声里分出来。同时改多项，即使有效也不知道是哪一项的功劳。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它按你的年龄、体重、用药和作息，判断你属于图里的哪一类；也可以让它帮你把一份 14 天实验计划写成可打印的表格。</p>
+
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pubmed.ncbi.nlm.nih.gov/41588451/" target="_blank" rel="noopener">Liao et al. 2026：非糖尿病人群使用 CGM 的系统综述</a>
-    —— 23 项研究、1074 人。结论很清楚：糖尿病前期可能受益，血糖正常的健康人没有可察觉的血糖收益。这一讲的分层判断就建立在这篇之上。<br />
+    —— 23 项研究、1074 人。结论很清楚：糖尿病前期可能受益，血糖正常的健康人没有可察觉的血糖收益。这一讲的分层判断就建立在这篇之上。
     相关：<a href="0007-a-day-on-the-curve.html">第 7 讲 · 把一天排成曲线</a> ·
     <a href="../reference/0002-metrics.html">指标与术语速查</a> ·
     <a href="../RESOURCES.md">全部资料</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt, button');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

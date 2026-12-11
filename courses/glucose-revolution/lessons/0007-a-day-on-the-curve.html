@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 7 讲 · 把一天排成一条平缓的曲线</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0006-vinegar-walking-dessert.html">← 上一讲 · 醋、走路、甜点</a>
-    <a class="tag" href="0008-cgm-and-n1.html">下一讲 · CGM 与 n=1 →</a>
-    <a class="tag" href="../reference/0002-metrics.html">指标速查</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 第 7 讲</p>
+<!-- lc-lesson v1 -->
   <h1>把一天排成一条平缓的曲线</h1>
-  <p class="lede">一句话目标：读完这一讲，你能给自己排出一张不完美但能执行的一天表，并用三条固定规则代替全天计算。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能给自己排出一张不完美但能执行的一天表，并用三条固定规则代替全天计算。</p>
 
   <p>几乎每个人都试过写一张「理想的一天」：七点起床喝水，八点吃鸡蛋和蔬菜，十二点先吃菜再吃饭，饭后走二十分钟，下午只吃坚果，晚上七点前吃完，十一点睡觉。写完的那一刻，人是有力量的。</p>
 
@@ -80,127 +64,95 @@
 
   <p>破例规则不是漏洞，它是让系统能持续运行的安全阀。没有安全阀的计划，会在第一次意外时整体崩塌；有安全阀的计划，允许你在某一天只做到一条，然后第二天继续。血糖曲线本来就不是一条直线，你也不需要把它过成一条直线。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 300" role="img">
       <title>二十四小时时间轴：三餐、活动与睡眠，叠加一条示意血糖曲线</title>
 
-      <line class="s-rule" x1="40" y1="210" x2="432" y2="210" stroke-width="1" />
-      <line class="s-rule" x1="40" y1="70" x2="40" y2="210" stroke-width="1" />
+      <line x1="40" y1="210" x2="432" y2="210" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="40" y1="70" x2="40" y2="210" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
-      <line class="s-rule" x1="40" y1="196" x2="432" y2="196" stroke-width="1" stroke-dasharray="2 6" />
+      <line x1="40" y1="196" x2="432" y2="196" stroke-width="1" stroke-dasharray="2 6" stroke="currentColor" class="lc-svg-line" />
 
-      <line class="s-rule" x1="138" y1="210" x2="138" y2="216" stroke-width="1" />
-      <line class="s-rule" x1="284" y1="210" x2="284" y2="216" stroke-width="1" />
-      <line class="s-rule" x1="406" y1="210" x2="406" y2="216" stroke-width="1" />
-      <text class="t-muted" x="138" y="228" text-anchor="middle" font-size="10">7:00</text>
-      <text class="t-muted" x="284" y="228" text-anchor="middle" font-size="10">15:00</text>
-      <text class="t-muted" x="406" y="228" text-anchor="middle" font-size="10">22:30</text>
+      <line x1="138" y1="210" x2="138" y2="216" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="284" y1="210" x2="284" y2="216" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="406" y1="210" x2="406" y2="216" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <text x="138" y="228" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">7:00</text>
+      <text x="284" y="228" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">15:00</text>
+      <text x="406" y="228" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">22:30</text>
 
-      <path class="s-accent" d="M40,196 L138,194 C152,192 158,176 168,168 C180,160 192,168 206,182 C220,192 232,194 243,190 C254,174 258,140 272,134 C286,130 296,150 306,168 C316,182 330,186 349,184 C360,170 364,132 378,126 C392,124 402,150 412,172 L432,184" fill="none" stroke-width="2" />
+      <path d="M40,196 L138,194 C152,192 158,176 168,168 C180,160 192,168 206,182 C220,192 232,194 243,190 C254,174 258,140 272,134 C286,130 296,150 306,168 C316,182 330,186 349,184 C360,170 364,132 378,126 C392,124 402,150 412,172 L432,184" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
 
-      <circle class="f-accent" cx="168" cy="168" r="3" />
-      <circle class="f-accent" cx="272" cy="134" r="3" />
-      <circle class="f-accent" cx="378" cy="126" r="3" />
+      <circle cx="168" cy="168" r="3" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="272" cy="134" r="3" fill="currentColor" class="lc-svg-accent" />
+      <circle cx="378" cy="126" r="3" fill="currentColor" class="lc-svg-accent" />
 
-      <text class="t-accent" x="150" y="156" font-size="10">① 早餐</text>
-      <text class="t-accent" x="250" y="122" font-size="10">② 午餐</text>
-      <text class="t-accent" x="356" y="114" font-size="10">③ 晚餐</text>
+      <text x="150" y="156" font-size="10" fill="currentColor" class="lc-svg-accent">① 早餐</text>
+      <text x="250" y="122" font-size="10" fill="currentColor" class="lc-svg-accent">② 午餐</text>
+      <text x="356" y="114" font-size="10" fill="currentColor" class="lc-svg-accent">③ 晚餐</text>
 
-      <rect class="f-wash" x="352" y="60" width="46" height="14" rx="3" />
-      <text class="t-faint" x="358" y="70" font-size="10">甜点</text>
+      <rect x="352" y="60" width="46" height="14" rx="3" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="358" y="70" font-size="10" fill="currentColor" fill-opacity="0.55">甜点</text>
 
-      <text class="t-muted" x="34" y="78" text-anchor="end" font-size="10">血糖</text>
-      <text class="t-muted" x="432" y="246" text-anchor="end" font-size="10">一天 24 小时 →</text>
+      <text x="34" y="78" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">血糖</text>
+      <text x="432" y="246" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">一天 24 小时 →</text>
 
-      <text class="t-faint" x="40" y="272" font-size="10">示意图，非实测数据；三个节点是本讲建议优先改动的地方</text>
+      <text x="40" y="272" font-size="10" fill="currentColor" fill-opacity="0.55">示意图，非实测数据；三个节点是本讲建议优先改动的地方</text>
     </svg>
     <figcaption>读法：整条线是二十四小时，三个圆圈对应三餐的峰值。注意早餐那个峰常常被低估——它看起来不高，但如果你上午一直坐着，回落会很慢。真正值得先动的三个节点是：午餐的第一口、午餐后的十分钟、晚餐的时间。改这三个，比同时改十件事更容易活过一个月。</figcaption>
   </figure>
 
-  <div class="card">
-    <span class="card-title">小练习：三条固定规则，一条破例规则</span>
+  <aside class="lc-card">
+    <b>小练习：三条固定规则，一条破例规则</b>
     <p>写下三条你明天就能做到、且不需要额外买东西的固定规则。建议从这三类里挑：一条关于顺序（午饭先吃菜），一条关于活动（饭后走十分钟），一条关于时机（甜点在饭后）。不要写「戒糖」「不吃晚饭」这种靠意志力硬扛的规则。</p>
     <p>再写一条破例规则，明确写出场景：比如「周五晚上和朋友吃饭，不执行顺序」「出差期间只保留走路」「生日蛋糕不算破例」。写清楚场景，比写「偶尔可以放松」有用得多。</p>
     <p>贴在你每天一定会看到的地方——手机锁屏、冰箱门、工位显示器边。一周后回来看：哪条规则自然地活下来了，哪条每次都要挣扎。挣扎的那条，删掉或者换小一号。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 睡眠不足对第二天血糖的影响，正确说法是？</p>
-      <div class="options">
-        <button type="button">只影响情绪，不影响血糖</button>
-        <button type="button">会让血糖普遍偏低，容易饿</button>
-        <button type="button" data-correct="true">降低胰岛素敏感性，抬高餐后血糖</button>
-        <button type="button">只对糖尿病患者有影响</button>
-      </div>
-      <p class="fb" hidden data-explain="睡眠不足会降低胰岛素敏感性，让同样一餐的餐后血糖更高。这是生理反应，不是自律问题。把它当成意志力问题，人会去责备自己，而不是去调作息。健康人也会受影响，只是幅度通常小于糖尿病患者。"></p>
-    </div>
+      <p>1. 睡眠不足对第二天血糖的影响，正确说法是？</p>
 
-    <div class="q">
-      <p class="stem">2. 关于酒精，下面哪种说法是准确的？</p>
-      <div class="options">
-        <button type="button">喝酒能延缓胃排空，可以控糖</button>
-        <button type="button">酒精只提供热量，没有其他作用</button>
-        <button type="button">喝酒后血糖升高，所以不会低血糖</button>
-        <button type="button" data-correct="true">可能引起延迟性低血糖，不能当工具</button>
-      </div>
-      <p class="fb" hidden data-explain="酒精延缓胃排空，短期内曲线可能显得平，但它抑制肝脏输出葡萄糖，用胰岛素或磺脲类药物的人可能出现延迟性低血糖，空腹或运动后风险更高。所以它既不能当控糖工具，也不能用来解释一次莫名的心慌出汗。"></p>
-    </div>
+        <ul>
+  <li>只影响情绪，不影响血糖</li>
+  <li>会让血糖普遍偏低，容易饿</li>
+  <li><b>降低胰岛素敏感性，抬高餐后血糖</b></li>
+  <li>只对糖尿病患者有影响</li>
+</ul>
 
-    <div class="q">
-      <p class="stem">3. 这一讲为什么建议「三条固定规则」而不是全天计算？</p>
-      <div class="options">
-        <button type="button">因为计算热量在科学上无效</button>
-        <button type="button" data-correct="true">过度记录容易制造焦虑、难以持续</button>
-        <button type="button">因为规则越多，血糖降得越快</button>
-        <button type="button">因为只有医生才需要记录数据</button>
-      </div>
-      <p class="fb" hidden data-explain="全天计算对一部分人有效，但对另一部分人会成为焦虑的放大器：记漏一项就愧疚，愧疚带来补偿性节食，再带来暴食。三条固定规则降低每天的决策成本，破例规则则防止一次意外导致整体崩塌。能持续，比精确更重要。"></p>
-    </div>
-  </div>
+      <p class="lc-note"><b>答案解析：</b>睡眠不足会降低胰岛素敏感性，让同样一餐的餐后血糖更高。这是生理反应，不是自律问题。把它当成意志力问题，人会去责备自己，而不是去调作息。健康人也会受影响，只是幅度通常小于糖尿病患者。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把你的作息、通勤和常吃的三顿饭发给它，让它排一张「只改三处」的一天表；也可以追问：夜班、倒时差、或者一天只吃两顿的人，该怎么套这套默认值。</p>
+      <p>2. 关于酒精，下面哪种说法是准确的？</p>
 
-  <p class="foot">
+        <ul>
+  <li>喝酒能延缓胃排空，可以控糖</li>
+  <li>酒精只提供热量，没有其他作用</li>
+  <li>喝酒后血糖升高，所以不会低血糖</li>
+  <li><b>可能引起延迟性低血糖，不能当工具</b></li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>酒精延缓胃排空，短期内曲线可能显得平，但它抑制肝脏输出葡萄糖，用胰岛素或磺脲类药物的人可能出现延迟性低血糖，空腹或运动后风险更高。所以它既不能当控糖工具，也不能用来解释一次莫名的心慌出汗。</p>
+
+      <p>3. 这一讲为什么建议「三条固定规则」而不是全天计算？</p>
+
+        <ul>
+  <li>因为计算热量在科学上无效</li>
+  <li><b>过度记录容易制造焦虑、难以持续</b></li>
+  <li>因为规则越多，血糖降得越快</li>
+  <li>因为只有医生才需要记录数据</li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>全天计算对一部分人有效，但对另一部分人会成为焦虑的放大器：记漏一项就愧疚，愧疚带来补偿性节食，再带来暴食。三条固定规则降低每天的决策成本，破例规则则防止一次意外导致整体崩塌。能持续，比精确更重要。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把你的作息、通勤和常吃的三顿饭发给它，让它排一张「只改三处」的一天表；也可以追问：夜班、倒时差、或者一天只吃两顿的人，该怎么套这套默认值。</p>
+
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pubmed.ncbi.nlm.nih.gov/28292654/" target="_blank" rel="noopener">Shishehbor et al. 2017：醋与餐后血糖的荟萃分析</a>
-    —— 想看清「一勺醋」的证据到底有多厚，从这篇的异质性讨论读起。<br />
+    —— 想看清「一勺醋」的证据到底有多厚，从这篇的异质性讨论读起。
     相关：<a href="0006-vinegar-walking-dessert.html">第 6 讲 · 醋、走路、甜点</a> ·
     <a href="0008-cgm-and-n1.html">第 8 讲 · CGM 与 n=1</a> ·
     <a href="../reference/0002-metrics.html">指标速查</a> ·
     <a href="../MISSION.md">这门课要解决什么</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt, button');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

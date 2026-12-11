@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 5 讲 · 资源有限，先做什么</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0004-validate-before-you-build.html">← 第 4 讲 · 先验证，再开发</a>
-    <a class="tag" href="0006-ship-it-with-product.html">第 6 讲 · 和产品一起，把事做成 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">工程师的产品思维 · 第 5 讲</p>
+<!-- lc-lesson v1 -->
   <h1>资源有限，先做什么</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把一墙候选功能，换成一次可辩护的排序——知道哪些由你估工作量、哪些根本不该进打分池、以及为什么「排出一个分数」不是重点，「让分歧暴露」才是。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把一墙候选功能，换成一次可辩护的排序——知道哪些由你估工作量、哪些根本不该进打分池、以及为什么「排出一个分数」不是重点，「让分歧暴露」才是。</p>
 
   <h2>引子：一张永远排不完的清单</h2>
 
@@ -79,35 +63,35 @@
     <li><strong>兴奋型（魅力质量）</strong>：用户没期待过，出现时超出预期、带来惊喜。例如某个第一次见到就顺手的功能。</li>
   </ul>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 470 280" role="img">
       <title>Kano 模型的三条满意度曲线</title>
       <defs>
         <marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- 坐标轴 -->
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M60,240 H430" marker-end="url(#ar5)" />
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M60,240 V24" marker-end="url(#ar5)" />
-      <text class="t-muted" x="428" y="262" text-anchor="end" font-size="11">功能做得越充分 →</text>
-      <text class="t-muted" x="20" y="132" text-anchor="middle" font-size="11" transform="rotate(-90 20 132)">用户满意度 →</text>
+      <path fill="none" stroke-width="1.3" d="M60,240 H430" marker-end="url(#ar5)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.3" d="M60,240 V24" marker-end="url(#ar5)" stroke="currentColor" class="lc-svg-accent" />
+      <text x="428" y="262" text-anchor="end" font-size="11" fill="currentColor" class="lc-svg-muted">功能做得越充分 →</text>
+      <text x="20" y="132" text-anchor="middle" font-size="11" transform="rotate(-90 20 132)" fill="currentColor" class="lc-svg-muted">用户满意度 →</text>
 
       <!-- 中性线 -->
-      <path class="s-rule" fill="none" stroke-width="1" stroke-dasharray="4 4" d="M60,125 H420" />
+      <path fill="none" stroke-width="1" stroke-dasharray="4 4" d="M60,125 H420" stroke="currentColor" class="lc-svg-line" />
 
       <!-- 基本型：缺失急剧掉下去，做多也涨不动 -->
-      <path class="s-ink" fill="none" stroke-width="1.6" d="M60,222 C140,196 200,142 240,126 C300,118 360,116 420,116" />
+      <path fill="none" stroke-width="1.6" d="M60,222 C140,196 200,142 240,126 C300,118 360,116 420,116" stroke="currentColor" />
       <!-- 期望型：线性，越多越好 -->
-      <path class="s-accent" fill="none" stroke-width="1.6" d="M60,198 L420,42" />
+      <path fill="none" stroke-width="1.6" d="M60,198 L420,42" stroke="currentColor" class="lc-svg-accent" />
       <!-- 兴奋型：缺失时无所谓，出现后大幅超预期 -->
-      <path class="s-muted" fill="none" stroke-width="1.6" d="M60,120 C140,120 200,122 240,120 C300,102 360,58 420,22" />
+      <path fill="none" stroke-width="1.6" d="M60,120 C140,120 200,122 240,120 C300,102 360,58 420,22" stroke="currentColor" class="lc-svg-muted" />
 
       <!-- 曲线标注 -->
-      <text x="426" y="26" font-size="10">兴奋型</text>
-      <text class="t-accent" x="426" y="54" font-size="10">期望型</text>
-      <text x="426" y="126" font-size="10">基本型</text>
+      <text x="426" y="26" font-size="10" fill="currentColor">兴奋型</text>
+      <text x="426" y="54" font-size="10" fill="currentColor" class="lc-svg-accent">期望型</text>
+      <text x="426" y="126" font-size="10" fill="currentColor">基本型</text>
     </svg>
     <figcaption>读法：横轴是「这个需求被满足的程度」，虚线是<strong>中性</strong>——不失望也不惊喜。三条曲线形状不同，含义就不同。<strong>基本型（深色）</strong>在缺失时急剧掉入负分，一旦达标就贴着中性线摊平，<strong>再怎么加码也换不来满意度</strong>；<strong>期望型（强调色）</strong>是一条直线，投入越多越满意，永远可以「再好一点」；<strong>兴奋型（次要色）</strong>在缺失时用户并不在意，因为压根没期待，一旦出现却大幅越过中性线，带来惊喜。<strong>同一个「做得多好」，落在三条曲线上，回报完全不同。</strong></figcaption>
   </figure>
@@ -130,7 +114,7 @@
 
   <p>把 RICE 和 Kano 组装成一个能在评审会上跑起来的流程，其实只要三步：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>先过门槛（Kano 基本型）。</strong> 登录、支付、数据正确性、安全与合规——这些直接进，不参与打分。它们的缺席是「事故」，不是「低优先级」。</li>
     <li><strong>再用 RICE 排序。</strong> 剩下的候选填四列，Effort 由工程给<strong>量级加不确定性</strong>。分数算出来，但把它当作讨论的起点。</li>
     <li><strong>最后加一条护栏。</strong> 分数接近（差不到一倍）的，视为平手，用一个更硬的规则裁决——例如「离核心路径更近的优先」。不要让 10% 的分数差替你决定方向。</li>
@@ -138,50 +122,48 @@
 
   <p>这三步做完，你交付的是一份<strong>可以被反驳的排序</strong>：谁想改顺序，就得去改某一个因子，并给出理由。这比「我觉得这个更重要」高了一个维度——也正是第 1 讲讲的那件事：产品思维不是替你拍板，而是让判断过程变得可见、可讨论、可修正。至于排序定了之后，怎么和产品真正把一件事做成，是下一讲的事。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>拿你现在手上的 3 个候选功能，填一张 RICE 表：<strong>Reach × Impact × Confidence ÷ Effort</strong>，四列都写，一个都别留空。然后回答两个问题：（1）三个得分里，<strong>哪一列的估计是你最没底的</strong>？把它圈出来——那多半才是真正该先讨论的地方。（2）如果让另一个人独立填一遍 Effort，结果会不会差一倍以上？如果会，说明这个分数暂时不配拿来排序，先把它拆成「量级 + 不确定性来源」再说。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个判断</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. RICE 里 Confidence（信心）这一项的作用是什么？</p>
-      <button type="button" class="opt">估计这个改动最终能触达多少用户</button>
-      <button type="button" class="opt">估算完成这个改动需要多少总人月</button>
-      <button type="button" class="opt" data-correct="true">给前面的触达与影响估计打个折扣</button>
-      <button type="button" class="opt">判断这个需求属于哪一类质量属性</button>
-      <p class="fb" hidden data-explain="Confidence 不新增信息，而是给 Reach 和 Impact 的估计打折：有数据支撑就高，靠直觉就低。Intercom 用 100% / 80% / 50% 三档，低于 50% 视为「卫星式」赌注。判断需求类型是 Kano 模型干的事。"></p>
-    </div>
+      <p>1. RICE 里 Confidence（信心）这一项的作用是什么？</p>
+      <ul>
+  <li>估计这个改动最终能触达多少用户</li>
+  <li>估算完成这个改动需要多少总人月</li>
+  <li><b>给前面的触达与影响估计打个折扣</b></li>
+  <li>判断这个需求属于哪一类质量属性</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>Confidence 不新增信息，而是给 Reach 和 Impact 的估计打折：有数据支撑就高，靠直觉就低。Intercom 用 100% / 80% / 50% 三档，低于 50% 视为「卫星式」赌注。判断需求类型是 Kano 模型干的事。</p>
 
-    <div class="q">
-      <p class="stem">2. 为什么「基本型需求」不适合丢进 RICE 打分池排队？</p>
-      <button type="button" class="opt">它触达的人数太少难以估计影响</button>
-      <button type="button" class="opt" data-correct="true">它缺失引发愤怒而做多也不涨满意度</button>
-      <button type="button" class="opt">它的工作量总被团队严重地低估</button>
-      <button type="button" class="opt">它属于兴奋型因此不需要参与排序</button>
-      <p class="fb" hidden data-explain="按 Kano 模型，基本型（如登录、支付、数据不丢）缺失会让人愤怒，达标后却贴着中性线摊平，做多也不会更满意。它的 Reach 大但 Impact 低，很容易被兴奋型挤掉——正确做法是把它当准入门槛，而不是候选。"></p>
-    </div>
+      <p>2. 为什么「基本型需求」不适合丢进 RICE 打分池排队？</p>
+      <ul>
+  <li>它触达的人数太少难以估计影响</li>
+  <li><b>它缺失引发愤怒而做多也不涨满意度</b></li>
+  <li>它的工作量总被团队严重地低估</li>
+  <li>它属于兴奋型因此不需要参与排序</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>按 Kano 模型，基本型（如登录、支付、数据不丢）缺失会让人愤怒，达标后却贴着中性线摊平，做多也不会更满意。它的 Reach 大但 Impact 低，很容易被兴奋型挤掉——正确做法是把它当准入门槛，而不是候选。</p>
 
-    <div class="q">
-      <p class="stem">3. 工程师给 Effort 估值时，最该避免的是什么？</p>
-      <button type="button" class="opt" data-correct="true">给出精确到小数的工作量造假象</button>
-      <button type="button" class="opt">给出一个偏保守的时间区间范围</button>
-      <button type="button" class="opt">标注最可能导致超期的风险来源</button>
-      <button type="button" class="opt">参考历史相似项目的实际耗时来估</button>
-      <p class="fb" hidden data-explain="人月本身粗糙，小数点后一位是幻觉。更有用的做法是报量级（『两三周』还是『一个季度』）加上不确定性来自哪里，让风险变成可以被讨论、甚至被砍掉的东西——Intercom 干脆把不足一个月直接记成 0.5。"></p>
-    </div>
-  </div>
+      <p>3. 工程师给 Effort 估值时，最该避免的是什么？</p>
+      <ul>
+  <li><b>给出精确到小数的工作量造假象</b></li>
+  <li>给出一个偏保守的时间区间范围</li>
+  <li>标注最可能导致超期的风险来源</li>
+  <li>参考历史相似项目的实际耗时来估</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>人月本身粗糙，小数点后一位是幻觉。更有用的做法是报量级（『两三周』还是『一个季度』）加上不确定性来自哪里，让风险变成可以被讨论、甚至被砍掉的东西——Intercom 干脆把不足一个月直接记成 0.5。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.productplan.com/glossary/rice-scoring-model" target="_blank" rel="noopener">“RICE Scoring Model”（ProductPlan 术语页）</a>
-    —— 记录 Intercom 如何造出 RICE，并逐项给出四个因子的打分方式（Impact 的 3 / 2 / 1 / 0.5 / 0.25 档、Confidence 的 100% / 80% / 50% 档、Effort 以人月计且不足一月记 0.5）；读完你会明白它为什么刻意用离散档，而不是追求精确值。<br />
+    —— 记录 Intercom 如何造出 RICE，并逐项给出四个因子的打分方式（Impact 的 3 / 2 / 1 / 0.5 / 0.25 档、Confidence 的 100% / 80% / 50% 档、Effort 以人月计且不足一月记 0.5）；读完你会明白它为什么刻意用离散档，而不是追求精确值。
     相关：<a href="https://basecamp.com/shapeup" target="_blank" rel="noopener">《Shape Up》全文在线（Basecamp）</a> ·
     <a href="https://leanproductplaybook.com/" target="_blank" rel="noopener">《The Lean Product Playbook》（Dan Olsen）</a> ·
     <a href="0004-validate-before-you-build.html">第 4 讲 · 先验证，再开发</a> ·
@@ -189,33 +171,3 @@
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

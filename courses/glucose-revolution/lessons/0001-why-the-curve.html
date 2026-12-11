@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 1 讲 · 为什么是「曲线」，不是「平均值」</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0002-what-a-spike-does.html">下一讲 · 峰值之后 →</a>
-    <a class="tag" href="../reference/0001-ten-hacks.html">十个方法速查</a>
-    <a class="tag" href="../MISSION.md">这门课要解决什么</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 第 1 讲</p>
+<!-- lc-lesson v1 -->
   <h1>为什么是「曲线」，不是「平均值」</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清这本书到底在主张什么，也能说清它的证据停在哪一层——然后决定哪一部分值得你照做。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清这本书到底在主张什么，也能说清它的证据停在哪一层——然后决定哪一部分值得你照做。</p>
 
   <h2>引子：一个戴了两个月传感器的人</h2>
 
@@ -54,29 +38,27 @@
 
   <p>但这里要立刻加一句冷水。健康人的曲线本来就会起伏。2019 年一项纳入 153 名健康非肥胖成人的研究显示，他们的平均血糖在 5.4–5.5 mmol/L，96% 的时间落在 3.9–7.8 之间，但仍有中位数约 2.1% 的时间超过 7.8。<strong>「有峰值」是正常生理，不是疾病。</strong>真正要问的是：峰值有多高、多久回来、你为此付出了什么。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 280" role="img">
       <title>两条平均血糖相同的曲线：一条平缓，一条反复出现高峰</title>
 
-      <line class="s-rule" x1="42" y1="40" x2="42" y2="224" stroke-width="1" />
-      <line class="s-rule" x1="42" y1="224" x2="432" y2="224" stroke-width="1" />
+      <line x1="42" y1="40" x2="42" y2="224" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="42" y1="224" x2="432" y2="224" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
-      <line class="s-rule" x1="42" y1="118" x2="432" y2="118" stroke-width="1" stroke-dasharray="5 5" />
-      <text class="t-muted" x="48" y="112" font-size="10">两条曲线的平均血糖相同</text>
+      <line x1="42" y1="118" x2="432" y2="118" stroke-width="1" stroke-dasharray="5 5" stroke="currentColor" class="lc-svg-line" />
+      <text x="48" y="112" font-size="10" fill="currentColor" class="lc-svg-muted">两条曲线的平均血糖相同</text>
 
-      <path class="s-muted" d="M42,150 C90,144 120,154 160,148 S250,143 300,150 S390,146 432,149"
-            fill="none" stroke-width="2" />
-      <path class="s-accent" d="M42,162 Q56,58 70,162 Q85,92 100,160 Q114,52 128,164 Q143,100 158,158 Q172,44 186,166 Q201,104 216,160 Q230,54 244,164 Q259,108 274,158 Q288,46 302,166 Q317,112 332,160 Q346,58 360,164 Q375,120 390,160 L432,158"
-            fill="none" stroke-width="2" />
+      <path d="M42,150 C90,144 120,154 160,148 S250,143 300,150 S390,146 432,149" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <path d="M42,162 Q56,58 70,162 Q85,92 100,160 Q114,52 128,164 Q143,100 158,158 Q172,44 186,166 Q201,104 216,160 Q230,54 244,164 Q259,108 274,158 Q288,46 302,166 Q317,112 332,160 Q346,58 360,164 Q375,120 390,160 L432,158" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
 
-      <circle class="f-accent" cx="186" cy="44" r="3" />
-      <text class="t-accent" x="196" y="42" font-size="10.5">峰值</text>
+      <circle cx="186" cy="44" r="3" fill="currentColor" class="lc-svg-accent" />
+      <text x="196" y="42" font-size="10.5" fill="currentColor" class="lc-svg-accent">峰值</text>
 
-      <text class="t-muted" x="432" y="242" text-anchor="end" font-size="10">时间 →</text>
-      <text class="t-muted" x="30" y="48" text-anchor="end" font-size="10">血糖</text>
+      <text x="432" y="242" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">时间 →</text>
+      <text x="30" y="48" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">血糖</text>
 
-      <text class="t-muted" x="52" y="178" font-size="10.5">平缓曲线</text>
-      <text class="t-accent" x="52" y="196" font-size="10.5">大起大落</text>
+      <text x="52" y="178" font-size="10.5" fill="currentColor" class="lc-svg-muted">平缓曲线</text>
+      <text x="52" y="196" font-size="10.5" fill="currentColor" class="lc-svg-accent">大起大落</text>
     </svg>
     <figcaption>读法：横轴是一天，纵轴是血糖；两条线围出的「总面积」刻意画得接近，代表平均血糖差不多。差别只在形状——一条几乎贴着基线，一条三次冲高再回落。这本书的全部论证都押在「形状本身有代价」上。这个前提在糖尿病里成立得很扎实，在健康人身上则更多是机制推测。第 8 讲会把这条边界画清楚。</figcaption>
   </figure>
@@ -137,89 +119,57 @@
 
   <p>每一讲都会给你一个「今天就能试」的动作，和一个「别过度相信」的提醒。这两样必须成对出现，否则你得到的不是知识，是一种新的焦虑。</p>
 
-  <div class="card">
-    <span class="card-title">小练习：先记录三天，不改变任何事</span>
+  <aside class="lc-card">
+    <b>小练习：先记录三天，不改变任何事</b>
     <p>接下来三天，只记录，不干预。每顿饭后记三样东西：吃了什么（按入口顺序）、吃完做了什么（坐着 / 走路 / 站着）、饭后一小时的身体感受（困、饿、清醒、心慌）。</p>
     <p>三天后回答一个问题：<strong>哪一顿之后你最困？</strong>那一顿大概率就是你的「最陡峰值」。先找到它，再谈改法。没有传感器也能做，身体感受是廉价的近似信号——不精确，但足够用来排序。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 这本书最核心的观察是什么？</p>
-      <div class="options">
-        <button type="button">卡路里是唯一有效的指标</button>
-        <button type="button" data-correct="true">同样碳水，吃法不同曲线不同</button>
-        <button type="button">健康人不需要关注血糖</button>
-        <button type="button">血糖越低对身体越好</button>
-      </div>
-      <p class="fb" hidden data-explain="作者的核心观察是「形状可被吃法改变」：同样的食物、同样的总量，调整入口顺序、搭配和餐后活动，餐后峰值就不一样。卡路里仍然重要，但不是本书的重点；血糖也并非越低越好，过低同样有风险。"></p>
-    </div>
+      <p>1. 这本书最核心的观察是什么？</p>
 
-    <div class="q">
-      <p class="stem">2. 「80% 的现代人都有血糖问题」这句话的问题在于？</p>
-      <div class="options">
-        <button type="button">数字太小，实际比例更高</button>
-        <button type="button">只适用于糖尿病患者</button>
-        <button type="button" data-correct="true">把正常生理波动重新定义成病</button>
-        <button type="button">来自一项样本过大的研究</button>
-      </div>
-      <p class="fb" hidden data-explain="餐后血糖升高是正常生理现象。把「有峰值」直接等同于「有血糖问题」，是把生理波动疾病化，而不是流行病学结论。这也是健康类畅销书最常见的一种修辞：先扩大问题的边界，再卖解决方案。"></p>
-    </div>
+        <ul>
+  <li>卡路里是唯一有效的指标</li>
+  <li><b>同样碳水，吃法不同曲线不同</b></li>
+  <li>健康人不需要关注血糖</li>
+  <li>血糖越低对身体越好</li>
+</ul>
 
-    <div class="q">
-      <p class="stem">3. 面对书里的一个结论，最合理的第一步是？</p>
-      <div class="options">
-        <button type="button">先看作者有没有名校背景</button>
-        <button type="button">先看销量和读者评价</button>
-        <button type="button">先看结论是否符合直觉</button>
-        <button type="button" data-correct="true">先分清机制、急性和长期证据</button>
-      </div>
-      <p class="fb" hidden data-explain="同一个结论可能同时包含三层：机制上说得通、急性实验有效、长期结局未证实。先把这三层拆开，才能判断它值不值得照做，也不会因为一层不成立就否定全部。作者背景、销量和直觉都不能替代这个分层。"></p>
-    </div>
-  </div>
+      <p class="lc-note"><b>答案解析：</b>作者的核心观察是「形状可被吃法改变」：同样的食物、同样的总量，调整入口顺序、搭配和餐后活动，餐后峰值就不一样。卡路里仍然重要，但不是本书的重点；血糖也并非越低越好，过低同样有风险。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它把你常吃的一顿饭拆开，排出三种不同吃法，分别预测曲线形状；也可以追问「HbA1c 正常但餐后高」到底要不要紧。</p>
+      <p>2. 「80% 的现代人都有血糖问题」这句话的问题在于？</p>
 
-  <p class="foot">
+        <ul>
+  <li>数字太小，实际比例更高</li>
+  <li>只适用于糖尿病患者</li>
+  <li><b>把正常生理波动重新定义成病</b></li>
+  <li>来自一项样本过大的研究</li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>餐后血糖升高是正常生理现象。把「有峰值」直接等同于「有血糖问题」，是把生理波动疾病化，而不是流行病学结论。这也是健康类畅销书最常见的一种修辞：先扩大问题的边界，再卖解决方案。</p>
+
+      <p>3. 面对书里的一个结论，最合理的第一步是？</p>
+
+        <ul>
+  <li>先看作者有没有名校背景</li>
+  <li>先看销量和读者评价</li>
+  <li>先看结论是否符合直觉</li>
+  <li><b>先分清机制、急性和长期证据</b></li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>同一个结论可能同时包含三层：机制上说得通、急性实验有效、长期结局未证实。先把这三层拆开，才能判断它值不值得照做，也不会因为一层不成立就否定全部。作者背景、销量和直觉都不能替代这个分层。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它把你常吃的一顿饭拆开，排出三种不同吃法，分别预测曲线形状；也可以追问「HbA1c 正常但餐后高」到底要不要紧。</p>
+
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7296129/" target="_blank" rel="noopener">Shah et al. 2019, JCEM：健康人的 CGM 正常值</a>
-    —— 153 名健康非肥胖成人，96% 的时间血糖在 3.9–7.8 mmol/L。读完你会对「人人都在飙」这句话有个具体的参照。<br />
+    —— 153 名健康非肥胖成人，96% 的时间血糖在 3.9–7.8 mmol/L。读完你会对「人人都在飙」这句话有个具体的参照。
     相关：<a href="0002-what-a-spike-does.html">第 2 讲 · 峰值之后</a> ·
     <a href="../reference/0001-ten-hacks.html">十个方法速查</a> ·
     <a href="../RESOURCES.md">全部资料</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt, button');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

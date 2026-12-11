@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 这件事，值不值得做</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0002-users-dont-know-what-they-want.html">← 第 2 讲 · 用户说的，不是用户要的</a>
-    <a class="tag" href="../lessons/0004-validate-before-you-build.html">第 4 讲 · 先验证，再开发 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">工程师的产品思维 · 第 3 讲</p>
+<!-- lc-lesson v1 -->
   <h1>这件事，值不值得做</h1>
-  <p class="lede">一句话目标：读完这一讲，你能在拿到一个机会的十几分钟里，用「价值 / 成本 / 风险」三问把它摆到一个 2×2 上，给出「做 / 塑形后再做 / 不做」的初步结论，并说清结论是怎么来的。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能在拿到一个机会的十几分钟里，用「价值 / 成本 / 风险」三问把它摆到一个 2×2 上，给出「做 / 塑形后再做 / 不做」的初步结论，并说清结论是怎么来的。</p>
 
   <h2>引子：需求池里同时躺着两个东西</h2>
 
@@ -72,43 +56,43 @@
 
   <p>三问走完，把结果画成图最直观：横轴是成本量级，纵轴是价值。机会落在哪个象限，就大致决定了该用哪种动作——下图已经标好本讲真实案例里的两个候选，它们为什么一个落左上、一个落右下，看完案例就清楚了。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 300" role="img">
       <title>按价值与成本量级给机会摆位</title>
       <defs>
         <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- 象限底色 -->
-      <rect class="f-wash" x="70" y="46" width="175" height="97" rx="8" />
-      <rect class="f-bg s-rule" x="245" y="46" width="175" height="97" rx="8" stroke-width="1" />
-      <rect class="f-bg s-rule" x="70" y="143" width="175" height="97" rx="8" stroke-width="1" />
-      <rect class="f-bg s-rule" x="245" y="143" width="175" height="97" rx="8" stroke-width="1" />
-      <line class="s-rule" x1="245" y1="46" x2="245" y2="240" stroke-width="1" />
+      <rect x="70" y="46" width="175" height="97" rx="8" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect x="245" y="46" width="175" height="97" rx="8" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <rect x="70" y="143" width="175" height="97" rx="8" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <rect x="245" y="143" width="175" height="97" rx="8" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <line x1="245" y1="46" x2="245" y2="240" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
       <!-- 坐标轴 -->
-      <line class="s-accent" x1="70" y1="240" x2="430" y2="240" stroke-width="1.3" marker-end="url(#ar3)" />
-      <line class="s-accent" x1="70" y1="240" x2="70" y2="34" stroke-width="1.3" marker-end="url(#ar3)" />
-      <text class="t-muted" x="250" y="262" text-anchor="middle" font-size="12">成本量级 →</text>
-      <text class="t-muted" x="52" y="143" text-anchor="middle" font-size="12" transform="rotate(-90 52 143)">价值 →</text>
+      <line x1="70" y1="240" x2="430" y2="240" stroke-width="1.3" marker-end="url(#ar3)" stroke="currentColor" class="lc-svg-accent" />
+      <line x1="70" y1="240" x2="70" y2="34" stroke-width="1.3" marker-end="url(#ar3)" stroke="currentColor" class="lc-svg-accent" />
+      <text x="250" y="262" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">成本量级 →</text>
+      <text x="52" y="143" text-anchor="middle" font-size="12" transform="rotate(-90 52 143)" fill="currentColor" class="lc-svg-muted">价值 →</text>
 
       <!-- 象限标签 -->
-      <text class="t-accent" x="157" y="72" text-anchor="middle" font-size="14">先做</text>
-      <text class="t-muted" x="157" y="92" text-anchor="middle" font-size="11">高价值 · 低成本</text>
-      <text class="t-muted" x="332" y="72" text-anchor="middle" font-size="14">塑形后再做</text>
-      <text class="t-muted" x="332" y="92" text-anchor="middle" font-size="11">高价值 · 高成本</text>
-      <text class="t-muted" x="157" y="169" text-anchor="middle" font-size="14">顺手 / 排队</text>
-      <text class="t-muted" x="157" y="189" text-anchor="middle" font-size="11">低价值 · 低成本</text>
-      <text class="t-muted" x="332" y="169" text-anchor="middle" font-size="14">不做</text>
-      <text class="t-muted" x="332" y="189" text-anchor="middle" font-size="11">低价值 · 高成本</text>
+      <text x="157" y="72" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">先做</text>
+      <text x="157" y="92" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">高价值 · 低成本</text>
+      <text x="332" y="72" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-muted">塑形后再做</text>
+      <text x="332" y="92" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">高价值 · 高成本</text>
+      <text x="157" y="169" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-muted">顺手 / 排队</text>
+      <text x="157" y="189" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">低价值 · 低成本</text>
+      <text x="332" y="169" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-muted">不做</text>
+      <text x="332" y="189" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">低价值 · 高成本</text>
 
       <!-- 两个候选 -->
-      <circle class="f-accent" cx="150" cy="116" r="6" />
-      <text class="t-accent" x="150" y="134" text-anchor="middle" font-size="11">看见空档</text>
-      <circle class="f-accent" cx="352" cy="210" r="6" />
-      <text class="t-accent" x="352" y="228" text-anchor="middle" font-size="11">全功能日历</text>
+      <circle cx="150" cy="116" r="6" fill="currentColor" class="lc-svg-accent" />
+      <text x="150" y="134" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-accent">看见空档</text>
+      <circle cx="352" cy="210" r="6" fill="currentColor" class="lc-svg-accent" />
+      <text x="352" y="228" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-accent">全功能日历</text>
     </svg>
     <figcaption>读法：横轴是<strong>成本量级</strong>（左低右高），纵轴是<strong>价值</strong>（下低上高）。左上「高价值 · 低成本」直接做；右上「高价值 · 高成本」要先<strong>塑形</strong>——用时间预算把范围砍到装得进去；左下「低价值 · 低成本」顺手或排队；右下「低价值 · 高成本」<strong>不做</strong>。两个点都靠直觉排不出来，得先回答三问才知道往哪搁。</figcaption>
   </figure>
@@ -185,7 +169,7 @@
 
   <p>下次有人把功能请求放到你面前，先不写代码，按这个顺序走一遍：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>写下它要改变的结果。</strong> 不是「加个导出」，而是「谁因此能做什么」——动词 + 谁 + 变快 / 变少 / 变多。</li>
     <li><strong>价值：</strong>谁受影响、多痛、多频繁——各给一个量级（全部 / 多数 / 少数，致命 / 难受 / 想要，每天 / 每月 / 罕见）。</li>
     <li><strong>成本：</strong>给它一个时间预算，而不是估算。问「我愿意为它花一天、一周，还是一个六周周期」。</li>
@@ -195,88 +179,56 @@
 
   <p>走完这五步，你依然不是产品经理，但你已经把「能不能做」补成了「值不值得做」，并给出一个能被别人反驳、能被证据推翻的判断——这才是判断力，而不是感觉。下一讲接着处理第三问：最危险的假设，怎么用最小成本先验证掉，而不是写完三个月代码再交给用户评判。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>拿你手上最近一个功能请求（真的那个，别用假设的），在纸上或文档里写下三行：</p>
-    <p>（1）<strong>价值</strong>：它影响谁、多痛、多频繁？各给一个量级。<br />
-    （2）<strong>成本量级</strong>：你愿意为它花多少时间？这个预算下，范围该砍掉哪几块？<br />
+    <p>（1）<strong>价值</strong>：它影响谁、多痛、多频繁？各给一个量级。
+    （2）<strong>成本量级</strong>：你愿意为它花多少时间？这个预算下，范围该砍掉哪几块？
     （3）<strong>最危险的假设</strong>：哪条假设错了代价最大？你打算怎么验证它？</p>
     <p>写完后，用上面的 2×2 把它摆一个位置。第 4 讲会接着用这张纸。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三问与摆位</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 在「能不能做」之外，产品判断还必须补上哪一问？</p>
-      <button type="button" class="opt">谁来做这件事要几个人配合才能完成</button>
-      <button type="button" class="opt" data-correct="true">值不值得做做完之后会改变什么</button>
-      <button type="button" class="opt">用哪套技术栈能不能复用现成的组件</button>
-      <button type="button" class="opt">什么时候上线能不能赶上本季度的节点</button>
-      <p class="fb" hidden data-explain="「能」与「值」是两条独立的轴。工程思维默认只回答「能不能做」，于是越难、越能展示能力的方案越容易被选中；产品判断要先补上「值不值得做」——影响谁、多痛、多频繁，以及做完到底改变了什么。"></p>
-    </div>
+      <p>1. 在「能不能做」之外，产品判断还必须补上哪一问？</p>
+      <ul>
+  <li>谁来做这件事要几个人配合才能完成</li>
+  <li><b>值不值得做做完之后会改变什么</b></li>
+  <li>用哪套技术栈能不能复用现成的组件</li>
+  <li>什么时候上线能不能赶上本季度的节点</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「能」与「值」是两条独立的轴。工程思维默认只回答「能不能做」，于是越难、越能展示能力的方案越容易被选中；产品判断要先补上「值不值得做」——影响谁、多痛、多频繁，以及做完到底改变了什么。</p>
 
-    <div class="q">
-      <p class="stem">2. Shape Up 的「时间预算（appetite）」与估算的根本区别是什么？</p>
-      <button type="button" class="opt" data-correct="true">估算从设计得出数字时间预算从数字得出设计</button>
-      <button type="button" class="opt">估算由工程负责时间预算由产品经理独自拍板</button>
-      <button type="button" class="opt">估算只用于老功能时间预算只用于新项目</button>
-      <button type="button" class="opt">估算追求保守时间预算追求更乐观的乐观值</button>
-      <p class="fb" hidden data-explain="估算：先想清怎么做，再得到一个数字。时间预算：先定愿意花多久，再让设计（范围）去迁就这个数字。它实现的是「固定时间、可变范围」——deadline 固定、范围可砍、质量不降，逼你在预算内做取舍。"></p>
-    </div>
+      <p>2. Shape Up 的「时间预算（appetite）」与估算的根本区别是什么？</p>
+      <ul>
+  <li><b>估算从设计得出数字时间预算从数字得出设计</b></li>
+  <li>估算由工程负责时间预算由产品经理独自拍板</li>
+  <li>估算只用于老功能时间预算只用于新项目</li>
+  <li>估算追求保守时间预算追求更乐观的乐观值</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>估算：先想清怎么做，再得到一个数字。时间预算：先定愿意花多久，再让设计（范围）去迁就这个数字。它实现的是「固定时间、可变范围」——deadline 固定、范围可砍、质量不降，逼你在预算内做取舍。</p>
 
-    <div class="q">
-      <p class="stem">3. Basecamp 最终没做「全功能日历」，核心理由是什么？</p>
-      <button type="button" class="opt">现有日历组件太旧重写会引入大量技术债</button>
-      <button type="button" class="opt">客户提的这个需求只是随口一说并不真实</button>
-      <button type="button" class="opt">团队人手不够没法在六周内凑齐合适的人</button>
-      <button type="button" class="opt" data-correct="true">过去只有约一成客户用它不配六个月投入</button>
-      <p class="fb" hidden data-explain="价值这一问就否掉了它：过去版本的 Basecamp 有日历，但只有约 10% 的客户用。六个月的成本配不上这个触达，所以团队改用一个六周周期去解决「看见空档」这个真正卡人的用例（Dot Grid），并明确写下不做拖拽、跨天、颜色分类。"></p>
-    </div>
-  </div>
+      <p>3. Basecamp 最终没做「全功能日历」，核心理由是什么？</p>
+      <ul>
+  <li>现有日历组件太旧重写会引入大量技术债</li>
+  <li>客户提的这个需求只是随口一说并不真实</li>
+  <li>团队人手不够没法在六周内凑齐合适的人</li>
+  <li><b>过去只有约一成客户用它不配六个月投入</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>价值这一问就否掉了它：过去版本的 Basecamp 有日历，但只有约 10% 的客户用。六个月的成本配不上这个触达，所以团队改用一个六周周期去解决「看见空档」这个真正卡人的用例（Dot Grid），并明确写下不做拖拽、跨天、颜色分类。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://basecamp.com/shapeup" target="_blank" rel="noopener">《Shape Up》— Ryan Singer（Basecamp，全文免费在线）</a>
-    —— 本讲的「时间预算 / appetite」「固定时间、可变范围」以及 Basecamp 的日历案例都出自这里，第 3 章 Set Boundaries 讲得最透；读完你会明白「先给数字、再给设计」为什么能挡住项目无限膨胀。<br />
+    —— 本讲的「时间预算 / appetite」「固定时间、可变范围」以及 Basecamp 的日历案例都出自这里，第 3 章 Set Boundaries 讲得最透；读完你会明白「先给数字、再给设计」为什么能挡住项目无限膨胀。
     另见 <a href="https://leanproductplaybook.com/" target="_blank" rel="noopener">《The Lean Product Playbook》— Dan Olsen</a>
-    —— 用「重要性 × 满意度」找出真正未被满足的用户需求，是把「价值」这一问做得更细的工具；Cagan 的四问（可行性 / 可用性 / 价值 / 商业可行性）出自 <a href="https://www.svpg.com/books/" target="_blank" rel="noopener">《INSPIRED》（SVPG）</a>。<br />
+    —— 用「重要性 × 满意度」找出真正未被满足的用户需求，是把「价值」这一问做得更细的工具；Cagan 的四问（可行性 / 可用性 / 价值 / 商业可行性）出自 <a href="https://www.svpg.com/books/" target="_blank" rel="noopener">《INSPIRED》（SVPG）</a>。
     相关：<a href="../lessons/0002-users-dont-know-what-they-want.html">第 2 讲 · 用户说的，不是用户要的</a> ·
     <a href="../lessons/0004-validate-before-you-build.html">第 4 讲 · 先验证，再开发</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 用户说的，不是用户要的</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0001-do-the-right-things.html">← 第 1 讲 · 做对的事</a>
-    <a class="tag" href="../lessons/0003-is-it-worth-doing.html">第 3 讲 · 这件事值不值得做 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">工程师的产品思维 · 第 2 讲</p>
+<!-- lc-lesson v1 -->
   <h1>用户说的，不是用户要的</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把用户嘴里那句「给我加个 X」解码成他的<strong>处境</strong>与他想完成的<strong>任务</strong>，并且知道该问哪几个只关于过去的问题，而不是问他「会不会用」。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把用户嘴里那句「给我加个 X」解码成他的<strong>处境</strong>与他想完成的<strong>任务</strong>，并且知道该问哪几个只关于过去的问题，而不是问他「会不会用」。</p>
 
   <h2>引子：那句几乎无可挑剔的需求</h2>
 
@@ -50,11 +34,11 @@
 
   <p>速查表里已收了这两条，直接引用它的措辞：</p>
 
-  <dl class="glossary">
-    <dt>需求 vs 任务<span class="alias">request vs job</span></dt>
+  <dl>
+    <dt>需求 vs 任务request vs job</dt>
     <dd>需求是<strong>他提出的手段</strong>（「我要批量导出」）；任务是<strong>他真正想达成的进展</strong>（「我要找出那几个对象」）。</dd>
 
-    <dt>用户要完成的任务<span class="alias">Jobs to Be Done (JTBD) · Christensen</span></dt>
+    <dt>用户要完成的任务Jobs to Be Done (JTBD) · Christensen</dt>
     <dd>用户不是「买产品」，而是「雇一个东西来完成某件事」。问「他雇它干什么」，而不是「他要什么功能」。</dd>
   </dl>
 
@@ -66,40 +50,40 @@
 
   <h2>一张图：冰山</h2>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 310" role="img">
       <title>冰山模型：水面上是用户要的功能，水面下是要完成的任务与处境</title>
 
       <!-- 水面以下 -->
-      <rect class="f-wash" x="0" y="112" width="460" height="198" />
-      <polygon class="f-surface" points="112,112 168,112 202,170 186,222 132,268 84,232 74,172" />
-      <polygon class="s-accent" fill="none" stroke-width="1.2" points="112,112 168,112 202,170 186,222 132,268 84,232 74,172" />
+      <rect x="0" y="112" width="460" height="198" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <polygon points="112,112 168,112 202,170 186,222 132,268 84,232 74,172" fill="currentColor" class="lc-svg-fill" />
+      <polygon fill="none" stroke-width="1.2" points="112,112 168,112 202,170 186,222 132,268 84,232 74,172" stroke="currentColor" class="lc-svg-accent" />
 
       <!-- 水面线 -->
-      <line class="s-accent" x1="0" y1="112" x2="460" y2="112" stroke-width="1.4" />
-      <text class="t-muted" x="8" y="106" font-size="10">水面</text>
+      <line x1="0" y1="112" x2="460" y2="112" stroke-width="1.4" stroke="currentColor" class="lc-svg-accent" />
+      <text x="8" y="106" font-size="10" fill="currentColor" class="lc-svg-muted">水面</text>
 
       <!-- 水面以上 -->
-      <polygon class="f-bg" points="140,44 168,112 112,112" />
-      <polygon class="s-accent" fill="none" stroke-width="1.2" points="140,44 168,112 112,112" />
+      <polygon points="140,44 168,112 112,112" fill="currentColor" class="lc-svg-fill" />
+      <polygon fill="none" stroke-width="1.2" points="140,44 168,112 112,112" stroke="currentColor" class="lc-svg-accent" />
 
       <!-- ① 他要的功能 -->
-      <path class="s-accent" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M170,78 L222,64" />
-      <rect class="f-bg s-rule" x="222" y="38" width="230" height="46" rx="8" />
-      <text class="t-accent" x="234" y="59" font-size="11">① 他说他想要的</text>
-      <text x="234" y="76" font-size="13">一个批量导出按钮</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="3 3" d="M170,78 L222,64" stroke="currentColor" class="lc-svg-accent" />
+      <rect x="222" y="38" width="230" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="234" y="59" font-size="11" fill="currentColor" class="lc-svg-accent">① 他说他想要的</text>
+      <text x="234" y="76" font-size="13" fill="currentColor">一个批量导出按钮</text>
 
       <!-- ② 他要完成的任务 -->
-      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M196,180 L222,164" />
-      <rect class="f-bg s-rule" x="222" y="140" width="230" height="46" rx="8" />
-      <text class="t-accent" x="234" y="161" font-size="11">② 他要完成的任务</text>
-      <text x="234" y="178" font-size="13">关账前找出那几笔异常</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="3 3" d="M196,180 L222,164" stroke="currentColor" class="lc-svg-muted" />
+      <rect x="222" y="140" width="230" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="234" y="161" font-size="11" fill="currentColor" class="lc-svg-accent">② 他要完成的任务</text>
+      <text x="234" y="178" font-size="13" fill="currentColor">关账前找出那几笔异常</text>
 
       <!-- ③ 他要的进展与处境 -->
-      <path class="s-muted" fill="none" stroke-width="1" stroke-dasharray="3 3" d="M182,236 L222,238" />
-      <rect class="f-bg s-rule" x="222" y="214" width="230" height="46" rx="8" />
-      <text class="t-accent" x="234" y="235" font-size="11">③ 他要的进展与处境</text>
-      <text x="234" y="252" font-size="13">不被追问、不加班、不出错</text>
+      <path fill="none" stroke-width="1" stroke-dasharray="3 3" d="M182,236 L222,238" stroke="currentColor" class="lc-svg-muted" />
+      <rect x="222" y="214" width="230" height="46" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="234" y="235" font-size="11" fill="currentColor" class="lc-svg-accent">③ 他要的进展与处境</text>
+      <text x="234" y="252" font-size="13" fill="currentColor">不被追问、不加班、不出错</text>
     </svg>
     <figcaption>读法：<strong>水面上只有一条，就是他说出口的功能需求；水面下才决定成败。</strong> 越往下越接近处境——任务（要取得的进展）和情绪 / 社会性的力量（不想被追问、不想通宵、不想显得不专业）。你的设计只作用在水面上，成不成立却由水面以下决定。<strong>方向不是把水面上那条否掉，而是往下潜，直到问出「什么处境、什么进展」。</strong></figcaption>
   </figure>
@@ -134,7 +118,7 @@
 
   <p>把这三类反过来就是纪律。书里那几条规矩转述成我们的语境是：<strong>聊他的生活，别聊你的点子；问过去的具体事，别问未来的笼统看法；少说，多听。</strong> 落到问题上，就是这套只关于过去的问法：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>「你上次遇到这情况是什么时候？」</strong>（要一个具体的、有日期的场景，不要「经常」「有时候」。）</li>
     <li><strong>「你当时是怎么凑合过去的？」</strong>（金矿。他已经有了一个解法，而那个解法的形状就是任务真正的约束——Excel、手写 SQL、叫同事帮忙、先不管。）</li>
     <li><strong>「为此你花了多少时间或钱？」</strong>（时间与钱是已经付过的代价，最接近真实需求的证据。）</li>
@@ -184,88 +168,56 @@
 
   <p><strong>二、把 JTBD 做成话术。</strong> 它的价值在于<strong>解释人为什么换</strong>，不在于给用户贴标签。用对没用对只看一件事：<strong>你的下一个决策有没有因此改变。</strong></p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>拿你手上真实的一句「用户需求」——比如「我们要支持按标签批量给订单打标」——改写成 JTBD 任务陈述：<strong>当【处境】时，我要【进展】，这样就能【结果】。</strong></p>
     <p>然后自检三项：（1）句子里还有没有界面元素或功能名？（2）把「批量打标」换成完全不同的做法（告警、规则自动匹配、让客服直接改、干脆不做），这个任务还成立吗？（3）这个任务，我手上有什么<strong>证据</strong>？——老实写下第 3 条；如果答案是「靠猜」，那就是你下一步该去聊的人。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个判断题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 用户说「给我加个批量导出按钮」，在 JTBD 视角下这是什么？</p>
-      <button type="button" class="opt">他对自身真实处境与任务的准确描述</button>
-      <button type="button" class="opt" data-correct="true">他提出的一种手段未必等于要完成的任务</button>
-      <button type="button" class="opt">他确认过的唯一需求可直接进入设计阶段</button>
-      <button type="button" class="opt">他对某个已知系统缺陷的技术性反馈</button>
-      <p class="fb" hidden data-explain="按速查表的措辞：需求是他提出的手段（「我要批量导出」）；任务是他真正想达成的进展（「我要找出那几个对象」）。手段只是候选解法之一，直接照实现，就是把一个有损压缩后的产物当成原始需求。"></p>
-    </div>
+      <p>1. 用户说「给我加个批量导出按钮」，在 JTBD 视角下这是什么？</p>
+      <ul>
+  <li>他对自身真实处境与任务的准确描述</li>
+  <li><b>他提出的一种手段未必等于要完成的任务</b></li>
+  <li>他确认过的唯一需求可直接进入设计阶段</li>
+  <li>他对某个已知系统缺陷的技术性反馈</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>按速查表的措辞：需求是他提出的手段（「我要批量导出」）；任务是他真正想达成的进展（「我要找出那几个对象」）。手段只是候选解法之一，直接照实现，就是把一个有损压缩后的产物当成原始需求。</p>
 
-    <div class="q">
-      <p class="stem">2. 底特律公寓案例里，「用不上正式餐厅」和「餐桌」说明了什么？</p>
-      <button type="button" class="opt">焦点小组的意见比一对一访谈更能预测购买</button>
-      <button type="button" class="opt">应该忠实按用户原话把餐厅改得更小更省</button>
-      <button type="button" class="opt" data-correct="true">用户明确说出的诉求可能遮蔽真正的阻碍</button>
-      <button type="button" class="opt">情绪因素只在住房这类大额消费里起作用</button>
-      <p class="fb" hidden data-explain="买家嘴上说用不上餐厅，但「等我想清楚那张餐桌该怎么办，我才敢搬」——餐桌代表家庭，真正的阻碍是放弃它的焦虑。照原话做（做小餐厅）方向恰好相反；真实动作是做大餐厅，外加搬家、仓储、分拣室。"></p>
-    </div>
+      <p>2. 底特律公寓案例里，「用不上正式餐厅」和「餐桌」说明了什么？</p>
+      <ul>
+  <li>焦点小组的意见比一对一访谈更能预测购买</li>
+  <li>应该忠实按用户原话把餐厅改得更小更省</li>
+  <li><b>用户明确说出的诉求可能遮蔽真正的阻碍</b></li>
+  <li>情绪因素只在住房这类大额消费里起作用</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>买家嘴上说用不上餐厅，但「等我想清楚那张餐桌该怎么办，我才敢搬」——餐桌代表家庭，真正的阻碍是放弃它的焦虑。照原话做（做小餐厅）方向恰好相反；真实动作是做大餐厅，外加搬家、仓储、分拣室。</p>
 
-    <div class="q">
-      <p class="stem">3. 按 The Mom Test 的纪律，下面哪个问题值得问？</p>
-      <button type="button" class="opt" data-correct="true">你上次遇到这问题是怎么凑合解决的</button>
-      <button type="button" class="opt">如果我们做出来你会不会愿意付费</button>
-      <button type="button" class="opt">你觉得我们这版方案设计得好不好用</button>
-      <button type="button" class="opt">你希望我们下个版本再增加哪些功能</button>
-      <p class="fb" hidden data-explain="关于未来的意愿、假设和主观评价都是免费的回答，所以没有信息量；只有过去的具体行为已经被时间和钱定价过——「上次什么时候、怎么凑合的、花了多少时间或钱、谁还受影响」才是数据。"></p>
-    </div>
-  </div>
+      <p>3. 按 The Mom Test 的纪律，下面哪个问题值得问？</p>
+      <ul>
+  <li><b>你上次遇到这问题是怎么凑合解决的</b></li>
+  <li>如果我们做出来你会不会愿意付费</li>
+  <li>你觉得我们这版方案设计得好不好用</li>
+  <li>你希望我们下个版本再增加哪些功能</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>关于未来的意愿、假设和主观评价都是免费的回答，所以没有信息量；只有过去的具体行为已经被时间和钱定价过——「上次什么时候、怎么凑合的、花了多少时间或钱、谁还受影响」才是数据。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.momtestbook.com" target="_blank" rel="noopener">Rob Fitzpatrick, <em>The Mom Test</em></a>
-    —— 两小时能读完的小书，讲的就是怎么跟用户聊而不被「善意的谎话」骗到：聊他的生活别聊你的点子，问过去别问未来，少说多听。本讲后半的访谈纪律几乎全从它来。<br />
+    —— 两小时能读完的小书，讲的就是怎么跟用户聊而不被「善意的谎话」骗到：聊他的生活别聊你的点子，问过去别问未来，少说多听。本讲后半的访谈纪律几乎全从它来。
     <strong>案例与理论出处：</strong>
     <a href="https://www.christenseninstitute.org/theory/jobs-to-be-done" target="_blank" rel="noopener">Christensen Institute · Jobs to Be Done Theory</a>
     （底特律公寓与餐桌、报税软件两个案例，以及「在特定处境下要取得的进展」「功能 / 社会 / 情绪三种力量」的表述）与
     <a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">Clayton M. Christensen et al., “Know Your Customers’ ‘Jobs to Be Done’”, HBR, 2016-09</a>
-    （JTBD 的原始论述）。<br />
+    （JTBD 的原始论述）。
     相关：<a href="../lessons/0001-do-the-right-things.html">第 1 讲 · 做对的事</a> ·
     <a href="../lessons/0003-is-it-worth-doing.html">第 3 讲 · 这件事值不值得做</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

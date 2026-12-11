@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 5 讲 · 吃序：最便宜的一刀</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0004-ten-hacks-evidence.html">← 上一讲 · 十个方法，四种证据强度</a>
-    <a class="tag" href="0006-vinegar-walking-dessert.html">下一讲 · 醋、走路、甜点 →</a>
-    <a class="tag" href="../reference/0002-metrics.html">指标速查</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 第 5 讲</p>
+<!-- lc-lesson v1 -->
   <h1>吃序：最便宜的一刀</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清「先吃菜」在胃里到底改了什么，知道它的证据停在急性曲线这一层，并能把一顿最常吃的饭排出可执行的三段时间。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「先吃菜」在胃里到底改了什么，知道它的证据停在急性曲线这一层，并能把一顿最常吃的饭排出可执行的三段时间。</p>
 
   <p>想象一份番茄炒蛋盖饭。两个人吃，分量一样，做法一样，连坐的位置都一样。第一个人饿得急，端起碗先扒三口饭，再夹一筷子蛋；第二个人先把番茄和蛋吃完，才动下面的米饭。</p>
 
@@ -82,130 +66,98 @@
 
   <p>还有一类边界不属于生理，而属于心理：如果你发现自己每顿饭都在焦虑「我有没有吃错顺序」，那这个方法已经变成了负担。吃序是一条默认路径，不是一场考试。偶尔一顿先扒了饭，身体不会记住这件事，你也不需要「补考」。能长期执行的八十分，胜过坚持两周的一百分。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 300" role="img">
       <title>一餐的三段时间轴，以及原顺序与改顺序两条血糖曲线</title>
 
-      <rect class="f-wash" x="40" y="34" width="110" height="14" rx="3" />
-      <rect class="f-rule" x="150" y="34" width="100" height="14" rx="3" />
-      <rect class="f-bg" x="250" y="34" width="180" height="14" rx="3" />
+      <rect x="40" y="34" width="110" height="14" rx="3" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <rect x="150" y="34" width="100" height="14" rx="3" fill="currentColor" fill-opacity="0.35" />
+      <rect x="250" y="34" width="180" height="14" rx="3" fill="currentColor" class="lc-svg-fill" />
 
-      <text class="t-accent" x="44" y="45" font-size="10">菜 / 蛋白</text>
-      <text class="t-muted" x="154" y="45" font-size="10">主食</text>
-      <text class="t-muted" x="254" y="45" font-size="10">餐后 1–2 小时</text>
+      <text x="44" y="45" font-size="10" fill="currentColor" class="lc-svg-accent">菜 / 蛋白</text>
+      <text x="154" y="45" font-size="10" fill="currentColor" class="lc-svg-muted">主食</text>
+      <text x="254" y="45" font-size="10" fill="currentColor" class="lc-svg-muted">餐后 1–2 小时</text>
 
-      <text class="t-faint" x="40" y="64" font-size="10">0–5 分钟</text>
-      <text class="t-faint" x="150" y="64" font-size="10">5–20 分钟</text>
+      <text x="40" y="64" font-size="10" fill="currentColor" fill-opacity="0.55">0–5 分钟</text>
+      <text x="150" y="64" font-size="10" fill="currentColor" fill-opacity="0.55">5–20 分钟</text>
 
-      <line class="s-rule" x1="40" y1="250" x2="430" y2="250" stroke-width="1" />
-      <line class="s-rule" x1="40" y1="80" x2="40" y2="250" stroke-width="1" />
+      <line x1="40" y1="250" x2="430" y2="250" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="40" y1="80" x2="40" y2="250" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
-      <line class="s-rule" x1="150" y1="80" x2="150" y2="250" stroke-width="1" stroke-dasharray="4 5" />
-      <line class="s-rule" x1="250" y1="80" x2="250" y2="250" stroke-width="1" stroke-dasharray="4 5" />
+      <line x1="150" y1="80" x2="150" y2="250" stroke-width="1" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
+      <line x1="250" y1="80" x2="250" y2="250" stroke-width="1" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
 
-      <line class="s-rule" x1="40" y1="196" x2="430" y2="196" stroke-width="1" stroke-dasharray="2 6" />
-      <text class="t-faint" x="44" y="192" font-size="10">空腹基线</text>
+      <line x1="40" y1="196" x2="430" y2="196" stroke-width="1" stroke-dasharray="2 6" stroke="currentColor" class="lc-svg-line" />
+      <text x="44" y="192" font-size="10" fill="currentColor" fill-opacity="0.55">空腹基线</text>
 
-      <path class="s-accent" d="M40,196 C66,194 88,176 116,150 C146,120 172,100 204,102 C238,105 268,146 306,172 C346,192 392,196 430,197" fill="none" stroke-width="2" />
-      <path class="s-ok" d="M40,196 C80,195 110,190 150,184 C190,177 216,164 250,162 C292,160 344,172 392,188 C408,192 420,195 430,196" fill="none" stroke-width="2" />
+      <path d="M40,196 C66,194 88,176 116,150 C146,120 172,100 204,102 C238,105 268,146 306,172 C346,192 392,196 430,197" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+      <path d="M40,196 C80,195 110,190 150,184 C190,177 216,164 250,162 C292,160 344,172 392,188 C408,192 420,195 430,196" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
 
-      <circle class="f-accent" cx="204" cy="102" r="3" />
-      <text class="t-accent" x="212" y="98" font-size="10.5">先吃饭：峰值高</text>
+      <circle cx="204" cy="102" r="3" fill="currentColor" class="lc-svg-accent" />
+      <text x="212" y="98" font-size="10.5" fill="currentColor" class="lc-svg-accent">先吃饭：峰值高</text>
 
-      <text class="t-ok" x="256" y="152" font-size="10.5">先吃菜：峰值低</text>
+      <text x="256" y="152" font-size="10.5" fill="currentColor" class="lc-svg-muted">先吃菜：峰值低</text>
 
-      <text class="t-muted" x="430" y="268" text-anchor="end" font-size="10">时间 →</text>
-      <text class="t-muted" x="34" y="88" text-anchor="end" font-size="10">血糖</text>
+      <text x="430" y="268" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">时间 →</text>
+      <text x="34" y="88" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">血糖</text>
 
-      <text class="t-faint" x="40" y="284" font-size="10">示意图，非实测数据；曲线形状只表示方向</text>
+      <text x="40" y="284" font-size="10" fill="currentColor" fill-opacity="0.55">示意图，非实测数据；曲线形状只表示方向</text>
     </svg>
     <figcaption>读法：上方的三段是这一顿饭的入口顺序，下方的两条线是两种顺序下的血糖走向。注意横轴被压缩了——前半段只有二十来分钟，后半段却是一两个小时。顺序动的是这条曲线「爬起来的那一段」，它管不到你吃了多少，也管不到两小时后还坐在椅子上。</figcaption>
   </figure>
 
-  <div class="card">
-    <span class="card-title">小练习：把最常吃的一餐写成顺序表</span>
+  <aside class="lc-card">
+    <b>小练习：把最常吃的一餐写成顺序表</b>
     <p>选你一周吃得最多的那一餐，不要选最健康的那一餐。先写「原版」：第一口是什么，第二口是什么，吃到一半时碗里还剩什么。写具体，写成「米饭三口 → 鸡腿 → 米饭 → 汤」这种颗粒度。</p>
     <p>然后写「改良版」：在这顿饭现有的东西里，把哪一样挪到最前面，需要额外加什么（一个蛋、一份凉菜、一杯无糖酸奶），前五分钟具体吃什么。只改顺序，不加预算，不减分量。</p>
     <p>明天照改良版吃一次，饭后一小时记两个词：困不困，饿不饿。不用传感器，身体感受是廉价的近似信号——不精确，但足够让你判断这套顺序值不值得留下。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 「先吃菜」最主要改变的是什么？</p>
-      <div class="options">
-        <button type="button">这一餐的总热量变少了</button>
-        <button type="button" data-correct="true">糖进入血液的速度变慢了</button>
-        <button type="button">米饭里的淀粉被纤维分解了</button>
-        <button type="button">胰岛素从此不再需要分泌</button>
-      </div>
-      <p class="fb" hidden data-explain="顺序不改变食材和分量，所以总热量基本不变，淀粉也不会被纤维「分解」。它改变的是胃排空和小肠吸收的速率，让同一批葡萄糖分批进入血液，峰值因此更低、上升更慢。胰岛素仍然需要分泌，只是不必被一次性猛推。"></p>
-    </div>
+      <p>1. 「先吃菜」最主要改变的是什么？</p>
 
-    <div class="q">
-      <p class="stem">2. Kim 2026 的系统综述，最该记住的结论是？</p>
-      <div class="options">
-        <button type="button">进食顺序对糖尿病有确切疗效</button>
-        <button type="button">样本太小，所以结论完全不可信</button>
-        <button type="button">只有老年人能从中获得收益</button>
-        <button type="button" data-correct="true">急性效应一致，长期结局还没有证据</button>
-      </div>
-      <p class="fb" hidden data-explain="它纳入 6 项研究、107 人，年龄集中在 20 到 36 岁。各研究的急性曲线方向一致，这是可信的部分；但没有人跟踪足够长的时间去看 HbA1c、体重或发病率。承认「有效」和承认「不知道长期如何」可以同时成立。"></p>
-    </div>
+        <ul>
+  <li>这一餐的总热量变少了</li>
+  <li><b>糖进入血液的速度变慢了</b></li>
+  <li>米饭里的淀粉被纤维分解了</li>
+  <li>胰岛素从此不再需要分泌</li>
+</ul>
 
-    <div class="q">
-      <p class="stem">3. 下面哪种情况最需要先找医生，而不是照做？</p>
-      <div class="options">
-        <button type="button" data-correct="true">用胰岛素且最近有过低血糖</button>
-        <button type="button">早餐常吃白面包加果汁</button>
-        <button type="button">中午只能吃到盖饭</button>
-        <button type="button">饭后习惯坐着刷手机</button>
-      </div>
-      <p class="fb" hidden data-explain="改变进食顺序会让同样的碳水产生不同的曲线，原本匹配的胰岛素剂量可能不再匹配，低血糖风险随之变化。剂量只能由医生调整。另外三种情况是典型的执行难题，靠换食物、挑着吃、起身走路就能解决，不需要医疗介入。"></p>
-    </div>
-  </div>
+      <p class="lc-note"><b>答案解析：</b>顺序不改变食材和分量，所以总热量基本不变，淀粉也不会被纤维「分解」。它改变的是胃排空和小肠吸收的速率，让同一批葡萄糖分批进入血液，峰值因此更低、上升更慢。胰岛素仍然需要分泌，只是不必被一次性猛推。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把这周的三顿饭发给它，让它按「前五分钟吃什么」逐顿拆开；也可以追问：如果这顿饭只有粥和咸菜，顺序还有没有意义。</p>
+      <p>2. Kim 2026 的系统综述，最该记住的结论是？</p>
 
-  <p class="foot">
+        <ul>
+  <li>进食顺序对糖尿病有确切疗效</li>
+  <li>样本太小，所以结论完全不可信</li>
+  <li>只有老年人能从中获得收益</li>
+  <li><b>急性效应一致，长期结局还没有证据</b></li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>它纳入 6 项研究、107 人，年龄集中在 20 到 36 岁。各研究的急性曲线方向一致，这是可信的部分；但没有人跟踪足够长的时间去看 HbA1c、体重或发病率。承认「有效」和承认「不知道长期如何」可以同时成立。</p>
+
+      <p>3. 下面哪种情况最需要先找医生，而不是照做？</p>
+
+        <ul>
+  <li><b>用胰岛素且最近有过低血糖</b></li>
+  <li>早餐常吃白面包加果汁</li>
+  <li>中午只能吃到盖饭</li>
+  <li>饭后习惯坐着刷手机</li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>改变进食顺序会让同样的碳水产生不同的曲线，原本匹配的胰岛素剂量可能不再匹配，低血糖风险随之变化。剂量只能由医生调整。另外三种情况是典型的执行难题，靠换食物、挑着吃、起身走路就能解决，不需要医疗介入。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把这周的三顿饭发给它，让它按「前五分钟吃什么」逐顿拆开；也可以追问：如果这顿饭只有粥和咸菜，顺序还有没有意义。</p>
+
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pubmed.ncbi.nlm.nih.gov/39559800/" target="_blank" rel="noopener">Shaheen et al. 2024：蔬菜与蛋白质优先，血糖 iAUC 降低约 41%</a>
-    —— 幅度最大的一篇，也最需要看清它样本小、周期短。<br />
+    —— 幅度最大的一篇，也最需要看清它样本小、周期短。
     相关：<a href="0004-ten-hacks-evidence.html">第 4 讲 · 十个方法，逐个标价</a> ·
     <a href="0006-vinegar-walking-dessert.html">第 6 讲 · 醋、走路、甜点</a> ·
     <a href="../reference/0002-metrics.html">指标速查</a> ·
     <a href="../RESOURCES.md">全部资料</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt, button');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 4 讲 · 先验证，再开发</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0003-is-it-worth-doing.html">← 第 3 讲 · 这件事，值不值得做</a>
-    <a class="tag" href="../lessons/0005-what-to-build-first.html">第 5 讲 · 资源有限，先做什么 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">工程师的产品思维 · 第 4 讲</p>
+<!-- lc-lesson v1 -->
   <h1>先验证，再开发</h1>
-  <p class="lede">一句话目标：读完这一讲，你能从一个想法里挑出<strong>最危险的那条假设</strong>，并为它设计一个三天内做完、且能真正改变你决策的验证实验——在写第一行生产代码之前。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能从一个想法里挑出<strong>最危险的那条假设</strong>，并为它设计一个三天内做完、且能真正改变你决策的验证实验——在写第一行生产代码之前。</p>
 
   <h2>引子：最贵的那种浪费，长得很像成功</h2>
 
@@ -44,44 +28,44 @@
 
   <p>把这个循环放到你熟悉的语言里，它就是一条<strong>对「学习速度」的优化</strong>：真正稀缺的资源不是你的构建能力，而是<strong>你单位时间能从真实世界换回多少确定性</strong>。你写代码很快，这恰恰让「先构建」显得很划算——可如果方向错了，你只是在更快地跑向错误的地方。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 300" role="img">
       <title>构建—度量—学习循环，以及从最危险假设进入的入口</title>
       <defs>
         <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- 入口：最危险假设 -->
-      <rect class="f-wash s-accent" x="16" y="34" width="112" height="40" rx="8" stroke-width="1.1" />
-      <text x="72" y="59" text-anchor="middle" font-size="12">最危险假设</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M128,58 L171,55" marker-end="url(#ar4)" />
-      <text class="t-muted" x="72" y="24" text-anchor="middle" font-size="11">从这里进入</text>
+      <rect x="16" y="34" width="112" height="40" rx="8" stroke-width="1.1" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="72" y="59" text-anchor="middle" font-size="12" fill="currentColor">最危险假设</text>
+      <path fill="none" stroke-width="1.3" d="M128,58 L171,55" marker-end="url(#ar4)" stroke="currentColor" class="lc-svg-accent" />
+      <text x="72" y="24" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">从这里进入</text>
 
       <!-- 三个节点 -->
-      <rect class="f-bg s-rule" x="175" y="32" width="112" height="42" rx="8" />
-      <text x="231" y="58" text-anchor="middle" font-size="13">构建 Build</text>
+      <rect x="175" y="32" width="112" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="231" y="58" text-anchor="middle" font-size="13" fill="currentColor">构建 Build</text>
 
-      <rect class="f-bg s-rule" x="332" y="208" width="112" height="42" rx="8" />
-      <text x="388" y="234" text-anchor="middle" font-size="13">度量 Measure</text>
+      <rect x="332" y="208" width="112" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="388" y="234" text-anchor="middle" font-size="13" fill="currentColor">度量 Measure</text>
 
-      <rect class="f-bg s-rule" x="16" y="208" width="112" height="42" rx="8" />
-      <text x="72" y="234" text-anchor="middle" font-size="13">学习 Learn</text>
+      <rect x="16" y="208" width="112" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="72" y="234" text-anchor="middle" font-size="13" fill="currentColor">学习 Learn</text>
 
       <!-- 循环三边 -->
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M254,74 L366,204" marker-end="url(#ar4)" />
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M332,229 L132,229" marker-end="url(#ar4)" />
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M98,204 L212,76" marker-end="url(#ar4)" />
+      <path fill="none" stroke-width="1.3" d="M254,74 L366,204" marker-end="url(#ar4)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.3" d="M332,229 L132,229" marker-end="url(#ar4)" stroke="currentColor" class="lc-svg-accent" />
+      <path fill="none" stroke-width="1.3" d="M98,204 L212,76" marker-end="url(#ar4)" stroke="currentColor" class="lc-svg-accent" />
 
       <!-- 边上的动作说明 -->
-      <text class="t-muted" x="322" y="132" text-anchor="middle" font-size="11">做出最小版本</text>
-      <text class="t-muted" x="232" y="256" text-anchor="middle" font-size="11">度量真实反馈</text>
-      <text class="t-muted" x="128" y="132" text-anchor="middle" font-size="11">决定坚持 / 转向</text>
+      <text x="322" y="132" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">做出最小版本</text>
+      <text x="232" y="256" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">度量真实反馈</text>
+      <text x="128" y="132" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">决定坚持 / 转向</text>
 
       <!-- 中心 -->
-      <text class="t-accent" x="231" y="162" text-anchor="middle" font-size="12">最小可行产品</text>
-      <text class="t-muted" x="231" y="182" text-anchor="middle" font-size="11">能改变决策的那一版</text>
+      <text x="231" y="162" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-accent">最小可行产品</text>
+      <text x="231" y="182" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">能改变决策的那一版</text>
     </svg>
     <figcaption>读法：三个节点本身没什么稀奇，稀奇的是<strong>入口</strong>——循环不从「构建」出发，而是从<strong>最危险假设</strong>出发，倒推出「要量什么、要构建什么」。每转完一圈，你换回的是<strong>经证实的认知</strong>，然后决定坚持还是转向。工程师容易把「构建」当成起点，因为那是自己最擅长、最确定的一段；但起点该由<strong>哪个假设错了代价最大</strong>来决定。</figcaption>
   </figure>
@@ -184,86 +168,54 @@
 
   <p><strong>三、我先把技术跑通再说。</strong> 这是工程师最自然的默认，也是本讲最想松动的一条。技术假设通常会在你动手实现时<strong>自动澄清</strong>；而价值与商业假设不会——你不主动设计实验去问，它就一直沉默。把验证预算全押在可行性上，等于把最贵的那两个问号留到最晚才面对。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
-    <p>挑一个你手上、或最近听到的想法（不一定要是你的项目）。写三件事：<br />
-    （1）它要成立，<strong>必须为真的三条假设</strong>，尽量覆盖价值 / 可行性 / 可用性 / 商业可行性；<br />
-    （2）用那句残忍的启发式——「如果它明天被证伪，项目还成立吗」——圈出<strong>最危险的那一条</strong>；<br />
+  <aside class="lc-card">
+    <b>小练习</b>
+    <p>挑一个你手上、或最近听到的想法（不一定要是你的项目）。写三件事：
+    （1）它要成立，<strong>必须为真的三条假设</strong>，尽量覆盖价值 / 可行性 / 可用性 / 商业可行性；
+    （2）用那句残忍的启发式——「如果它明天被证伪，项目还成立吗」——圈出<strong>最危险的那一条</strong>；
     （3）为它设计一个<strong>三天内能做完</strong>的验证实验，并在开始之前就写下<strong>通过判据</strong>（出现什么结果，你才会改变原计划）。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 判断一个「最小可行产品」是否合格，关键看什么？</p>
-      <button type="button" class="opt">功能是否少到能在一周之内上线</button>
-      <button type="button" class="opt">它的价格是否比现有竞品都更低</button>
-      <button type="button" class="opt" data-correct="true">它能否产出足以改变决策的证据</button>
-      <button type="button" class="opt">技术难点是否已经全部被攻克验证</button>
-      <p class="fb" hidden data-explain="MVP 的定义是「用最小成本学到最多东西的那一版」，目标是拿到能改变决策的证据，不是「少做一点上线」。如果做出来之后无论数据如何你都不会改主意，它就不是 MVP，只是一个更便宜的产品——哪怕它功能很多，或者功能很少。"></p>
-    </div>
+      <p>1. 判断一个「最小可行产品」是否合格，关键看什么？</p>
+      <ul>
+  <li>功能是否少到能在一周之内上线</li>
+  <li>它的价格是否比现有竞品都更低</li>
+  <li><b>它能否产出足以改变决策的证据</b></li>
+  <li>技术难点是否已经全部被攻克验证</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>MVP 的定义是「用最小成本学到最多东西的那一版」，目标是拿到能改变决策的证据，不是「少做一点上线」。如果做出来之后无论数据如何你都不会改主意，它就不是 MVP，只是一个更便宜的产品——哪怕它功能很多，或者功能很少。</p>
 
-    <div class="q">
-      <p class="stem">2. 验证要从「最危险的假设」开始，主要原因是？</p>
-      <button type="button" class="opt">它最容易被拆成可执行的开发任务</button>
-      <button type="button" class="opt" data-correct="true">它一旦错了代价最大足以拖垮整个项目</button>
-      <button type="button" class="opt">它通常是技术团队最有能力验证的那一条</button>
-      <button type="button" class="opt">它决定了这次迭代要交付多少个功能点</button>
-      <p class="fb" hidden data-explain="「最危险」= 错了代价最大，关注的是后果的重，而不是错的概率。技术可行性虽然容易验证，却往往会在实现中自动澄清；价值与商业可行性不会自己暴露，你不主动去问，它会一直沉默到产品做完。"></p>
-    </div>
+      <p>2. 验证要从「最危险的假设」开始，主要原因是？</p>
+      <ul>
+  <li>它最容易被拆成可执行的开发任务</li>
+  <li><b>它一旦错了代价最大足以拖垮整个项目</b></li>
+  <li>它通常是技术团队最有能力验证的那一条</li>
+  <li>它决定了这次迭代要交付多少个功能点</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「最危险」= 错了代价最大，关注的是后果的重，而不是错的概率。技术可行性虽然容易验证，却往往会在实现中自动澄清；价值与商业可行性不会自己暴露，你不主动去问，它会一直沉默到产品做完。</p>
 
-    <div class="q">
-      <p class="stem">3. Dropbox 的演示视频，主要验证了哪一类假设？</p>
-      <button type="button" class="opt">可行性：跨平台同步引擎能否真的跑通</button>
-      <button type="button" class="opt">可用性：用户能否不靠帮助就完成操作</button>
-      <button type="button" class="opt">商业可行性：这门生意的账是否算得过来</button>
-      <button type="button" class="opt" data-correct="true">价值：用户是否真的想要这个产品</button>
-      <p class="fb" hidden data-explain="Ries 在《The Lean Startup》里记录了这个案例：Drew Houston 用一段三分钟演示视频（产品尚未交付）去验证那条信心的跳跃——「如果体验足够无缝，人们会愿意尝试吗」。视频换回了等候名单的暴涨，验证的是「有人想要」（价值 / desirability），而不是技术或界面。"></p>
-    </div>
-  </div>
+      <p>3. Dropbox 的演示视频，主要验证了哪一类假设？</p>
+      <ul>
+  <li>可行性：跨平台同步引擎能否真的跑通</li>
+  <li>可用性：用户能否不靠帮助就完成操作</li>
+  <li>商业可行性：这门生意的账是否算得过来</li>
+  <li><b>价值：用户是否真的想要这个产品</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>Ries 在《The Lean Startup》里记录了这个案例：Drew Houston 用一段三分钟演示视频（产品尚未交付）去验证那条信心的跳跃——「如果体验足够无缝，人们会愿意尝试吗」。视频换回了等候名单的暴涨，验证的是「有人想要」（价值 / desirability），而不是技术或界面。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="http://theleanstartup.com/" target="_blank" rel="noopener">Eric Ries, <em>The Lean Startup</em></a>
     —— MVP、构建—度量—学习循环与「经证实的认知」的原始出处；本讲的 Dropbox 演示视频案例（含 5,000 → 75,000 的等候名单与「视频就是 MVP」的结论）即出自该书。
-    配套读法：<a href="https://www.producttalk.org/continuous-discovery-habits-book" target="_blank" rel="noopener">Teresa Torres, <em>Continuous Discovery Habits</em></a>——把「假设 → 实验 → 决策」变成每周可执行的节奏；也可用 <a href="https://www.momtestbook.com" target="_blank" rel="noopener">Rob Fitzpatrick, <em>The Mom Test</em></a> 来纪律化你的访谈。<br />
+    配套读法：<a href="https://www.producttalk.org/continuous-discovery-habits-book" target="_blank" rel="noopener">Teresa Torres, <em>Continuous Discovery Habits</em></a>——把「假设 → 实验 → 决策」变成每周可执行的节奏；也可用 <a href="https://www.momtestbook.com" target="_blank" rel="noopener">Rob Fitzpatrick, <em>The Mom Test</em></a> 来纪律化你的访谈。
     相关：<a href="0003-is-it-worth-doing.html">第 3 讲 · 这件事，值不值得做</a> ·
     <a href="0005-what-to-build-first.html">第 5 讲 · 资源有限，先做什么</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

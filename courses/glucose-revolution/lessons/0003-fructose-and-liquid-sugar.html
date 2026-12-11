@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 3 讲 · 果糖、肝脏与液体糖</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0002-what-a-spike-does.html">← 上一讲 · 峰值之后</a>
-    <a class="tag" href="0004-ten-hacks-evidence.html">下一讲 · 十个方法与证据 →</a>
-    <a class="tag" href="../reference/0001-ten-hacks.html">十个方法速查</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 第 3 讲</p>
+<!-- lc-lesson v1 -->
   <h1>果糖、肝脏与液体糖</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清果糖和葡萄糖在体内走的路有什么不同，也能分清「一个橙子」和「一杯橙汁」差的到底是什么——以及为什么这不等于「水果有害」。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清果糖和葡萄糖在体内走的路有什么不同，也能分清「一个橙子」和「一杯橙汁」差的到底是什么——以及为什么这不等于「水果有害」。</p>
 
   <h2>一、一杯橙汁的早晨</h2>
 
@@ -72,62 +56,59 @@
 
   <p>流行病学的方向也支持这个区分。完整水果的摄入与 2 型糖尿病风险不呈正相关，部分队列里甚至呈负相关；而含糖饮料的摄入与 2 型糖尿病、非酒精性脂肪肝的风险升高相关，多项队列研究结论一致。要注意这是观察性研究，混杂因素很多，不能证明因果，但「完整水果」和「含糖饮料」被分在了两边，这一点相当稳定。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 320" role="img">
       <title>一个橙子与一杯橙汁：纤维矩阵与吸收速度的对比示意</title>
 
-      <text class="t-muted" x="24" y="20" font-size="10.5">同一份糖，两种到达方式</text>
+      <text x="24" y="20" font-size="10.5" fill="currentColor" class="lc-svg-muted">同一份糖，两种到达方式</text>
 
-      <rect x="24" y="34" width="192" height="132" rx="8" class="f-surface s-rule" stroke-width="1" />
-      <rect x="244" y="34" width="192" height="132" rx="8" class="f-surface s-rule" stroke-width="1" />
+      <rect x="24" y="34" width="192" height="132" rx="8" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
+      <rect x="244" y="34" width="192" height="132" rx="8" stroke-width="1" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line" />
 
-      <line class="s-faint" x1="48" y1="52" x2="48" y2="148" stroke-width=".6" />
-      <line class="s-faint" x1="72" y1="52" x2="72" y2="148" stroke-width=".6" />
-      <line class="s-faint" x1="96" y1="52" x2="96" y2="148" stroke-width=".6" />
-      <line class="s-faint" x1="120" y1="52" x2="120" y2="148" stroke-width=".6" />
-      <line class="s-faint" x1="144" y1="52" x2="144" y2="148" stroke-width=".6" />
-      <line class="s-faint" x1="168" y1="52" x2="168" y2="148" stroke-width=".6" />
-      <line class="s-faint" x1="40" y1="64" x2="200" y2="64" stroke-width=".6" />
-      <line class="s-faint" x1="40" y1="88" x2="200" y2="88" stroke-width=".6" />
-      <line class="s-faint" x1="40" y1="112" x2="200" y2="112" stroke-width=".6" />
-      <line class="s-faint" x1="40" y1="136" x2="200" y2="136" stroke-width=".6" />
+      <line x1="48" y1="52" x2="48" y2="148" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="72" y1="52" x2="72" y2="148" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="96" y1="52" x2="96" y2="148" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="120" y1="52" x2="120" y2="148" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="144" y1="52" x2="144" y2="148" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="168" y1="52" x2="168" y2="148" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="40" y1="64" x2="200" y2="64" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="40" y1="88" x2="200" y2="88" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="40" y1="112" x2="200" y2="112" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
+      <line x1="40" y1="136" x2="200" y2="136" stroke-width=".6" stroke="currentColor" stroke-opacity="0.45" />
 
-      <circle cx="86" cy="100" r="30" class="f-wash s-accent" stroke-width="1.6" />
-      <line class="s-accent" x1="86" y1="70" x2="86" y2="130" stroke-width=".8" />
-      <line class="s-accent" x1="56" y1="100" x2="116" y2="100" stroke-width=".8" />
+      <circle cx="86" cy="100" r="30" stroke-width="1.6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <line x1="86" y1="70" x2="86" y2="130" stroke-width=".8" stroke="currentColor" class="lc-svg-accent" />
+      <line x1="56" y1="100" x2="116" y2="100" stroke-width=".8" stroke="currentColor" class="lc-svg-accent" />
 
-      <text class="t-accent" x="130" y="88" font-size="10.5">完整橙子</text>
-      <text class="t-muted" x="130" y="106" font-size="10">纤维网裹住糖</text>
-      <text class="t-muted" x="130" y="122" font-size="10">要咀嚼、有体积</text>
+      <text x="130" y="88" font-size="10.5" fill="currentColor" class="lc-svg-accent">完整橙子</text>
+      <text x="130" y="106" font-size="10" fill="currentColor" class="lc-svg-muted">纤维网裹住糖</text>
+      <text x="130" y="122" font-size="10" fill="currentColor" class="lc-svg-muted">要咀嚼、有体积</text>
 
-      <path class="s-accent" d="M286,52 L286,140 Q286,152 298,152 L346,152 Q358,152 358,140 L358,52 Z"
-            fill="none" stroke-width="1.6" />
-      <path class="f-wash" d="M289,92 L289,140 Q289,149 298,149 L346,149 Q355,149 355,140 L355,92 Z" />
-      <line class="s-accent" x1="310" y1="52" x2="326" y2="30" stroke-width="1.4" />
+      <path d="M286,52 L286,140 Q286,152 298,152 L346,152 Q358,152 358,140 L358,52 Z" fill="none" stroke-width="1.6" stroke="currentColor" class="lc-svg-accent" />
+      <path d="M289,92 L289,140 Q289,149 298,149 L346,149 Q355,149 355,140 L355,92 Z" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <line x1="310" y1="52" x2="326" y2="30" stroke-width="1.4" stroke="currentColor" class="lc-svg-accent" />
 
-      <text class="t-accent" x="368" y="88" font-size="10.5">一杯橙汁</text>
-      <text class="t-muted" x="368" y="106" font-size="10">无纤维网</text>
-      <text class="t-muted" x="368" y="122" font-size="10">几口喝完</text>
+      <text x="368" y="88" font-size="10.5" fill="currentColor" class="lc-svg-accent">一杯橙汁</text>
+      <text x="368" y="106" font-size="10" fill="currentColor" class="lc-svg-muted">无纤维网</text>
+      <text x="368" y="122" font-size="10" fill="currentColor" class="lc-svg-muted">几口喝完</text>
 
-      <line class="s-rule" x1="24" y1="192" x2="436" y2="192" stroke-width="1" />
-      <text class="t-faint" x="24" y="210" font-size="10">吸收速度（示意）</text>
+      <line x1="24" y1="192" x2="436" y2="192" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <text x="24" y="210" font-size="10" fill="currentColor" fill-opacity="0.55">吸收速度（示意）</text>
 
-      <line class="s-rule" x1="24" y1="286" x2="436" y2="286" stroke-width="1" />
-      <line class="s-rule" x1="24" y1="218" x2="24" y2="286" stroke-width="1" />
+      <line x1="24" y1="286" x2="436" y2="286" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="24" y1="218" x2="24" y2="286" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
-      <path class="s-ok" d="M24,272 C60,268 78,250 100,238 C124,225 150,226 176,236 C206,248 228,262 252,268 L436,270"
-            fill="none" stroke-width="2" />
-      <path class="s-accent" d="M24,272 C40,270 48,232 62,214 C74,199 88,204 104,224 C128,254 170,268 220,270 L436,271"
-            fill="none" stroke-width="2" />
+      <path d="M24,272 C60,268 78,250 100,238 C124,225 150,226 176,236 C206,248 228,262 252,268 L436,270" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <path d="M24,272 C40,270 48,232 62,214 C74,199 88,204 104,224 C128,254 170,268 220,270 L436,271" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
 
-      <line class="s-ok" x1="300" y1="226" x2="322" y2="226" stroke-width="2" />
-      <text class="t-ok" x="328" y="229" font-size="10">橙子：缓升缓降</text>
-      <line class="s-accent" x1="300" y1="244" x2="322" y2="244" stroke-width="2" />
-      <text class="t-accent" x="328" y="247" font-size="10">橙汁：升得更陡</text>
+      <line x1="300" y1="226" x2="322" y2="226" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <text x="328" y="229" font-size="10" fill="currentColor" class="lc-svg-muted">橙子：缓升缓降</text>
+      <line x1="300" y1="244" x2="322" y2="244" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+      <text x="328" y="247" font-size="10" fill="currentColor" class="lc-svg-accent">橙汁：升得更陡</text>
 
-      <text class="t-faint" x="24" y="302" font-size="10">0</text>
-      <text class="t-faint" x="210" y="302" text-anchor="middle" font-size="10">约 1 小时</text>
-      <text class="t-faint" x="436" y="302" text-anchor="end" font-size="10">时间</text>
+      <text x="24" y="302" font-size="10" fill="currentColor" fill-opacity="0.55">0</text>
+      <text x="210" y="302" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.55">约 1 小时</text>
+      <text x="436" y="302" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.55">时间</text>
     </svg>
     <figcaption><b>示意图，非实测数据。</b>上半部分对比结构：完整水果的糖被纤维和细胞壁包住，果汁把包装拆掉了。下半部分只表达方向：同样的糖量，液体到达更快、峰值更陡。真实血糖反应个体差异很大，这张图不能用来估算具体数值。</figcaption>
   </figure>
@@ -170,90 +151,58 @@
 
   <p>还有两类特殊情况。肠道对果糖吸收不良的人，大量水果或果汁会引起腹胀腹泻，这是渗透负荷，不是「排毒」。正在用降糖药或胰岛素的人，果汁在低血糖时可作快速补糖，平时当饮料喝是另一回事——方案以医生为准。</p>
 
-  <div class="card">
-    <span class="card-title">小练习：找出你「喝进去的糖」</span>
+  <aside class="lc-card">
+    <b>小练习：找出你「喝进去的糖」</b>
     <p>翻最近三天的饮食记录，凭记忆写就行：把所有以液体形式进入嘴里的东西列出来——果汁、奶茶、可乐、运动饮料、加糖咖啡、蜂蜜水。</p>
     <p>每样标两个数：大概多少毫升、糖大概多少（标「少 / 中 / 多」即可）。然后只做一件事：<strong>把最容易替换的那一样，换成水或无糖茶。</strong></p>
     <p>不要一次全戒。液体糖的习惯通常绑定在场景上——下午三点、开会、开车、接孩子。找到场景，比找到意志力有用。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 果糖与葡萄糖代谢最关键的区别是？</p>
-      <div class="options">
-        <button type="button">果糖完全不能被细胞利用</button>
-        <button type="button" data-correct="true">果糖主要在肝脏代谢且缺少负反馈</button>
-        <button type="button">果糖只存在于加工食品当中</button>
-        <button type="button">果糖进入肌肉的速度更快</button>
-      </div>
-      <p class="fb" hidden data-explain="果糖激酶在肝脏活性很高，且不像葡萄糖代谢的限速酶那样受能量状态反馈抑制，底物来多少就处理多少。这让大量果糖快速涌入下游通路，消耗 ATP 并生成脂肪合成的前体。果糖并非不能被利用，也不只存在于加工食品。"></p>
-    </div>
+      <p>1. 果糖与葡萄糖代谢最关键的区别是？</p>
 
-    <div class="q">
-      <p class="stem">2. 「果糖升糖指数低」这件事说明什么？</p>
-      <div class="options">
-        <button type="button">果糖对代谢完全没有影响</button>
-        <button type="button">果糖可以替代主食来控制血糖</button>
-        <button type="button">血糖曲线能反映全部代谢负担</button>
-        <button type="button" data-correct="true">曲线低不代表碳负荷消失</button>
-      </div>
-      <p class="fb" hidden data-explain="果糖主要不进肌肉、不直接刺激胰岛素，所以血糖仪上的曲线很平。但碳并没有消失，而是转到肝脏处理，可能带来尿酸上升和脂肪合成增加。把「看不见峰值」当成「没有代价」，是误读了这个指标。"></p>
-    </div>
+        <ul>
+  <li>果糖完全不能被细胞利用</li>
+  <li><b>果糖主要在肝脏代谢且缺少负反馈</b></li>
+  <li>果糖只存在于加工食品当中</li>
+  <li>果糖进入肌肉的速度更快</li>
+</ul>
 
-    <div class="q">
-      <p class="stem">3. 完整水果与果汁最重要的差别是？</p>
-      <div class="options">
-        <button type="button" data-correct="true">纤维与细胞结构延缓糖的释放</button>
-        <button type="button">果汁里的果糖分子结构不同</button>
-        <button type="button">水果不含任何形式的果糖</button>
-        <button type="button">果汁的维生素 C 含量更低</button>
-      </div>
-      <p class="fb" hidden data-explain="两者的糖分子是一样的，差别在包装：完整水果的糖被细胞壁和纤维基质裹住，需要咀嚼，胃排空更慢，总量也受体积限制。榨汁破坏了这层结构，糖溶在水里快速进入小肠。所以问题不是「哪种糖」，而是「以什么形态、多快到达」。"></p>
-    </div>
-  </div>
+      <p class="lc-note"><b>答案解析：</b>果糖激酶在肝脏活性很高，且不像葡萄糖代谢的限速酶那样受能量状态反馈抑制，底物来多少就处理多少。这让大量果糖快速涌入下游通路，消耗 ATP 并生成脂肪合成的前体。果糖并非不能被利用，也不只存在于加工食品。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它把你常喝的饮料按「糖量 × 到达速度」排个序；也可以追问：为什么「鲜榨」和「NFC」在代谢上并不比普通果汁更温和。</p>
+      <p>2. 「果糖升糖指数低」这件事说明什么？</p>
 
-  <p class="foot">
+        <ul>
+  <li>果糖对代谢完全没有影响</li>
+  <li>果糖可以替代主食来控制血糖</li>
+  <li>血糖曲线能反映全部代谢负担</li>
+  <li><b>曲线低不代表碳负荷消失</b></li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>果糖主要不进肌肉、不直接刺激胰岛素，所以血糖仪上的曲线很平。但碳并没有消失，而是转到肝脏处理，可能带来尿酸上升和脂肪合成增加。把「看不见峰值」当成「没有代价」，是误读了这个指标。</p>
+
+      <p>3. 完整水果与果汁最重要的差别是？</p>
+
+        <ul>
+  <li><b>纤维与细胞结构延缓糖的释放</b></li>
+  <li>果汁里的果糖分子结构不同</li>
+  <li>水果不含任何形式的果糖</li>
+  <li>果汁的维生素 C 含量更低</li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>两者的糖分子是一样的，差别在包装：完整水果的糖被细胞壁和纤维基质裹住，需要咀嚼，胃排空更慢，总量也受体积限制。榨汁破坏了这层结构，糖溶在水里快速进入小肠。所以问题不是「哪种糖」，而是「以什么形态、多快到达」。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它把你常喝的饮料按「糖量 × 到达速度」排个序；也可以追问：为什么「鲜榨」和「NFC」在代谢上并不比普通果汁更温和。</p>
+
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pubmed.ncbi.nlm.nih.gov/28292654/" target="_blank" rel="noopener">Shishehbor et al. 2017, 醋与餐后血糖的荟萃分析</a>
-    —— 下一讲会用到它。先习惯一件事：点开摘要，看 Participants 有多少人、干预持续多久。<br />
+    —— 下一讲会用到它。先习惯一件事：点开摘要，看 Participants 有多少人、干预持续多久。
     相关：<a href="0002-what-a-spike-does.html">第 2 讲 · 峰值之后</a> ·
     <a href="0004-ten-hacks-evidence.html">第 4 讲 · 十个方法与证据</a> ·
     <a href="../reference/0001-ten-hacks.html">十个方法速查</a> ·
     <a href="../RESOURCES.md">全部资料</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt, button');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

@@ -1,21 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 1 讲 · 「把事做对」还是「做对的事」</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0002-users-dont-know-what-they-want.html">下一讲 · 用户说的不是用户要的 →</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">工程师的产品思维 · 第 1 讲</p>
+<!-- lc-lesson v1 -->
   <h1>「把事做对」还是「做对的事」</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清工程思维与产品思维分别在优化什么、各自在哪一步最危险，以及一个架构师该怎么把后者的能力接到自己身上。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清工程思维与产品思维分别在优化什么、各自在哪一步最危险，以及一个架构师该怎么把后者的能力接到自己身上。</p>
 
   <h2>引子：一个你大概经历过的瞬间</h2>
 
@@ -52,42 +37,42 @@
 
   <p>把这个分野画成图，最容易看清。左边是技术人熟悉的那条线：需求进来，方案出去，实现，上线，结束。右边多了一个头和一个尾——一头是「目标与问题」，一尾是「验证与学习」。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 250" role="img">
       <title>功能工厂循环与结果回路的对比</title>
       <defs>
         <marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- 左：功能工厂 -->
-      <text class="t-muted" x="110" y="22" text-anchor="middle" font-size="13">功能工厂（交付导向）</text>
-      <rect class="f-bg s-rule" x="20" y="44" width="180" height="30" rx="7" />
-      <text x="110" y="64" text-anchor="middle" font-size="13">需求</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M110,76 V104" marker-end="url(#ar1)" />
-      <rect class="f-bg s-rule" x="20" y="108" width="180" height="30" rx="7" />
-      <text x="110" y="128" text-anchor="middle" font-size="13">方案 / 实现</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M110,140 V168" marker-end="url(#ar1)" />
-      <rect class="f-bg s-rule" x="20" y="172" width="180" height="30" rx="7" />
-      <text x="110" y="192" text-anchor="middle" font-size="13">上线 · 结束</text>
-      <text class="t-muted" x="110" y="226" text-anchor="middle" font-size="11">衡量：上线了几个功能</text>
+      <text x="110" y="22" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">功能工厂（交付导向）</text>
+      <rect x="20" y="44" width="180" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="110" y="64" text-anchor="middle" font-size="13" fill="currentColor">需求</text>
+      <path fill="none" stroke-width="1.3" d="M110,76 V104" marker-end="url(#ar1)" stroke="currentColor" class="lc-svg-accent" />
+      <rect x="20" y="108" width="180" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="110" y="128" text-anchor="middle" font-size="13" fill="currentColor">方案 / 实现</text>
+      <path fill="none" stroke-width="1.3" d="M110,140 V168" marker-end="url(#ar1)" stroke="currentColor" class="lc-svg-accent" />
+      <rect x="20" y="172" width="180" height="30" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="110" y="192" text-anchor="middle" font-size="13" fill="currentColor">上线 · 结束</text>
+      <text x="110" y="226" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">衡量：上线了几个功能</text>
 
       <!-- 右：结果回路 -->
-      <text class="t-muted" x="340" y="22" text-anchor="middle" font-size="13">结果回路（价值导向）</text>
-      <rect class="f-wash s-accent" x="250" y="40" width="180" height="28" rx="7" stroke-width="1.1" />
-      <text x="340" y="59" text-anchor="middle" font-size="13">目标 / 问题</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M340,70 V92" marker-end="url(#ar1)" />
-      <rect class="f-bg s-rule" x="250" y="96" width="180" height="26" rx="7" />
-      <text x="340" y="114" text-anchor="middle" font-size="13">机会 / 假设</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M340,124 V146" marker-end="url(#ar1)" />
-      <rect class="f-bg s-rule" x="250" y="150" width="180" height="26" rx="7" />
-      <text x="340" y="168" text-anchor="middle" font-size="13">最小方案</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M340,178 V200" marker-end="url(#ar1)" />
-      <rect class="f-bg s-rule" x="250" y="204" width="180" height="26" rx="7" />
-      <text x="340" y="222" text-anchor="middle" font-size="13">验证 · 学习</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M430,217 H448 V54 H432" marker-end="url(#ar1)" />
-      <text class="t-muted" x="446" y="140" text-anchor="middle" font-size="11" transform="rotate(90 446 140)">回到目标</text>
+      <text x="340" y="22" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">结果回路（价值导向）</text>
+      <rect x="250" y="40" width="180" height="28" rx="7" stroke-width="1.1" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="340" y="59" text-anchor="middle" font-size="13" fill="currentColor">目标 / 问题</text>
+      <path fill="none" stroke-width="1.3" d="M340,70 V92" marker-end="url(#ar1)" stroke="currentColor" class="lc-svg-accent" />
+      <rect x="250" y="96" width="180" height="26" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="340" y="114" text-anchor="middle" font-size="13" fill="currentColor">机会 / 假设</text>
+      <path fill="none" stroke-width="1.3" d="M340,124 V146" marker-end="url(#ar1)" stroke="currentColor" class="lc-svg-accent" />
+      <rect x="250" y="150" width="180" height="26" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="340" y="168" text-anchor="middle" font-size="13" fill="currentColor">最小方案</text>
+      <path fill="none" stroke-width="1.3" d="M340,178 V200" marker-end="url(#ar1)" stroke="currentColor" class="lc-svg-accent" />
+      <rect x="250" y="204" width="180" height="26" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="340" y="222" text-anchor="middle" font-size="13" fill="currentColor">验证 · 学习</text>
+      <path fill="none" stroke-width="1.3" d="M430,217 H448 V54 H432" marker-end="url(#ar1)" stroke="currentColor" class="lc-svg-accent" />
+      <text x="446" y="140" text-anchor="middle" font-size="11" transform="rotate(90 446 140)" fill="currentColor" class="lc-svg-muted">回到目标</text>
     </svg>
     <figcaption>读法：左边那条线是技术人最熟悉的——从「需求」直接进入「方案 / 实现」，衡量标准是<strong>上线了几个功能（output）</strong>。右边多出两头：入口先锚定「目标 / 问题」，出口用「验证 / 学习」把结果带回目标，衡量标准是<strong>用户或业务是否真的改变了（outcome）</strong>。产品思维的本质，就是把左图补成右图。</figcaption>
   </figure>
@@ -126,7 +111,7 @@
 
   <p>不用等整门课学完。下次有人把需求递到你面前，在开始设计之前，先问这三个问题（哪怕只在心里问）：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>用户要完成的任务是什么？</strong>（不是「他要批量导出」，而是「他导出之后要拿这批数据做什么」——这决定导出到底是不是对的解法。）</li>
     <li><strong>怎么知道它值得做？</strong>（如果不做会怎样？有多少人、多频繁、多痛？有没有更便宜的验证方式？）</li>
     <li><strong>最可能错的假设是哪个？</strong>（是「用户真需要」，还是「用户会用」，还是「用户会因此改变行为」？——先想清楚哪一个错了代价最大。）</li>
@@ -144,81 +129,49 @@
 
   <p>产品思维的本质，是<strong>持续追问价值</strong>：对用户、对业务，到底发生了改变没有。它既反「闷头做功能」，也反「无原则地满足用户」。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>回想你最近做过的一个功能。写下两句话：（1）它<strong>上线后实际改变了什么</strong>？（2）它<strong>当初想改变什么</strong>？如果两句对不上，问题出在哪一步？把这题留着，第 6 讲会带你重做一遍。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 「把事做对」和「做对的事」的根本区别是什么？</p>
-      <button type="button" class="opt" data-correct="true">前者优化既定解法的质量后者质疑题目本身</button>
-      <button type="button" class="opt">前者由工程师负责后者由产品经理全权负责</button>
-      <button type="button" class="opt">前者只在初创公司重要后者只在成熟公司重要</button>
-      <button type="button" class="opt">前者追求速度后者追求质量二者并不冲突</button>
-      <p class="fb" hidden data-explain="工程思维把问题当作给定、优化解法；产品思维先追问问题值不值得解。二者优化目标不同，甚至会冲突——把功能做得越精致，可能越偏离用户真正要完成的任务。"></p>
-    </div>
+      <p>1. 「把事做对」和「做对的事」的根本区别是什么？</p>
+      <ul>
+  <li><b>前者优化既定解法的质量后者质疑题目本身</b></li>
+  <li>前者由工程师负责后者由产品经理全权负责</li>
+  <li>前者只在初创公司重要后者只在成熟公司重要</li>
+  <li>前者追求速度后者追求质量二者并不冲突</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>工程思维把问题当作给定、优化解法；产品思维先追问问题值不值得解。二者优化目标不同，甚至会冲突——把功能做得越精致，可能越偏离用户真正要完成的任务。</p>
 
-    <div class="q">
-      <p class="stem">2. 麦当劳奶昔案例里，最初的做法错在哪？</p>
-      <button type="button" class="opt">没有做用户画像也没有收集任何反馈</button>
-      <button type="button" class="opt">改进方向全错应该把奶昔做得更甜更大</button>
-      <button type="button" class="opt" data-correct="true">只问产品怎么改没问用户雇它做什么</button>
-      <button type="button" class="opt">调研对象太少样本不足以支撑结论</button>
-      <p class="fb" hidden data-explain="麦当劳做了画像、也问了用户，但问题是「奶昔怎么改进」——用户会顺着这个框架回答。换成问「你何时为何买它」，才发现真正的任务是「打发无聊通勤并撑到十点」，竞争对手是香蕉贝果而非别的奶昔。"></p>
-    </div>
+      <p>2. 麦当劳奶昔案例里，最初的做法错在哪？</p>
+      <ul>
+  <li>没有做用户画像也没有收集任何反馈</li>
+  <li>改进方向全错应该把奶昔做得更甜更大</li>
+  <li><b>只问产品怎么改没问用户雇它做什么</b></li>
+  <li>调研对象太少样本不足以支撑结论</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>麦当劳做了画像、也问了用户，但问题是「奶昔怎么改进」——用户会顺着这个框架回答。换成问「你何时为何买它」，才发现真正的任务是「打发无聊通勤并撑到十点」，竞争对手是香蕉贝果而非别的奶昔。</p>
 
-    <div class="q">
-      <p class="stem">3. 组织掉进「交付陷阱」的典型信号是什么？</p>
-      <button type="button" class="opt">团队规模太大难以协调跨部门协作</button>
-      <button type="button" class="opt" data-correct="true">用上线功能数量而非用户结果衡量成功</button>
-      <button type="button" class="opt">技术债太多导致系统频繁出现故障</button>
-      <button type="button" class="opt">需求变化太快导致排期反复被推翻</button>
-      <p class="fb" hidden data-explain="Perri 的定义：组织用产出（output，上线了几个功能）而非结果（outcome，用户/业务真的改变了什么）衡量成功，就会不停生产功能却离真问题越来越远。"></p>
-    </div>
-  </div>
+      <p>3. 组织掉进「交付陷阱」的典型信号是什么？</p>
+      <ul>
+  <li>团队规模太大难以协调跨部门协作</li>
+  <li><b>用上线功能数量而非用户结果衡量成功</b></li>
+  <li>技术债太多导致系统频繁出现故障</li>
+  <li>需求变化太快导致排期反复被推翻</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>Perri 的定义：组织用产出（output，上线了几个功能）而非结果（outcome，用户/业务真的改变了什么）衡量成功，就会不停生产功能却离真问题越来越远。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://www.svpg.com/product-vs-feature-teams" target="_blank" rel="noopener">Marty Cagan, “Product vs. Feature Teams”（SVPG）</a>
-    —— 用最短的篇幅讲清「功能团队」与「赋能团队」的区别，也就是本讲两个循环的核心；读完你会明白为什么「给他们什么」比「团队多强」更能决定结果。<br />
+    —— 用最短的篇幅讲清「功能团队」与「赋能团队」的区别，也就是本讲两个循环的核心；读完你会明白为什么「给他们什么」比「团队多强」更能决定结果。
     相关：<a href="0002-users-dont-know-what-they-want.html">第 2 讲 · 用户说的不是用户要的</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

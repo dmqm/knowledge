@@ -1,24 +1,8 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 9 讲 · 波兹曼没看到的续集</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-<p class="kicker">娱乐至死 · 第 9 讲</p>
+<!-- lc-lesson v1 -->
 <h1>波兹曼没看到的续集：算法与短视频时代重读本书</h1>
-<p class="lede">把 1985 年的电视论断放到推荐算法上过一遍秤——哪些命中，哪些需要修正。</p>
+<p class="lc-lede">把 1985 年的电视论断放到推荐算法上过一遍秤——哪些命中，哪些需要修正。</p>
 
-<p class="toc" style="margin:.1rem 0 1.6rem;font-family:var(--sans);font-size:.82rem;color:var(--muted);">
-  ← <a href="0008-huxleys-warning.html">上一讲 · 赫胥黎的警告</a>
-  &nbsp;·&nbsp; <a href="0010-personal-defense-list.html">下一讲 · 个人抵抗清单 →</a>
-  &nbsp;·&nbsp; <a href="../reference/0001-core-concepts.html">速查表</a>
-</p>
-
-<p><span class="pill">延伸讨论</span> 本讲超出原书文本：前半节标注了每条推断与波兹曼哪一章对应；后半节是明确的"当代修正"，属于本课自己的延伸判断，不应算作波兹曼的观点。请把这一讲当作"用书"而不是"读书"。</p>
+<p><mark class="lc-pill">延伸讨论</mark> 本讲超出原书文本：前半节标注了每条推断与波兹曼哪一章对应；后半节是明确的"当代修正"，属于本课自己的延伸判断，不应算作波兹曼的观点。请把这一讲当作"用书"而不是"读书"。</p>
 
 <h2>先对表：1985 年的论断，放到今天逐条过秤</h2>
 
@@ -37,45 +21,45 @@
 <h3>命中五：愉悦作为唯一的通行证</h3>
 <p>波兹曼在第二部分观察到一个现象：娱乐成了电视上一切话语的通行证，无论你从哪个领域出发，进门都得先兑换成娱乐的货币（对应第 4 讲，见第二部分第 5 章）。算法时代把这条观察推向极致——愉悦不再只是通行证，而是<strong>结算货币</strong>：点击、完播、停留，全都以"愉悦反应"为计量单位，再换算成内容 ranking 与创作者收入。波兹曼说电视把一切领域拉平为演出；算法时代则把这种拉平写进了分配机制，让"不好笑的内容活不下去"从描述变成激励。</p>
 
-<figure class="figure">
+<figure class="lc-fig">
   <svg viewBox="0 0 440 350" role="img" aria-labelledby="fig-algo-t">
     <title id="fig-algo-t">1985 年的电视与算法时代的对比：推与拉、千人一面与千人千面、有限时段与无限下滑</title>
 
-    <text x="24" y="32" font-size="14">续集对照表：1985 → 今天</text>
+    <text x="24" y="32" font-size="14" fill="currentColor">续集对照表：1985 → 今天</text>
 
-    <rect x="24" y="52" width="170" height="40" rx="9" class="f-wash s-rule" />
-    <text x="109" y="78" text-anchor="middle" font-size="13">电视时代</text>
-    <rect x="246" y="52" width="170" height="40" rx="9" class="f-wash s-rule" />
-    <text x="331" y="78" text-anchor="middle" font-size="13">算法时代</text>
+    <rect x="24" y="52" width="170" height="40" rx="9" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+    <text x="109" y="78" text-anchor="middle" font-size="13" fill="currentColor">电视时代</text>
+    <rect x="246" y="52" width="170" height="40" rx="9" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+    <text x="331" y="78" text-anchor="middle" font-size="13" fill="currentColor">算法时代</text>
 
-    <rect x="24" y="102" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <rect x="246" y="102" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <text x="109" y="126" text-anchor="middle" font-size="12">广播：一对多，推给你</text>
-    <text x="331" y="126" text-anchor="middle" font-size="12">算法：一人一版，顺着拉</text>
+    <rect x="24" y="102" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="246" y="102" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="109" y="126" text-anchor="middle" font-size="12" fill="currentColor">广播：一对多，推给你</text>
+    <text x="331" y="126" text-anchor="middle" font-size="12" fill="currentColor">算法：一人一版，顺着拉</text>
 
-    <rect x="24" y="150" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <rect x="246" y="150" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <text x="109" y="174" text-anchor="middle" font-size="12">千人一面：全家同一档节目</text>
-    <text x="331" y="174" text-anchor="middle" font-size="12">千人千面：人人私有的一份流</text>
+    <rect x="24" y="150" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="246" y="150" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="109" y="174" text-anchor="middle" font-size="12" fill="currentColor">千人一面：全家同一档节目</text>
+    <text x="331" y="174" text-anchor="middle" font-size="12" fill="currentColor">千人千面：人人私有的一份流</text>
 
-    <rect x="24" y="198" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <rect x="246" y="198" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <text x="109" y="222" text-anchor="middle" font-size="12">有限时段：节目会结束</text>
-    <text x="331" y="222" text-anchor="middle" font-size="12">无限下滑：永远有下一条</text>
+    <rect x="24" y="198" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="246" y="198" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="109" y="222" text-anchor="middle" font-size="12" fill="currentColor">有限时段：节目会结束</text>
+    <text x="331" y="222" text-anchor="middle" font-size="12" fill="currentColor">无限下滑：永远有下一条</text>
 
-    <rect x="24" y="246" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <rect x="246" y="246" width="170" height="38" rx="8" class="f-bg s-rule" />
-    <text x="109" y="270" text-anchor="middle" font-size="12">守门人：台长与时段</text>
-    <text x="331" y="270" text-anchor="middle" font-size="12">守门人：排序逻辑本身</text>
+    <rect x="24" y="246" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <rect x="246" y="246" width="170" height="38" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="109" y="270" text-anchor="middle" font-size="12" fill="currentColor">守门人：台长与时段</text>
+    <text x="331" y="270" text-anchor="middle" font-size="12" fill="currentColor">守门人：排序逻辑本身</text>
 
-    <path class="s-rule" d="M 24,302 L 416,302" stroke-dasharray="5 5" />
-    <text class="t-accent" x="24" y="328" font-size="13">四行都在变，但"形式决定讨论"一行都没变</text>
+    <path d="M 24,302 L 416,302" stroke-dasharray="5 5" stroke="currentColor" class="lc-svg-line" />
+    <text x="24" y="328" font-size="13" fill="currentColor" class="lc-svg-accent">四行都在变，但"形式决定讨论"一行都没变</text>
   </svg>
   <figcaption><b>怎么读：</b>左右两列逐行对比四组变化——从"推"到"拉"、从同质到个性化、从有限时段到无限流、守门人从人变成排序逻辑。这张表的关键在底部一行：四行都变了，波兹曼的地基命题却一行都没变。变化越大处，越要警惕把"变了"误当成"解决"。</figcaption>
 </figure>
 
 <h2>当代修正：波兹曼需要补写的三页</h2>
-<p><span class="pill">延伸讨论</span> 以下三段是本课自己的判断，与原书保持距离。</p>
+<p><mark class="lc-pill">延伸讨论</mark> 以下三段是本课自己的判断，与原书保持距离。</p>
 
 <h3>修正一：观众不再只看，也开始被看见</h3>
 <p>电视时代的受众是纯接收端；算法时代的每个人都同时留下行为数据——你的每一次停留与滑动都在训练下一次推送。这意味着波兹曼的"观众"概念需要改写：<strong>你既是观众，也是被观测的坐标。</strong>抵抗的形式也随之升级：只管住自己"看什么"已经不够，还要意识到"我怎么看了"本身正在成为供给。这是 1985 年不存在的问题。</p>
@@ -95,48 +79,44 @@
 <p>给这条链做一次示范走法：你昨天在某平台连看了六条"读书博主的三十秒荐书"。认规格——竖屏、下滑、每条三十秒，规格成立；认坐标——回想你上一次把这类视频看完，是在困倦的深夜，于是系统又推了六条，行为痕迹找到了；认出口——你既没留言也没写笔记，六条书名在今早已经模糊，这个"回应"没有恢复任何命题与语境，按本讲的判据，它属于娱乐的延伸。走完一遍大约两分钟，但它把"我在使用媒介"与"媒介在使用我"的分界线重新画了一次。</p>
 
 <h2>回顾</h2>
-<div class="quiz">
+
   <h3>三道小题 · 先自己回答，再展开核对</h3>
 
-  <p class="prompt">1. 本讲说"下滑手势就是那个'现在'"，这个说法对应书中哪个论断？</p>
-  <div class="options">
+  <p>1. 本讲说"下滑手势就是那个'现在'"，这个说法对应书中哪个论断？</p>
+
     <p>A. "好……现在"宣告上一条作废，条目间无逻辑</p>
     <p>B. 电视的"第一诫"要求一切内容必须有趣</p>
     <p>C. 印刷文化以命题与可追溯性为讨论门槛</p>
-  </div>
+
   <details><summary>看答案与解析</summary>
     <p>选 A（对应第 5 讲，原书第二部分第 6 章）。电视时代的转场口头禅，在算法时代被下滑手势工业化：寿命以秒计、下滑后永不再来、连"上一条"的痕迹都被清空。B 与 C 都是书中的其他命题，与转场无关。</p>
   </details>
 
-  <p class="prompt">2. 本讲的"修正一"认为算法时代最需要补写的是什么？</p>
-  <div class="options">
+  <p>2. 本讲的"修正一"认为算法时代最需要补写的是什么？</p>
+
     <p>A. 观众同时留下行为数据，成为被观测的坐标</p>
     <p>B. 短视频时长超过了电视新闻的行业标准</p>
     <p>C. 制作成本下降让个人也能拍出精良节目</p>
-  </div>
+
   <details><summary>看答案与解析</summary>
     <p>选 A。电视时代的受众是纯接收端；算法时代你的每次停留与滑动都在训练下一次推送——你既是观众，也是被观测的坐标，抵抗也因此要升级到"我怎么看了"这一层。这是 1985 年不存在的问题。B 与 C 都只是行业现象，构不成理论修正。</p>
   </details>
 
-  <p class="prompt">3. 本讲对"人人可创作"的判断是哪一种？</p>
-  <div class="options">
+  <p>3. 本讲对"人人可创作"的判断是哪一种？</p>
+
     <p>A. 出口是真实的，但取决于是否恢复命题与语境</p>
     <p>B. 出口是虚幻的，创作与收看没有本质区别</p>
     <p>C. 出口已经打开，创作天然构成对形式的抵抗</p>
-  </div>
+
   <details><summary>看答案与解析</summary>
     <p>选 A。创作与回应确实是波兹曼没见过的可能性，但回应的便利不等于效力——评论区的争论同样被形式规定着长度与情绪；只有当创作恢复了命题、语境、时间线，它才构成真正的出口。B 过于悲观，C 过于乐观，两者都省略了条件。</p>
   </details>
-</div>
 
-<p class="ask">想把"续集对照表"用到你手机上某一款具体应用上，或者对某条"当代修正"有不同意见？有疑问可以随时向派蒙追问——不同意见尤其欢迎，这一讲本来就该被争论。</p>
+<p>想把"续集对照表"用到你手机上某一款具体应用上，或者对某条"当代修正"有不同意见？有疑问可以随时向派蒙追问——不同意见尤其欢迎，这一讲本来就该被争论。</p>
 
-<p class="foot">
+<p>
   <strong>本章依据：</strong>延伸讨论，超出原书文本；各推断对应的原书章节已在文中标注。
-  <br />上一讲：<a href="0008-huxleys-warning.html">第 8 讲 · 赫胥黎的警告</a> ·
+   上一讲：<a href="0008-huxleys-warning.html">第 8 讲 · 赫胥黎的警告</a> ·
   下一讲：<a href="0010-personal-defense-list.html">第 10 讲 · 个人抵抗清单</a> ·
   速查：<a href="../reference/0001-core-concepts.html">核心概念速查表</a>
 </p>
-
-</body>
-</html>

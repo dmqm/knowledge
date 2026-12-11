@@ -1,21 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 6 讲 · 和产品一起，把事做成</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0005-what-to-build-first.html">← 第 5 讲 · 资源有限，先做什么</a>
-    <a class="tag" href="../reference/0001-glossary.html">概念速查表</a>
-  </nav>
-
-  <p class="kicker">工程师的产品思维 · 第 6 讲</p>
+<!-- lc-lesson v1 -->
   <h1>和产品一起，把事做成</h1>
-  <p class="lede">一句话目标：读完这一讲，你能把一句「做不了」改写成一份带代价的选项菜单，能用一页纸提案把「我觉得该做」变成可下注的项目，并说清工程师与产品各自该对哪一问负责。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能把一句「做不了」改写成一份带代价的选项菜单，能用一页纸提案把「我觉得该做」变成可下注的项目，并说清工程师与产品各自该对哪一问负责。</p>
 
   <h2>引子：一句「做不了」，对方听到了什么</h2>
 
@@ -45,38 +30,38 @@
 
   <p>而且，菜单会顺带逼出那个最关键的问题：对方要的到底是 2 周的全量导出，还是月末那几笔异常？这正是前面几讲反复出现的分层——<strong>需求是手段，任务是进展</strong>。菜单让两个人不得不在同一句里同时回答它。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 470 190" role="img">
       <title>把「做不了」翻译成带代价的可选方案菜单</title>
       <defs>
         <marker id="ar6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="f-accent" d="M0,0 L10,5 L0,10 Z" />
+          <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
         </marker>
       </defs>
 
       <!-- 左：一句结论 -->
-      <text class="t-muted" x="85" y="28" text-anchor="middle" font-size="12">现在的说法</text>
-      <rect class="f-wash s-rule" x="20" y="40" width="130" height="46" rx="8" />
-      <text x="85" y="62" text-anchor="middle" font-size="14">做不了</text>
-      <text class="t-muted" x="85" y="78" text-anchor="middle" font-size="10.5">结论 · 对话终止</text>
+      <text x="85" y="28" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">现在的说法</text>
+      <rect x="20" y="40" width="130" height="46" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line" />
+      <text x="85" y="62" text-anchor="middle" font-size="14" fill="currentColor">做不了</text>
+      <text x="85" y="78" text-anchor="middle" font-size="10.5" fill="currentColor" class="lc-svg-muted">结论 · 对话终止</text>
 
       <!-- 转化 -->
-      <text class="t-accent" x="182" y="55" text-anchor="middle" font-size="9.5">换成选项</text>
-      <path class="s-accent" fill="none" stroke-width="1.3" d="M152,63 H206" marker-end="url(#ar6)" />
+      <text x="182" y="55" text-anchor="middle" font-size="9.5" fill="currentColor" class="lc-svg-accent">换成选项</text>
+      <path fill="none" stroke-width="1.3" d="M152,63 H206" marker-end="url(#ar6)" stroke="currentColor" class="lc-svg-accent" />
 
       <!-- 右：菜单 -->
-      <text class="t-muted" x="335" y="16" text-anchor="middle" font-size="12">换成菜单（代价各不同）</text>
-      <rect class="f-bg s-rule" x="215" y="24" width="240" height="42" rx="8" />
-      <text x="227" y="43" font-size="12.5">全量导出</text>
-      <text class="t-muted" x="227" y="58" font-size="10.5">代价 2 周 · 覆盖全部场景</text>
+      <text x="335" y="16" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">换成菜单（代价各不同）</text>
+      <rect x="215" y="24" width="240" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="227" y="43" font-size="12.5" fill="currentColor">全量导出</text>
+      <text x="227" y="58" font-size="10.5" fill="currentColor" class="lc-svg-muted">代价 2 周 · 覆盖全部场景</text>
 
-      <rect class="f-wash s-accent" x="215" y="72" width="240" height="46" rx="8" stroke-width="1.2" />
-      <text x="227" y="92" font-size="12.5">筛选视图（只解月末异常）</text>
-      <text class="t-muted" x="227" y="108" font-size="10.5">代价 3 天 · 命中真实任务</text>
+      <rect x="215" y="72" width="240" height="46" rx="8" stroke-width="1.2" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="227" y="92" font-size="12.5" fill="currentColor">筛选视图（只解月末异常）</text>
+      <text x="227" y="108" font-size="10.5" fill="currentColor" class="lc-svg-muted">代价 3 天 · 命中真实任务</text>
 
-      <rect class="f-bg s-rule" x="215" y="124" width="240" height="42" rx="8" />
-      <text x="227" y="143" font-size="12.5">这周先不做</text>
-      <text class="t-muted" x="227" y="158" font-size="10.5">代价 0 · 每月人工核对</text>
+      <rect x="215" y="124" width="240" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="227" y="143" font-size="12.5" fill="currentColor">这周先不做</text>
+      <text x="227" y="158" font-size="10.5" fill="currentColor" class="lc-svg-muted">代价 0 · 每月人工核对</text>
     </svg>
     <figcaption>读法：左边只有一个结论——「做不了」，它是一扇关上的门。中间只做了一件事：把同一份约束翻译成<strong>带代价的选项</strong>。约束没有改变，右边却变成了一张菜单，决定权回到了对方手里。真正命中任务的，往往不是最贵的那一项。</figcaption>
   </figure>
@@ -124,7 +109,7 @@
 
   <p>前面都在讲怎么回应别人。这一节反过来问：当你自己觉得「这事该做」时，怎么发起？Shape Up 给的答案是一页纸提案（pitch），五个要素，缺一不可：</p>
 
-  <ol class="flow">
+  <ol>
     <li><strong>问题。</strong>现在哪里出错了，谁在什么场景下卡住。不说「加个导出功能」，而说清「月末对账时，人要翻五个页面才找得到那几笔异常」。这就是给设计锚一个可比的基线。</li>
     <li><strong>时间预算（appetite）。</strong>我们愿意为它花多少时间——小批量（一两周）还是大批量（六周）。先给数，再给设计。</li>
     <li><strong>方案。</strong>粗、但已解、有边界：够让人看懂，又不细到剥夺实现方自己决定的空间。</li>
@@ -152,84 +137,52 @@
 
   <p>这就是这门课想给你的东西：不是一个新头衔，而是当你面对一个需求、一个系统、一个机会时，能问出「它值不值得做、有没有更便宜的路、最可能错在哪」的那种判断力。拥有它，你就不必再等别人把题目递到你手里。</p>
 
-  <div class="card">
-    <span class="card-title">小练习</span>
+  <aside class="lc-card">
+    <b>小练习</b>
     <p>把一句「这个做不了」改写成三条<strong>带代价的选项</strong>。挑一个你最近说过或听过的「做不了」，然后：</p>
     <p>① 先写出那条约束到底是什么（是时间、是架构、是数据拿不到，还是要动别的系统）。② 写三条选项，<strong>每条都标注代价</strong>（时间 + 影响面 + 副作用），并保证每条都能独立成立——不是两条陪跑。③ 最后加一句：这三条里，哪一条最可能命中对方真正要完成的任务？</p>
     <p>参照本讲那张导出的菜单：全量导出 2 周 / 筛选视图 3 天 / 先不做人工处理。写完之后你会发现，你并没有多做什么，只是把「关门」换成了「报价」。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三件事</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 一句「做不了」最容易引发僵局，根本原因是什么？</p>
-      <button type="button" class="opt">工程师没能把技术方案解释清楚</button>
-      <button type="button" class="opt">产品经理低估了实现的真实难度</button>
-      <button type="button" class="opt" data-correct="true">它下的是结论而不是给出选项与代价</button>
-      <button type="button" class="opt">双方没有对齐需求各自的优先级</button>
-      <p class="fb" hidden data-explain="「做不了」是一个结论、一句否决，对方收到的是「你不想做」，于是转入防御或绕过你。把它换成带代价的几种选项，约束没变，但决定权交回了对方。"></p>
-    </div>
+      <p>1. 一句「做不了」最容易引发僵局，根本原因是什么？</p>
+      <ul>
+  <li>工程师没能把技术方案解释清楚</li>
+  <li>产品经理低估了实现的真实难度</li>
+  <li><b>它下的是结论而不是给出选项与代价</b></li>
+  <li>双方没有对齐需求各自的优先级</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>「做不了」是一个结论、一句否决，对方收到的是「你不想做」，于是转入防御或绕过你。把它换成带代价的几种选项，约束没变，但决定权交回了对方。</p>
 
-    <div class="q">
-      <p class="stem">2. 「固定时间、可变范围」讲的是什么？</p>
-      <button type="button" class="opt">先用估算确定工作量再决定是否开始</button>
-      <button type="button" class="opt">把范围先写死之后再灵活调整交付时间</button>
-      <button type="button" class="opt">时间不够时用降低质量标准来保住范围</button>
-      <button type="button" class="opt" data-correct="true">先定时间预算再让方案迁就预算来设计</button>
-      <p class="fb" hidden data-explain="估算从设计出发、以数字结束；时间预算从数字出发、以设计结束。固定时间、可变范围，就是先把「这段时间要换到什么结果」谈定，再让方案与范围随预算调整。"></p>
-    </div>
+      <p>2. 「固定时间、可变范围」讲的是什么？</p>
+      <ul>
+  <li>先用估算确定工作量再决定是否开始</li>
+  <li>把范围先写死之后再灵活调整交付时间</li>
+  <li>时间不够时用降低质量标准来保住范围</li>
+  <li><b>先定时间预算再让方案迁就预算来设计</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>估算从设计出发、以数字结束；时间预算从数字出发、以设计结束。固定时间、可变范围，就是先把「这段时间要换到什么结果」谈定，再让方案与范围随预算调整。</p>
 
-    <div class="q">
-      <p class="stem">3. 一页纸提案里的「不做（no-gos）」是干什么的？</p>
-      <button type="button" class="opt" data-correct="true">明确声明本周期不支持的场景与用法</button>
-      <button type="button" class="opt">列出将来可能会补上的备选功能清单</button>
-      <button type="button" class="opt">承诺在下一个周期里补齐这些功能</button>
-      <button type="button" class="opt">记录团队内部对这份方案的反对意见</button>
-      <p class="fb" hidden data-explain="no-gos 划出本周期明确不支持、也不去讨论的场景，防止范围无声膨胀，也让对方不必猜。它说的是「不在这版做这件事」，而不是「永久不做这件事」。"></p>
-    </div>
-  </div>
+      <p>3. 一页纸提案里的「不做（no-gos）」是干什么的？</p>
+      <ul>
+  <li><b>明确声明本周期不支持的场景与用法</b></li>
+  <li>列出将来可能会补上的备选功能清单</li>
+  <li>承诺在下一个周期里补齐这些功能</li>
+  <li>记录团队内部对这份方案的反对意见</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>no-gos 划出本周期明确不支持、也不去讨论的场景，防止范围无声膨胀，也让对方不必猜。它说的是「不在这版做这件事」，而不是「永久不做这件事」。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。它知道你的目标，可以就任何一句追问下去、举更多例子。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://basecamp.com/shapeup" target="_blank" rel="noopener">Ryan Singer, 《Shape Up》（Basecamp，全文免费在线）</a>
     —— 本讲的「时间预算」「固定时间、可变范围」「上坡 / 下坡」「兔子洞」「no-gos」「断路器」都出自这里；上文那两则真实案例，分别在第 3 章「Set Boundaries」与第 5 章「Risks and Rabbit Holes」，值得连原文一起读。
-    想看团队与授权那条线，读 <a href="https://www.svpg.com/books/empowered-ordinary-people-extraordinary-products" target="_blank" rel="noopener">Cagan &amp; Jones, 《Empowered》（SVPG）</a>。<br />
+    想看团队与授权那条线，读 <a href="https://www.svpg.com/books/empowered-ordinary-people-extraordinary-products" target="_blank" rel="noopener">Cagan &amp; Jones, 《Empowered》（SVPG）</a>。
     相关：<a href="../lessons/0005-what-to-build-first.html">第 5 讲 · 资源有限，先做什么</a> ·
     <a href="../reference/0001-glossary.html">概念速查表</a> ·
     <a href="../MISSION.md">使命</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>

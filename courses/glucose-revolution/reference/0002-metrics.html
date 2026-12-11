@@ -1,24 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>指标与术语速查</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="../lessons/0004-ten-hacks-evidence.html">← 第 4 讲 · 十个方法</a>
-    <a class="tag" href="../lessons/0005-meal-order.html">第 5 讲 · 吃序</a>
-    <a class="tag" href="../lessons/0006-vinegar-walking-dessert.html">第 6 讲 · 醋与走路</a>
-    <a class="tag" href="../lessons/0007-a-day-on-the-curve.html">第 7 讲 · 一整天</a>
-    <a class="tag" href="0001-ten-hacks.html">十个方法速查</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 速查</p>
+<!-- lc-lesson v1 -->
   <h1>指标与术语速查</h1>
-  <p class="lede">一句话目标：看到一个血糖数字时，能立刻说出它测的是什么、单位怎么换、以及最容易被谁误读。</p>
+  <p class="lc-lede">一句话目标：看到一个血糖数字时，能立刻说出它测的是什么、单位怎么换、以及最容易被谁误读。</p>
 
   <h2>一张表</h2>
 
@@ -91,30 +73,30 @@
     </tbody>
   </table>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 210" role="img">
       <title>一条餐后曲线上的四个读数：峰值、两小时点、曲线下面积与目标范围</title>
 
-      <rect class="f-wash" x="42" y="80" width="388" height="90" />
-      <line class="s-rule" x1="42" y1="80" x2="430" y2="80" stroke-width="1" stroke-dasharray="4 5" />
-      <line class="s-rule" x1="42" y1="170" x2="430" y2="170" stroke-width="1" stroke-dasharray="4 5" />
-      <text class="t-faint" x="44" y="76" font-size="10">7.8</text>
-      <text class="t-faint" x="44" y="184" font-size="10">3.9</text>
-      <text class="t-faint" x="392" y="76" font-size="10">目标范围</text>
+      <rect x="42" y="80" width="388" height="90" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <line x1="42" y1="80" x2="430" y2="80" stroke-width="1" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
+      <line x1="42" y1="170" x2="430" y2="170" stroke-width="1" stroke-dasharray="4 5" stroke="currentColor" class="lc-svg-line" />
+      <text x="44" y="76" font-size="10" fill="currentColor" fill-opacity="0.55">7.8</text>
+      <text x="44" y="184" font-size="10" fill="currentColor" fill-opacity="0.55">3.9</text>
+      <text x="392" y="76" font-size="10" fill="currentColor" fill-opacity="0.55">目标范围</text>
 
-      <path class="f-accent" d="M42,158 C80,156 110,120 150,90 C178,68 196,58 216,62 C244,68 270,102 300,130 C330,152 380,158 430,160 L430,170 L42,170 Z" opacity=".18" />
-      <path class="s-accent" d="M42,158 C80,156 110,120 150,90 C178,68 196,58 216,62 C244,68 270,102 300,130 C330,152 380,158 430,160" fill="none" stroke-width="2" />
+      <path d="M42,158 C80,156 110,120 150,90 C178,68 196,58 216,62 C244,68 270,102 300,130 C330,152 380,158 430,160 L430,170 L42,170 Z" opacity=".18" fill="currentColor" class="lc-svg-accent" />
+      <path d="M42,158 C80,156 110,120 150,90 C178,68 196,58 216,62 C244,68 270,102 300,130 C330,152 380,158 430,160" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
 
-      <line class="s-faint" x1="330" y1="62" x2="330" y2="170" stroke-width="1" stroke-dasharray="3 4" />
-      <text class="t-muted" x="330" y="196" text-anchor="middle" font-size="10">餐后 2 小时</text>
+      <line x1="330" y1="62" x2="330" y2="170" stroke-width="1" stroke-dasharray="3 4" stroke="currentColor" stroke-opacity="0.45" />
+      <text x="330" y="196" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">餐后 2 小时</text>
 
-      <circle class="f-accent" cx="214" cy="59" r="3" />
-      <text class="t-accent" x="224" y="56" font-size="10.5">峰值</text>
+      <circle cx="214" cy="59" r="3" fill="currentColor" class="lc-svg-accent" />
+      <text x="224" y="56" font-size="10.5" fill="currentColor" class="lc-svg-accent">峰值</text>
 
-      <text class="t-muted" x="92" y="132" font-size="10.5">iAUC：这块面积</text>
+      <text x="92" y="132" font-size="10.5" fill="currentColor" class="lc-svg-muted">iAUC：这块面积</text>
 
-      <text class="t-muted" x="430" y="204" text-anchor="end" font-size="10">时间 →</text>
-      <text class="t-faint" x="42" y="204" font-size="10">示意图，非实测数据</text>
+      <text x="430" y="204" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">时间 →</text>
+      <text x="42" y="204" font-size="10" fill="currentColor" fill-opacity="0.55">示意图，非实测数据</text>
     </svg>
     <figcaption>读法：同一条曲线可以读出四种东西——最高点（峰值）、两小时那个点、基线以上的面积（iAUC）、以及落在目标范围内的比例（TIR）。它们回答的是不同问题，不能互相代换。说「降低了 40%」时，先问清降的是哪一个。</figcaption>
   </figure>
@@ -131,18 +113,15 @@
 
   <p>糖尿病患者的 TIR、空腹和餐后目标，各大指南都有明确数字；但<strong>健康人没有公认的 CGM 目标</strong>。你在应用里看到的「达标 95%」多半是厂商或社群自定的阈值，不是临床标准。健康人的曲线本来就会起伏，把它当成需要打分的考试，只会制造一种新的焦虑——而焦虑本身，也会抬高血糖。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把体检单上的几个数字发过去，让它逐个说明「这个数测的是什么、要不要紧」。</p>
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以把体检单上的几个数字发过去，让它逐个说明「这个数测的是什么、要不要紧」。</p>
 
-  <p class="foot">
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7296129/" target="_blank" rel="noopener">Shah et al. 2019, JCEM：健康人的 CGM 正常值</a>
-    —— 153 名健康非肥胖成人，96% 的时间在 3.9–7.8 mmol/L 之间。<br />
+    —— 153 名健康非肥胖成人，96% 的时间在 3.9–7.8 mmol/L 之间。
     返回：<a href="../lessons/0004-ten-hacks-evidence.html">第 4 讲</a> ·
     <a href="../lessons/0005-meal-order.html">第 5 讲</a> ·
     <a href="../lessons/0006-vinegar-walking-dessert.html">第 6 讲</a> ·
     <a href="../lessons/0007-a-day-on-the-curve.html">第 7 讲</a> ·
     <a href="0001-ten-hacks.html">十个方法速查</a>
   </p>
-
-</body>
-</html>

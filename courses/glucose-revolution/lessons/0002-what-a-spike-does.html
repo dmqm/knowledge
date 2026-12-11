@@ -1,22 +1,6 @@
-<!doctype html>
-<html lang="zh">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>第 2 讲 · 峰值之后：糖化、氧化与胰岛素</title>
-<link rel="stylesheet" href="../assets/style.css" />
-</head>
-<body>
-
-  <nav aria-label="讲义导航">
-    <a class="tag" href="0001-why-the-curve.html">← 上一讲 · 为什么看曲线</a>
-    <a class="tag" href="0003-fructose-and-liquid-sugar.html">下一讲 · 果糖与液体糖 →</a>
-    <a class="tag" href="../reference/0001-ten-hacks.html">十个方法速查</a>
-  </nav>
-
-  <p class="kicker">控糖革命 · 第 2 讲</p>
+<!-- lc-lesson v1 -->
   <h1>峰值之后：糖化、氧化与胰岛素</h1>
-  <p class="lede">一句话目标：读完这一讲，你能说清一碗米饭下肚后的两个小时里身体做了什么，也能分清「机制说得通」和「健康人真会因此生病」之间隔着多远。</p>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清一碗米饭下肚后的两个小时里身体做了什么，也能分清「机制说得通」和「健康人真会因此生病」之间隔着多远。</p>
 
   <h2>一、九十分钟里发生了什么</h2>
 
@@ -74,40 +58,37 @@
 
   <p>这不等于「峰值无所谓」，只说明单次读数不构成诊断，也不值得恐慌。值得关注的是频率、持续时间、空腹水平，以及腰围、血脂、血压、家族史这些更硬的指标。</p>
 
-  <figure class="figure">
+  <figure class="lc-fig">
     <svg viewBox="0 0 460 262" role="img">
       <title>同一碗米饭的三种吃法：单独吃、加菜和蛋白、饭后走十分钟的示意曲线</title>
 
-      <line class="s-rule" x1="50" y1="40" x2="50" y2="230" stroke-width="1" />
-      <line class="s-rule" x1="50" y1="230" x2="436" y2="230" stroke-width="1" />
+      <line x1="50" y1="40" x2="50" y2="230" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
+      <line x1="50" y1="230" x2="436" y2="230" stroke-width="1" stroke="currentColor" class="lc-svg-line" />
 
-      <line class="s-faint" x1="50" y1="125" x2="436" y2="125" stroke-width="1" stroke-dasharray="4 5" />
-      <text class="t-faint" x="432" y="120" text-anchor="end" font-size="10">7.8 mmol/L</text>
+      <line x1="50" y1="125" x2="436" y2="125" stroke-width="1" stroke-dasharray="4 5" stroke="currentColor" stroke-opacity="0.45" />
+      <text x="432" y="120" text-anchor="end" font-size="10" fill="currentColor" fill-opacity="0.55">7.8 mmol/L</text>
 
-      <text class="t-muted" x="42" y="204" text-anchor="end" font-size="10">5</text>
-      <text class="t-muted" x="42" y="129" text-anchor="end" font-size="10">8</text>
-      <text class="t-muted" x="42" y="54" text-anchor="end" font-size="10">11</text>
-      <text class="t-muted" x="36" y="34" text-anchor="end" font-size="10">血糖</text>
+      <text x="42" y="204" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">5</text>
+      <text x="42" y="129" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">8</text>
+      <text x="42" y="54" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">11</text>
+      <text x="36" y="34" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">血糖</text>
 
-      <path class="s-accent" d="M50,192 C72,188 84,136 100,80 C112,52 128,58 146,76 C186,118 240,160 300,176 C350,186 396,187 436,187"
-            fill="none" stroke-width="2.2" />
-      <path class="s-muted" d="M50,192 C80,186 100,152 130,130 C160,108 186,106 210,122 C250,148 300,174 356,182 C392,186 414,187 436,187"
-            fill="none" stroke-width="2" />
-      <path class="s-ok" d="M50,192 C78,184 92,154 112,140 C132,126 156,128 182,144 C220,168 280,182 340,185 C380,187 410,187 436,187"
-            fill="none" stroke-width="2" />
+      <path d="M50,192 C72,188 84,136 100,80 C112,52 128,58 146,76 C186,118 240,160 300,176 C350,186 396,187 436,187" fill="none" stroke-width="2.2" stroke="currentColor" class="lc-svg-accent" />
+      <path d="M50,192 C80,186 100,152 130,130 C160,108 186,106 210,122 C250,148 300,174 356,182 C392,186 414,187 436,187" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <path d="M50,192 C78,184 92,154 112,140 C132,126 156,128 182,144 C220,168 280,182 340,185 C380,187 410,187 436,187" fill="none" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
 
-      <circle class="f-accent" cx="110" cy="62" r="3" />
-      <line class="s-accent" x1="262" y1="50" x2="284" y2="50" stroke-width="2" />
-      <text class="t-accent" x="290" y="54" font-size="10.5">单独吃米饭</text>
-      <line class="s-muted" x1="262" y1="70" x2="284" y2="70" stroke-width="2" />
-      <text class="t-muted" x="290" y="74" font-size="10.5">先吃菜和蛋白</text>
-      <line class="s-ok" x1="262" y1="90" x2="284" y2="90" stroke-width="2" />
-      <text class="t-ok" x="290" y="94" font-size="10.5">饭后走 10 分钟</text>
+      <circle cx="110" cy="62" r="3" fill="currentColor" class="lc-svg-accent" />
+      <line x1="262" y1="50" x2="284" y2="50" stroke-width="2" stroke="currentColor" class="lc-svg-accent" />
+      <text x="290" y="54" font-size="10.5" fill="currentColor" class="lc-svg-accent">单独吃米饭</text>
+      <line x1="262" y1="70" x2="284" y2="70" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <text x="290" y="74" font-size="10.5" fill="currentColor" class="lc-svg-muted">先吃菜和蛋白</text>
+      <line x1="262" y1="90" x2="284" y2="90" stroke-width="2" stroke="currentColor" class="lc-svg-muted" />
+      <text x="290" y="94" font-size="10.5" fill="currentColor" class="lc-svg-muted">饭后走 10 分钟</text>
 
-      <text class="t-faint" x="50" y="248" text-anchor="middle" font-size="10">0</text>
-      <text class="t-faint" x="193" y="248" text-anchor="middle" font-size="10">60 分钟</text>
-      <text class="t-faint" x="336" y="248" text-anchor="middle" font-size="10">120 分钟</text>
-      <text class="t-muted" x="436" y="248" text-anchor="end" font-size="10">时间</text>
+      <text x="50" y="248" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.55">0</text>
+      <text x="193" y="248" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.55">60 分钟</text>
+      <text x="336" y="248" text-anchor="middle" font-size="10" fill="currentColor" fill-opacity="0.55">120 分钟</text>
+      <text x="436" y="248" text-anchor="end" font-size="10" fill="currentColor" class="lc-svg-muted">时间</text>
     </svg>
     <figcaption><b>示意图，非实测数据。</b>三条线起点相同：同一碗米饭、同样多的碳水，差别只来自入口顺序和饭后行为。真实测量中，个体差异可能比三种吃法之间的差距更大，别拿刻度对照自己的传感器。研究里常见的幅度是曲线下面积降三到四成，而不是峰值消失。</figcaption>
   </figure>
@@ -142,90 +123,58 @@
 
   <p>所以正确的姿势是三句话：<strong>不把正常波动当病，不把平均值当全部，不把 App 的曲线当诊断。</strong>三者缺一，都会滑向极端——要么被吓得不敢吃米饭，要么把所有提醒都当智商税。</p>
 
-  <div class="card">
-    <span class="card-title">小练习：用「最困的一餐」定位你的峰值</span>
+  <aside class="lc-card">
+    <b>小练习：用「最困的一餐」定位你的峰值</b>
     <p>回想过去一周，哪一顿饭之后你最困、注意力最差？写下来，拆成三个变量。</p>
     <p>第一，<strong>碳水是什么形态</strong>：米饭面条，还是粥、果汁、奶茶、甜面包？第二，<strong>和什么一起吃</strong>：有没有蔬菜、蛋白质、脂肪，还是空腹单吃？第三，<strong>吃完做了什么</strong>：坐着开会、开车，还是走动？</p>
     <p>三个变量里，挑一个明天就能改的。通常最容易的是第二个：先吃菜，再吃饭。不用称重、不用记账，只改顺序。</p>
-  </div>
+  </aside>
 
   <h2>回顾：三个问题</h2>
 
-  <div class="quiz" aria-label="回顾练习">
-    <span class="card-title">点选项，立刻看解析</span>
+    <b>点选项，立刻看解析</b>
 
-    <div class="q">
-      <p class="stem">1. 餐后血糖能回落，主要靠什么？</p>
-      <div class="options">
-        <button type="button">糖分随尿液直接排出体外</button>
-        <button type="button" data-correct="true">胰岛素推动细胞摄取并抑制肝糖输出</button>
-        <button type="button">胃把多余的糖重新吸收储存</button>
-        <button type="button">血糖升高后自动被肝脏分解掉</button>
-      </div>
-      <p class="fb" hidden data-explain="胰岛素一方面让肌肉和脂肪细胞把葡萄糖转运体搬到膜上，加快摄取；另一方面抑制肝脏继续往血里放糖。两条路同时走，曲线才会掉头。糖不会随尿液大量排出，胃也不储存糖，肝糖原分解反而升糖。"></p>
-    </div>
+      <p>1. 餐后血糖能回落，主要靠什么？</p>
 
-    <div class="q">
-      <p class="stem">2. Shah 等人 2019 年的数据，最该修正哪个判断？</p>
-      <div class="options">
-        <button type="button">健康人的血糖应该始终低于 5.0</button>
-        <button type="button">连续血糖监测对所有人都有必要</button>
-        <button type="button" data-correct="true">健康人饭后短暂超过 7.8 属于常见范围</button>
-        <button type="button">平均血糖比峰值更能预测疾病</button>
-      </div>
-      <p class="fb" hidden data-explain="153 名健康非肥胖成人中，96% 的时间在 3.9–7.8 之间，但中位数仍有约 2.1% 的时间超过 7.8。这说明短暂越线是正常分布的一部分，单次读数不能当诊断。它既不支持人人戴传感器，也不否认长期偏高值得关注。"></p>
-    </div>
+        <ul>
+  <li>糖分随尿液直接排出体外</li>
+  <li><b>胰岛素推动细胞摄取并抑制肝糖输出</b></li>
+  <li>胃把多余的糖重新吸收储存</li>
+  <li>血糖升高后自动被肝脏分解掉</li>
+</ul>
 
-    <div class="q">
-      <p class="stem">3. 关于氧化应激、糖化、炎症这三条通路，哪种说法最准确？</p>
-      <div class="options">
-        <button type="button">已被长期试验证实能解释健康人的疾病</button>
-        <button type="button">只是营销话术，在实验中并不存在</button>
-        <button type="button">只在糖尿病患者体内才会被激活</button>
-        <button type="button" data-correct="true">机制方向成立，但峰值致病仍是外推</button>
-      </div>
-      <p class="fb" hidden data-explain="这三条通路在细胞和动物实验中都有证据，方向可信。但从「健康人某顿饭峰值偏高」推到「多年后患病」，缺少长期硬终点试验，属于合理外推。承认机制成立、同时承认推论未证实，才是准确的表述。"></p>
-    </div>
-  </div>
+      <p class="lc-note"><b>答案解析：</b>胰岛素一方面让肌肉和脂肪细胞把葡萄糖转运体搬到膜上，加快摄取；另一方面抑制肝脏继续往血里放糖。两条路同时走，曲线才会掉头。糖不会随尿液大量排出，胃也不储存糖，肝糖原分解反而升糖。</p>
 
-  <p class="ask">哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它把你常吃的一顿早餐拆成三条曲线，分别对应「单独吃」「加蛋加菜」「吃完走十分钟」；也可以追问：为什么同样一碗饭，晚上吃往往比中午吃峰值更高。</p>
+      <p>2. Shah 等人 2019 年的数据，最该修正哪个判断？</p>
 
-  <p class="foot">
+        <ul>
+  <li>健康人的血糖应该始终低于 5.0</li>
+  <li>连续血糖监测对所有人都有必要</li>
+  <li><b>健康人饭后短暂超过 7.8 属于常见范围</b></li>
+  <li>平均血糖比峰值更能预测疾病</li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>153 名健康非肥胖成人中，96% 的时间在 3.9–7.8 之间，但中位数仍有约 2.1% 的时间超过 7.8。这说明短暂越线是正常分布的一部分，单次读数不能当诊断。它既不支持人人戴传感器，也不否认长期偏高值得关注。</p>
+
+      <p>3. 关于氧化应激、糖化、炎症这三条通路，哪种说法最准确？</p>
+
+        <ul>
+  <li>已被长期试验证实能解释健康人的疾病</li>
+  <li>只是营销话术，在实验中并不存在</li>
+  <li>只在糖尿病患者体内才会被激活</li>
+  <li><b>机制方向成立，但峰值致病仍是外推</b></li>
+</ul>
+
+      <p class="lc-note"><b>答案解析：</b>这三条通路在细胞和动物实验中都有证据，方向可信。但从「健康人某顿饭峰值偏高」推到「多年后患病」，缺少长期硬终点试验，属于合理外推。承认机制成立、同时承认推论未证实，才是准确的表述。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。你可以让它把你常吃的一顿早餐拆成三条曲线，分别对应「单独吃」「加蛋加菜」「吃完走十分钟」；也可以追问：为什么同样一碗饭，晚上吃往往比中午吃峰值更高。</p>
+
+  <p>
     <strong>推荐一手资料：</strong>
     <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7296129/" target="_blank" rel="noopener">Shah et al. 2019, JCEM：健康人的 CGM 正常值</a>
-    —— 先看 Participants 和 Outcome 两行，再回来看你手机上的那条曲线。<br />
+    —— 先看 Participants 和 Outcome 两行，再回来看你手机上的那条曲线。
     相关：<a href="0001-why-the-curve.html">第 1 讲 · 为什么看曲线</a> ·
     <a href="0003-fructose-and-liquid-sugar.html">第 3 讲 · 果糖与液体糖</a> ·
     <a href="../reference/0001-ten-hacks.html">十个方法速查</a> ·
     <a href="../RESOURCES.md">全部资料</a>
   </p>
-
-<script>
-(function () {
-  var questions = document.querySelectorAll('.quiz .q');
-  for (var i = 0; i < questions.length; i++) {
-    (function (q) {
-      var opts = q.querySelectorAll('.opt, button');
-      var fb = q.querySelector('.fb');
-      for (var j = 0; j < opts.length; j++) {
-        (function (opt) {
-          opt.addEventListener('click', function () {
-            if (q.dataset.answered === '1') return;
-            q.dataset.answered = '1';
-            for (var k = 0; k < opts.length; k++) {
-              opts[k].disabled = true;
-              if (opts[k].dataset.correct === 'true') opts[k].classList.add('correct');
-            }
-            var ok = opt.dataset.correct === 'true';
-            if (!ok) opt.classList.add('wrong');
-            fb.innerHTML = (ok ? '<b>✓ 对。 </b>' : '<b>✗ 再想一下。 </b>') + fb.dataset.explain;
-            fb.hidden = false;
-          });
-        })(opts[j]);
-      }
-    })(questions[i]);
-  }
-})();
-</script>
-</body>
-</html>
