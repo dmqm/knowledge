@@ -80,6 +80,12 @@
       "description": "用 AI 把想法写成可读的小说",
       "order": 13,
       "courses": ["ai-novel-writing"]
+    },
+    {
+      "name": "生活与宠物",
+      "description": "从机制到决策,学会负责地养猫养狗",
+      "order": 10,
+      "courses": ["pets"]
     }
   ],
   "series": [
@@ -175,6 +181,10 @@
     "intimate-relationships-06-long-term": {
       "tags": ["亲密关系", "长期关系", "危机"],
       "summary": "为长期关系与可能遇到的危机做准备"
+    },
+    "pets": {
+      "tags": ["宠物", "猫狗", "行为", "照护"],
+      "summary": "用机制与证据做养猫养狗的日常决策"
     },
     "short-drama": {
       "tags": ["短剧", "影视", "剧本", "投流"],
