@@ -2224,6 +2224,8 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
   scroll.addEventListener('click', (event) => {
     if (reader.dataset.pageMode !== 'paged') return;
     if (event.target instanceof Element && event.target.closest('a')) return;
+    // 折叠块的题头点按只用于展开/收起，不得被翻译成翻页
+    if (event.target instanceof Element && event.target.closest('summary')) return;
     if (readerSelectionActive()) return;
     const rect = scroll.getBoundingClientRect();
     const x = event.clientX - rect.left;
