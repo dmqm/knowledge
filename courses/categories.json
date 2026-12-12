@@ -23,10 +23,10 @@
     },
     {
       "name": "身体与健康",
-      "description": "用饮食与断食管理血糖和身体",
+      "description": "用饮食、训练与护肤管理身体",
       "order": 4,
       "color": "body",
-      "courses": ["glucose-revolution", "fasting-power"]
+      "courses": ["glucose-revolution", "fasting-power", "fitness", "skincare"]
     },
     {
       "name": "摄影与审美",
@@ -140,6 +140,14 @@
     "fasting-power": {
       "tags": ["断食", "代谢", "健康"],
       "summary": "读懂断食机制,设计风险可控的空腹方案"
+    },
+    "fitness": {
+      "tags": ["力量训练", "减脂", "体成分", "营养"],
+      "summary": "用训练与证据管理体成分,减脂同时保住肌肉"
+    },
+    "skincare": {
+      "tags": ["护肤", "皮肤", "成分", "健康"],
+      "summary": "用皮肤科证据判断清洁、保湿与防晒"
     },
     "photography": {
       "tags": ["摄影", "手机", "生活"],
