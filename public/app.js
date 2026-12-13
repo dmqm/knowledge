@@ -1846,6 +1846,9 @@ function applyEnginePrefs(content, prefs) {
   content.style.setProperty('--lc-measure', `${prefs.measure ?? 720}px`);
   const reader = content.closest('.reader');
   if (!reader) return;
+  // The paged scroll surface and the footer are siblings of the content, so the
+  // measure also has to live on the reader for them to align to it.
+  reader.style.setProperty('--lc-measure', `${prefs.measure ?? 720}px`);
   reader.dataset.paper = prefs.paper;
   setReaderPageMode(reader, prefs.pageMode);
 }
@@ -2073,11 +2076,26 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
   const hide = () => {
     if (destroyed) return;
     if (anyReaderPanelOpen() || readerSelectionActive(frame)) return;
-    reader.classList.add('chrome-hidden');
+    setHidden(true);
   };
   const show = () => {
     if (destroyed) return;
-    reader.classList.remove('chrome-hidden');
+    setHidden(false);
+  };
+  // Hidden bars leave the layout flow (styles.css), which moves the content's
+  // top edge up by the bar height. Shift scrollTop by the same amount so the
+  // line under the thumb stays put when they slide back in. Only the engine
+  // pipeline has a scroll container to compensate; the legacy iframe keeps its
+  // own scroll state and no course ships in that format any more.
+  const setHidden = (hidden) => {
+    if (reader.classList.contains('chrome-hidden') === hidden) return;
+    const before = scroll ? scroll.getBoundingClientRect().top : null;
+    reader.classList.toggle('chrome-hidden', hidden);
+    if (!scroll || before == null) return;
+    const delta = before - scroll.getBoundingClientRect().top;
+    if (!delta) return;
+    scroll.scrollTop -= delta;
+    lastY = currentY();
   };
   const onScroll = () => {
     // In paged mode a scroll is a page turn; keep the bars up rather than
@@ -2217,7 +2235,12 @@ function buildSnapTrack(scroll) {
   const gap = parseFloat(getComputedStyle(content).columnGap) || 0;
   const step = Math.round((colWidth + gap) * 100) / 100;
   if (!(step > 0)) return;
-  const total = scroll.scrollWidth;
+  // Measure the columns themselves. `scroll.scrollWidth` also counted the
+  // previous snap track, so after a resize (or a width change) the track could
+  // only ever grow: a 1440→900 shrink left 10 snap stops over 7 columns and the
+  // reader ended on three blank pages.
+  const pad = parseFloat(getComputedStyle(scroll).paddingLeft) || 0;
+  const total = content.scrollWidth + pad;
   const count = Math.max(1, Math.round((total + gap) / step));
   let track = scroll.querySelector('.lc-snap');
   if (!track) {
@@ -2228,7 +2251,6 @@ function buildSnapTrack(scroll) {
   }
   track.textContent = '';
   track.style.width = `${total}px`;
-  const pad = parseFloat(getComputedStyle(scroll).paddingLeft) || 0;
   for (let i = 0; i < count; i += 1) {
     const dot = document.createElement('i');
     dot.className = 'lc-snap-dot';

@@ -1117,6 +1117,12 @@ a.row:active { transform: none; opacity: 0.75; }
   align-items: stretch;
   gap: 8px;
   padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
+  /* A 1920px window stretched the single 完成 pill into a blank bar. Keep the
+     footer on the same measure as the lesson; phones are narrower, so nothing
+     changes there. */
+  width: 100%;
+  max-width: calc(var(--lc-measure, 720px) + 40px);
+  margin-inline: auto;
 }
 .rfoot::before {
   content: "";
@@ -1588,8 +1594,14 @@ a.row:active { transform: none; opacity: 0.75; }
 
 /* Paged mode: pure CSS multicol. The scroll container is exactly the height
    flex leaves between the bars; each column is one page wide and snap dots
-   (built in JS) make `scroll-snap-type: x mandatory` land on column edges. */
+   (built in JS) make `scroll-snap-type: x mandatory` land on column edges.
+   One page is the reading measure, not the whole desktop window: without the
+   cap a 1440px screen produced 1400px lines and the width preference did
+   nothing in paged mode. Phones are narrower than the cap, so they stay
+   full-width. */
 .reader[data-page-mode="paged"] .lc-scroll {
+  width: min(100%, calc(var(--lc-measure, 720px) + 40px));
+  margin-inline: auto;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -1642,6 +1654,23 @@ a.row:active { transform: none; opacity: 0.75; }
 .reader.chrome-hidden .rbar { opacity: 0; transform: translateY(-12px); pointer-events: none; }
 .reader.chrome-hidden .rfoot { opacity: 0; transform: translateY(12px); pointer-events: none; }
 .reader.chrome-hidden .rprog { opacity: 0; }
+/* An invisible bar must not keep its strip. Fading alone left ~60px of blank
+   background at the top and bottom of the screen (the scroll area stayed
+   inset), which read as the lesson stopping short. Hidden bars leave the flow
+   so the content owns the full height; wireReaderChrome shifts scrollTop by the
+   reclaimed amount, so the line under the thumb does not jump when they return
+   on the first upward scroll or tap. */
+.reader.chrome-hidden .rbar,
+.reader.chrome-hidden .rfoot,
+.reader.chrome-hidden .rprog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+.reader.chrome-hidden .rbar { top: 0; }
+.reader.chrome-hidden .rfoot { bottom: 0; }
+.reader.chrome-hidden .rprog { top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .reader .rbar,
   .reader .rfoot,
