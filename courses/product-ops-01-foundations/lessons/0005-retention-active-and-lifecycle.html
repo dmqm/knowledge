@@ -1,0 +1,187 @@
+<!-- lc-lesson v1 -->
+<h1>留存、活跃、生命周期：先把口径钉死，再谈好坏</h1>
+<p class="lc-lede">同一批用户、同一个「7 日留存」，三个人能报出 28%、41%、62% 三个数，而且都没算错。这一讲把公式、分母和时间窗一次写清，让你看到数字就知道它在说什么。</p>
+
+<h2>一、先看三份都「正确」的报表</h2>
+
+<p>脱敏合成案例。某工具产品 3 月 1 日新增 1000 名用户。月末复盘，三份材料同时出现在会上：</p>
+
+<ul>
+  <li>数据组的看板写：7 日留存 <strong>28%</strong>。</li>
+  <li>运营的周报写：7 日留存 <strong>41%</strong>。</li>
+  <li>老板从行业报告里看到同类产品「7 日留存 62%」，问为什么我们这么差。</li>
+</ul>
+
+<p>真相是三个数用了三种算法：28% 是「第 7 天当天回来的人」，严格；41% 是「第 1 到第 7 天之间回来过至少一次的人」，宽松；62% 是「第 7 天及以后还回来过的人」，累积。<strong>它们分别回答了三个不同的问题</strong>，只是都被叫做「7 日留存」。</p>
+
+<p>这一讲的目的不是让你记住哪个数对，而是让你<strong>看到任何留存数字，先问四件事：分母是谁、分子怎么算、时间窗是区间还是时点、有没有要求完成核心行为。</strong> 这四问答完，数字才有意义。</p>
+
+<h2>二、DAU、MAU 与粘性</h2>
+
+<p>先把最常用的三个量写清楚，注意它们全都依赖「活跃」的定义：</p>
+
+<pre><code>DAU = 当日有核心行为的去重用户数
+MAU = 最近 30 天内有核心行为的去重用户数
+粘性（Stickiness）= DAU ÷ MAU</code></pre>
+
+<p>「核心行为」是这组定义里最容易被偷换的词。打开 App 算不算？只算启动不算活跃，会把「误触推送」也计进去；浏览首页算不算？对内容产品可能算，对工具产品不算。行业里常见的折中是「完成一次有效操作」，例如发一条内容、完成一次导出、下一单。口径不同，DAU 能差 30% 以上。</p>
+
+<p>粘性这个比值值得单独说。它衡量的是「月活里有多大比例天天来」：DAU 8000、MAU 40000，粘性 20%，意味着平均每个活跃用户每月来 6 天。粘性低不一定是坏事——招聘、租房这类低频产品，粘性 5% 也正常；但如果一个社交产品粘性只有 8%，说明它没进入用户的日常。<strong>判断好坏要和「这类产品本该多久用一次」比，不是和别人的绝对值比。</strong></p>
+
+<p>还有一个隐蔽的陷阱：MAU 的「30 天」是<strong>滚动窗口</strong>还是<strong>自然月</strong>。滚动 30 天每天更新，自然月只在月初变一次。两者在月初月末能差出 10%–15%，跨月比较时尤其容易吵架。工程上建议统一用滚动窗口，并在看板标题里写明。</p>
+
+<h2>三、留存的三族算法</h2>
+
+<p>留存 = 分母（某批用户）里，有多少人在某个时间点/时间段还活跃。区别全在「某个时间点/段」怎么取。</p>
+
+<dl>
+  <dt>经典留存（第 N 日）</dt>
+  <dd>分母是 D0 新增用户，分子是第 N 日当天有核心行为的人。<strong>只认那一天</strong>。严格、可比，但对低频产品过于苛刻——用户第 8 天回来，第 7 天没来，就算流失。</dd>
+  <dt>区间留存（bounded）</dt>
+  <dd>分子是第 1 到第 N 日之间<strong>任意一天</strong>有核心行为的人。宽松，适合低频产品，但会掩盖「回来一次就再也没来」的情况。</dd>
+  <dt>滚动留存（unbounded）</dt>
+  <dd>分子是第 N 日<strong>及以后</strong>仍活跃的人。累积口径，数值最高，适合看长期价值，但会随时间继续上涨，不能跨批次直接比。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig-retention-families">
+    <title id="fig-retention-families">同一批 1000 名用户在三种留存口径下的覆盖区间</title>
+
+    <text x="20" y="34" font-size="11" fill="currentColor" class="lc-svg-muted">D0 新增 1000 人</text>
+    <line x1="20" y1="52" x2="620" y2="52" stroke="currentColor" stroke-opacity="0.35"></line>
+    <text x="20" y="72" font-size="10" fill="currentColor" class="lc-svg-muted">注册</text>
+    <text x="196" y="72" font-size="10" fill="currentColor" class="lc-svg-muted">D7</text>
+    <text x="330" y="72" font-size="10" fill="currentColor" class="lc-svg-muted">D14</text>
+    <text x="560" y="72" font-size="10" fill="currentColor" class="lc-svg-muted">D30</text>
+    <line x1="200" y1="56" x2="200" y2="76" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="340" y1="56" x2="340" y2="76" stroke="currentColor" stroke-opacity="0.3"></line>
+    <line x1="570" y1="56" x2="570" y2="76" stroke="currentColor" stroke-opacity="0.3"></line>
+
+    <rect x="20" y="98" width="300" height="30" rx="4" fill="currentColor" fill-opacity="0.18"></rect>
+    <text x="28" y="118" font-size="11" fill="currentColor">区间：第 1–7 天任一天 → 41%</text>
+
+    <rect x="20" y="142" width="300" height="30" rx="4" fill="currentColor" fill-opacity="0.30"></rect>
+    <text x="28" y="162" font-size="11" fill="currentColor">经典：仅第 7 天 → 28%</text>
+
+    <rect x="20" y="186" width="550" height="30" rx="4" fill="currentColor" fill-opacity="0.12"></rect>
+    <text x="28" y="206" font-size="11" fill="currentColor">滚动：第 7 天及以后任一天 → 62%</text>
+
+    <line x1="200" y1="216" x2="200" y2="248" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="3 3"></line>
+    <text x="20" y="244" font-size="10" fill="currentColor" class="lc-svg-muted">同一条时间轴，三个括号取法不同，分子就不同</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三条色带的<strong>右端</strong>就是口径差异：区间只看到第 7 天，经典只看第 7 天那一天，滚动一直看到现在。分母都是 1000 人，所以 28% / 41% / 62% 全对。<strong>跨团队对齐的第一步不是挑一个数，而是约定「我们对外只报哪一种」，并在标题里写明。</strong></figcaption>
+</figure>
+
+<p>实际工作里建议这么配：<strong>对外汇报用经典留存</strong>（最严格、最不容易被质疑），<strong>内部判断产品改动用区间留存</strong>（对低频产品更公平），<strong>算生命周期价值用滚动留存</strong>（要的是长期贡献）。三套都算，但每套都有名字，不许混着叫「7 日留存」。</p>
+
+<p>再补一个读曲线的技巧：把同一队列的留存画到第 30、60、90 天，形状通常是「先陡降、后走平」。<strong>走平的那条平台线，才是真正会长期留下来的核心用户比例。</strong> 如果曲线一路降到接近 0、从不见平台，说明产品还没有形成使用习惯，此时优化投放或文案的边际收益极低——该回去改核心价值。反过来，平台很高但整体很低，说明「少数人极爱、多数人不爱」，适合先做定位收窄，而不是拉更多泛用户。</p>
+
+<h2>四、回访周期：分层的基准尺</h2>
+
+<p>回访周期是用户两次核心行为之间的时间间隔。算法上取<strong>中位数</strong>，不要取平均值——少数重度用户会把均值拉到离谱的位置。</p>
+
+<pre><code>对每个用户：取相邻两次核心行为的时间差（天）
+回访周期 = 所有时间差的中位数
+例：中位数 9 天 → 沉默阈值 18 天（2 倍）→ 流失阈值 27 天（3 倍）</code></pre>
+
+<p>有两个必须注意的偏差。第一，只能对「至少有两次核心行为」的用户计算，否则样本里没有间隔；而这批人天然比全体更活跃，所以算出来会偏乐观，实践中可以再乘一个保守系数。第二，间隔分布通常长尾，中位数 9 天但 75 分位可能是 30 天，所以分层阈值最好用分位数而不是统一倍数，例如「超过 75 分位未活跃」记为沉默。</p>
+
+<p>回访周期的用途有三个：定分层阈值、定召回时机（在用户「刚要忘」的时候提醒，而不是离开三个月后）、判断功能改动是否真的改变了使用节奏。第三个最容易被忽略——如果改版后中位间隔从 9 天变成 9 天，那这个改版对日常使用没影响，无论满意度问卷怎么说。</p>
+
+<h2>五、生命周期：四档加一档回流</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">状态</th>
+      <th scope="col">判定（以回访周期 P 为尺）</th>
+      <th scope="col">主指标</th>
+      <th scope="col">该做的事</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>新用户</td>
+      <td>注册未满 7 天或未完成激活行为</td>
+      <td>激活率、首周留存</td>
+      <td>降低首次使用门槛</td>
+    </tr>
+    <tr>
+      <td>活跃</td>
+      <td>最近 P 天内有核心行为</td>
+      <td>频次、人均行为数</td>
+      <td>加深使用深度，不要打扰</td>
+    </tr>
+    <tr>
+      <td>沉默</td>
+      <td>P–3P 天无核心行为</td>
+      <td>召回率</td>
+      <td>低成本触达，找原因</td>
+    </tr>
+    <tr>
+      <td>流失</td>
+      <td>超过 3P 天无核心行为</td>
+      <td>回流率、放弃原因</td>
+      <td>停止高频打扰，做定性访谈</td>
+    </tr>
+    <tr>
+      <td>回流</td>
+      <td>沉默/流失后再次有核心行为</td>
+      <td>回流后 30 日留存</td>
+      <td>单独看，别混进新增</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>「回流」单列一档很重要。很多团队把回流用户算进新增，于是新增数字好看、新用户激活率被拉低、召回效果被高估，三个数同时失真。正确做法是回流单独一个队列，看它回流之后能不能稳定下来——<strong>回流后 30 日留存如果只有个位数，那这次召回只是把流失推迟了一个月。</strong></p>
+
+<h2>六、满意度指标：NPS 的算法与边界</h2>
+
+<p>NPS（净推荐值）来自 <a href="https://hbr.org/2003/12/the-one-number-you-need-to-grow" target="_blank" rel="noopener">Reichheld 在《哈佛商业评论》2003 年的文章</a>，算法是：</p>
+
+<pre><code>NPS = 推荐者占比 − 贬损者占比
+推荐者：9–10 分；中立：7–8 分；贬损者：0–6 分
+例：100 份有效回答，45 个推荐、35 个中立、20 个贬损 → NPS = 45% − 20% = 25</code></pre>
+
+<p>它的边界比数值重要：样本通常只覆盖「愿意填问卷的人」，天然偏向重度用户；问题措辞（「你有多大可能推荐给朋友」）测的是意愿不是行为；跨行业比较几乎没有意义。所以 NPS 适合<strong>看自己的趋势</strong>，不适合当北极星，也不适合拿来和竞品比高低（第 8 讲会讲把它当 KPI 后会怎么被操纵）。</p>
+
+<h2>七、口径说明书：一段话模板</h2>
+
+<p>真正能止住争论的，不是「大家统一思想」，而是一段写在看板旁边的口径说明。它不需要长，但要能独立读懂。模板如下：</p>
+
+<blockquote>
+  <p><strong>指标名：</strong>7 日留存（对外版）。<strong>分母：</strong>按注册自然日归组的新增用户，剔除内部账号与机器人。<strong>分子：</strong>注册后第 7 个自然日（UTC+8，0–24 点）内完成一次核心行为（发出内容 / 完成导出 / 下单支付）的去重用户。<strong>时间窗：</strong>严格第 7 天，不含之前与之后。<strong>数据源：</strong>数仓 dws_user_action_daily，T+1 更新。<strong>负责人：</strong>数据运营。</p>
+</blockquote>
+
+<p>这段话说清六件事：分母、分子、行为定义、时区与自然日、去重键、数据源。少任何一项，别人就能算出另一个数。第 6 讲会把这份说明书扩成完整的埋点与口径治理流程；这里先建立一个习惯：<strong>凡是要拿到会上比较的指标，先写口径，再写数值。</strong></p>
+
+<p>最后提醒一句「活跃不等于留存」。活跃是<strong>存量状态</strong>（今天有多少人用了），留存是<strong>队列属性</strong>（某批人里有多少还回来）。一个产品可以日活很高但留存很差——全靠买量维持；也可以日活不高但留存极好——小而稳。把两者混为「用户表现」，就永远找不到真正的杠杆。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>看板写「7 日留存 62%」，产品是低频工具，用户平均 20 天用一次。这个数最可能是哪种口径？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>经典留存，只有第 7 天回来才算</li>
+      <li><b>滚动留存，第 7 天及以后回来都算</b></li>
+      <li>区间留存，只统计第 1 到第 7 天</li>
+      <li>粘性，等于 DAU 除以 MAU</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>低频产品的经典 7 日留存通常很低（第 7 天恰好没用是常态），62% 这么高只可能来自滚动口径：只要第 7 天之后回来过就算。这也说明「62% 不如竞品」的判断是错的——竞品报的可能是另一种口径。<b>看到高留存先怀疑口径，看到低留存先怀疑产品阶段。</b></p>
+  </details>
+</aside>
+
+<p>
+  <strong>延伸阅读：</strong>
+  <a href="https://www.productplan.com/glossary/retention-rate/" target="_blank" rel="noopener">ProductPlan · Retention Rate</a> ·
+  <a href="https://www.productplan.com/glossary/churn-rate/" target="_blank" rel="noopener">ProductPlan · Churn</a>
+  （留存与流失是同一件事的两面，注意两边的分母定义）。
+  <a href="https://mixpanel.com/blog/retention/" target="_blank" rel="noopener">Mixpanel · A primer on retention analytics</a>
+  —— 队列曲线的读法，可与第三节对照。
+  <a href="https://hbr.org/2003/12/the-one-number-you-need-to-grow" target="_blank" rel="noopener">HBR · The One Number You Need to Grow</a>
+  （NPS 原始论述）。
+  相关：<a href="../lessons/0004-aarrr-and-its-limits.html">第 4 讲 · AARRR 的局限</a> ·
+  <a href="../lessons/0006-metric-definitions-and-tracking.html">第 6 讲 · 口径与埋点</a> ·
+  <a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

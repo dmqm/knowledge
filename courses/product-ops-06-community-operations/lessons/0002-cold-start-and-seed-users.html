@@ -1,0 +1,169 @@
+<!-- lc-lesson v1 -->
+<h1>冷启动与种子用户：让第一批人先互相有用</h1>
+<p class="lc-lede">这一讲解决一个问题：一个新群从 0 到「自己转起来」，中间那几步到底发生了什么。答案不是「拉够人数」，而是让第一批成员之间发生第一次有价值的连接。</p>
+
+<p>上一讲说，社群的资产是一小群稳定回答的人。这一讲要回答的是：这群人最初是怎么来的。大多数失败的冷启动都死在同一个地方——运营把「入群」当成了终点，于是花力气把人弄进来，却没有为「进来之后发生什么」做任何设计。</p>
+
+<h2>冷启动的真实单位：一次连接，不是一个人</h2>
+
+<p>a16z 的 Andrew Chen 在《The Cold Start Problem》里提出「原子网络」（atomic network）这个概念：一个产品能自持的最小网络单位，小到可以一次点燃，大到能自己运转；冷启动的任务不是把整个网络铺开，而是<strong>先把一个原子网络做成</strong>（公开案例：<a href="https://a16z.com/books/the-cold-start-problem/" target="_blank" rel="noopener">a16z · The Cold Start Problem</a>）。</p>
+
+<p>搬到社群里，这句话可以落成一个很具体的判据：<strong>这个群里，有没有一对成员，在没有你介入的情况下完成过一次互助？</strong> 有，原子网络成立了；没有，你拥有的只是一个你每天必须亲自发电的群。</p>
+
+<p>所以冷启动的第一指标不是人数，是「第一次非官方的有效互动」。它通常会以很朴素的形式出现：有人问了个问题，另一个成员先于你回答了，而且答对了。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 250" role="img" aria-labelledby="fig-coldstart">
+    <title id="fig-coldstart">冷启动的五段漏斗：从已有关系，到成员之间的互助</title>
+    <rect x="20" y="30" width="86" height="52" rx="6" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent"></rect>
+    <text x="63" y="52" text-anchor="middle" fill="currentColor" font-size="12">已在关系里</text>
+    <text x="63" y="69" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">买过 / 问过</text>
+
+    <rect x="116" y="30" width="80" height="52" rx="6" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent"></rect>
+    <text x="156" y="52" text-anchor="middle" fill="currentColor" font-size="12">同意入群</text>
+    <text x="156" y="69" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">知情自愿</text>
+
+    <rect x="206" y="30" width="80" height="52" rx="6" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent"></rect>
+    <text x="246" y="52" text-anchor="middle" fill="currentColor" font-size="12">首周开口</text>
+    <text x="246" y="69" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">说一句话</text>
+
+    <rect x="296" y="30" width="80" height="52" rx="6" fill="currentColor" fill-opacity="0.06" class="lc-svg-accent"></rect>
+    <text x="336" y="52" text-anchor="middle" fill="currentColor" font-size="12">首次互助</text>
+    <text x="336" y="69" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">非官方回答</text>
+
+    <rect x="386" y="30" width="60" height="52" rx="6" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent"></rect>
+    <text x="416" y="52" text-anchor="middle" fill="currentColor" font-size="12">自持</text>
+    <text x="416" y="69" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">30 日</text>
+
+    <path d="M106 56 L114 56" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#cs-arrow)"></path>
+    <path d="M196 56 L204 56" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#cs-arrow)"></path>
+    <path d="M286 56 L294 56" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#cs-arrow)"></path>
+    <path d="M376 56 L384 56" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#cs-arrow)"></path>
+
+    <text x="20" y="130" fill="currentColor" font-size="12">每一步都在掉人，这很正常；不正常的是：</text>
+    <text x="20" y="152" fill="currentColor" font-size="12">第四段常年为零——那说明你在替所有人发电。</text>
+
+    <rect x="20" y="170" width="426" height="56" rx="8" fill="currentColor" fill-opacity="0.03" class="lc-svg-line"></rect>
+    <text x="34" y="192" fill="currentColor" font-size="11">健康顺序：先有「首次互助」，再谈规模。</text>
+    <text x="34" y="212" fill="currentColor" font-size="11">反过来的顺序，是先把人装进来，再祈祷他们自己聊起来。</text>
+
+    <defs>
+      <marker id="cs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>五段漏斗里，真正决定成败的是第四段。前三段靠你的动作，第五段靠时间；只有第四段必须由成员完成。它能发生的前提，是群里存在「知道答案且愿意说」的人——这就是种子用户要解决的问题。</figcaption>
+</figure>
+
+<h2>种子用户从哪来：四个来源，四种代价</h2>
+
+<p>不要买名单，不要互换群，不要托人「拉点人进来撑场面」。这三件事的共同问题不是道德，而是<strong>它们带进来的人没有任务</strong>——他不知道为什么在这里，所以不会开口，也不会留下。来源决定了质量，质量决定了冷启动能不能过第四段。</p>
+
+<dl>
+  <dt>来源一：已经付过钱或高频使用的人</dt>
+  <dd>他们的任务已经成立（用好这个东西），痛点也具体。代价是邀请成本高，需要给一个「只有群里才有」的理由，而不是一句「欢迎加入我们的大家庭」。</dd>
+
+  <dt>来源二：已经在向你提问的人</dt>
+  <dd>客服工单、评论区、私信里问过问题的人，是最容易转化的一批——因为你手上握着他<strong>刚刚问过的那句话</strong>。代价是数量有限，且需要先取得同意才能把他拉进群聊。</dd>
+
+  <dt>来源三：线下或垂直场景里的人</dt>
+  <dd>门店、课程、活动现场。他们有共同的处境，破冰最容易。代价是场景结束后关系会自然衰减，必须在当天把连接搬到线上。</dd>
+
+  <dt>来源四：你已有的内容读者</dt>
+  <dd>公众号、视频号、知乎里持续互动的人。代价是「读你的人」不等于「愿意聊的人」，转化率通常远低于前三种。</dd>
+</dl>
+
+<p>四个来源有一个共同的合规底线：<strong>加人、拉群都要先有对方的同意和明确的用途告知</strong>。这一条在第 6 讲会展开成完整的检查清单，这里只需要记住一句：<em>「他留过手机号」不等于「他同意被你拉进一个两百人的群」</em>。</p>
+
+<h2>谁值得当种子：三个可观察的信号</h2>
+
+<p>不要用「热心」「有影响力」这种标签挑人，它们无法验证。用三个已经发生的行为来判断：</p>
+
+<ol>
+  <li><strong>他已经问过一个具体问题。</strong> 具体到有时间、有场景、有细节的问题，说明他真在用。</li>
+  <li><strong>他已经为这件事付过成本。</strong> 钱、时间、通勤、反复尝试——付过成本的人更愿意把话说完。</li>
+  <li><strong>他曾经帮别人回答过。</strong> 哪怕只是在评论区补了一句。这是最强的信号，因为它预测的是「他会不会在群里也这么干」。</li>
+</ol>
+
+<p>按这三条筛，一个两百人的客户池里通常只能挑出十几二十个人。这个数字听起来让人沮丧，但它恰好是原子网络的正确规模——<strong>先把这二十个人服务到愿意互相说话，比拉两百个人进来有效得多。</strong></p>
+
+<h2>怎么留：入群后 72 小时的三个动作</h2>
+
+<p>新人入群后的前三天决定了他会不会成为「在群的人」。不需要复杂的欢迎仪式，需要三件具体的事：</p>
+
+<ul>
+  <li><strong>说清这是哪儿。</strong> 一句话讲明白群的用途、谁在维护、什么时候会有内容。不要写「欢迎加入 XX 大家庭」，那句话没有信息量。</li>
+  <li><strong>给他一个第一步。</strong> 让他做一件成本极低的事：回一个「1」表示看到了、发一句自己现在卡在哪、领一份能立刻用的东西。第一步越轻，开口率越高。</li>
+  <li><strong>让第一个人被看见。</strong> 新人的第一句话如果没人回应，他大概率不会再说话。所以冷启动期必须有人守着：<em>前 20 条发言，每条都要有人接</em>。</li>
+</ul>
+
+<p>这三件事本质上是把「社交风险」降到最低。人在一个陌生群里开口，怕的不是没人理，是<strong>被当成不懂规矩的人</strong>。你提前把规矩说清楚、把第一步定得很小，他就敢动。</p>
+
+<h2>首批内容：少、具体、能立刻用</h2>
+
+<p>冷启动期最常见的错误是「内容排满」：早报、晚报、每日一问、每周直播。结果信息量看着很大，但没有一条是<strong>为某个人的具体问题准备的</strong>。取舍原则只有一条：</p>
+
+<blockquote>
+  <p>首批内容只做三样——<strong>一份说明书</strong>（这里有什么、怎么用）、<strong>一个真问题</strong>（从已有提问里挑一个最有代表性的，公开回答一遍）、<strong>一件能立刻用上的东西</strong>（模板、清单、优惠、预约资格）。三样之外的内容，等群里开始有人自己说话再加。</p>
+</blockquote>
+
+<p>为什么「一个真问题」比「十条干货」有效？因为真问题会吸引第二个、第三个人说出自己的类似问题，进而引出第一个非官方回答——那正是你要的第四段。干货只会收获「谢谢分享」和一片沉默。</p>
+
+<h2>四个指标，把冷启动变成可验收的事</h2>
+
+<pre>首周发言率 = 入群 7 天内发言 ≥ 1 次的人数 ÷ 同期入群人数
+首问响应时长（中位数）= 从成员提问到首次有效回复的时间，取中位数
+30 日留存率 = 第 30 天仍在群且 30 天内发言 ≥ 1 次的人数 ÷ 同期入群人数
+回答者留存率 = 30 天后仍在群的「有过回答行为」的人数 ÷ 期初回答者人数</pre>
+
+<p>口径边界要写死，否则四个数会互相打架：</p>
+
+<ul>
+  <li><strong>「发言」的定义</strong>：只算文字与语音，不算表情、红包、接龙？建议主口径排除表情与系统消息，否则欢迎仪式会自动刷高首周发言率。</li>
+  <li><strong>退群的人算流失</strong>，不进 30 日留存分子；「在群但不说话」是另一种状态（沉默），两件事分开报，不要合并成「留存」。</li>
+  <li><strong>分母用同期入群的人（cohort）</strong>，不要用「当前群人数」。用后者会让新群显得永远健康。</li>
+  <li><strong>回答者留存率</strong>是最容易被忽略、也最能预测死亡的一个：回答者一旦流失，群会在两周内彻底安静。</li>
+</ul>
+
+<h2>一个脱敏合成案例：从 38 个人开始</h2>
+
+<p>某个做职业培训的团队要开一个学员群。他们没有走「报名就拉群」的路，而是先从过去三个月的学员里挑人：挑出<b>提过具体问题</b>、<b>交过作业</b>、<b>在评论区帮别人补过答案</b>的 38 个人，一对一说明群的用途（「每周三晚有一次作业点评，你可以把卡住的地方发进来」），得到同意后才拉群。</p>
+
+<p>开群第一周，运营只做了三件事：发了群说明；把过去被问得最多的一个问题拿出来公开拆解；每天固定半小时在线。第一周结束时的结构（示意值）：38 人里有二十多人说过话，出现了 9 次非官方回答，其中 3 个人回答了两次以上。第二周，运营把这三个人的回答整理成一份「常见问题」放进群公告，并在群里点名感谢。</p>
+
+<p>三个月后，这个群在他们的口径下是这样的：周发言人数稳定在十几人，非官方回答占全部回答的六成以上（示意值），而运营的日均在线时间从两小时降到了四十分钟。它不热闹，但它自己转起来了——<strong>这正是冷启动该有的样子</strong>。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>冷启动第一周，下面哪个信号最值得你高兴？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>群人数一周内从 38 涨到 200</li>
+      <li><b>出现了第一个由成员回答、且提问者回应了的问题</b></li>
+      <li>每天的消息数稳定在 100 条以上</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>第二项是「原子网络成立」的直接证据，它同时说明三件事：有人敢问、有人会答、问答形成了闭环。人数一周翻五倍通常意味着来源失控，后面要靠补贴维持；消息数则可能全由官方和表情贡献，跟社群健康无关。</p>
+  </details>
+</aside>
+
+<h2>决策链：冷启动的五个动作</h2>
+
+<ol>
+  <li><strong>列出「已经在问你问题」的人。</strong> 从工单、评论、私信里翻，按上一节的三个信号筛。</li>
+  <li><strong>给他们一个只有群里才有的东西。</strong> 一次点评、一个内测名额、一个能直接对话的人。不是红包。</li>
+  <li><strong>一对一邀请，说清用途与频率。</strong> 拿到明确同意再拉群；不同意的人，给他另一个更轻的选择。</li>
+  <li><strong>第一周人工点燃。</strong> 每天至少一个真问题，前 20 条发言必须有人接。这段最累，也最不能省。</li>
+  <li><strong>第二周开始把回答者变成角色。</strong> 点名、给权限、给身份——第 3 讲讲这件事。</li>
+</ol>
+
+<p>下一讲处理冷启动之后立刻会遇到的问题：<strong>人多了，规矩怎么立</strong>。群规不是一份贴在公告里的法律文本，而是一套让成员知道「什么可以、什么不可以、越界了会怎样」的最小共识。</p>
+
+<p>
+  <strong>本讲主源：</strong>
+  <a href="https://a16z.com/books/the-cold-start-problem/" target="_blank" rel="noopener">Andrew Chen, The Cold Start Problem（a16z 官方书籍页）</a>——「原子网络」概念与冷启动的推进方式。
+  相关：<a href="../lessons/0001-community-goals-and-types.html">第 1 讲 · 社群的目标与类型</a> ·
+  <a href="../lessons/0003-rules-roles-governance.html">第 3 讲 · 规则、角色与治理</a> ·
+  <a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

@@ -1,0 +1,192 @@
+<!-- lc-lesson v1 -->
+<h1>数据素养：同一个名字，四个不同的数</h1>
+<p class="lc-lede">两个人都说「7 日留存 40% 左右」，一个算出 28%，一个算出 62%。这不是谁算错了，而是「留存」这个名字下面藏着四套口径。这一讲只解决一个问题：怎么在五分钟内判断两个数能不能比。</p>
+
+<p>先还原一个几乎每周都会发生的场面。周会上产品说：「新版本 7 日留存 41%，比上版提升 13 个点。」你手里的运营报表写着 28%。老板看向你，会议室安静了三秒。接下来通常有两种走向：要么你们开始争「谁的数据对」，要么有人出来打圆场说「口径不一样」。两种都没解决问题——<strong>下一次开会，同样的三秒钟还会再来一遍。</strong></p>
+
+<p>这一讲要给的，是把这三秒钟变成一次有效对话的方法。它不要求你会写 SQL，只要求你在看到任何一个百分比时，条件反射地问四个问题。</p>
+
+<h2>指标不是名字，是名字加四件套</h2>
+
+<p>行业里把「指标」当成一个词用，这是绝大多数争论的源头。一个能被计算的指标，实际由五部分组成：名字，以及四个必须被写下来的要素。</p>
+
+<dl>
+  <dt>分子</dt>
+  <dd>被计数的行为是什么。是「登录」，还是「打开过 App」，还是「完成了一次核心动作」？这三个词对应的数字可以差一倍。</dd>
+  <dt>分母</dt>
+  <dd>谁有资格被算进来。是当天新增用户，还是当天全部活跃用户，还是「注册且完成新手引导」的用户？</dd>
+  <dt>时间窗</dt>
+  <dd>从哪一刻算到哪一刻。自然日、滚动 24 小时、7×24 小时，三者不是一回事；跨时区时差一天，数字就会变。</dd>
+  <dt>去重与事件定义</dt>
+  <dd>按账号还是按设备去重；同一人一天来三次算一个还是三个；卸载重装算不算新人；内部账号与测试流量是否剔除。</dd>
+</dl>
+
+<p>把这四件套补上，一个指标才算「可计算、可比较、可复现」。缺任何一件，它就是一个形容词，不是证据。以最常用的次日留存为例，完整的写法应该是：</p>
+
+<pre>次日留存率 = 次日有「登录」行为的去重账号数
+           ÷ 首日新增的去重账号数 × 100%
+
+口径边界（必须同时写明）：
+· 回访事件：登录 / 打开 / 完成核心行为（三选一，全篇统一）
+· 时间窗：自然日（00:00–23:59，Asia/Shanghai）
+· 去重键：账号 ID；无账号体系时用设备 ID，并注明「跨端不合并」
+· 过滤：剔除内部员工账号、压测流量、机器人识别命中流量
+· 观察期：首日新增后第 2 个自然日，数据延迟 T+1</pre>
+
+<p>注意最后一行「数据延迟 T+1」。它看起来像工程细节，实际上决定了这个数能不能在周会上用——如果今天的留存要等两天才稳定，那么会上展示的「昨日留存」必然偏低，而没人会主动说明这一点。</p>
+
+<h2>一个名字，四个数：28%、41%、62%</h2>
+
+<p>下面这组数字是<strong>脱敏合成案例</strong>，只用于演示口径如何制造差异，不代表任何公司的真实数据。假设某产品某天新增 10,000 名去重用户，七天后，四个团队各自报出了自己的「7 日留存」：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">口径</th><th scope="col">分子（回访定义）</th><th scope="col">分母</th><th scope="col">结果</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A · 严格日活</td><td>第 7 个自然日当天有登录</td><td>首日新增 10,000</td><td>28%</td></tr>
+    <tr><td>B · 核心行为</td><td>7 日内任意一天完成过核心行为</td><td>首日新增 10,000</td><td>41%</td></tr>
+    <tr><td>C · 宽松打开</td><td>滚动 7×24 小时内有任意一次打开</td><td>首日新增 10,000</td><td>62%</td></tr>
+    <tr><td>D · 活跃为基</td><td>第 7 日当天有登录</td><td>第 7 日全部活跃用户</td><td>73%</td></tr>
+  </tbody>
+</table>
+
+<p>四个数都叫「7 日留存」，都算得没错。差别全在定义：A 要求「正好第 7 天来」，B 放宽成「这一周内来过一次」，C 连「打开」都算，D 干脆换了分母——从「当年新增的人」换成「今天还在的人」。<strong>D 是最危险的一种</strong>：分母里已经剔掉了流失用户，所以它衡量的不是留存，而是「今天来的人有多忠诚」，天然好看，天然不能用来判断产品变好还是变坏。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 250" role="img" aria-labelledby="fig-caliber-tree">
+    <title id="fig-caliber-tree">同一个留存指标名下的三条口径分叉：分子、分母、时间窗各自可以换一种定义</title>
+    <rect x="150" y="8" width="160" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="230" y="30" text-anchor="middle" fill="currentColor" font-size="13">「7 日留存」这个名</text>
+
+    <path d="M230 42 L80 92" stroke="currentColor" stroke-opacity="0.45"></path>
+    <path d="M230 42 L230 92" stroke="currentColor" stroke-opacity="0.45"></path>
+    <path d="M230 42 L380 92" stroke="currentColor" stroke-opacity="0.45"></path>
+
+    <rect x="20" y="92" width="120" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="80" y="112" text-anchor="middle" fill="currentColor" font-size="11">分子</text>
+    <text x="80" y="130" text-anchor="middle" fill="currentColor" font-size="10">登录？打开？核心行为？</text>
+
+    <rect x="170" y="92" width="120" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="230" y="112" text-anchor="middle" fill="currentColor" font-size="11">分母</text>
+    <text x="230" y="130" text-anchor="middle" fill="currentColor" font-size="10">新增？活跃？注册？</text>
+
+    <rect x="320" y="92" width="120" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="380" y="112" text-anchor="middle" fill="currentColor" font-size="11">时间窗</text>
+    <text x="380" y="130" text-anchor="middle" fill="currentColor" font-size="10">自然日？滚动 24 小时？</text>
+
+    <path d="M80 148 L230 186" stroke="currentColor" stroke-opacity="0.3"></path>
+    <path d="M230 148 L230 186" stroke="currentColor" stroke-opacity="0.3"></path>
+    <path d="M380 148 L230 186" stroke="currentColor" stroke-opacity="0.3"></path>
+
+    <rect x="140" y="186" width="180" height="34" rx="6" fill="currentColor" class="lc-svg-accent" fill-opacity="0.12" stroke="currentColor"></rect>
+    <text x="230" y="208" text-anchor="middle" fill="currentColor" font-size="12">一个具体的百分比</text>
+    <text x="230" y="242" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">同一个名字，最多能组合出十几个不同的数</text>
+  </svg>
+  <figcaption><b>怎么读：</b>名字在顶上，数字在底下，中间三条分叉每条都能换定义。争论「谁的数对」之前，先把三条分叉各自钉死；钉不死，两个数就都不是证据。</figcaption>
+</figure>
+
+<h2>三个最常见的分歧点</h2>
+
+<p>口径分歧不是无穷多种，实际工作里高频出现的只有三类。记住这三类，能覆盖大部分会议冲突。</p>
+
+<h3>一、新老用户混不混</h3>
+
+<p>「活跃用户数」涨了，可能是真的来了新人，也可能是老用户被一次推送唤回来了。这两件事对业务的含义完全不同：前者考验渠道，后者考验留存机制。<strong>只要分母里混着新老，这个数就无法归因到任何具体动作。</strong> 规范做法是任何关键指标都同时给出「新用户」和「老用户」两条线，或者至少声明这一版看的是哪一段。</p>
+
+<h3>二、自然日还是滚动窗口</h3>
+
+<p>「7 日留存」如果按自然日算，周一新增的用户只有 6 天半可以回访；按滚动 7×24 小时算，每个人都有完整 168 小时。前者会让周初新增的用户天然吃亏，后者更好比较，但计算成本高、跨时区麻烦。两种都能用，<strong>前提是全公司只用一种</strong>，并且在报表上写出来。</p>
+
+<h3>三、设备、账号还是「人」</h3>
+
+<p>没有登录体系的产品只能按设备去重，于是一个人换手机就算两个新人，卸载重装也算；有账号体系的产品按账号去重，于是一家人共用一个账号只算一个。这两个口径的「新增用户数」可以差出 20% 以上，CAC 因此也会差出 20%。<strong>换口径等于换分母，等于换所有比率的分母。</strong> 这一条在算钱的时候最要命，第 7 讲会具体算。</p>
+
+<h2>口径卡：一页纸，治一次会</h2>
+
+<p>解决口径分歧最有效的工具不是开会，是一张卡。每个进入周报的核心指标配一张，六个字段，写满一页 A4 就够。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">字段</th><th scope="col">写什么</th><th scope="col">反例（写了等于没写）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>指标名与英文名</td><td>唯一名称，避免「活跃」「日活」「DAU」混用</td><td>「活跃度」</td></tr>
+    <tr><td>计算式</td><td>分子、分母、乘 100% 与否</td><td>「按行业标准计算」</td></tr>
+    <tr><td>事件与去重</td><td>哪个埋点事件、按什么键去重、跨端是否合并</td><td>「取后台数据」</td></tr>
+    <tr><td>时间与过滤</td><td>时区、自然日或滚动、T+n 延迟、剔除名单</td><td>「实时」</td></tr>
+    <tr><td>数据源与 owner</td><td>哪张表、哪个看板、谁负责解释</td><td>「数据组」</td></tr>
+    <tr><td>已知偏差</td><td>这个口径天然会高估或低估什么</td><td>留空</td></tr>
+  </tbody>
+</table>
+
+<p>最后一行「已知偏差」是这张卡的灵魂。任何口径都有偏差，写出来就不是欺骗，藏起来才是。<strong>一张诚实的口径卡会主动说「这个数会把回流老用户算成新增，所以渠道归因一律不用它」</strong>——这种句子在跨部门会上比任何解释都管用。</p>
+
+<h2>现场五步：从争吵到同口径</h2>
+
+<p>有了卡，还需要一套在会议现场用的动作。顺序很重要，因为它决定对话是变成追责还是变成对齐。</p>
+
+<ol>
+  <li><strong>先承认两个数都可能对。</strong>「28% 和 41% 大概率不是谁错了，是我们算的不是一件事。」这句话能把对抗变成协作。</li>
+  <li><strong>问四件套，不问结论。</strong>「你这个 41%，分子是登录还是打开？分母是首日新增还是当天活跃？自然日还是滚动？」三个问题问完，分歧通常已经定位。</li>
+  <li><strong>找 owner，不找背锅的人。</strong>每个核心指标都该有一个能解释它的人。找不到 owner，说明这个指标本来就不该进周报。</li>
+  <li><strong>同口径重算一次。</strong>把两边数据放进同一个口径，当场算。差距如果还在，那才是真问题——可能是埋点、可能是时区、可能是数据延迟。</li>
+  <li><strong>把结论写进口径卡，并注明变更日期。</strong>口径是可以改的，但改口径必须留痕：哪天改的、为什么改、改之前之后的数不可直接比较。没有这一行，半年后所有人都会拿两个不可比的数做同比。</li>
+</ol>
+
+<blockquote>
+  <p>口径对齐的目标不是让两个数变成一个数，而是让所有人知道<strong>自己在看哪一个数</strong>。前者是权力，后者是素养。</p>
+</blockquote>
+
+<h2>一个公开的例子：工具默认口径就不一样</h2>
+
+<p>这不是某家公司内部的问题，连分析工具的文档都在提醒你口径由你定义。Amplitude 的留存文档把留存描述为「用户在触发某个起始事件之后回访的频率」，也就是说<strong>「起始事件」本身是参数</strong>；Mixpanel 的留存文档同样把「回访事件」和「留存类型」列为必须选择的设置。同一批用户，选「登录」还是选「完成核心行为」作为回访事件，算出来的曲线形状都不一样。</p>
+
+<p>这条公开资料（链接见文末）能支撑一个很实用的判断：<strong>当两个团队用不同工具、不同默认设置时，数字不一致是默认状态，一致才是巧合。</strong> 所以跨团队比较之前，先交换口径卡，而不是先交换截图。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>下面哪两个数可以直接比较？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>「7 日留存 41%」与「7 日留存 28%」</li>
+      <li><b>同一口径卡、同一时间窗下的「本周 41%」与「上周 38%」</b></li>
+      <li>「次日留存 62%」与「7 日留存 28%」</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>只有第二组同时满足「同定义、同分母、同窗口」，可以直接比。第一组名字相同但口径未知，第三组连时间窗都不同——次日留存天然高于 7 日留存，两者比较没有信息量。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>有人报「本月活跃率 73%，创历史新高」，最该先追问什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>这个月是不是做了拉新活动</li>
+      <li><b>分母是「本月全部活跃用户」还是「本月新增用户」</b></li>
+      <li>上个月的数字是谁报的</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>如果分母是「本月全部活跃用户」，这个比率衡量的是「来的人有多活跃」，把流失者排除在外，天生偏高且不能反映增长；如果分母是新增用户，才是真正的留存/活跃判断。先问分母，再谈高低。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>口径卡里「已知偏差」这一栏，正确的写法是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>留空，避免让人质疑数据质量</li>
+      <li>写「数据准确，仅供参考」</li>
+      <li><b>写明「回流老用户会被计入新增，渠道归因不使用此口径」</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>偏差写出来是披露，藏起来才是粉饰。具体到「这个数会在哪里失真、因此不能用于什么决策」，才是可执行的信息；「仅供参考」等于什么都没说。</p>
+  </details>
+</aside>
+
+<h2>把这一讲变成一个动作</h2>
+
+<p>回去挑一个你周报里最常用的指标，给它补一张口径卡。写的过程中你大概率会发现两件事：第一，你并不完全知道它是怎么算的；第二，知道之后你对它的信任度变了——可能更信，也可能从此不敢拿它下结论。两种结果都是进步，因为<strong>知道自己手里的证据有多硬，才谈得上用它做决定。</strong></p>
+
+<p>下一讲解决下一个问题：口径对齐之后，面对一个具体的业务问题，该选哪种分析——对比、分群、漏斗，还是留存。</p>
+
+<p><strong>推荐资料：</strong><a href="https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-interpret" target="_blank" rel="noopener">Amplitude Docs · Interpret your retention analysis</a>（留存曲线以「起始事件 + 回访事件」定义，说明口径是参数而非固定值）；<a href="https://docs.mixpanel.com/docs/reports/retention" target="_blank" rel="noopener">Mixpanel Docs · Retention</a>（留存报告必须选择回访事件与留存类型）。相关：<a href="../lessons/0002-four-basic-analyses.html">第 2 讲 · 四类基本分析</a> · <a href="../reference/0001-glossary.html">术语速查</a> · <a href="../MISSION.md">使命</a></p>

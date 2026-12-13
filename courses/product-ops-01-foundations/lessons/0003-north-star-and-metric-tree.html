@@ -1,0 +1,232 @@
+<!-- lc-lesson v1 -->
+<h1>北极星与指标树：把业务目标拆成能动手的指标</h1>
+<p class="lc-lede">「提升用户价值」不是目标，是一句愿望。这一讲给你两样工具：一个能代表用户价值的北极星指标，一棵能一路拆到「明天谁做什么」的指标树。</p>
+
+<h2>一、先看一个失败的「北极星」</h2>
+
+<p>脱敏合成案例。某内容平台年初定了一句口号：「今年做用户增长」。于是各部门的看板顶部都挂了一个数是——注册用户数。半年后注册数涨了 40%，日活几乎没动，销售抱怨线索质量下降，内容团队抱怨新来的人不看内容就走。</p>
+
+<p>问题不在执行，在指标选择。<strong>注册数衡量的是「有多少人尝试」，不是「有多少人获得了价值」。</strong> 它领先于价值、却与价值脱钩，于是全公司都在优化「让人点一下注册」，没人对「注册之后有没有用起来」负责。</p>
+
+<p>北极星指标（North Star Metric）要解决的就是这件事：用<strong>一个</strong>指标，让整个团队对「用户是否获得了核心价值」有共同的、可验证的答案。<a href="https://mixpanel.com/blog/north-star-metric/" target="_blank" rel="noopener">Mixpanel 的北极星指标指南</a>把它和指标树放在一起讲，这个组合是对的——单独一个数没有用，能拆开才有用。</p>
+
+<h2>二、好北极星的四个条件</h2>
+
+<p><strong>条件一：它衡量用户获得的价值，而不是公司收到的钱。</strong> 营收是结果，不是价值本身。一个常见的好指标是「每周完成一次核心行为的用户数」——它同时包含了规模与深度，且与营收高度相关。</p>
+
+<p><strong>条件二：它领先于营收。</strong> 如果指标要等财务结账才知道，它就只能做事后解释，不能做决策。好的北极星应该在用户付费之前就动。</p>
+
+<p><strong>条件三：团队能影响它。</strong> 「行业大盘」「宏观经济」不能当北极星，因为团队做什么都不改变它。这一条最容易被忽略：很多公司把「市场份额」当北极星，然后发现没人知道自己该做什么。</p>
+
+<p><strong>条件四：可持续，且不会被一次性动作拉爆。</strong> 补贴能在一个月内把交易额拉高，但北极星应该反映<strong>可持续的价值交换</strong>。否则每年双十一都会「完成全年目标」，然后三月回到原点。</p>
+
+<p>四条合起来，可以写成一句检验：<strong>这个数上升，是否意味着有更多用户、更频繁地、从产品里获得了他们真正想要的东西？</strong> 三个「更」缺一个，这个指标就不合格。</p>
+
+<h2>三、指标树：三层，别更多</h2>
+
+<p>北极星是结果，不可直接操作。要落地必须往下拆。经验上三层足够，四层就开始没人看：</p>
+
+<dl>
+  <dt>结果层（北极星）</dt>
+  <dd>一个数，月度更新，由业务负责人签字。例：每周完成核心行为的用户数。</dd>
+  <dt>驱动层（3–5 个）</dt>
+  <dd>通过乘除关系直接构成北极星的量。例：新增激活用户、留存用户、召回用户，或「用户数 × 人均频次」。</dd>
+  <dt>过程层（每个驱动 2–4 个）</dt>
+  <dd>具体动作能直接改变的比率。例：激活漏斗第三步转化率、推送点击率、召回券核销率。</dd>
+</dl>
+
+<p>拆解只有两种合法方式：<strong>乘法</strong>和<strong>加法</strong>。乘法表示「同时满足」，加法表示「来源相加」。任何不能用这两种关系写出来的拆解，都是话术，不是指标树。</p>
+
+<pre><code>北极星 = 周活跃买家数 × 人均周下单次数
+周活跃买家数 = 新增买家 + 留存买家 + 召回买家
+人均周下单次数 = 下单入口曝光次数 × 曝光到下单转化率</code></pre>
+
+<p>三层之外还要加一类<strong>护栏指标</strong>：它们不进树，但一旦恶化就要叫停。常见的护栏是退款率、投诉率、卸载率、客服工单量。护栏的作用是防止「把北极星做上去、把产品做坏」——第 8 讲讲的指标美化，大多是从护栏缺失开始的。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 660 330" role="img" aria-labelledby="fig-metric-tree">
+    <title id="fig-metric-tree">三层指标树：北极星、驱动指标与过程指标，旁挂护栏指标</title>
+
+    <rect x="220" y="20" width="220" height="56" rx="8" fill="currentColor" fill-opacity="0.12"></rect>
+    <text x="330" y="44" text-anchor="middle" font-size="13" fill="currentColor">北极星</text>
+    <text x="330" y="63" text-anchor="middle" font-size="11" fill="currentColor">周完成核心行为用户数</text>
+
+    <rect x="30" y="128" width="180" height="52" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="120" y="150" text-anchor="middle" font-size="12" fill="currentColor">新增激活用户</text>
+    <text x="120" y="168" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">拉新 × 激活率</text>
+
+    <rect x="235" y="128" width="180" height="52" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="325" y="150" text-anchor="middle" font-size="12" fill="currentColor">留存用户</text>
+    <text x="325" y="168" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">存量 × 留存率</text>
+
+    <rect x="440" y="128" width="180" height="52" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="530" y="150" text-anchor="middle" font-size="12" fill="currentColor">召回用户</text>
+    <text x="530" y="168" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">沉默池 × 召回率</text>
+
+    <path d="M300 76 L140 128" fill="none" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M330 76 L325 128" fill="none" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M360 76 L520 128" fill="none" stroke="currentColor" stroke-opacity="0.5"></path>
+
+    <text x="120" y="206" font-size="10" fill="currentColor" class="lc-svg-muted">激活漏斗第三步转化率</text>
+    <text x="120" y="222" font-size="10" fill="currentColor" class="lc-svg-muted">首周触达打开率</text>
+    <text x="325" y="206" font-size="10" fill="currentColor" class="lc-svg-muted">次周回访率</text>
+    <text x="325" y="222" font-size="10" fill="currentColor" class="lc-svg-muted">核心行为频次</text>
+    <text x="530" y="206" font-size="10" fill="currentColor" class="lc-svg-muted">召回券核销率</text>
+    <text x="530" y="222" font-size="10" fill="currentColor" class="lc-svg-muted">召回后 7 日留存</text>
+
+    <rect x="30" y="256" width="590" height="46" rx="6" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="5 4"></rect>
+    <text x="44" y="278" font-size="11" fill="currentColor" class="lc-svg-danger">护栏：退款率 · 投诉率 · 卸载率 · 客服工单量</text>
+    <text x="44" y="294" font-size="10" fill="currentColor" class="lc-svg-muted">不进树，但恶化即叫停</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从上往下是「为什么」到「怎么做」，每一层都能用乘法或加法说清与上一层的数量关系。最下面的护栏横条不属于树，它是一条警戒线。<strong>判断一棵树是否合格，只用一招：指着任意一个方框问「它涨了，北极星一定涨吗」，答不上来就是断链。</strong></figcaption>
+</figure>
+
+<h2>四、从 300 万到 330 万：一次真实的拆解</h2>
+
+<p>脱敏合成案例，数字只用于演示推理。某电商小团队年目标是把月成交额从 300 万做到 330 万，增幅 10%。当前的拆解是：</p>
+
+<pre><code>月成交额 = 月活跃买家 × 人均月订单数 × 客单价
+300 万  = 3 万人 × 2.0 单 × 50 元</code></pre>
+
+<p>目标差 30 万，有三条路，每条路的成本与副作用完全不同：</p>
+
+<ul>
+  <li><strong>拉买家：</strong>买家从 3 万到 3.3 万（+3000 人）。按获客成本 80 元算，需要 24 万元预算，而且新人首月订单数通常低于均值，实际需要拉更多人。</li>
+  <li><strong>提频次：</strong>人均月订单从 2.0 到 2.2（+10%）。路径是「让已买过的人想起你」：复购提醒、用完提醒、会员日。成本主要是触达与权益，量级在 3–5 万元。</li>
+  <li><strong>提客单：</strong>客单价从 50 到 55 元（+10%）。路径是搭售、满减门槛、组合装。风险是抬高门槛后部分用户放弃购买，需要用转化率做护栏。</li>
+</ul>
+
+<p>三条路都「能算」，但只有一条是当下的杠杆。判断依据不是哪个便宜，而是<strong>哪个指标当前的异常最明显</strong>。如果数据显示复购间隔的中位数是 41 天、而提醒触达只覆盖了 12% 的用户，那么频次这条路的「可动空间」最大；如果复购率已经很高、客单价却两年没变，那么搭售才有意义。</p>
+
+<p>这就是指标树的真正用途：<strong>它把「增长 10%」翻译成「三个可比较的选项」，然后让数据决定选哪个。</strong> 没有树的时候，团队会本能地选拉新，因为拉新最容易看到「新增人数」这个漂亮的数字——这正是第 8 讲要拆的指标美化。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">层级</th>
+      <th scope="col">例子</th>
+      <th scope="col">更新频率</th>
+      <th scope="col">谁看</th>
+      <th scope="col">用它做什么决策</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>北极星</td>
+      <td>周完成核心行为用户数</td>
+      <td>周 / 月</td>
+      <td>业务负责人</td>
+      <td>方向是否对、资源给谁</td>
+    </tr>
+    <tr>
+      <td>驱动层</td>
+      <td>新增激活、留存、召回</td>
+      <td>周</td>
+      <td>模块负责人</td>
+      <td>这个季度主攻哪一段</td>
+    </tr>
+    <tr>
+      <td>过程层</td>
+      <td>第三步转化率、打开率</td>
+      <td>日 / 周</td>
+      <td>执行同学</td>
+      <td>明天改哪个页面、发哪条消息</td>
+    </tr>
+    <tr>
+      <td>护栏</td>
+      <td>退款率、投诉率</td>
+      <td>日</td>
+      <td>全员</td>
+      <td>要不要叫停</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>五、不同业务的北极星长什么样</h2>
+
+<p>北极星没有通用答案，但有一组常见的正确形状。注意它们全都<strong>同时包含规模与深度</strong>，且都不是收入本身。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">业务类型</th>
+      <th scope="col">常见北极星</th>
+      <th scope="col">为什么不是收入</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>内容 / 社区</td>
+      <td>周消费内容并产生互动的用户数</td>
+      <td>广告收入受季节与单价影响，掩盖内容供给质量</td>
+    </tr>
+    <tr>
+      <td>电商</td>
+      <td>周完成支付的买家数（配客单价与复购）</td>
+      <td>GMV 可被大额单笔订单与补贴拉爆</td>
+    </tr>
+    <tr>
+      <td>SaaS / 工具</td>
+      <td>周完成核心工作流的活跃团队数</td>
+      <td>席位收入滞后于使用，且可被一次性年单垫高</td>
+    </tr>
+    <tr>
+      <td>本地服务</td>
+      <td>周完成履约订单数（配履约成功率）</td>
+      <td>补贴单与刷单会污染交易额，履约才是价值</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>表里最值得学的是「配」字：北极星几乎总需要一个<strong>深度维度</strong>或<strong>护栏维度</strong>做搭档。单看「买家数」会逼人拉低质流量，配上客单价与复购率才完整；单看「活跃团队数」会逼人开小号，配上核心工作流完成率才可信。</p>
+
+<p>另外要区分<strong>领先指标</strong>与<strong>滞后指标</strong>。留存率、复购率是滞后指标，等你看见它掉，问题已经发生了两个月；激活率、首周触达打开率是领先指标，能在当周就给出信号。北极星通常是滞后指标（它代表最终价值），所以指标树的下两层必须尽量选领先指标，否则整棵树只能事后复盘，不能事前干预。</p>
+
+<h2>六、四个常见错误</h2>
+
+<p><strong>错误一：北极星等于 KPI，于是被优化成数字游戏。</strong> 任何指标一旦成为考核目标，就会被向着「好看」的方向拉扯，这是古德哈特定律的通俗版本。解法不是换指标，而是配护栏、看队列、定期换口径（第 6、8 讲）。</p>
+
+<p><strong>错误二：树太大。</strong> 一张树上挂四十个指标，等于没有重点。经验值是驱动层不超过 5 个，过程层每个驱动不超过 4 个，超出的部分放进「诊断看板」，不进决策看板。</p>
+
+<p><strong>错误三：只拆不验。</strong> 拆解只保证「逻辑上成立」，不保证「数量上相关」。驱动指标涨了、北极星没动，说明拆解里有一环不是真因果。每个季度至少做一次回验：把过去四个季度的驱动指标与北极星做对照，看哪一环是断的。</p>
+
+<p><strong>错误四：北极星选得太抽象。</strong> 「用户满意度」「品牌影响力」这类指标没法算分子分母，也没法判断谁负责。判断标准很简单：<strong>能不能写出计算式、能不能指定一个数据源、能不能在两周内看到变化。</strong> 三条都不满足，它就不是指标，是口号。</p>
+
+<h2>七、决策链：从一句话到一个动作</h2>
+
+<ol>
+  <li><strong>写下业务目标</strong>，并补上时间与幅度：不是「增长」，而是「Q3 把月成交额从 300 万做到 330 万」。</li>
+  <li><strong>选北极星</strong>，用第二节四个条件逐条检验，写清计算式与数据源。</li>
+  <li><strong>做乘法/加法拆解</strong>，直到每个叶子都能被一个具体动作改变。</li>
+  <li><strong>算每条路的代价</strong>：需要多少预算、多少人力、多久见效、副作用是什么。</li>
+  <li><strong>用当前异常选杠杆</strong>：哪一环的差距最大、可动空间最大，就先动哪一环。</li>
+  <li><strong>加护栏</strong>，并约定叫停线：护栏跌破多少就停。</li>
+</ol>
+
+<p>这六步写下来不超过一页纸，但它能把「我们要努力」变成「我们这周改第三步的文案，因为它的转化率比同行低 12 个点」。第 7 讲会把这一页纸扩成完整的运营方案结构。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>某团队把「App 下载量」定为北极星。按本讲四个条件，最先不满足的是哪一条？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>团队无法影响下载量</li>
+      <li>下载量领先于营收太多</li>
+      <li><b>下载量不衡量用户是否获得价值</b></li>
+      <li>下载量更新频率太低</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>下载只是「尝试」，下载完可以立刻卸载。它满足「可影响」「领先营收」「可持续观察」，但不满足第一条：上升不意味着更多用户获得了价值。这正是注册数、下载量、页面浏览量这类「入口指标」不能当北极星的原因——它们衡量的是流量，不是价值交换。</p>
+  </details>
+</aside>
+
+<p>
+  <strong>延伸阅读：</strong>
+  <a href="https://mixpanel.com/blog/north-star-metric/" target="_blank" rel="noopener">Mixpanel · What is a North Star metric</a>
+  （含指标树与示例，本讲第二节的四个条件可与之对照）。
+  <a href="https://mixpanel.com/blog/product-metrics/" target="_blank" rel="noopener">Mixpanel · A Guide to Product Metrics</a>
+  —— 指标体系的分层思路。
+  相关：<a href="../lessons/0002-module-map.html">第 2 讲 · 模块地图</a> ·
+  <a href="../lessons/0006-metric-definitions-and-tracking.html">第 6 讲 · 口径与埋点</a> ·
+  <a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

@@ -1,0 +1,201 @@
+<!-- lc-lesson v1 -->
+<h1>样本量与显著性：为什么 500 人的「提升 30%」不能信</h1>
+<p class="lc-lede">小样本最容易产生两种幻觉：一个是「我发现了规律」，另一个是「这个规律显著」。这一讲不推导公式，只给你三个能当场用的直觉：波动有多大、p 值在说什么、要多少人才能看见你想看见的差异。</p>
+
+<p>先看一个<strong>脱敏合成案例</strong>。你同时投了两条渠道，各带来 500 个访客。A 渠道转化 26 人（5.2%），B 渠道转化 34 人（6.8%）。相对提升 31%，看起来 B 明显更好，于是你把预算全压到 B。一个月后全量投放，两条渠道的转化率都落在 5% 附近，B 甚至略低。</p>
+
+<p>这不是运气差，这是<strong>把噪声当成了信号</strong>。26 与 34 的差别，用统计的话说「完全可能由随机波动产生」；用运营的话说：<strong>你看到的不是渠道差异，是这两批人里恰好谁多点了一次。</strong> 这一讲要把这个判断变成你的本能。</p>
+
+<h2>一、波动有多大：先算一个区间，而不是一个点</h2>
+
+<p>任何一个比率都是一个估计，估计就有误差范围。误差范围的大小，主要由样本量决定。计算式如下（比率指标，样本量足够大时近似成立）：</p>
+
+<pre>标准误 SE = √( p × (1 − p) ÷ n )
+95% 置信区间 ≈ p ± 1.96 × SE
+
+其中 p = 观测到的比率，n = 样本量
+含义：如果重复做很多次同样的抽样，约 95% 的区间会包含真实值</pre>
+
+<p>把开头的数字代进去。A 渠道 p = 5.2%，n = 500：</p>
+
+<pre>SE = √(0.052 × 0.948 ÷ 500) ≈ √0.0000986 ≈ 0.0099（约 1 个百分点）
+95% 区间 ≈ 5.2% ± 1.9% → 3.3% ~ 7.1%</pre>
+
+<p>B 渠道同理，区间大约是 4.6% ~ 9.0%。<strong>两个区间大面积重叠</strong>，意味着「B 比 A 好」这个结论在数据上站不住：真实值完全可能是 A 高、B 低。两条渠道各 500 人，大约要差到一倍（5% 对 10%）才可能被稳定检出，分辨不了 1.6 个百分点。</p>
+
+<p>一个更直观的类比：抛硬币 20 次出现 12 次正面，看起来偏多，但在公平硬币下这并不罕见（约四分之一的机会）。渠道转化率是同一种东西——<strong>样本越小，「看起来的差异」里噪声占比越高。</strong></p>
+
+<h2>二、p 值：它回答的问题和你以为的不一样</h2>
+
+<p>几乎所有实验平台都会给一个 p 值，通常还配一句「p &lt; 0.05，结果显著」。这句话的含义常被理解反。</p>
+
+<blockquote>
+  <p>p 值的定义：<strong>假设两组其实没有差异</strong>，那么观测到当前这么大（或更大）差异的概率。</p>
+</blockquote>
+
+<p>注意它的前提是「假设没有差异」。所以 p 值小，只能说明「如果没有差异，这个结果很少见」，不能说明「有差异的概率是 95%」，更不能说明「这个改动有效」。三种最常见的误读：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">误读</th><th scope="col">错在哪</th><th scope="col">正确说法</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>p = 0.03，所以改动有效的概率是 97%</td><td>把「数据在无差异假设下出现的概率」当成「假设为真的概率」，方向反了</td><td>在「无差异」前提下，出现这种结果的可能性约 3%</td></tr>
+    <tr><td>p = 0.20，所以改动没用</td><td>样本不够时，真实存在的效果也会测不出来</td><td>这次没有足够证据说明有差异，不等于差异不存在</td></tr>
+    <tr><td>p &lt; 0.001，所以效果很大</td><td>p 值受样本量影响极大，样本够大时微小差异也会显著</td><td>显著只说明「不太可能是噪声」，效果大小要看效应量与区间</td></tr>
+  </tbody>
+</table>
+
+<p>公开资料（附链接）也在这个方向上给了明确提醒。美国统计学会 2016 年关于 p 值的声明列了若干原则，核心几条是：p 值不能衡量「假设为真的概率」，也不能衡量效应的大小或重要性；只按某个阈值做决定会丢失信息；研究应完整报告过程与所有结果。Nature Methods 上那篇《善变的 p 值会制造不可重复的结果》则从另一个角度说明问题：<strong>同一真实效应重复实验，p 值本身波动极大</strong>，一次显著、一次不显著是常态，因此更该报告效应量与置信区间，而不是只报一个 p。</p>
+
+<p>对运营的可操作结论只有一句：<strong>看到「显著」，接着问「差多少、区间多宽」。</strong> 只报显著性的实验报告，信息量接近于零。</p>
+
+<h2>三、样本量粗算：四个输入，一个经验式</h2>
+
+<p>要估算一次实验需要多少人，需要四个输入。它们缺一不可，且都必须在开跑前定：</p>
+
+<dl>
+  <dt>基线水平 p</dt>
+  <dd>对照组当前的指标值，比如转化率 5%。这是你唯一必须从数据里拿的输入。</dd>
+  <dt>最小可检测效应 MDE</dt>
+  <dd>你「值得为它做决定」的最小差异。注意是业务上值得，不是统计上能测。想检测 1% 相对提升，成本会高到不现实。</dd>
+  <dt>显著性水平 α</dt>
+  <dd>允许的假阳性率，通常 5%。它决定「没有差异时误报」的概率。</dd>
+  <dt>统计功效 1 − β</dt>
+  <dd>真有差异时能测出来的概率，通常 80%。它决定「有差异却漏报」的概率。</dd>
+</dl>
+
+<p>在 α = 5%（双侧）、功效 80% 的常用设定下，每组所需样本量有一个好记的近似式：</p>
+
+<pre>n ≈ 16 × p × (1 − p) ÷ δ²      （每组）
+
+p = 基线比率，δ = 绝对差异（不是相对百分比）
+常数 16 来自 2 × (1.96 + 0.84)²，对应双侧 5% 与 80% 功效</pre>
+
+<p>代入一个真实感更强的例子：基线转化率 5%，你希望检测「相对提升 20%」，也就是从 5% 到 6%，δ = 1 个百分点 = 0.01。</p>
+
+<pre>n ≈ 16 × 0.05 × 0.95 ÷ 0.01²
+  = 16 × 0.0475 ÷ 0.0001
+  = 7,600（每组，共约 15,200 人）</pre>
+
+<p>把 MDE 换一换，样本量的变化会让人清醒：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">想检测的相对提升</th><th scope="col">绝对差异 δ</th><th scope="col">每组所需样本（约）</th><th scope="col">现实含义</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>40%</td><td>2.0 个百分点</td><td>1,900</td><td>一周内多半能跑完</td></tr>
+    <tr><td>20%</td><td>1.0 个百分点</td><td>7,600</td><td>中小产品要跑两三周</td></tr>
+    <tr><td>10%</td><td>0.5 个百分点</td><td>30,400</td><td>多数团队跑不起，除非流量很大</td></tr>
+  </tbody>
+</table>
+
+<p><strong>样本量随 MDE 的平方反比增长</strong>：想把可检测的差异缩小一半，样本要翻四倍。这条规律解释了一个常见困境——「我们流量小，做不了实验」。准确说法是：流量小只能检测大改动，所以应该把实验设计得「狠」一点，而不是把结论说得「软」一点。</p>
+
+<p>这个式子的边界也要说清：它适用于比率型指标、两组样本量相等、双侧检验、95% 置信与 80% 功效；连续型指标（客单价、时长）要把 p(1−p) 换成方差；分流比例不是 50/50 时样本量还要上调。真实平台会给出更精确的计算器，但这个式子足够你在会上判断「这个实验根本不可能得出结论」。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 250" role="img" aria-labelledby="fig-mde-cost">
+    <title id="fig-mde-cost">想检测的效应越小，所需样本量按平方关系暴涨</title>
+    <line x1="70" y1="200" x2="440" y2="200" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="70" y1="200" x2="70" y2="20" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="255" y="232" text-anchor="middle" fill="currentColor" font-size="10">想检测的相对提升（基线 5%）</text>
+    <text x="24" y="115" fill="currentColor" font-size="10" transform="rotate(-90 24 115)">每组样本量</text>
+
+    <rect x="96" y="146" width="52" height="44" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="122" y="139" text-anchor="middle" fill="currentColor" font-size="9">1,900</text>
+    <text x="122" y="216" text-anchor="middle" fill="currentColor" font-size="9">40%</text>
+
+    <rect x="196" y="103" width="52" height="87" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="222" y="96" text-anchor="middle" fill="currentColor" font-size="9">7,600</text>
+    <text x="222" y="216" text-anchor="middle" fill="currentColor" font-size="9">20%</text>
+
+    <rect x="296" y="16" width="52" height="174" fill="currentColor" class="lc-svg-accent" fill-opacity="0.15" stroke="currentColor"></rect>
+    <text x="322" y="12" text-anchor="middle" fill="currentColor" font-size="9">30,400</text>
+    <text x="322" y="216" text-anchor="middle" fill="currentColor" font-size="9">10%</text>
+
+    <text x="368" y="120" fill="currentColor" font-size="9" class="lc-svg-muted">效应减半</text>
+    <text x="368" y="136" fill="currentColor" font-size="9" class="lc-svg-muted">样本翻四倍</text>
+    <text x="70" y="14" fill="currentColor" font-size="9" class="lc-svg-muted">柱高按样本量的平方根绘制（否则最小的一根看不见）</text>
+  </svg>
+  <figcaption><b>怎么读：</b>柱高代表每组需要的样本量。把可检测的差异从 20% 压到 10%，样本不是多一半，而是四倍。这张图决定了你「能做多大的实验」，而不是「能说多满的话」。</figcaption>
+</figure>
+
+<h2>四、偷看：为什么「每天都看看」会制造假阳性</h2>
+
+<p>很多团队的做法是：实验上线，每天打开看板，看到显著就停。这个动作在当前数据上很自然，在概率上很致命。</p>
+
+<p>公开资料（附链接）：Evan Miller 在《How Not To Run an A/B Test》里拆解了这个问题。反复检验同一份数据、一看到显著就停止，会系统性放大假阳性率。他给出的对照表是：如果实验中途看了 1 次、2 次、3 次、5 次、10 次，想让<strong>实际</strong>的假阳性率保持在 5%，你看到的报告值分别要做到 2.9%、2.2%、1.8%、1.4%、1.0%。换句话说，<strong>偷看十次之后，你以为的 1% 显著性，只相当于原本 5% 的严格度。</strong></p>
+
+<p>机制并不神秘：每一次检验都是一次「中奖机会」。数据在波动，多试几次，总有一次会落到显著区。这不是作弊，是概率的必然。</p>
+
+<p>三种处理方式，按推荐度排序：</p>
+
+<ol>
+  <li><strong>开跑前定好样本量与结束日期，中途只看健康度（分流比例、报错率），不看主指标。</strong> 最笨，也最可靠。</li>
+  <li><strong>如果业务必须提前止损，把「停」的规则也提前写死</strong>：护栏指标恶化到某阈值立即停，主指标不参与中途决策。</li>
+  <li><strong>使用平台提供的序贯检验或固定窗口分析</strong>，让「多次查看」被统计方法正确覆盖。这是工具能力的范畴，不是靠人肉纪律能替代的。</li>
+</ol>
+
+<h2>五、结果不显著时，该说什么</h2>
+
+<p>「不显著」是实验里最常见的结果，也是最容易被错误处理的结果。它至少对应三种完全不同的情况，动作也不同：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">真实情况</th><th scope="col">数据表现</th><th scope="col">正确动作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>确实没效果</td><td>样本足够、区间很窄、中心值贴近 0</td><td>放弃这个方向，把结论写进台账</td></tr>
+    <tr><td>有效果但样本不够</td><td>中心值朝预期方向、区间很宽</td><td>说「本次功效不足」，延长或重设计，不要宣布失败</td></tr>
+    <tr><td>效果很小且不重要</td><td>区间窄但整体贴近 0</td><td>即使显著也不值得做，把成本算给业务方看</td></tr>
+  </tbody>
+</table>
+
+<p>判断属于哪一种，看的是<strong>区间宽度与中心位置</strong>，不是 p 值。这也是本讲最实用的一句：<strong>要区间，不要二元结论。</strong> 「提升了 0.4 个百分点，95% 区间 −0.9 到 +1.7」和「提升了 0.4 个百分点，区间 0.1 到 0.7」是两条完全不同的信息，前者叫不知道，后者叫知道但很小。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>实验组转化率 6.0%，对照组 5.0%，p = 0.04。最合理的下一步是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>立即全量，因为已经显著</li>
+      <li><b>先看区间宽度、护栏指标与样本是否符合计划，再决定</b></li>
+      <li>再跑一周，直到 p 小于 0.01</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>p 值只说明「不太可能是噪声」，不说明效果多大、代价多少。需要看区间（可能宽到包含负值）、护栏（有没有用退款换转化）、以及是否按计划跑完（中途停会放大假阳性）。「再跑到更显著」属于偷看加码，只会让结论更不可信。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>基线转化率 10%，想检测相对提升 5%（即 0.5 个百分点），每组大约需要多少人？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>约 1,500 人</li>
+      <li><b>约 57,600 人</b></li>
+      <li>约 5,800 人</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>n ≈ 16 × 0.1 × 0.9 ÷ 0.005² = 1.44 ÷ 0.000025 = 57,600。小效应需要大样本，这是平方关系；1,500 人只够看 30% 以上的相对变化。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>团队每天看实验看板，第三天看到 p = 0.03 就宣布成功并全量。问题出在哪？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>样本量太小，应该至少一百万</li>
+      <li><b>反复检验后按单次标准判定，假阳性率被放大</b></li>
+      <li>p = 0.03 不够显著，应该等到 0.001</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>每天查看、看到显著就停，相当于做了多次检验却仍用单次 5% 的标准，实际错误率远高于 5%。正确做法是提前定好时长与样本量，中途只看健康度。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>就算样本够、p 值合规、区间也漂亮，结果仍然可能是错的。下一讲拆四种结构性的误读：新奇效应、多重比较、辛普森悖论、幸存者偏差。</p>
+
+<p><strong>推荐资料：</strong><a href="https://www.evanmiller.org/how-not-to-run-an-ab-test.html" target="_blank" rel="noopener">Evan Miller · How Not To Run an A/B Test</a>（偷看与提前停止如何放大假阳性，含查看次数对照表）；<a href="https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf" target="_blank" rel="noopener">American Statistical Association · Statement on p-Values (2016)</a>（p 值能说明什么、不能说明什么的六条原则）；<a href="https://www.nature.com/articles/nmeth.3288" target="_blank" rel="noopener">Halsey et al., “The fickle P value generates irreproducible results”, Nature Methods, 2015</a>（p 值的重复波动，及为何应报告效应量与区间）；<a href="https://www.evanmiller.org/ab-testing/sample-size.html" target="_blank" rel="noopener">Evan Miller · Sample Size Calculator</a>（把本讲的近似式换成精确值）。相关：<a href="../lessons/0003-hypothesis-and-experiment-design.html">第 3 讲 · 实验设计</a> · <a href="../lessons/0005-reading-experiment-results-wrong.html">第 5 讲 · 结果误读</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>

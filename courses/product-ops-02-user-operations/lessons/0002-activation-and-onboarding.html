@@ -1,0 +1,181 @@
+<!-- lc-lesson v1 -->
+<h1>激活：用户第一次真的用上了</h1>
+<p class="lc-lede">新用户没留下来，绝大多数时候不是被竞品抢走了，而是他没走到「第一次成功」那一步就放弃了——而你可能压根没在他放弃的那个位置埋点。</p>
+
+<p>上一讲解决「对谁做」，这一讲解决「在他生命的哪一段做」。新用户期是所有干预里性价比最高的一段：此时他还没形成习惯，一次顺畅的成功体验能改变后面几个月的走向；等到 30 天后再去召回，成本高一个量级，成功率低一个量级。</p>
+
+<h2>一、注册不是激活：先把「价值时刻」定义成可观测事件</h2>
+
+<p>先纠一个最常见的偷懒：把「注册成功」当激活。注册只是他同意试用，连产品长什么样都还不知道。<strong>激活（activation）指的是：用户第一次独立完成核心任务，并拿到他真正想要的那个结果。</strong> 这句话里有三个条件，缺一条都不算：</p>
+
+<dl>
+  <dt>独立 independent</dt>
+  <dd>不需要客服、销售、运营在旁边推着。要人扶才能完成的事，第一次没人扶就会卡住。</dd>
+
+  <dt>完成 completed</dt>
+  <dd>有一个用户自己认得出的结果：生成了一份报告、发出了第一条消息、跑通了第一次对账。点了按钮不算，看到结果才算。</dd>
+
+  <dt>可重复 repeatable</dt>
+  <dd>这个结果他明天还能自己再拿到一次。一次性的事件（如领新人礼包）不是激活，是促销。</dd>
+</dl>
+
+<p>按这三条筛一遍，很多被当成「激活指标」的东西会立刻出局：绑定手机号（是我们需要，不是他需要）、看完新手引导（看完不等于会用）、加了三个好友（数量是我们定的，不是他认的）。<strong>激活事件必须同时是「用户的价值」和「我们的可观测行为」</strong>，两头对不上就得重新找。</p>
+
+<h2>二、Aha 时刻：一个归因说法，不是一个指标</h2>
+
+<p>「Aha 时刻」这个词在行业里被用得很松，好像有个神秘瞬间，用户「啪」一下就懂了。工程上它不是时刻，是<strong>一组行为在某个时间窗内发生</strong>，而且是我们事后回看出「和长期留存强相关」的那一组。找它有三种做法，最好三种都用：</p>
+
+<ol>
+  <li><strong>对比法</strong>：把注册用户按「首周是否做过行为 X」切开，比较两组的 D30 留存。差得越大，X 越可能是激活行为。</li>
+  <li><strong>时序法</strong>：看同一批人「首次做 X 之前」和「之后」的活跃变化。如果做 X 之后活跃度跳一级并维持住，X 更像原因；如果做 X 的人之前就已经很活跃，X 可能只是结果。</li>
+  <li><strong>定性法</strong>：直接问留下来的人「你什么时候觉得这东西对你有用」，要具体场景，不要「一开始就觉得不错」。</li>
+</ol>
+
+<p>三种做法的共同产物是一句可检验的假设，例如：「注册后 7 天内，独立完成一次真实任务（不是样例数据）的用户，后续留存显著更高」。然后才是算指标——</p>
+
+<pre>激活率 = 窗口内完成激活事件的注册用户数 ÷ 同期注册用户数
+窗口 = 注册后 N 天（N 由业务周期定，不是拍 7）
+分母口径 = 同期 cohort，剔除内部账号、机器流量、重复注册</pre>
+
+<p>最常见的口径错，是<strong>分子分母不同期</strong>：拿「今天完成激活的人数」除以「今天注册的人数」。这两个数根本不属于同一批人，得出的比率既不是转化率也不是留存率，只是两个日活的比值。正确做法是锁定一个注册日 cohort，等窗口结束再算——<strong>等不了窗口就别报这个数</strong>。</p>
+
+<h2>三、相关不是因果：三种会让你白忙一场的偏差</h2>
+
+<p>「做过 X 的人留存更高」这句话，几乎永远成立，因为<strong>它可能是自我选择的结果</strong>：本来就是高意愿的人才会去做 X。三种偏差要分别处理：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">偏差</th><th scope="col">长什么样</th><th scope="col">怎么削弱它</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>自我选择</td>
+      <td>愿意填完整资料的人，本来就更想用</td>
+      <td>看剂量反应：做得越多留存越好吗？只有「做/不做」两档很难排除选择效应</td>
+    </tr>
+    <tr>
+      <td>反向因果</td>
+      <td>不是做 X 导致留存，是要留下来的人才会做 X</td>
+      <td>比时间顺序：X 是否稳定早于留存分化；用首次 X 的日期对齐时间轴</td>
+    </tr>
+    <tr>
+      <td>幸存者</td>
+      <td>只分析了还在的人，走了的人没数据</td>
+      <td>把流失用户也放进样本；按注册 cohort 完整取数，不要按「当前活跃」筛</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>如果条件允许，最干净的证据来自<strong>外生变化</strong>：入口改版、引导流程重做、某渠道突然放量。这类变化不挑人，前后的对比才接近因果。做不到实验，就至少做到「时间顺序 + 剂量反应 + 多 cohort 复现」三条同时成立。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 260" role="img" aria-labelledby="fig-activation-evidence">
+    <title id="fig-activation-evidence">验证 Aha 假设需要三类证据：对比、时序、剂量</title>
+    <rect x="20" y="24" width="130" height="60" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="85" y="48" text-anchor="middle" fill="currentColor" font-size="12" class="lc-svg-accent">对比</text>
+    <text x="85" y="68" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">做X与不做X</text>
+
+    <rect x="165" y="24" width="130" height="60" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="230" y="48" text-anchor="middle" fill="currentColor" font-size="12" class="lc-svg-accent">时序</text>
+    <text x="230" y="68" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">X之前与之后</text>
+
+    <rect x="310" y="24" width="130" height="60" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="375" y="48" text-anchor="middle" fill="currentColor" font-size="12" class="lc-svg-accent">剂量</text>
+    <text x="375" y="68" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">做得越多越好吗</text>
+
+    <path d="M85 84 L85 118 L230 118" fill="none" stroke="currentColor" stroke-opacity="0.45"></path>
+    <path d="M230 84 L230 118" fill="none" stroke="currentColor" stroke-opacity="0.45"></path>
+    <path d="M375 84 L375 118 L230 118" fill="none" stroke="currentColor" stroke-opacity="0.45"></path>
+
+    <rect x="90" y="118" width="280" height="52" rx="8" fill="currentColor" fill-opacity="0.1" class="lc-svg-accent"></rect>
+    <text x="230" y="140" text-anchor="middle" fill="currentColor" font-size="12">三条同时成立，才敢写进假设</text>
+    <text x="230" y="158" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">缺一条，先当「相关」用，别当「原因」用</text>
+
+    <path d="M230 170 L230 206" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#act-arrow)"></path>
+    <text x="230" y="226" text-anchor="middle" fill="currentColor" font-size="12">用最小改动去试：改一处、看一组</text>
+    <defs>
+      <marker id="act-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>左边三格是证据的来源，中间是判定门槛。<strong>只有对比、时序、剂量都指向同一个行为，你才有资格说「这个是激活行为」</strong>；否则你只是找到了一个和留存同向的伴随现象，照着它做引导，可能一点用都没有。</figcaption>
+</figure>
+
+<h2>四、断点诊断：不懂、不能、不想</h2>
+
+<p>激活率低，问题一定卡在某一步。把漏斗按步骤拆开，别只看首尾两个数。每一步至少看三个量：<strong>步骤转化率、步骤耗时、以及「走到这一步但没继续」的人后来还回不回来</strong>。回访率是关键——他今天没走完，明天回来接着走，那叫摩擦；他从此不来了，那叫流失。</p>
+
+<p>断点归三类，修法完全不同，搞错类别会白改一版：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">断点类型</th><th scope="col">典型症状</th><th scope="col">修法</th><th scope="col">不该做什么</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>不懂（信息缺失）</td>
+      <td>停留很久、反复返回、同一页反复看</td>
+      <td>补说明、给示例、给预期（几步、多久）</td>
+      <td>加更多引导气泡（会让他更晕）</td>
+    </tr>
+    <tr>
+      <td>不能（能力 / 权限 / 等待）</td>
+      <td>报错退出、卡在审核、卡在等待</td>
+      <td>去掉前置条件、给模板、把等待变可感知</td>
+      <td>发券催他（他缺的不是动机）</td>
+    </tr>
+    <tr>
+      <td>不想（动机不足）</td>
+      <td>看一眼就走，步骤本身很顺</td>
+      <td>换承诺：先给结果再看要不要继续</td>
+      <td>优化按钮文案（顺的流程再顺也没用）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>（脱敏合成案例）</strong>某 B 端协作工具发现注册后「导入历史数据」这一步流失严重。第一反应是加引导视频，没用。把失败事件拉出来看，多数人卡在文件格式校验报错，而报错只写「格式不正确」。这不是「不懂」，是「不能」：用户手上只有从旧系统导出的、字段名不一样的表。改法是给三份真实可用的样例文件、把校验错误定位到具体行列、允许先跳过导入进入空环境试用。同类问题的通用判据是：<strong>把「他需要先做什么才能用上」这条前置链缩短一米，比在原有链上做十版文案都有效。</strong></p>
+
+<h2>五、第一次成功的三条设计原则</h2>
+
+<p>onboarding 的目标不是「让他看完」，是「让他成功一次」。三条原则，按优先级排：</p>
+
+<ol>
+  <li><strong>先给结果，再要输入。</strong> 能预填就预填，能示例就示例，能演示就演示。要用户先填五个字段才能看到价值，等于让他先付款再试吃。</li>
+  <li><strong>把必要步骤压到最少，把非必要信息后置。</strong> 区分「没有它就不能产生价值」和「我们想知道」：手机号、公司规模、使用场景，多数属于后者，放到他成功之后、有理由填写的时候再问。</li>
+  <li><strong>成功要有明确反馈，失败要有出路。</strong> 用户得知道「成了」，还得知道「没成的话下一步点哪」。失败没有出口的流程，用户只能用退出键当出口。</li>
+</ol>
+
+<h2>六、验收：激活率涨了，就说明做对了吗</h2>
+
+<p>不一定。<strong>激活率是一个可被替换的指标</strong>：把激活事件选得更容易达成（从「完成一次真实任务」改成「点开任务页」），比率立刻好看，但留存一点不动。所以验收必须成对看：</p>
+
+<ul>
+  <li><strong>激活组与未激活组的留存差有没有扩大</strong>——扩大，说明你优化的是真行为；不变，说明你只是把一个无关动作做得更容易了。</li>
+  <li><strong>整体 cohort 留存曲线有没有上移</strong>——注意是分 cohort 的曲线，不是当日 DAU。DAU 会被投放和活动带偏，cohort 曲线才反映产品本身留人的能力。</li>
+</ul>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>「我们在引导页加了一个 30 秒视频，这周激活率从 34% 涨到 41%，说明引导有效。」这句话最该被质疑的地方是哪里？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>分子分母不同期，且没看这周之后这批人的留存</b></li>
+      <li>30 秒视频太长，用户会跳过，所以数字一定是错的</li>
+      <li>激活率应该用活跃用户数当分母，而不是注册用户数</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>「这周激活率」如果分子是本周完成激活的人数、分母是本周注册的人数，那就是两个不同 cohort 的比值；同时，激活率上涨必须配着 cohort 留存上移才成立，否则可能只是把激活事件改容易了。视频长短是设计问题，不能反推数字错；分母用活跃用户更是错——那样算的是「活跃用户里有多少完成了激活」，与新增转化无关。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>激活之后紧接着的是最陡的一段留存曲线。下一讲处理：为什么前 7 天那么关键、提醒到底有没有用、以及怎么用 holdout 证明「不是我把本来会回来的人搬过来」。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="https://www.nngroup.com/articles/onboarding-tutorials/" target="_blank" rel="noopener">NN/g · Onboarding Tutorials vs. Contextual Help</a>（讲引导式教程与场景化帮助的取舍，正好对应「先教」还是「在用的时候帮」）；
+  <a href="https://www.interaction-design.org/literature/article/google-s-heart-framework-for-measuring-ux" target="_blank" rel="noopener">IxDF · Google’s HEART Framework for Measuring UX</a>（HEART 五维的可读综述；原始论文为 Rodden、Hutchinson、Fu 在 CHI 2010 发表的 “Measuring the User Experience on a Large Scale”，第 10 讲还会用到）。
+  <strong>课程内：</strong><a href="../lessons/0001-segmentation-and-rfm.html">第 1 讲 · 分层</a> ·
+  <a href="../lessons/0003-retention-interventions-and-habits.html">第 3 讲 · 留存干预</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a>
+</p>

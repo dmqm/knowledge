@@ -33,7 +33,22 @@
       "description": "训练判断力,把对的东西做出来",
       "order": 3,
       "color": "mind",
-      "courses": ["thinking-fast-and-slow", "product-for-engineers"]
+      "courses": ["thinking-fast-and-slow"]
+    },
+    {
+      "name": "产品与运营",
+      "description": "从判断做什么到把用户做起来",
+      "order": 3.5,
+      "color": "mind",
+      "courses": [
+        "product-for-engineers",
+        "product-ops-01-foundations",
+        "product-ops-02-user-operations",
+        "product-ops-03-content-operations",
+        "product-ops-04-activity-operations",
+        "product-ops-05-growth-experiments",
+        "product-ops-06-community-operations"
+      ]
     },
     {
       "name": "心理学",
@@ -132,6 +147,17 @@
   ],
   "series": [
     {
+      "name": "产品运营",
+      "courses": [
+        "product-ops-01-foundations",
+        "product-ops-02-user-operations",
+        "product-ops-03-content-operations",
+        "product-ops-04-activity-operations",
+        "product-ops-05-growth-experiments",
+        "product-ops-06-community-operations"
+      ]
+    },
+    {
       "name": "心理学",
       "courses": [
         "psychology-01-foundations",
@@ -221,6 +247,32 @@
     "product-for-engineers": {
       "tags": ["产品思维", "需求", "工程师"],
       "summary": "让工程师判断该不该做、值不值得做"
+    },
+    "product-ops-01-foundations": {
+      "tags": ["运营体系", "指标", "入门"],
+      "summary": "把运营目标拆成指标树与可执行动作"
+    },
+    "product-ops-02-user-operations": {
+      "tags": ["用户运营", "留存", "分层"],
+      "summary": "分层、激活、留存与召回的用户生命周期运营",
+      "related": ["product-for-engineers"]
+    },
+    "product-ops-03-content-operations": {
+      "tags": ["内容运营", "选题", "分发"],
+      "summary": "管好内容的供给、匹配与消费三段"
+    },
+    "product-ops-04-activity-operations": {
+      "tags": ["活动运营", "策划", "复盘"],
+      "summary": "从策划到风控复盘做一场可控的活动"
+    },
+    "product-ops-05-growth-experiments": {
+      "tags": ["数据分析", "增长", "实验"],
+      "summary": "读懂实验与漏斗,用数据推动决策",
+      "related": ["thinking-fast-and-slow"]
+    },
+    "product-ops-06-community-operations": {
+      "tags": ["社群运营", "私域", "转化"],
+      "summary": "从冷启动到规模化运营社群与私域"
     },
     "glucose-revolution": {
       "tags": ["血糖", "饮食", "健康"],

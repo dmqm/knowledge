@@ -1,0 +1,182 @@
+<!-- lc-lesson v1 -->
+<h1>看板：让数字触发动作，而不是装饰墙面</h1>
+<p class="lc-lede">一块好看看板的标准不是「信息全」，而是「看到某个数时，有人知道该做什么」。这一讲解决三件事：指标怎么分层、异常怎么报、报表凭什么让人信。</p>
+
+<p>先看一个<strong>脱敏合成案例</strong>。团队花了两个月搭了一块「经营看板」，四十二个数字，六个图表，配色讲究。上线三周后，日活跌了 12%，没人发现——因为所有人都只盯着最上面那个 GMV，而 GMV 那周恰好被一场促销撑住了。等客服反馈「用户说打不开」时，已经是第五天。</p>
+
+<p>这块看板的问题不是做得不好看，是<strong>没有分层、没有阈值、没有责任人</strong>。它是一张报表，不是一个工具。这一讲把看板拆成三个可执行的部分：结构、报警、可信度。</p>
+
+<h2>一、指标分层：一屏只能有一个主角</h2>
+
+<p>看板的第一原则是「一屏一个决策」。要做到这一点，指标必须分层，而且每一层只回答一类问题。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">层级</th><th scope="col">数量</th><th scope="col">回答的问题</th><th scope="col">更新频率</th><th scope="col">负责人</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>L0 北极星</td><td>1 个</td><td>这门生意整体是否在变好</td><td>周 / 月</td><td>业务负责人</td></tr>
+    <tr><td>L1 一级驱动</td><td>3–5 个</td><td>北极星由哪几个可拆的因子构成</td><td>日 / 周</td><td>各模块负责人</td></tr>
+    <tr><td>L2 诊断指标</td><td>每流程 2–4 个</td><td>某个环节具体卡在哪</td><td>日</td><td>一线运营</td></tr>
+    <tr><td>L3 护栏与质量</td><td>3–6 个</td><td>有没有用坏处换好处、数据管道是否健康</td><td>日 / 实时</td><td>值班人</td></tr>
+  </tbody>
+</table>
+
+<p>分层的判据是<strong>可拆性</strong>：L0 必须能被 L1 用乘法或加法解释，L1 必须能被 L2 解释。比如「月复购用户数 = 上月活跃用户 × 复购率」，那么复购率就是 L1；复购率再拆成「首购后 30 天回访率 × 回访后下单率」，这两个就是 L2。拆不动的地方，说明你还没理解这个指标（回链 `product-ops-01-foundations` 的指标树）。</p>
+
+<p>L3 里最容易被忽略的是<strong>数据健康指标</strong>：关键事件的上报量、埋点延迟、空值率。它们不是业务指标，但决定了上面三层能不能信。案例里那个「日活跌 12%」，如果 L3 有一条「登录事件上报量」的监控，五分钟就能发现是埋点断了，而不是用户跑了。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 450 260" role="img" aria-labelledby="fig-metric-pyramid">
+    <title id="fig-metric-pyramid">指标分层金字塔：北极星、一级驱动、诊断指标、护栏与数据健康</title>
+    <polygon points="225,16 285,72 165,72" fill="currentColor" class="lc-svg-accent" fill-opacity="0.15" stroke="currentColor"></polygon>
+    <polygon points="165,76 285,76 320,132 130,132" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.5"></polygon>
+    <polygon points="130,136 320,136 356,192 94,192" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></polygon>
+    <polygon points="94,196 356,196 392,248 58,248" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.5"></polygon>
+
+    <text x="225" y="62" text-anchor="middle" fill="currentColor" font-size="10">L0 北极星（1 个）</text>
+    <text x="225" y="108" text-anchor="middle" fill="currentColor" font-size="10">L1 一级驱动（3–5 个，可乘可加）</text>
+    <text x="225" y="168" text-anchor="middle" fill="currentColor" font-size="10">L2 诊断指标（每流程 2–4 个）</text>
+    <text x="225" y="226" text-anchor="middle" fill="currentColor" font-size="10">L3 护栏 + 数据健康</text>
+    <text x="410" y="230" fill="currentColor" font-size="9" class="lc-svg-muted">先看这层</text>
+  </svg>
+  <figcaption><b>怎么读：</b>越往下越具体、越接近能动手的地方。看板上通常只放 L0 与 L1 的一屏，L2/L3 点进去看。倒过来放（一屏 40 个 L2）就是一块没人看的墙。</figcaption>
+</figure>
+
+<h2>二、看板分三类，别混成一块</h2>
+
+<p>公开资料：NN/g 的文章把数据看板分成两类——<strong>运营看板</strong>（operational，实时传达关键状态，供值班与监控）与<strong>分析看板</strong>（analytical，帮助探索与比较，供分析与决策）。这个区分对我们很有用，因为两者对更新频率、精度、交互的要求完全相反。</p>
+
+<dl>
+  <dt>运营看板（监控）</dt>
+  <dd>日更或实时；只放少数关键指标与阈值；目标是「异常时有人被叫醒」。它的敌人是信息过载。</dd>
+  <dt>分析看板（诊断）</dt>
+  <dd>按需更新；支持下钻、分群、对比；目标是「回答一个具体问题」。它的敌人是固定不变。</dd>
+  <dt>汇报看板（叙事）</dt>
+  <dd>周/月更新；围绕一个结论组织，通常只有 3–5 个图；目标是「让读者同意一个判断」。它的敌人是「什么都放」。 </dd>
+</dl>
+
+<p>三类混在一起的典型症状：一块看板既有实时大屏的数字，又有几十个下钻切片，还配了一段季度总结。<strong>结果是谁都不满意</strong>——值班的人嫌它慢，分析的人嫌它浅，老板嫌它长。正确做法是拆成三块，用链接互相跳转。</p>
+
+<h2>三、异常检测：三种方法，三种代价</h2>
+
+<p>「异常」的定义不是「数字变了」，而是「变化超出了这个指标的正常波动范围」。判断正常范围，有三类方法，成本和误报率各不相同。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">方法</th><th scope="col">怎么做</th><th scope="col">优点</th><th scope="col">代价</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>静态阈值</td><td>低于 X 或高于 Y 就报警</td><td>简单、可解释、几乎不误报（如果阈值定得对）</td><td>业务有季节性时会大量误报或漏报；阈值需要随规模调整</td></tr>
+    <tr><td>同比 / 环比带</td><td>和上周同一天、上月同期比，超出 ±N% 报警</td><td>自动吸收周内规律与部分季节性</td><td>遇到大促、发版、竞品动作会误报；N 的选择很主观</td></tr>
+    <tr><td>统计模型</td><td>用历史数据拟合正常波动范围，超出预测区间报警</td><td>能处理季节性与趋势，适合波动大的指标</td><td>需要历史数据；模型本身会漂移；解释成本高</td></tr>
+  </tbody>
+</table>
+
+<p>公开资料：Datadog 的异常监控文档把算法分成 basic、agile、robust 三类，并支持按小时、日、周设置季节性——这正是「统计模型」路线的典型实现：<strong>先学会这个指标在正常情况下的形状，再判断当前值偏不偏。</strong> 它比静态阈值聪明，但也更依赖历史数据的质量与稳定性。</p>
+
+<p>选哪种，取决于两个成本：<strong>误报成本</strong>（半夜叫醒人、消耗信任）与<strong>漏报成本</strong>（真出事了没人知道）。支付、登录这类指标漏报代价极高，宁可误报；内容点击率这类指标误报代价高，宁可迟钝一点，用日级同比。</p>
+
+<h3>报警必须有响应规则</h3>
+
+<p>没有响应规则的报警等于噪音。每条报警至少写清四件事：</p>
+
+<ol>
+  <li><strong>谁看</strong>：具体到角色或人，不是「数据组」。</li>
+  <li><strong>多久内看</strong>：15 分钟、1 小时、次日？不同指标差别很大。</li>
+  <li><strong>先看什么</strong>：第一步永远是查数据管道（上报量、延迟、空值），再谈业务。案例里那 12% 的「下跌」就是管道问题。</li>
+  <li><strong>升级路径</strong>：确认是业务问题后，找谁、多久内、做什么（回滚、限流、发公告）。</li>
+</ol>
+
+<h2>四、报表可信度：五个问题</h2>
+
+<p>一块看板要被信任，必须能通过五个问题的检验。任何一个答不上来，它就只能当装饰。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">问题</th><th scope="col">不合格的表现</th><th scope="col">合格的做法</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>口径在哪</td><td>只有指标名，没有定义</td><td>每个指标链接到口径卡（第 1 讲）</td></tr>
+    <tr><td>数据多新</td><td>不标更新时间和延迟</td><td>标注「T+1，每日 08:00 更新」</td></tr>
+    <tr><td>分母是什么</td><td>只给百分比，不给基数</td><td>同时显示分子分母，或至少显示样本量</td></tr>
+    <tr><td>口径变过吗</td><td>改了定义没记录，曲线出现断点</td><td>在看板上标「口径变更」，并提供新旧对照</td></tr>
+    <tr><td>能复现吗</td><td>没人知道数从哪张表来</td><td>附数据源、SQL、 owner</td></tr>
+  </tbody>
+</table>
+
+<p>第四条的破坏力最大。口径悄悄改了，曲线会在某天出现一个「台阶」；如果没人标注，三个月后所有人都会把这个台阶解释成业务变化。<strong>口径变更必须留痕，这不是流程洁癖，是防止团队集体记忆出错。</strong></p>
+
+<h2>五、一屏的信息设计</h2>
+
+<p>看板的视觉设计不需要美学天赋，只需要尊重两个事实：人眼先看到「位置、长度、颜色」，后看到「数字」；人一次只能比较有限的数量。</p>
+
+<ul>
+  <li><strong>用位置和长度编码大小，不要用面积和角度</strong>。柱状图、折线图比饼图、气泡图更容易比较——NN/g 关于仪表盘的文章专门讨论了「线性 vs 面积」的差别，结论是线性编码更利于精确比较。</li>
+  <li><strong>颜色只用来表达状态</strong>（正常/警告/异常），不要用来装饰分类。超过五种颜色，读者就记不住了。</li>
+  <li><strong>每个数字都配一个基准</strong>：上周同期、目标值、或阈值。孤立的数字没有意义，「转化率 4.2%」不如「4.2%，上周 4.5%，目标 4.8%」。</li>
+  <li><strong>一屏不超过三个「主角」</strong>。其余全部下钻。</li>
+</ul>
+
+<p>公开资料：NN/g 的文章还提到「前注意属性」（preattentive attributes）——颜色、大小、位置这些在意识之前就被处理的视觉特征。用它们来标记「需要立刻注意的东西」，比用加粗文字有效得多。这也解释了为什么「一屏全红」的看板等于没有报警：当所有东西都在喊，就没有东西在喊。</p>
+
+<h2>六、从看板到动作：一张值班卡</h2>
+
+<p>最后给一个可落地的形式。每块运营看板配一张「值班卡」，一页纸：</p>
+
+<pre>看板名称 / 链接 / 更新频率
+核心指标与阈值：
+· 登录成功率 &lt; 98% → 立即查管道与网关
+· 支付成功率 &lt; 90% → 15 分钟内升级到支付负责人
+· 日活环比 &lt; −10% → 先查上报量，再查渠道
+· 退款率 &gt; 3% → 当日汇总，次日复盘
+响应人：工作日 A / 周末 B
+升级路径：一线 → 模块负责人 → 值班经理
+已知误报场景：大促首日、发版窗口、第三方统计延迟</pre>
+
+<p>这张卡的价值在于<strong>把「看数据」变成「执行规则」</strong>。没有它，看板只是一个需要解释的屏幕；有了它，任何人值班都能做出大致正确的第一反应。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>日活突然跌 12%，值班第一步应该做什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>立刻通知老板，准备危机公关</li>
+      <li><b>先查上报量与数据管道，确认不是采集问题</b></li>
+      <li>马上上线一个拉活活动</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>数据异常的第一嫌疑永远是管道：埋点、上报、延迟、空值。确认数据为真之后，再按分群与漏斗定位业务原因。跳过管道检查，很容易对着一个假数字做真决策。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>「支付成功率低于 90% 就报警」属于哪种异常检测方法？它的主要缺点是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>统计模型；缺点是解释成本高</li>
+      <li><b>静态阈值；缺点是业务规模或结构变化后阈值会失准</b></li>
+      <li>同比带；缺点是遇到大促会误报</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>固定数值就是静态阈值，简单可靠、几乎不误报，但它假设「正常范围不变」。当支付方式结构变化、新增渠道上线时，90% 可能已经不代表异常，需要定期校准。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>看板上某指标曲线在某天出现一个台阶，之后保持在新水平。最该先确认什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>是不是用户行为发生了永久变化</li>
+      <li><b>是不是口径或数据源在那天改过</b></li>
+      <li>是不是竞品那天做了什么</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>「一次性台阶后维持」是口径变更、埋点改版、数据源切换的典型形状；业务变化通常更平滑，或有可解释的事件。先查变更记录，再谈业务解释。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>看板解决了「看见」，但推动一个决定还需要「讲清楚」。最后一讲讲怎么用数据汇报：结论先行、反例预案、向上沟通。</p>
+
+<p><strong>推荐资料：</strong><a href="https://docs.datadoghq.com/monitors/types/anomaly/" target="_blank" rel="noopener">Datadog Docs · Anomaly Monitor</a>（basic / agile / robust 三类算法与季节性设置，作为模型型异常检测的实例）；<a href="https://www.nngroup.com/articles/dashboards-preattentive/" target="_blank" rel="noopener">NN/g · Dashboards: Making Charts and Graphs Easier to Understand</a>（运营看板与分析看板的区分、前注意属性、线性与面积编码）。相关：<a href="../lessons/0001-metric-definitions-and-alignment.html">第 1 讲 · 口径</a> · <a href="../lessons/0010-data-storytelling-and-decisions.html">第 10 讲 · 汇报</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>
