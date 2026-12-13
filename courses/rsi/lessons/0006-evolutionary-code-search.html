@@ -2,6 +2,48 @@
   <h1>进化搜索代码：FunSearch 与 AlphaEvolve</h1>
   <p class="lc-lede">一句话目标：读完这一讲，你能说清「LLM 提议 + 进化选择」这套循环的五个部件、为什么它只能用在「目标可精确评估」的地方，以及一个 56 年未动的数字是怎么被 15 次变异推过去的。</p>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：引子：49 到 48，走了 56 年 → 机制：五个部件，一个环 → 真实案例一：FunSearch 在 cap set … → 真实案例二：AlphaEvolve 的四个数字 → 决策链：什么样的目标能用它 → 失败模式：五种把产线开进沟里的方式</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">引子：49 到 48，走了 56 年</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">机制：五个部件，一个环</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">真实案例一：FunSearch 在 cap set …</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">真实案例二：AlphaEvolve 的四个数字</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">决策链：什么样的目标能用它</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">失败模式：五种把产线开进沟里的方式</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
   <h2>引子：49 到 48，走了 56 年</h2>
 
   <p>两个 4×4 复数矩阵相乘，最少需要多少次标量乘法？1969 年 Strassen 给出递归构造，把答案压到 49 次。此后 56 年，这个数字在一般域上没有动过——不是没人试，是这个问题被研究得太透，人工设计已经走到边界。</p>

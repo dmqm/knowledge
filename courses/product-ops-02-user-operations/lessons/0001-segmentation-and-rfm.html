@@ -101,6 +101,41 @@ M = sum(实付金额 − 退款金额) where 支付成功 and 时间 in [T−180
 
 <h2>四、分层之后：动作差异表才是交付物</h2>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 390" role="img" aria-labelledby="fig-rfm-t">
+    <title id="fig-rfm-t">按最近购买与频次金额划分的四类用户及对应动作</title>
+    <text x="360" y="28" text-anchor="middle" font-size="15" fill="currentColor" class="lc-svg-muted">横轴：最近一次购买（R）；纵轴：频次与金额（F/M）</text>
+
+    <line x1="330" y1="52" x2="330" y2="300" stroke="currentColor" class="lc-svg-line" />
+    <line x1="330" y1="176" x2="690" y2="176" stroke="currentColor" class="lc-svg-line" />
+    <text x="330" y="326" text-anchor="middle" font-size="13" fill="currentColor">最近购买 →</text>
+    <text x="54" y="180" font-size="13" fill="currentColor">频次 / 金额 →</text>
+
+    <rect x="342" y="62" width="164" height="102" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="424" y="92" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor" class="lc-svg-accent">高价值忠诚</text>
+    <text x="424" y="116" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">R 近 · F/M 高</text>
+    <text x="424" y="144" text-anchor="middle" font-size="12" fill="currentColor">保权益 · 共创 · 别过度打扰</text>
+
+    <rect x="518" y="62" width="164" height="102" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="600" y="92" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">高潜新客</text>
+    <text x="600" y="116" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">R 近 · F/M 低</text>
+    <text x="600" y="144" text-anchor="middle" font-size="12" fill="currentColor">促成第二次购买</text>
+
+    <rect x="342" y="188" width="164" height="102" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="424" y="218" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">流失预警</text>
+    <text x="424" y="242" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">R 远 · F/M 高</text>
+    <text x="424" y="270" text-anchor="middle" font-size="12" fill="currentColor">召回 · 访谈 · 查断点</text>
+
+    <rect x="518" y="188" width="164" height="102" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="600" y="218" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">低价值</text>
+    <text x="600" y="242" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">R 远 · F/M 低</text>
+    <text x="600" y="270" text-anchor="middle" font-size="12" fill="currentColor">低成本触达，不重投</text>
+
+    <text x="360" y="360" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">先定口径与分箱，再谈动作；没有动作差异表，分层只是标签</text>
+  </svg>
+  <figcaption>读法：先看用户落在哪个象限，再看右下角那格有没有被过度投入。RFM 的价值不在打分，而在「不同格子给不同动作」；如果两个格子拿到同一套券，这次分层基本没有发生。</figcaption>
+</figure>
+
 <p>一张合格的分层交付物长这样——每一行都能被执行，每一行都写了「不该做什么」：</p>
 
 <table>

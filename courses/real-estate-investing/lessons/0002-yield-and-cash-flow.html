@@ -19,6 +19,44 @@
   <dd>年净现金流 ÷ 自己实际投入的现金。分子扣掉了月供，分母是首付加税费加中介（不含贷款）。回答「我投进去的这 90 万，一年收回多少现金」。它把杠杆的影响也算进来了，所以可以是负数。</dd>
 </dl>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 340" role="img" aria-labelledby="fig-yield-ladder-t">
+    <title id="fig-yield-ladder-t">毛租金收益率、净租金收益率与现金回报率的扣减关系</title>
+    <text x="28" y="28" font-size="14" fill="currentColor" class="lc-svg-muted">同一套房，三个收益率回答三个问题（示例数字）</text>
+    <line x1="300" y1="52" x2="300" y2="300" stroke="currentColor" class="lc-svg-line" />
+    <text x="300" y="322" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">0</text>
+
+    <text x="28" y="82" font-size="15" font-weight="600" fill="currentColor">毛租金收益率</text>
+    <rect x="300" y="64" width="180" height="30" rx="5" fill="currentColor" fill-opacity="0.18" class="lc-svg-accent" />
+    <text x="492" y="84" font-size="14" fill="currentColor">1.8%</text>
+    <text x="28" y="108" font-size="12" fill="currentColor" class="lc-svg-muted">年租金 ÷ 总价，不含成本</text>
+
+    <path d="M390 116 L390 146" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#fig-yield-arrow)" />
+    <text x="404" y="136" font-size="12" fill="currentColor" class="lc-svg-danger">− 空置损失 − 运营费用</text>
+
+    <text x="28" y="182" font-size="15" font-weight="600" fill="currentColor">净租金收益率</text>
+    <rect x="300" y="164" width="140" height="30" rx="5" fill="currentColor" fill-opacity="0.24" class="lc-svg-accent" />
+    <text x="452" y="184" font-size="14" fill="currentColor">1.4%</text>
+    <text x="28" y="208" font-size="12" fill="currentColor" class="lc-svg-muted">NOI ÷ 总价，可与理财/贷款利率比</text>
+
+    <path d="M370 216 L370 246" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#fig-yield-arrow)" />
+    <text x="384" y="236" font-size="12" fill="currentColor" class="lc-svg-danger">− 月供（融资成本）</text>
+
+    <text x="28" y="282" font-size="15" font-weight="600" fill="currentColor">现金回报率</text>
+    <rect x="96" y="264" width="204" height="30" rx="5" fill="currentColor" fill-opacity="0.24" class="lc-svg-danger" />
+    <text x="52" y="284" font-size="14" fill="currentColor" class="lc-svg-danger">−7.2%</text>
+    <text x="28" y="308" font-size="12" fill="currentColor" class="lc-svg-muted">年净现金流 ÷ 自有资金；杠杆放大后可为负</text>
+
+    <text x="360" y="336" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">三个数都没错；拿毛收益率去和理财比，才是常见的错</text>
+    <defs>
+      <marker id="fig-yield-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>读法：从上往下每扣一层成本，就换一个分母。毛收益率只做城市间比较；净收益率才能和理财、贷款利率同台；现金回报率再扣月供、只看自有资金，所以杠杆高时可能变成负数。先问自己要回答哪个问题，再选数字。</figcaption>
+</figure>
+
 <p>还有一个不常被提起但最该看的数：<strong>偿债覆盖率</strong>（DSCR）= 净运营收入 ÷ 年还款额。它回答「这门生意自己挣的钱，够不够还贷」。大于 1 说明房子自己养自己；小于 1 说明你每个月要从工资里补钱进去。银行在给商业物业放贷时非常看重这个指标，个人买住宅时几乎没人算，但它恰恰是区分「资产」与「负债」的那条线。</p>
 
 <p>为什么三个数会差这么多？因为毛收益率只看分子不扣成本，净收益率扣了运营成本但没扣融资成本，现金回报率两个都扣了、还把分母缩小到自有资金。同一套房，毛收益率 1.8%，净收益率 1.4%，现金回报率 −7.2%，这三个数没有一个是错的，它们各自回答了一个问题。</p>

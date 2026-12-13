@@ -70,7 +70,15 @@
       "description": "用饮食、训练与护肤管理身体",
       "order": 4,
       "color": "body",
-      "courses": ["glucose-revolution", "fasting-power", "fitness", "skincare"]
+      "courses": [
+        "glucose-revolution",
+        "fasting-power",
+        "fitness",
+        "skincare",
+        "nutrition-foundations",
+        "healthy-eating-patterns",
+        "sleep-health"
+      ]
     },
     {
       "name": "摄影与审美",
@@ -189,6 +197,13 @@
         "index-funds-and-allocation",
         "bonds-rates-and-macro",
         "real-estate-investing"
+      ]
+    },
+    {
+      "name": "饮食与健康",
+      "courses": [
+        "nutrition-foundations",
+        "healthy-eating-patterns"
       ]
     }
   ],
@@ -387,6 +402,20 @@
       "tags": ["房产", "杠杆", "租售比", "按揭"],
       "summary": "用租售比、杠杆与政策判断房产投资",
       "related": ["inside-the-system"]
+    },
+    "nutrition-foundations": {
+      "tags": ["营养学", "标签", "证据", "日常饮食"],
+      "summary": "用证据、标签与餐盘搭起营养学地基",
+      "related": ["glucose-revolution", "fasting-power", "fitness"]
+    },
+    "healthy-eating-patterns": {
+      "tags": ["饮食模式", "钠糖", "外食", "长期坚持"],
+      "summary": "把指南变成外卖、聚餐与日常的吃法",
+      "related": ["glucose-revolution", "fasting-power", "fitness"]
+    },
+    "sleep-health": {
+      "tags": ["睡眠", "失眠", "昼夜节律"],
+      "summary": "用机制、记录与 CBT-I 改善睡眠并识别就医信号"
     }
   }
 }

@@ -2,6 +2,53 @@
   <h1>自动化 AI 研发：论文、实验与人类闸门</h1>
   <p class="lc-lede">一句话目标：读完这一讲，你能说清「让 agent 端到端做研究」现在能做到哪一步、AI Scientist v2 的 6.33 分是怎么来的、以及为什么「通过同行评审」这件事必须配上三条限定条件才不算吹牛。</p>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 496" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：引子：把研究拆成流水线 → 机制一：五段流水线与它的模板依赖 → 机制二：agentic tree search 与 … → 机制三：让研究 agent 改自己的代码（AIDE²… → 人类闸门：放在哪，为什么 → 决策链：什么时候让 agent 做研究 → 失败模式：五种「研究看起来成功了」</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">引子：把研究拆成流水线</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">机制一：五段流水线与它的模板依赖</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">机制二：agentic tree search 与 …</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">机制三：让研究 agent 改自己的代码（AIDE²…</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">人类闸门：放在哪，为什么</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">决策链：什么时候让 agent 做研究</text>
+    <line x1="62" y1="404" x2="62" y2="418" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="418" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="442" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="447" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">7</text>
+    <text x="88" y="448" font-size="18" fill="currentColor">失败模式：五种「研究看起来成功了」</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 7 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
   <h2>引子：把研究拆成流水线</h2>
 
   <p>前九讲改的都是「系统的一部分」：提示、代码、权重、记忆。这一讲改的是<strong>整个研发流程</strong>——提想法、写代码、跑实验、看结果、写论文。如果这条流水线能自动跑，那 RSI 的最后一环就通了：AI 不只改进自己，还能生产「改进自己的知识」。</p>

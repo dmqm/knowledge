@@ -6,6 +6,41 @@
 
 <h2>机制：两张表，一个必须满足的恒等式</h2>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 320" role="img" aria-labelledby="fig-finance-tables-t">
+    <title id="fig-finance-tables-t">资产负债表与现金流量表如何通过结余连接</title>
+    <rect x="28" y="54" width="300" height="170" rx="12" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="178" y="84" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">资产负债表 · 某一天</text>
+    <text x="48" y="118" font-size="14" fill="currentColor">资产</text>
+    <text x="288" y="118" text-anchor="end" font-size="14" fill="currentColor" class="lc-svg-muted">现金 · 房 · 车 · 投资</text>
+    <line x1="48" y1="132" x2="308" y2="132" stroke="currentColor" class="lc-svg-line" />
+    <text x="48" y="158" font-size="14" fill="currentColor">负债</text>
+    <text x="288" y="158" text-anchor="end" font-size="14" fill="currentColor" class="lc-svg-muted">房贷 · 消费贷 · 信用卡</text>
+    <line x1="48" y1="172" x2="308" y2="172" stroke="currentColor" class="lc-svg-line" />
+    <text x="48" y="200" font-size="15" font-weight="600" fill="currentColor" class="lc-svg-accent">净值 = 资产 − 负债</text>
+
+    <rect x="392" y="54" width="300" height="170" rx="12" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="542" y="84" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">现金流量表 · 一段时间</text>
+    <text x="412" y="118" font-size="14" fill="currentColor">收入</text>
+    <text x="672" y="118" text-anchor="end" font-size="14" fill="currentColor" class="lc-svg-muted">工资 · 副业 · 利息</text>
+    <line x1="412" y1="132" x2="672" y2="132" stroke="currentColor" class="lc-svg-line" />
+    <text x="412" y="158" font-size="14" fill="currentColor">支出</text>
+    <text x="672" y="158" text-anchor="end" font-size="14" fill="currentColor" class="lc-svg-muted">固定 · 可变 · 还款</text>
+    <line x1="412" y1="172" x2="672" y2="172" stroke="currentColor" class="lc-svg-line" />
+    <text x="412" y="200" font-size="15" font-weight="600" fill="currentColor" class="lc-svg-accent">结余 = 收入 − 支出</text>
+
+    <path d="M392 230 C330 230, 300 244, 260 244" fill="none" stroke="currentColor" stroke-width="1.6" class="lc-svg-accent" marker-end="url(#fig-fin-arrow)" />
+    <text x="326" y="276" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">结余进入资产，或变成新的负债</text>
+    <text x="360" y="302" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">两张表必须能对上：净值的变化 ≈ 结余 + 资产重估 − 负债利息</text>
+    <defs>
+      <marker id="fig-fin-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-accent" />
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>读法：左边是「今天你有多少」，右边是「这段时间你怎么变的」。先把两张表各自填平，再看结余流向哪里：进资产是积累，进负债是透支未来。两表对不上，通常不是记账不勤，而是口径混了。</figcaption>
+</figure>
+
 <p>大多数人对「记账」的印象是流水账：早餐 8 元、打车 23 元、话费 100 元。流水账有用，但它只回答「花在哪」，不回答「还剩多少」和「有没有变富」。财务规划要的是两张结构化的表，它们各自回答一个不同的问题。</p>
 
 <dl>

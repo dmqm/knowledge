@@ -12,6 +12,47 @@
 
   <h2>一百毫秒怎么分</h2>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 300" role="img" aria-labelledby="fig-latency-budget-t">
+    <title id="fig-latency-budget-t">云游戏与远程操控的 100 毫秒延迟预算分配</title>
+    <text x="28" y="30" font-size="14" fill="currentColor" class="lc-svg-muted">端到端 100 ms 不是「网络延迟」，而是整条链路的分账</text>
+
+    <rect x="28" y="64" width="92" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.05" class="lc-svg-line" />
+    <text x="74" y="88" text-anchor="middle" font-size="13" fill="currentColor">采集</text>
+    <text x="74" y="107" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">10–15</text>
+    <rect x="124" y="64" width="92" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.05" class="lc-svg-line" />
+    <text x="170" y="88" text-anchor="middle" font-size="13" fill="currentColor">编码</text>
+    <text x="170" y="107" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">10–20</text>
+    <rect x="220" y="64" width="150" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <text x="295" y="88" text-anchor="middle" font-size="13" fill="currentColor">网络传输</text>
+    <text x="295" y="107" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">30–50</text>
+    <rect x="374" y="64" width="92" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.05" class="lc-svg-line" />
+    <text x="420" y="88" text-anchor="middle" font-size="13" fill="currentColor">解码</text>
+    <text x="420" y="107" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">5–10</text>
+    <rect x="470" y="64" width="92" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.05" class="lc-svg-line" />
+    <text x="516" y="88" text-anchor="middle" font-size="13" fill="currentColor">渲染</text>
+    <text x="516" y="107" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">5–10</text>
+    <rect x="566" y="64" width="126" height="54" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.05" class="lc-svg-line" />
+    <text x="629" y="88" text-anchor="middle" font-size="13" fill="currentColor">抖动缓冲</text>
+    <text x="629" y="107" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">越短越好</text>
+
+    <line x1="28" y1="150" x2="692" y2="150" stroke="currentColor" class="lc-svg-line" />
+    <line x1="620" y1="134" x2="620" y2="166" stroke="currentColor" stroke-width="2" class="lc-svg-danger" />
+    <text x="620" y="184" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-danger">100 ms 预算线</text>
+
+    <rect x="28" y="210" width="300" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-danger" />
+    <text x="178" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor" class="lc-svg-danger">重传 = 再等一个 RTT</text>
+    <text x="178" y="251" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">丢包后用延迟换完整性，实时场景直接爆预算</text>
+
+    <rect x="356" y="210" width="336" height="52" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="524" y="232" text-anchor="middle" font-size="13" fill="currentColor">不能靠「降分辨率」无脑救场</text>
+    <text x="524" y="251" text-anchor="middle" font-size="11" fill="currentColor" class="lc-svg-muted">编码/网络/缓冲各有下限，输入通道还占一份</text>
+
+    <text x="360" y="290" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">先做预算表，再谈「优化」；没有预算，优化只是在挪账</text>
+  </svg>
+  <figcaption>读法：从左到右把 100 ms 拆成六段，任何一段超支都要从别处补。重传不是免费的可靠性，它直接加一个 RTT；缓冲也不是「更稳」，而是把延迟存起来。先画这张预算表，再决定哪些手段不能用。</figcaption>
+</figure>
+
   <p>云游戏的共识临界值是<strong>总延迟 100 毫秒</strong>——从你按下按键，到屏幕上看到结果。这个数字在多项 QoE 研究里反复出现：超过它就「能被察觉」，玩家的操作表现开始稳定变差；到 200 毫秒，多数人就不愿意继续玩了。而在这 100 毫秒里，大约 <strong>20 毫秒</strong>要留给播放与端侧处理，剩下能分给网络的只有 <strong>80 毫秒</strong>左右。</p>
 
   <figure class="lc-fig">

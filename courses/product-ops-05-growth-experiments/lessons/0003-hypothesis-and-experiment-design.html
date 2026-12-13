@@ -46,6 +46,48 @@
 
 <h2>三个要件：随机、对照、单变量</h2>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 320" role="img" aria-labelledby="fig-exp-design-t">
+    <title id="fig-exp-design-t">从可证伪假设到随机、对照、单变量实验，再到主指标与护栏</title>
+    <rect x="24" y="52" width="150" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="99" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">可证伪假设</text>
+    <text x="99" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">如果 X，则 Y 会变</text>
+    <text x="99" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">并给出阈值</text>
+
+    <rect x="206" y="52" width="150" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="281" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">随机分组</text>
+    <text x="281" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">同质人群</text>
+    <text x="281" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">同时开始</text>
+
+    <rect x="388" y="52" width="150" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="463" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor" class="lc-svg-accent">对照 + 单变量</text>
+    <text x="463" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">只改一个东西</text>
+    <text x="463" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">其余保持一致</text>
+
+    <rect x="570" y="52" width="126" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="633" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">判定</text>
+    <text x="633" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">主指标</text>
+    <text x="633" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">+ 护栏</text>
+
+    <line x1="176" y1="95" x2="202" y2="95" stroke="currentColor" stroke-width="1.6" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+    <line x1="358" y1="95" x2="384" y2="95" stroke="currentColor" stroke-width="1.6" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+    <line x1="540" y1="95" x2="566" y2="95" stroke="currentColor" stroke-width="1.6" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+
+    <rect x="206" y="180" width="480" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="446" y="207" text-anchor="middle" font-size="13" fill="currentColor">护栏：不能变差的指标（留存、投诉、退款、时延）</text>
+    <path d="M446 138 L446 176" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+
+    <text x="360" y="264" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">实验不是证明自己对，而是给自己一次「可失败」的机会</text>
+    <text x="360" y="292" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">缺随机会混入选择偏差；缺对照会把季节变化当成效果；多变量同时改则无法归因</text>
+    <defs>
+      <marker id="fig-exp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>读法：四个方框是一条设计链，少了任何一环都不能叫实验。对照与单变量是核心：只改一个东西，才能把变化归给它；主指标告诉你有没有效果，护栏告诉你有没有副作用。</figcaption>
+</figure>
+
 <h3>一、随机分配，而不是「先到先得」</h3>
 
 <p>随机化的作用是把「两组人本来就不一样」这个可能性压到最小。常见的分配方式有三种，各有代价：</p>

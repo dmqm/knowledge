@@ -2,6 +2,48 @@
   <h1>模型不是排行榜：按约束选型</h1>
   <p class="lc-lede">一句话目标：读完这一讲，你能先过「许可、离线、控制、交期」四道闸，再在剩下的候选里比较画质；并且能分清厂商宣称、第三方基准与自己的小样测试各自能证明什么。</p>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：引子：两种常见的选型失败 → 机制：开源权重与闭源服务，差在什么地方 → 机制：截至 2026-12 的模型地图 → 证据：厂商宣称、第三方基准、自己的小样 → 决策链：四道闸与一次小样 → 常见误区</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">引子：两种常见的选型失败</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">机制：开源权重与闭源服务，差在什么地方</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">机制：截至 2026-12 的模型地图</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">证据：厂商宣称、第三方基准、自己的小样</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">决策链：四道闸与一次小样</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">常见误区</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
   <blockquote>
     <p>本讲涉及模型许可与产品条款，均为教育信息，不构成法律意见；商用前请按第 11 讲与授权清单逐条核对当前文本。模型版本与价格为易变事实，本讲口径为截至 2026-12。</p>
   </blockquote>

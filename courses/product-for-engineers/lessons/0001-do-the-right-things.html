@@ -35,6 +35,51 @@
 
   <h2>两个循环：功能工厂 vs 结果回路</h2>
 
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 340" role="img" aria-labelledby="fig-two-loops-t">
+    <title id="fig-two-loops-t">功能工厂循环与结果回路的对比</title>
+    <rect x="24" y="52" width="320" height="238" rx="12" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="184" y="82" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor">功能工厂</text>
+    <rect x="56" y="104" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="110" y="134" text-anchor="middle" font-size="13" fill="currentColor">接需求</text>
+    <rect x="202" y="104" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="256" y="134" text-anchor="middle" font-size="13" fill="currentColor">拆功能</text>
+    <rect x="202" y="188" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="256" y="218" text-anchor="middle" font-size="13" fill="currentColor">开发交付</text>
+    <rect x="56" y="188" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="110" y="218" text-anchor="middle" font-size="13" fill="currentColor">下一个需求</text>
+    <line x1="166" y1="128" x2="198" y2="128" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#fig-loop-arrow)" />
+    <line x1="256" y1="154" x2="256" y2="184" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#fig-loop-arrow)" />
+    <line x1="198" y1="212" x2="166" y2="212" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#fig-loop-arrow)" />
+    <line x1="110" y1="184" x2="110" y2="156" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#fig-loop-arrow)" />
+    <text x="184" y="276" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">忙的是「做完了」，不是「做对了」</text>
+
+    <rect x="376" y="52" width="320" height="238" rx="12" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="536" y="82" text-anchor="middle" font-size="17" font-weight="600" fill="currentColor" class="lc-svg-accent">结果回路</text>
+    <rect x="408" y="104" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="462" y="134" text-anchor="middle" font-size="13" fill="currentColor">问题</text>
+    <rect x="554" y="104" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="608" y="134" text-anchor="middle" font-size="13" fill="currentColor">假设</text>
+    <rect x="554" y="188" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="608" y="218" text-anchor="middle" font-size="13" fill="currentColor">最小实验</text>
+    <rect x="408" y="188" width="108" height="48" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="462" y="218" text-anchor="middle" font-size="13" fill="currentColor">结果 / 学习</text>
+    <line x1="518" y1="128" x2="550" y2="128" stroke="currentColor" stroke-width="1.4" class="lc-svg-accent" marker-end="url(#fig-loop-arrow)" />
+    <line x1="608" y1="154" x2="608" y2="184" stroke="currentColor" stroke-width="1.4" class="lc-svg-accent" marker-end="url(#fig-loop-arrow)" />
+    <line x1="550" y1="212" x2="518" y2="212" stroke="currentColor" stroke-width="1.4" class="lc-svg-accent" marker-end="url(#fig-loop-arrow)" />
+    <line x1="462" y1="184" x2="462" y2="156" stroke="currentColor" stroke-width="1.4" class="lc-svg-accent" marker-end="url(#fig-loop-arrow)" />
+    <text x="536" y="276" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-accent">忙的是「验证了什么」，再决定下一步</text>
+
+    <text x="360" y="322" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">同一个团队、同一套技术，换一个循环，产出会完全不同</text>
+    <defs>
+      <marker id="fig-loop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>读法：两边的箭头都是闭环，区别在闭环里有没有「学习」。左边把需求直接翻译成功能，转得越快，越可能把错的东西做得很完整；右边先写假设、做最小实验，再用结果修正下一步。产品思维不是多写文档，而是换这个循环。</figcaption>
+</figure>
+
   <p>把这个分野画成图，最容易看清。左边是技术人熟悉的那条线：需求进来，方案出去，实现，上线，结束。右边多了一个头和一个尾——一头是「目标与问题」，一尾是「验证与学习」。</p>
 
   <figure class="lc-fig">

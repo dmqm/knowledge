@@ -60,6 +60,16 @@ node scripts/export.mjs   # 生成 dist/
 npx --yes serve dist      # 用任意静态服务器打开
 ```
 
+**检查课程图表密度：**
+
+```powershell
+node scripts/audit-visuals.mjs                  # 全量：缺口、违规、提示
+node scripts/audit-visuals.mjs --course rsi     # 单门课
+node scripts/audit-visuals.mjs --baseline       # 只看基线统计
+node scripts/audit-visuals.mjs --json           # 机器可读
+node scripts/add-visual-roadmaps.mjs --write --course rsi  # 给单图讲补“本讲路线”
+```
+
 静态版**只读**：不能新建 / 删除主题（那由 agent 用 `teach` 在本地生成），
 进度存在每台设备各自的浏览器里。技术细节见 `AGENTS.md`。
 

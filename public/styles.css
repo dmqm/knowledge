@@ -1507,11 +1507,24 @@ a.row:active { transform: none; opacity: 0.75; }
 /* Figures stay inside the text column; inline SVG never exceeds 60vh. */
 .lc-content figure,
 .lc-content .lc-fig { margin: 1.5em 0; max-width: 100%; }
+.lc-content .lc-fig { overflow-x: auto; }
 .lc-content figure img,
 .lc-content picture img,
 .lc-content figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+/* Keep a readable floor for dense 720-wide charts; the figure scrolls itself
+   rather than shrinking labels below ~9px. */
+.lc-content .lc-fig > svg[viewBox^="0 0 720"][aria-labelledby^="fig-"] {
+  min-width: 560px;
+}
+@media (max-width: 640px) {
+  .lc-content .lc-fig > svg[viewBox^="0 0 720"][aria-labelledby^="fig-"] + figcaption::after {
+    content: " 图较宽，可左右滑动查看。";
+    color: var(--paper-accent, var(--accent));
+  }
+}
 .lc-content figcaption {
   margin-top: 0.7em;
+  max-width: 62ch;
   font-size: 0.84em;
   line-height: 1.6;
   color: var(--paper-muted, var(--muted));
