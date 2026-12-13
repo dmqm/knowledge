@@ -36,6 +36,21 @@
       "courses": ["thinking-fast-and-slow", "product-for-engineers"]
     },
     {
+      "name": "心理学",
+      "description": "从认知机制到临床与行为改变",
+      "order": 3.75,
+      "color": "mind",
+      "courses": [
+        "psychology-01-foundations",
+        "psychology-02-social-influence",
+        "psychology-03-emotion-regulation",
+        "psychology-04-personality",
+        "psychology-05-development",
+        "psychology-06-clinical",
+        "psychology-07-habits"
+      ]
+    },
+    {
       "name": "身体与健康",
       "description": "用饮食、训练与护肤管理身体",
       "order": 4,
@@ -117,6 +132,18 @@
   ],
   "series": [
     {
+      "name": "心理学",
+      "courses": [
+        "psychology-01-foundations",
+        "psychology-02-social-influence",
+        "psychology-03-emotion-regulation",
+        "psychology-04-personality",
+        "psychology-05-development",
+        "psychology-06-clinical",
+        "psychology-07-habits"
+      ]
+    },
+    {
       "name": "情感与关系",
       "courses": [
         "intimate-relationships-01-foundations",
@@ -140,6 +167,37 @@
     }
   ],
   "courses": {
+    "psychology-01-foundations": {
+      "tags": ["普通心理学", "认知", "学习"],
+      "summary": "用感知、记忆与学习机制改进日常判断"
+    },
+    "psychology-02-social-influence": {
+      "tags": ["社会心理", "说服", "群体"],
+      "summary": "看穿情境与说服技术如何改变判断"
+    },
+    "psychology-03-emotion-regulation": {
+      "tags": ["情绪", "压力", "调节"],
+      "summary": "识别压力反应，选择可执行的调节策略",
+      "related": ["thinking-fast-and-slow"]
+    },
+    "psychology-04-personality": {
+      "tags": ["人格", "动机", "测评"],
+      "summary": "用大五与动机理论描述差异而不贴标签"
+    },
+    "psychology-05-development": {
+      "tags": ["发展心理", "依恋", "毕生"],
+      "summary": "用毕生发展证据理解自己、孩子与父母",
+      "related": ["intimate-relationships-01-foundations"]
+    },
+    "psychology-06-clinical": {
+      "tags": ["异常心理", "治疗", "求助"],
+      "summary": "区分症状与诊断，知道何时该求助"
+    },
+    "psychology-07-habits": {
+      "tags": ["习惯", "成瘾", "行为改变"],
+      "summary": "用习惯回路与环境设计落地行为改变",
+      "related": ["fitness"]
+    },
     "duan-yongping": {
       "tags": ["投资", "商业", "决策"],
       "summary": "把「买股票就是买公司」拆成判断顺序"
