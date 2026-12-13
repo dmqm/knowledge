@@ -49,6 +49,17 @@ export function readerHash(courseId, kind, file) {
   return `#/read/${encodeSegment(courseId)}/${kind}/${encodeSegment(file)}`;
 }
 
+// Where the reader's ‹ 返回 button goes. This is decided when a render *enters*
+// the reader: arriving from a course page keeps the user on that course page
+// (the only door back to mission / reference / records), while the shelf, a
+// search result or a fresh deep link all return to the shelf. Hopping between
+// lessons does not change it, so "next, next, back" lands on the shelf — never
+// on the previous lesson.
+export function readerReturnHash(fromPath) {
+  const match = String(fromPath || '').match(/^\/c\/([^/]+)\/?$/);
+  return match && match[1] ? `#/c/${match[1]}` : '#/';
+}
+
 // Search-index urls are already encoded by the scanner. Parse them without
 // encoding again (double-encoding broke names with spaces/CJK).
 export function routeFromIndexUrl(url) {
@@ -106,6 +117,70 @@ export function courseStats(lessons, progress) {
   }
   const total = list.length;
   return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+}
+
+// ------------------------------------------------------- resume target ----
+// Where does "open this course" land? The shelf, the series strip and the
+// related-course cards all build their href from here, so a click is one step
+// into the reader and cannot disagree with the 继续阅读 card.
+//
+// Order: the lesson last read in this course (if it still exists) → the
+// course's first lesson (`firstLesson`, published by the scanner so the server
+// list — which carries no lesson array — works too) → the first entry of a
+// lesson list that did come along → null (nothing to read yet).
+//
+// Server summaries have no `lessons` array: there the remembered file cannot be
+// validated, only rejected when the course is known to be empty. An empty known
+// list means every lesson was removed, so the record is stale.
+function lessonFileNames(lessons) {
+  const list = Array.isArray(lessons) ? lessons : [];
+  const files = [];
+  for (const lesson of list) {
+    const file = typeof lesson === 'string' ? lesson : lesson && lesson.file;
+    if (typeof file === 'string' && file) files.push(file);
+  }
+  return files;
+}
+
+export function resumeFile(course, lastRead) {
+  if (!course || typeof course !== 'object') return null;
+  const files = lessonFileNames(course.lessons);
+  const rec =
+    lastRead && typeof lastRead === 'object' && typeof course.id === 'string'
+      ? lastRead[course.id]
+      : null;
+  const remembered =
+    rec && typeof rec === 'object' && typeof rec.file === 'string' && rec.file
+      ? rec.file
+      : '';
+  const emptyCourse = files.length === 0 && Number(course.total) === 0;
+  if (remembered && !emptyCourse) {
+    if (files.length === 0 || files.includes(remembered)) return remembered;
+  }
+  const first =
+    typeof course.firstLesson === 'string' && course.firstLesson ? course.firstLesson : null;
+  return first || files[0] || null;
+}
+
+// The scroll offset the reader should open at. A stashed restore (theme reload,
+// the 继续阅读 card) wins; otherwise the course's own last-read record, but only
+// for the same file. Anything unusable is 0 = top of the lesson. Entering never
+// writes this back (app.js only saves after a real scroll or on the way out), so
+// a zero here can never overwrite a real position.
+export function resumeY(lastRead, courseId, file, stashedY = null) {
+  const stashed = Number(stashedY);
+  // A stashed position is authoritative, 0 included: "left at the top" is a
+  // real position, not a missing one.
+  if (stashedY != null && stashedY !== '' && Number.isFinite(stashed)) {
+    return Math.max(0, stashed);
+  }
+  const rec =
+    lastRead && typeof lastRead === 'object' && typeof courseId === 'string'
+      ? lastRead[courseId]
+      : null;
+  if (!rec || rec.file !== file) return 0;
+  const y = Number(rec.y);
+  return Number.isFinite(y) && y > 0 ? y : 0;
 }
 
 // ------------------------------------------------------------- bookshelf ----

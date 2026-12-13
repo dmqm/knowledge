@@ -11,7 +11,7 @@
 ```powershell
 node server.mjs                        # http://127.0.0.1:4321
 node server.mjs --host 0.0.0.0 --password "xxx"
-node --test                            # 全量:49 个用例,约 4s
+node --test                            # 全量:112 个用例,约 8s;node scripts/icons.mjs 重生成 PWA 图标
 node --test tests/store.test.mjs       # 单文件
 node scripts/export.mjs                # 生成 dist/(静态发布产物)
 npx --yes serve dist                   # 本地预览静态版

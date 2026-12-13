@@ -14,6 +14,9 @@ import {
   encodeSegment,
   loadLocalProgress,
   readerHash,
+  readerReturnHash,
+  resumeFile,
+  resumeY,
   resolveLessonSrcset,
   resolveLessonUrl,
   resolveReaderPrefs,
@@ -72,6 +75,14 @@ const LIST_ICON =
   '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" ' +
   'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
   '<path d="M8.5 6.5h11M8.5 12h11M8.5 17.5h11M4.6 6.5h.01M4.6 12h.01M4.6 17.5h.01"/></svg>';
+
+// "课程信息" icon: an info disc. The course page carries mission, reference,
+// learning records and series navigation, so the reader needs a door to it —
+// a glyph instead of a third text label keeps the phone bar from overflowing.
+const INFO_ICON =
+  '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" ' +
+  'stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
+  '<circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01"/></svg>';
 
 
 // Home filters (all reset every time the home page is opened): category chip,
@@ -149,12 +160,16 @@ function writeLocalLesson(courseId, file, status) {
 // --- last-read (feeds the 继续阅读 strip; browser-local in both modes) -------
 
 // The reader registers itself here so the final scroll position can be forced
-// to disk on the way out (hash change / pagehide) instead of being dropped by
-// the throttle. `activeReaderY` returns the live vertical offset: the engine
-// container in the reflow pipeline, the iframe window in legacy.
+// to disk on the way out (hash change / pagehide / tab hidden) instead of being
+// dropped by the throttle. `activeReaderY` returns the live vertical offset:
+// the engine container in the reflow pipeline, the iframe window in legacy.
 let activeReader = null;
 let activeReaderY = null;
 
+// Write the live position, then drop both references. The order matters: the
+// offset has to be read while the container is still attached. Nothing is
+// written when no lesson is registered — a failed load or a reference page must
+// not zero out the position the user left.
 function flushActiveReaderY() {
   if (!activeReader) return;
   let y = 0;
@@ -163,7 +178,10 @@ function flushActiveReaderY() {
   } catch {
     y = 0; // frame gone cross-origin — nothing to save
   }
-  saveLastRead({ ...activeReader, y, at: Date.now() });
+  const rec = activeReader;
+  activeReader = null;
+  activeReaderY = null;
+  saveLastRead({ ...rec, y, at: Date.now() });
 }
 
 function readLastRead() {
@@ -175,11 +193,6 @@ function readLastRead() {
   }
 }
 
-function lastReadRecord(courseId) {
-  const r = readLastRead()[courseId];
-  return r && r.kind === 'lessons' && r.file ? r : null;
-}
-
 function saveLastRead(rec) {
   if (!rec || !rec.id || !rec.file) return;
   const all = readLastRead();
@@ -189,6 +202,14 @@ function saveLastRead(rec) {
   } catch {
     // storage disabled — resume simply won't persist
   }
+}
+
+// One reader hash per course entry point. `course` wins over the cached home
+// list, so a call site holding the detail payload does not need a lookup.
+function courseResumeHash(id, course = null) {
+  const source = course || state.courses.find((c) => c.id === id) || null;
+  const file = resumeFile({ id, ...(source || {}) }, readLastRead());
+  return file ? readerHash(id, 'lessons', file) : `#/c/${encodeURIComponent(id)}`;
 }
 
 // A course card (server summaries lack `lessons`, and the static home list
@@ -215,12 +236,16 @@ function stashRestoreAndGo(courseId, file, y) {
   try {
     sessionStorage.setItem(
       READER_RESTORE_KEY,
-      JSON.stringify({ href: new URL(fileUrl(courseId, 'lessons', file), location.href).href, y: Number(y) || 0, at: Date.now() }),
+      JSON.stringify({
+        href: new URL(fileUrl(courseId, 'lessons', file), location.href).href,
+        y: Number(y) || 0,
+        at: Date.now(),
+      }),
     );
   } catch {
     // stash is best-effort; the lesson still opens at the top
   }
-  go(`#/read/${encodeURIComponent(courseId)}/lessons/${encodeURIComponent(file)}`);
+  go(readerHash(courseId, 'lessons', file));
 }
 
 // --- courses -----------------------------------------------------------------
@@ -709,6 +734,20 @@ function parseHash() {
   return { path: pathPart || '/', params: new URLSearchParams(queryPart || '') };
 }
 
+// The reader's ‹ 返回 target. Set when a render *enters* the reader from
+// somewhere else, kept while the reader re-renders (another lesson), cleared
+// once the reader is left. `lastRoutePath` is the previous render's path; null
+// means the app was opened straight on this route (a deep link / reload).
+let lastRoutePath = null;
+let readerReturn = '#/';
+
+function trackRoutePath(path) {
+  const entersReader = path.startsWith('/read/') && !(lastRoutePath || '').startsWith('/read/');
+  if (entersReader) readerReturn = readerReturnHash(lastRoutePath);
+  else if (!path.startsWith('/read/')) readerReturn = '#/';
+  lastRoutePath = path;
+}
+
 async function render() {
   flushActiveReaderY(); // reader about to unmount — save the exact position
   document.body.classList.remove('reader-open');
@@ -719,6 +758,7 @@ async function render() {
     readerKeys = null;
   }
   const { path, params } = parseHash();
+  trackRoutePath(path);
   let m;
   if ((m = path.match(/^\/c\/(.+)$/))) return renderCourse(decodeURIComponent(m[1]));
   if ((m = path.match(/^\/read\/([^/]+)\/([^/]+)\/(.+)$/)))
@@ -847,7 +887,7 @@ function paintResume(courses) {
   box.innerHTML = `
     <a class="reading-card" data-course="${esc(c.id)}" data-cat-key="${courseCat(c)}"
        title="${esc(c.title)}"
-       href="#/read/${encodeURIComponent(c.id)}/lessons/${encodeURIComponent(r.file)}">
+       href="${readerHash(c.id, 'lessons', r.file)}">
       <span class="rc-cover cover cv-v${coverVariant(c.id)}">${coverBody(c, { big: true })}</span>
       <span class="rc-body">
         <span class="rc-kicker">在读</span>
@@ -932,10 +972,14 @@ function coverBody(c, { big = false } = {}) {
     ${big || !total ? '' : `<span class="bar"><span style="width:${pct}%"></span></span>`}`;
 }
 
+// A cover is a door straight into the lesson the reader is on (or the first
+// one): one tap opens the text, not a table of contents. The course page is
+// still reachable — from the reader's 课程信息 button and every `#/c/<id>` link.
+// A course with no lessons at all keeps the course page as its target.
 function coverHTML(c) {
   return `<a class="card cover cv-v${coverVariant(c.id)}" data-course="${esc(c.id)}"
     data-cat-key="${courseCat(c)}" title="${esc(c.title)}"
-    href="#/c/${encodeURIComponent(c.id)}">${coverBody(c)}</a>`;
+    href="${courseResumeHash(c.id, c)}">${coverBody(c)}</a>`;
 }
 
 // A series is one book with several volumes: the first volume shows in full,
@@ -1376,7 +1420,7 @@ function linkTarget(ref, currentId) {
 function relatedCard(link) {
   return `
     <a class="card relcard" data-rel-id="${esc(link.id)}" data-cat-key="${courseCat(link)}"
-       title="${esc(link.title)}" href="#/c/${encodeSegment(link.id)}">
+       title="${esc(link.title)}" href="${courseResumeHash(link.id)}">
       <span class="tile">${esc(link.title.trim().charAt(0) || '?')}</span>
       <div class="tile-txt">
         <h3>${esc(link.title)}</h3>
@@ -1414,7 +1458,7 @@ function courseExtraHTML(c, homeCourse) {
   if (!hasMeta && !hasSeries && !related.length) return '';
 
   const seriesLink = (link, dir) => `
-    <a class="series-link" href="#/c/${encodeSegment(link.id)}">
+    <a class="series-link" href="${courseResumeHash(link.id)}">
       <span class="sl-dir">${dir === 'prev' ? '‹ 上一篇' : '下一篇 ›'}</span>
       <span class="sl-title">${esc(link.title)}</span>
     </a>`;
@@ -1498,8 +1542,15 @@ async function renderCourse(id) {
     color: c.color || (homeCourse && homeCourse.color),
   });
   const extra = courseExtraHTML(c, homeCourse);
-  const lr = lastReadRecord(c.id);
-  const resumeIdx = lr ? c.lessons.findIndex((l) => l.file === lr.file) : -1;
+  const lastRead = readLastRead();
+  // Where "继续读" lands: the lesson this course was last left on, else the
+  // first lesson (same rule as the shelf cover), with the position it was left
+  // at. The course page is now the secondary door, so it needs this entry most.
+  const resume = resumeFile(c, lastRead);
+  const resumeIdx = resume ? c.lessons.findIndex((l) => l.file === resume) : -1;
+  const resumeLabel =
+    resumeIdx >= 0 ? lessonTitle(c.lessons[resumeIdx].title) || `第 ${resumeIdx + 1} 讲` : '';
+  const resumeIsLastRead = !!(resume && (lastRead[c.id] || {}).file === resume);
   const tabs = [
     ['lessons', `课程 ${c.counts.lessons}`],
     ['reference', `参考 ${c.counts.reference}`],
@@ -1514,7 +1565,7 @@ async function renderCourse(id) {
       <div class="meta">
         <span class="pill ${done === c.counts.lessons && c.counts.lessons ? 'good' : ''}">${done}/${c.counts.lessons} 已完成</span>
         <button class="linkbtn" id="btn-toggle-mission">查看使命</button>
-        ${resumeIdx >= 0 ? `<button class="linkbtn" id="btn-resume">上次读到 · ${esc(lessonTitle(lr.title) || `第 ${resumeIdx + 1} 讲`)}</button>` : ''}
+        ${resume ? `<button class="linkbtn" id="btn-resume">${resumeIsLastRead ? '继续读' : '开始读'} · ${esc(resumeLabel)}</button>` : ''}
         <span class="dirpath">courses/${esc(c.id)}</span>
       </div>
       ${c.counts.lessons ? `<div class="bar"><span style="width:${c.counts.lessons ? Math.round((done / c.counts.lessons) * 100) : 0}%"></span></div>` : ''}
@@ -1527,12 +1578,14 @@ async function renderCourse(id) {
     <div id="tabpanel"></div>
   `;
 
-  // Related-course cards go to the course page (never straight into the
-  // reader); explicit handler so it also works when the hash is unchanged.
+  // Related-course cards and series neighbours open the target course in the
+  // reader now; the explicit handler keeps working when the hash is unchanged.
   document.querySelectorAll('[data-rel-id]').forEach((a) => {
     a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      if (!href) return;
       e.preventDefault();
-      go(`#/c/${encodeSegment(a.dataset.relId)}`);
+      go(href);
     });
   });
 
@@ -1541,9 +1594,11 @@ async function renderCourse(id) {
     m.hidden = !m.hidden;
   };
 
-  if (resumeIdx >= 0) {
+  if (resume) {
     const btn = document.getElementById('btn-resume');
-    btn.onclick = () => stashRestoreAndGo(c.id, lr.file, lr.y);
+    if (btn) {
+      btn.onclick = () => stashRestoreAndGo(c.id, resume, resumeY(lastRead, c.id, resume));
+    }
   }
 
   const panel = document.getElementById('tabpanel');
@@ -1553,19 +1608,17 @@ async function renderCourse(id) {
     document.querySelector('#tabs button.active')?.scrollIntoView({ block: 'nearest', inline: 'center' });
     if (key === 'lessons') panel.innerHTML = lessonRows(c.lessons);
     else if (key === 'reference') panel.innerHTML = docRows(c.reference);
+    // Reference pages and learning records are files in the reader's catalogue,
+    // so they are listed (and clickable) exactly like lessons — the records used
+    // to render as inert articles with no way into the reader.
     else if (key === 'records')
-      panel.innerHTML = c.records.length
-        ? c.records
-            .map(
-              (r) =>
-                `<article class="prose" style="margin-top:18px"><h2 style="font-size:15px">${esc(r.title)}</h2>${r.html}</article>`,
-            )
-            .join('')
-        : emptyPanel('还没有学习记录。');
+      panel.innerHTML = c.records.length ? docRows(c.records) : emptyPanel('还没有学习记录。');
     else if (key === 'resources') panel.innerHTML = `<div class="prose">${c.resourcesHtml || emptyPanel('（空）')}</div>`;
     else if (key === 'notes') panel.innerHTML = `<div class="prose">${c.notesHtml || emptyPanel('（空）')}</div>`;
 
-    if (key === 'lessons') wireLessonRows(c);
+    // Every row-bearing tab shares one wiring pass; the handlers only exist on
+    // the rows that are actually on screen.
+    wireCourseRows(c);
   };
 
   document.querySelectorAll('#tabs button').forEach((b) => {
@@ -1631,7 +1684,11 @@ function docRows(docs) {
     .join('')}</div>`;
 }
 
-function wireLessonRows(course) {
+// One click-wiring pass for every list a course page can show: lesson rows
+// (with their done toggle), reference rows and learning-record rows. The three
+// used to be split, and the 参考/学习记录 tabs got no handler at all — the rows
+// looked tappable and did nothing.
+function wireCourseRows(course) {
   document.querySelectorAll('[data-toggle]').forEach((btn) => {
     btn.onclick = async (e) => {
       e.stopPropagation();
@@ -1658,11 +1715,10 @@ function wireLessonRows(course) {
     };
   });
   document.querySelectorAll('[data-open]').forEach((row) => {
-    row.onclick = () => go(`#/read/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(row.dataset.file)}`);
+    row.onclick = () => go(readerHash(course.id, 'lessons', row.dataset.file));
   });
   document.querySelectorAll('[data-openref]').forEach((row) => {
-    row.onclick = () =>
-      go(`#/read/${encodeURIComponent(course.id)}/${row.dataset.kind}/${encodeURIComponent(row.dataset.file)}`);
+    row.onclick = () => go(readerHash(course.id, row.dataset.kind, row.dataset.file));
   });
 }
 
@@ -1894,18 +1950,78 @@ function destroyReaderChrome() {
   readerChromeDestroy = null;
 }
 
+// Probe the lesson as text before deciding on a pipeline. The result carries
+// the status instead of a bare null, because "legacy full HTML" (200, not a
+// fragment) and "the file is missing" (404) are different outcomes: one falls
+// through to the iframe, the other must show an error with a retry.
+// `status: 0` means the request never produced a response (offline, `file://`,
+// a blocked fetch) — the iframe still gets its chance there, since a file://
+// page can load its sibling documents even when `fetch` refuses.
 async function fetchLessonText(url) {
   try {
-    const res = await fetch(url, { headers: { Accept: 'text/html' } });
-    if (!res.ok) return null;
+    const res = await fetch(url, { headers: { Accept: 'text/html' }, cache: 'no-store' });
     const type = (res.headers.get('content-type') || '').toLowerCase();
+    if (!res.ok) return { ok: false, status: res.status, text: null };
     // An auth/error endpoint can answer 200 with JSON; never feed that to the
     // engine (or the iframe) as if it were a lesson.
-    if (type.includes('application/json')) return null;
-    return await res.text();
+    if (type.includes('application/json')) return { ok: false, status: 0, text: null };
+    return { ok: true, status: res.status, text: await res.text() };
   } catch {
-    return null;
+    return { ok: false, status: 0, text: null };
   }
+}
+
+// A lesson that could not be loaded must say so. Before this, the mask came
+// down and the reader sat on an empty body with no way to tell whether the app
+// was slow or the file was gone. The error keeps the bars (返回/课程信息) usable.
+function readerErrorHTML(message) {
+  return `<div class="reader-error" id="r-error" role="alert">
+      <div class="big">⚠︎</div>
+      <p>${esc(message)}</p>
+      <p class="small faint">${esc(activeReaderKey || '')}</p>
+      <button class="btn" id="r-retry" type="button">重试</button>
+    </div>`;
+}
+
+function wireReaderRetry() {
+  const btn = document.getElementById('r-retry');
+  if (btn) btn.onclick = () => render();
+}
+
+// The iframe cannot report an HTTP status, so a failed load is recognised by
+// the document it ends up on: same-origin and either empty, or the server's
+// plain-text 404 body. An `about:blank` frame is a load still in flight (the
+// browser also dispatches `load` for the initial empty document), never a
+// verdict. A cross-origin document cannot be inspected and is trusted.
+function frameLoadFailed(frame) {
+  let doc;
+  try {
+    doc = frame.contentDocument;
+  } catch {
+    return false; // cross-origin — nothing to judge
+  }
+  if (!doc) return false;
+  try {
+    if (frame.contentWindow.location.href === 'about:blank') return false;
+  } catch {
+    return false;
+  }
+  const body = doc.body;
+  if (!body || !body.innerHTML.trim()) return true;
+  const text = String(body.textContent || '').trim();
+  return body.children.length === 0 && /^404\b/i.test(text);
+}
+
+// Swap the iframe for the error panel (a late failure: the frame loaded but the
+// page it loaded is useless). No position is recorded for a page that never
+// rendered, so pagehide cannot write a 0 over a real one.
+function paintReaderFailure(frame, message) {
+  activeReader = null;
+  activeReaderY = null;
+  const load = document.getElementById('r-load');
+  if (load) load.hidden = true;
+  frame.outerHTML = readerErrorHTML(message);
+  wireReaderRetry();
 }
 
 // True while the user has a non-empty text selection — in the page or inside
@@ -1928,12 +2044,17 @@ function readerSelectionActive(frame = null) {
   return false;
 }
 
-// Chrome auto-hide: fade the bars on scroll-down, bring them back on scroll-up,
-// tap or keypress, and after 2.5 s of no interaction. A live selection pins
-// them open. Returns { onScroll, destroy } — scroll handlers must call onScroll.
+// Chrome auto-hide: fade the bars on scroll-down and bring them back on
+// scroll-up, a keypress, or the first tap on the page. There is deliberately no
+// idle timer — a bar that vanishes while you are reading a paragraph is the
+// bug this replaced, and a timer made "sit still, then tap" a dead button.
+// A live selection, or an open sheet, pins them visible.
+//
+// The hidden state is `pointer-events: none` on the bars only, so a tap lands
+// on the lesson underneath. The first such tap is swallowed in the capture
+// phase: it brings the bars back and does nothing else (no page turn, no link).
+// Returns { onScroll, destroy } — scroll handlers must call onScroll.
 function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
-  const HIDE_DELAY = 2500;
-  let timer = null;
   let lastY = null;
   let destroyed = false;
 
@@ -1949,25 +2070,14 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
     if (reader.dataset.pageMode === 'paged') return scroll.scrollLeft || 0;
     return scroll.scrollTop || 0;
   };
-  const clearTimer = () => {
-    if (timer) {
-      clearTimeout(timer);
-      timer = null;
-    }
-  };
   const hide = () => {
     if (destroyed) return;
     if (anyReaderPanelOpen() || readerSelectionActive(frame)) return;
     reader.classList.add('chrome-hidden');
   };
-  const arm = () => {
-    clearTimer();
-    timer = setTimeout(hide, HIDE_DELAY);
-  };
   const show = () => {
     if (destroyed) return;
     reader.classList.remove('chrome-hidden');
-    arm();
   };
   const onScroll = () => {
     // In paged mode a scroll is a page turn; keep the bars up rather than
@@ -1979,7 +2089,6 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
     const y = currentY();
     if (lastY == null) {
       lastY = y;
-      arm();
       return;
     }
     const delta = y - lastY;
@@ -1988,34 +2097,48 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
     if (delta > 0) hide();
     else show();
   };
+  // Capture phase, so a swallowed tap never reaches the paging handler or the
+  // lesson's own links. Visible chrome passes straight through.
+  const onChromeClick = (event) => {
+    if (destroyed || !reader.classList.contains('chrome-hidden')) return;
+    show();
+    event.preventDefault();
+    event.stopPropagation();
+  };
   const onSelectionChange = () => {
     if (readerSelectionActive(frame)) show();
-    else arm();
   };
 
-  reader.addEventListener('pointerdown', show);
   reader.addEventListener('keydown', show);
+  reader.addEventListener('click', onChromeClick, true);
   document.addEventListener('selectionchange', onSelectionChange);
   if (frame) {
+    // Inside the legacy iframe the parent never sees the tap (different
+    // document), so the same two hooks are mirrored onto its own document.
     try {
       frame.contentDocument.addEventListener('selectionchange', onSelectionChange);
+      frame.contentDocument.addEventListener('click', onChromeClick, true);
+      frame.contentDocument.addEventListener('keydown', show);
     } catch {
-      // cross-origin frame — page-level selectionchange still works
+      // cross-origin frame — page-level listeners still work
     }
   }
   // Start from the current position (the restored one, if any), so the very
   // first downward nudge already counts as scroll-down and folds the bars.
   lastY = currentY();
-  arm();
 
   return {
     onScroll,
     destroy() {
       destroyed = true;
-      clearTimer();
+      reader.removeEventListener('click', onChromeClick, true);
       document.removeEventListener('selectionchange', onSelectionChange);
       try {
-        if (frame) frame.contentDocument.removeEventListener('selectionchange', onSelectionChange);
+        if (frame) {
+          frame.contentDocument.removeEventListener('selectionchange', onSelectionChange);
+          frame.contentDocument.removeEventListener('click', onChromeClick, true);
+          frame.contentDocument.removeEventListener('keydown', show);
+        }
       } catch {
         // gone already
       }
@@ -2203,7 +2326,10 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
   if (load) load.hidden = true;
 
   const prog = document.getElementById('r-prog');
-  const update = () => {
+  // The progress bar repaints on every scroll; the *position record* is only
+  // written when the user actually scrolls (never on entry, never on the
+  // programmatic restore), which is what kept the resume point pinned at 0.
+  const paintProgress = () => {
     const paged = reader.dataset.pageMode === 'paged';
     const max = paged
       ? scroll.scrollWidth - scroll.clientWidth
@@ -2213,10 +2339,14 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
       const pct = max > 0 ? Math.min(100, Math.round((position / max) * 100)) : 0;
       prog.firstElementChild.style.width = `${pct}%`;
     }
-    if (!paged) rememberY(position);
+    return paged ? null : position || 0;
+  };
+  const update = () => {
+    const position = paintProgress();
+    if (position != null) rememberY(position);
   };
   scroll.addEventListener('scroll', update, { passive: true });
-  update();
+  paintProgress();
 
   const chrome = wireReaderChrome(reader, { scroll });
   scroll.addEventListener('scroll', chrome.onScroll, { passive: true });
@@ -2321,17 +2451,44 @@ async function renderReader(id, kind, file) {
     }
   }
   const frameSrc = restore ? restore.href : src;
+  // Where the reader opens. A stashed restore (theme reload, 继续阅读 card) is
+  // exact; otherwise the course's own record is used when it names this lesson,
+  // so "open the course" from the shelf resumes mid-lesson. Entering never
+  // writes this value back — see rememberY below.
+  const openY = isLesson
+    ? resumeY(readLastRead(), id, file, restore ? restore.y : null)
+    : restore
+      ? Number(restore.y) || 0
+      : 0;
+  // Learning records are Markdown. The course detail already carries their
+  // rendered HTML (`records[].html`, built by the same `buildCourseDetail` the
+  // course page uses — in both server and static mode), so the reader paints
+  // that through the engine container instead of showing the raw `# heading`
+  // source in an iframe.
+  const record =
+    kind === 'learning-records' && state.course && Array.isArray(state.course.records)
+      ? state.course.records.find((r) => r.file === file)
+      : null;
+  let engineHTML = record && typeof record.html === 'string' ? record.html : null;
+  let fetched = { ok: true, status: 200, text: null };
   // Pipeline decision. The engine only takes a fragment that passes the same
   // validator the server scan and the exporter use; a file with the marker but
   // invalid content stays on the iframe path (it is never half-rendered).
-  const raw = await fetchLessonText(src);
-  let engineHTML = null;
-  if (raw != null && detectLessonFormat(raw) === LESSON_FORMAT.LESSON_V1) {
-    const check = validateLessonFragment(raw);
-    if (check.ok) engineHTML = sanitizeLessonFragment(raw);
-    else console.warn(`[lesson] 新格式讲义校验失败，按旧格式渲染：${file}`, check.errors);
+  if (engineHTML == null) {
+    fetched = await fetchLessonText(src);
+    const raw = fetched.text;
+    if (raw != null && detectLessonFormat(raw) === LESSON_FORMAT.LESSON_V1) {
+      const check = validateLessonFragment(raw);
+      if (check.ok) engineHTML = sanitizeLessonFragment(raw);
+      else console.warn(`[lesson] 新格式讲义校验失败，按旧格式渲染：${file}`, check.errors);
+    }
   }
   const usingEngine = engineHTML != null;
+  // A missing file is not a legacy lesson: the iframe would paint the server's
+  // bare "404 Not Found" (or a blank frame in the static build) and the reader
+  // looked empty. Show the failure with a retry instead. `status: 0` (offline,
+  // file://) still goes to the iframe, which may load where fetch could not.
+  const loadFailed = !fetched.ok && fetched.status >= 400;
   activeReaderKey = `${id}/${kind}/${file}`;
   const done = (state.progress[file] || {}).status === 'done';
   const prefs = readerPrefs();
@@ -2362,6 +2519,7 @@ async function renderReader(id, kind, file) {
               : ''
           }
         </div>
+        <button class="iconbtn" id="r-course" title="课程信息" aria-label="课程信息">${INFO_ICON}</button>
         <button class="iconbtn" id="r-cat" title="课程目录" aria-label="课程目录" aria-expanded="false" aria-controls="r-cat-panel" ${
           lessons.length ? '' : 'disabled'
         }>${LIST_ICON}</button>
@@ -2372,11 +2530,13 @@ async function renderReader(id, kind, file) {
       ${
         usingEngine
           ? '<div class="lc-scroll" id="lc-scroll"><article class="lc-content" id="lc-content" data-paper="auto"></article></div>'
-          : `<iframe id="r-frame" src="${esc(frameSrc)}" referrerpolicy="no-referrer"></iframe>`
+          : loadFailed
+            ? readerErrorHTML(`讲义加载失败（HTTP ${fetched.status}）`)
+            : `<iframe id="r-frame" src="${esc(frameSrc)}" referrerpolicy="no-referrer"></iframe>`
       }
       <div class="rfoot">
         <button class="navbtn" id="r-prev" title="上一讲" aria-label="上一讲" ${prev ? '' : 'disabled'}>${chevron('left')}</button>
-        <button class="fbtn done ${done ? 'on' : ''}" id="r-done" title="标记完成">${done ? '已完成' : '✓ 完成'}</button>
+        <button class="fbtn done ${done ? 'on' : ''}" id="r-done" title="${isLesson ? '标记完成' : '只有讲义可以标记完成'}" ${isLesson ? '' : 'disabled'}>${done ? '已完成' : '✓ 完成'}</button>
         <button class="navbtn" id="r-next" title="下一讲" aria-label="下一讲" ${next ? '' : 'disabled'}>${chevron('right')}</button>
       </div>
       <div class="rpanel" id="r-cat-panel" hidden>
@@ -2406,23 +2566,31 @@ async function renderReader(id, kind, file) {
   document.body.classList.add('reader-open');
 
   // Lessons remember where you stopped reading — this is what the 继续阅读
-  // strip restores. Throttle the writes; scrolling fires far more often.
+  // strip restores. Only a real scroll or leaving the page writes it: entering
+  // a lesson used to write `y: 0` immediately, and every later failed flush
+  // then froze that zero. The throttle stays (scrolling fires constantly).
   let lastYSave = 0;
-  const rememberY = (y, force = false) => {
+  const rememberY = (y) => {
     if (!isLesson) return;
     const now = Date.now();
-    if (!force && now - lastYSave < 1200) return;
+    if (now - lastYSave < 1200) return;
     lastYSave = now;
     activeReader = { id, file, title: label };
     saveLastRead({ id, file, title: label, y, at: now });
   };
-  rememberY(restore ? restore.y : 0, true);
+  // Registered up front so the position is flushed on the way out even when the
+  // user never scrolled; nothing is written until then.
+  if (isLesson && !loadFailed) activeReader = { id, file, title: label };
 
-  let pendingScroll = restore ? restore.y : 0;
-  if (usingEngine) {
+  if (loadFailed) {
+    // Nothing to instrument: the error panel is already in the content slot.
+    const load = document.getElementById('r-load');
+    if (load) load.hidden = true;
+    wireReaderRetry();
+  } else if (usingEngine) {
     // New pipeline: the fragment is already validated + sanitized and goes into
     // the parent-page container. No iframe, no cross-document patching.
-    wireEngineContent({ html: engineHTML, restoreY: pendingScroll, rememberY, baseUrl: new URL(src, location.href).href });
+    wireEngineContent({ html: engineHTML, restoreY: openY, rememberY, baseUrl: new URL(src, location.href).href });
   } else {
     // Legacy pipeline: unchanged full-document iframe. Its own styles, theme
     // injection and chrome hiding stay exactly as before.
@@ -2435,8 +2603,15 @@ async function renderReader(id, kind, file) {
         return 0;
       }
     };
+    let pendingScroll = openY;
     let legacyChrome = null;
     frame.addEventListener('load', () => {
+      // A frame that "loaded" onto an empty or 404 document is a failure, not a
+      // lesson; say so instead of leaving a blank reader behind the mask.
+      if (frameLoadFailed(frame)) {
+        paintReaderFailure(frame, '讲义加载失败');
+        return;
+      }
       syncReaderTheme(); // in-page links re-load the iframe; re-apply the choice
       hideLessonChrome(); // before scroll restore: the doc shrinks 0-64px
       applyReaderPrefs(readerPrefs());
@@ -2464,17 +2639,10 @@ async function renderReader(id, kind, file) {
       }
       if (frameRoute && !sameRoute(frameRoute, { courseId: id, kind, file })) {
         if (frameRoute.kind === 'lessons') {
-          // Attribute the reading position to the page actually on screen before
-          // render() flushes the outgoing reader.
-          const title = routeLabel(frameRoute);
-          activeReader = { id: frameRoute.courseId, file: frameRoute.file, title };
-          saveLastRead({
-            id: frameRoute.courseId,
-            file: frameRoute.file,
-            title,
-            y: 0,
-            at: Date.now(),
-          });
+          // Attribute the reading position to the page actually on screen; the
+          // outgoing reader's flush then saves the frame's real offset (no
+          // zero is written here — it used to, and that zero stuck).
+          activeReader = { id: frameRoute.courseId, file: frameRoute.file, title: routeLabel(frameRoute) };
         }
         go(readerHash(frameRoute.courseId, frameRoute.kind, frameRoute.file));
         return;
@@ -2489,22 +2657,29 @@ async function renderReader(id, kind, file) {
       }
       if (!win || !win.document) return;
       const prog = document.getElementById('r-prog');
+      const paintProgress = () => {
+        const doc = win.document;
+        const root = doc.documentElement;
+        const max = (root.scrollHeight || doc.body.scrollHeight) - win.innerHeight;
+        if (prog) {
+          const pct = max > 0 ? Math.min(100, Math.round((win.scrollY / max) * 100)) : 0;
+          prog.firstElementChild.style.width = `${pct}%`;
+        }
+        return win.scrollY;
+      };
       const update = () => {
         try {
-          const doc = win.document;
-          const root = doc.documentElement;
-          const max = (root.scrollHeight || doc.body.scrollHeight) - win.innerHeight;
-          if (prog) {
-            const pct = max > 0 ? Math.min(100, Math.round((win.scrollY / max) * 100)) : 0;
-            prog.firstElementChild.style.width = `${pct}%`;
-          }
-          rememberY(win.scrollY);
+          rememberY(paintProgress());
         } catch {
           // cross-origin navigated away — stop tracking
         }
       };
       win.addEventListener('scroll', update, { passive: true });
-      update();
+      try {
+        paintProgress(); // paint only: entering is not a scroll
+      } catch {
+        // cross-origin — nothing to paint
+      }
       if (!legacyChrome) {
         legacyChrome = wireReaderChrome(document.querySelector('.reader'), { frame });
         win.addEventListener('scroll', legacyChrome.onScroll, { passive: true });
@@ -2513,11 +2688,17 @@ async function renderReader(id, kind, file) {
     });
   }
 
-  // "Back" in the reader means the course index, not the previous lesson.
-  // history.back() would land on the last lesson read via the ‹ / › buttons.
-  document.getElementById('r-back').onclick = () => go(`#/c/${encodeURIComponent(id)}`);
+  // "Back" in the reader means the shelf, not the previous lesson: the reader is
+  // something you step into from a book, and hopping between lessons must not
+  // turn into "walk back the history". The one exception is arriving from a
+  // course page — that is where 课程信息 / 参考 / 学习记录 live, so 返回 goes back
+  // there instead. `readerReturn` is fixed at entry (see trackRoutePath).
+  document.getElementById('r-back').onclick = () => go(readerReturn || '#/');
+  // The course page still carries mission, reference, learning records and the
+  // series navigation, so it needs a door of its own in the reader.
+  document.getElementById('r-course').onclick = () => go(`#/c/${encodeURIComponent(id)}`);
 
-  const gotoLesson = (l) => go(`#/read/${encodeURIComponent(id)}/lessons/${encodeURIComponent(l.file)}`);
+  const gotoLesson = (l) => go(readerHash(id, 'lessons', l.file));
   if (prev) document.getElementById('r-prev').onclick = () => gotoLesson(prev);
   if (next) document.getElementById('r-next').onclick = () => gotoLesson(next);
 
@@ -2646,7 +2827,12 @@ async function renderSearch(q) {
 // ------------------------------------------------------------------ boot ----
 
 window.addEventListener('hashchange', render);
+// The reader's position must survive *any* way out of the document, not just a
+// hash change: a tab switch or a browser-level back fires neither.
 window.addEventListener('pagehide', flushActiveReaderY);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushActiveReaderY();
+});
 
 (async function boot() {
   applyTheme(currentTheme(), false); // sync meta color + buttons with the pre-paint choice

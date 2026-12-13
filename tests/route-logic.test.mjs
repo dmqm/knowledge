@@ -11,6 +11,9 @@ import {
   encodeSegment,
   loadLocalProgress,
   readerHash,
+  readerReturnHash,
+  resumeFile,
+  resumeY,
   resolveLessonSrcset,
   resolveLessonUrl,
   routeFromFilePath,
@@ -113,6 +116,104 @@ test('courseStats counts objects and plain file names', () => {
   assert.deepEqual(courseStats(objects, {}), { done: 0, total: 4, pct: 0 });
   assert.deepEqual(courseStats([], progress), { done: 0, total: 0, pct: 0 });
   assert.deepEqual(courseStats(undefined, progress), { done: 0, total: 0, pct: 0 });
+});
+
+// --- reader 返回 target ------------------------------------------------------
+
+// The reader's ‹ 返回 never walks back through lessons: it returns to the shelf,
+// unless the reader was entered from a course page (which is where mission,
+// reference and learning records live).
+test('readerReturnHash returns to the shelf for any non-course entry', () => {
+  assert.equal(readerReturnHash(null), '#/');
+  assert.equal(readerReturnHash(''), '#/');
+  assert.equal(readerReturnHash('/'), '#/');
+  assert.equal(readerReturnHash('/search'), '#/');
+  // Another lesson is not a return target: after 下一讲 the shelf is still home.
+  assert.equal(readerReturnHash('/read/webrtc/lessons/0002-sdp.html'), '#/');
+  assert.equal(readerReturnHash('/c/'), '#/');
+});
+
+test('readerReturnHash keeps the course page the reader came from', () => {
+  assert.equal(readerReturnHash('/c/webrtc'), '#/c/webrtc');
+  assert.equal(readerReturnHash('/c/webrtc/'), '#/c/webrtc');
+  // Percent-encoded ids come back exactly as the route carried them.
+  assert.equal(readerReturnHash('/c/%E4%B8%AD%E6%96%87'), '#/c/%E4%B8%AD%E6%96%87');
+  // Extra segments are not a course page.
+  assert.equal(readerReturnHash('/c/webrtc/extra'), '#/');
+});
+
+// --- resume target ----------------------------------------------------------
+
+// Every entry into a course (shelf cover, series volume, related card, 继续读)
+// asks this one function where to land, so "one click = the reader" cannot
+// drift per surface.
+test('resumeFile prefers the lesson last read in this course', () => {
+  const course = {
+    id: 'c',
+    firstLesson: '01.html',
+    lessons: [{ file: '01.html' }, { file: '02.html' }],
+  };
+  const lastRead = { c: { file: '02.html', kind: 'lessons', y: 800, at: 1 } };
+  assert.equal(resumeFile(course, lastRead), '02.html');
+  // A record without a kind is still a lesson record (older stores).
+  assert.equal(resumeFile(course, { c: { file: '02.html' } }), '02.html');
+});
+
+test('resumeFile falls back to firstLesson, then the lesson array', () => {
+  // Server summary: firstLesson, no lesson array.
+  assert.equal(resumeFile({ id: 'c', firstLesson: '01.html', total: 2 }, {}), '01.html');
+  // Detail payload without firstLesson: the list itself answers.
+  assert.equal(resumeFile({ id: 'c', lessons: ['a.html', 'b.html'] }, {}), 'a.html');
+  assert.equal(
+    resumeFile({ id: 'c', lessons: [{ file: 'a.html' }, { file: 'b.html' }] }, null),
+    'a.html',
+  );
+  // Static home list: plain file-name strings.
+  assert.equal(resumeFile({ id: 'c', lessons: ['s1.html'] }, {}), 's1.html');
+});
+
+test('resumeFile drops a last-read file that is no longer in the course', () => {
+  const course = { id: 'c', firstLesson: '01.html', lessons: ['01.html', '02.html'], total: 2 };
+  // Deleted lesson: the record is stale, so the course opens at its first lesson.
+  assert.equal(resumeFile(course, { c: { file: '99-gone.html', y: 500 } }), '01.html');
+  // Every lesson removed: the record is stale and there is nowhere to land.
+  assert.equal(resumeFile({ id: 'c', lessons: [], total: 0 }, { c: { file: '01.html' } }), null);
+  // No lesson list to validate against (server summary): the record is trusted.
+  assert.equal(resumeFile({ id: 'c', firstLesson: '01.html', total: 3 }, { c: { file: '02.html' } }), '02.html');
+});
+
+test('resumeFile returns null when there is nothing to read', () => {
+  assert.equal(resumeFile({ id: 'c', lessons: [], firstLesson: null }, {}), null);
+  assert.equal(resumeFile({ id: 'c' }, {}), null);
+  assert.equal(resumeFile(null, {}), null);
+  assert.equal(resumeFile(undefined, null), null);
+  // Junk in storage must not become a link.
+  assert.equal(resumeFile({ id: 'c', lessons: ['01.html'] }, { c: { file: 42 } }), '01.html');
+  assert.equal(resumeFile({ id: 'c', lessons: ['01.html'] }, 'nope'), '01.html');
+});
+
+// --- resume position --------------------------------------------------------
+
+test('resumeY reads the remembered offset for the same file only', () => {
+  const lastRead = { c: { file: '02.html', y: 820, at: 1 } };
+  assert.equal(resumeY(lastRead, 'c', '02.html'), 820);
+  assert.equal(resumeY(lastRead, 'c', '01.html'), 0, 'another lesson starts at the top');
+  assert.equal(resumeY(lastRead, 'other', '02.html'), 0);
+  assert.equal(resumeY({ c: { file: '02.html', y: 0 } }, 'c', '02.html'), 0);
+  assert.equal(resumeY({ c: { file: '02.html', y: 'x' } }, 'c', '02.html'), 0);
+  assert.equal(resumeY({}, 'c', '02.html'), 0);
+  assert.equal(resumeY(null, 'c', '02.html'), 0);
+});
+
+test('resumeY lets a stashed restore win over the stored position', () => {
+  const lastRead = { c: { file: '02.html', y: 100 } };
+  // The 继续阅读 card / theme reload stashes the exact offset it left at.
+  assert.equal(resumeY(lastRead, 'c', '02.html', 640), 640);
+  // A stashed 0 is a real position ("left at the top"), not a missing one.
+  assert.equal(resumeY(lastRead, 'c', '02.html', 0), 0);
+  // Nothing stashed (or an unusable stash) falls through to storage.
+  assert.equal(resumeY(lastRead, 'c', '02.html', null), 100);
+  assert.equal(resumeY(lastRead, 'c', '02.html', 'x'), 100);
 });
 
 // --- static progress quarantine ---------------------------------------------

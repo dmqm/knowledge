@@ -1203,6 +1203,25 @@ a.row:active { transform: none; opacity: 0.75; }
 .reader-load[hidden] { display: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* A lesson that could not be loaded. It sits in the content slot, under the
+   bars, so 返回 / 课程信息 / 重试 stay reachable — the failure is explicit
+   instead of a blank page behind a hidden mask. */
+.reader-error {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 24px;
+  text-align: center;
+  overflow: auto;
+}
+.reader-error .big { font-size: 34px; line-height: 1; color: var(--muted); }
+.reader-error p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.reader-error .btn { margin-top: 6px; }
+
 /* Reader overlays: the course catalogue and the typography sheet. They float
    above the iframe as a scrim + bottom sheet, so the lesson stays readable
    behind them and no lesson file has to change. */
@@ -1614,7 +1633,9 @@ a.row:active { transform: none; opacity: 0.75; }
 }
 
 /* Chrome auto-hide: bars fade down/up instead of unmounting, so nothing jumps
-   while scrolling. `pointer-events: none` keeps invisible buttons unclickable. */
+   while scrolling. Only the bars go inert — the lesson underneath keeps every
+   tap. They come back on an upward scroll or the first tap (see
+   wireReaderChrome), and never on an idle timer. */
 .reader .rbar,
 .reader .rfoot,
 .reader .rprog { transition: opacity 0.22s ease, transform 0.22s ease; }
@@ -1627,11 +1648,12 @@ a.row:active { transform: none; opacity: 0.75; }
   .reader .rprog { transition: none; }
 }
 
-/* Narrow phones: the bar now carries 返回 + title + 目录 + Aa + 主题. Squeeze the
-   chrome so the lesson title keeps enough room to stay recognisable. */
+/* Narrow phones: the bar carries 返回 + title + 课程信息 + 目录 + Aa + 主题.
+   Squeeze the chrome so the lesson title keeps enough room to stay
+   recognisable, and keep the whole row inside 320px. */
 @media (max-width: 400px) {
-  .reader .rbar { gap: 4px; padding-left: 8px; padding-right: 8px; }
-  .reader .rbar .iconbtn { width: 34px; height: 34px; }
+  .reader .rbar { gap: 3px; padding-left: 6px; padding-right: 6px; }
+  .reader .rbar .iconbtn { width: 32px; height: 32px; }
   .reader .rbar .rt .rt-t { font-size: 13px; }
   .reader .rbar .rt .rt-pos { font-size: 11px; }
 }
