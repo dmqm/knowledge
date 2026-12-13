@@ -156,6 +156,80 @@
 - [ICLR 2026 Workshop on AI with Recursive Self-Improvement](https://iclr.cc/virtual/2026/workshop/10000796)
   讲次 0012 · 核实 2026-12-11 · 用于：学界当下的议程与收录方向；想跟进新系统时，从这里找 accepted papers 比刷社交平台可靠。
 
+## 第 13 讲 · RLVR：把验证器变成梯度（lessons/0013）
+
+- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL（arXiv:2501.12948, v2 2026-01）](https://arxiv.org/abs/2501.12948)
+  讲次 0013 · 核实 2026-12-13 · 用于：R1-Zero 的 AIME 2024 pass@1 15.6% → 77.9%、自一致性 86.7%（v2 口径，v1 数字不同）；以及作者自划的三条边界（推理不用神经奖励模型、写作只跑几百步、软件工程未大规模上 RL）。
+- [DeepSeek-R1（Nature 645, 633–638, 2025-09）](https://www.nature.com/articles/s41586-025-09422-z)
+  讲次 0013 · 核实 2026-12-13 · 用于：同行评审版；正文引用「Nature 版」时与此版本对齐。
+- [Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?（arXiv:2504.13837）](https://arxiv.org/abs/2504.13837)
+  讲次 0013 · 核实 2026-12-13 · 用于：怀疑派证据——大 k 的 pass@k 显示 RLVR 模型被基座封顶，主要是采样效率。
+- [RLVR Implicitly Incentivizes Correct Reasoning in Base LLMs（arXiv:2506.14245）](https://arxiv.org/abs/2506.14245)
+  讲次 0013 · 核实 2026-12-13 · 用于：扩展派证据——CoT-Pass@K 口径下过程质量提升，边界随成功定义变化。
+- [Spurious Rewards: Rethinking Training Signals in RLVR（arXiv:2506.10947）](https://arxiv.org/abs/2506.10947)
+  讲次 0013 · 核实 2026-12-13 · 用于：随机奖励 +21.4 点 vs 真实奖励 +29.1 点、代码推理频率 65% → 90% 以上、结论依赖模型族——「涨分≠奖励进了梯度」。
+- [Tulu 3（arXiv:2411.15124）](https://arxiv.org/abs/2411.15124)
+  讲次 0013 · 核实 2026-12-13 · 用于：公开的 RLVR 工程实现，看验证器选择与训练配比怎么落到工程里。
+
+## 第 14 讲 · 推理时自我改进（lessons/0014）
+
+- [Self-Consistency Improves Chain of Thought Reasoning（arXiv:2203.11171）](https://arxiv.org/abs/2203.11171)
+  讲次 0014 · 核实 2026-12-13 · 用于：多样采样 + 投票的原方法与 GSM8K 增益。
+- [Self-Refine: Iterative Refinement with Self-Feedback（arXiv:2303.17651）](https://arxiv.org/abs/2303.17651)
+  讲次 0014 · 核实 2026-12-13 · 用于：自我批评的收益区间——引言写 5–40%（按任务），摘要写约 20%（七任务均值），两个口径不可混用。
+- [Large Language Models Cannot Self-Correct Reasoning Yet（arXiv:2310.01798）](https://arxiv.org/abs/2310.01798)
+  讲次 0014 · 核实 2026-12-13 · 用于：负结果——没有外部信号时自我纠错会让推理变差。
+- [Large Language Monkeys: Scaling Inference Compute with Repeated Sampling（arXiv:2407.21787）](https://arxiv.org/abs/2407.21787)
+  讲次 0014 · 核实 2026-12-13 · 用于：重复采样的收益曲线与饱和点。
+- [Scaling LLM Test-Time Compute Optimally（arXiv:2408.03314）](https://arxiv.org/abs/2408.03314)
+  讲次 0014 · 核实 2026-12-13 · 用于：花算力与花参数之间的性价比对照。
+
+## 第 15 讲 · 验证器工程（一）：可执行评分器（lessons/0015）
+
+- [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（arXiv:2306.05685）](https://arxiv.org/abs/2306.05685)
+  讲次 0015 · 核实 2026-12-13 · 用于：裁判三种系统性偏差的实测数字（位置一致性 65.0%、自偏好 10/25 个百分点、8.7% 交换失败）。
+- [LLM Evaluators Recognize and Favor Their Own Generations（arXiv:2404.13076）](https://arxiv.org/abs/2404.13076)
+  讲次 0015 · 核实 2026-12-13 · 用于：自偏好偏置的机制与识别方法。
+- [Length-Controlled AlpacaEval（arXiv:2404.04475）](https://arxiv.org/abs/2404.04475)
+  讲次 0015 · 核实 2026-12-13 · 用于：长度偏差与「把混杂因素建模掉」——与 Chatbot Arena 的 Spearman 相关 0.94 → 0.98。
+- [SWE-Bench+: Enhanced Coding Benchmark for LLMs（arXiv:2410.06992）](https://arxiv.org/abs/2410.06992)
+  讲次 0015 · 核实 2026-12-13 · 用于：单测判定的失效路径——32.67% 解法泄漏、31.08% 测试过弱、12.47% → 3.97%、94% 以上 issue 早于知识截止日。
+- [Adding Error Bars to Evals（arXiv:2411.00640）](https://arxiv.org/abs/2411.00640)
+  讲次 0015 · 核实 2026-12-13 · 用于：评测的统计噪声、误差棒与实验设计口径（与第 17 讲共用）。
+
+## 第 16 讲 · 验证器工程（二）：反 hack 闸门与最小 harness（lessons/0016）
+
+- [Defining and Characterizing Reward Hacking（arXiv:2209.13085）](https://arxiv.org/abs/2209.13085)
+  讲次 0016 · 核实 2026-12-13 · 用于：reward hacking 的形式化定义——代理目标与真实目标的可优化性差异。
+- [A Careful Examination of LLM Performance on Grade School Arithmetic（GSM1k, arXiv:2405.00332）](https://arxiv.org/abs/2405.00332)
+  讲次 0016 · 核实 2026-12-13 · 用于：同分布新题集上分数显著下滑的污染证据（v4 摘要口径）。
+- [Sycophancy to Subterfuge: Investigating Reward-Tampering（arXiv:2406.10162）](https://arxiv.org/abs/2406.10162)
+  讲次 0016 · 核实 2026-12-13 · 用于：reward tampering 的实证——代理会去改评测环境本身，闸门必须防这一层。
+- [Darwin Gödel Machine（arXiv:2505.22954, v3）](https://arxiv.org/abs/2505.22954)
+  讲次 0016 · 核实 2026-12-13 · 用于：20.0% → 50.0%、单次约两周、约 22,000 美元（**附录 E.1「Cost Estimate」**，早期版本编号为 B.1）。
+
+## 第 17 讲 · 评估学：污染、噪声与显著性（lessons/0017）
+
+- [Language Models are Few-Shot Learners（arXiv:2005.14165）](https://arxiv.org/abs/2005.14165)
+  讲次 0017 · 核实 2026-12-13 · 用于：13-gram 重叠检测的出处（GPT-3 论文的数据污染分析）。
+- [Investigating Data Contamination in Modern Benchmarks（arXiv:2311.09783）](https://arxiv.org/abs/2311.09783)
+  讲次 0017 · 核实 2026-12-13 · 用于：TS-Guessing（时间切分猜测）方法与其命中率口径。
+- [Generalization or Memorization: Data Contamination and Trustworthy Evaluation（arXiv:2402.15938）](https://arxiv.org/abs/2402.15938)
+  讲次 0017 · 核实 2026-12-13 · 用于：CDD（跨分布差异）指标——比字符串匹配更宽的污染信号。
+- [Adding Error Bars to Evals（arXiv:2411.00640）](https://arxiv.org/abs/2411.00640)
+  讲次 0017 · 核实 2026-12-13 · 用于：误差棒、二项标准误与「涨点是否超过噪声」的判定口径。
+- [Test of Time: Rethinking Temporal Signal of Benchmark Contamination（arXiv:2509.00072）](https://arxiv.org/abs/2509.00072)
+  讲次 0017 · 核实 2026-12-13 · 用于：时间切分的 delayed holdout 思路与它的盲区。
+
+## 第 18 讲 · 元层与开放式 RSI（lessons/0018）
+
+- [Darwin Gödel Machine（arXiv:2505.22954, v3）](https://arxiv.org/abs/2505.22954)
+  讲次 0018 · 核实 2026-12-13 · 用于：跨语言迁移「可比但不如全语言版」的原文措辞、20.0% → 50.0%、附录 E.1 的成本估算；ICLR 评审的基线质疑按「方向」转述。
+- [Hyperagents（arXiv:2603.19461）](https://arxiv.org/abs/2603.19461)
+  讲次 0018 · 核实 2026-12-13 · 用于：DGM-H 的元层可编辑主张——**作者自报、尚无独立复现**，按 L2 记；原文用「potentially」而非「已实现」。
+- [Recursive self-improvement of AI research agents（arXiv:2609.26457）](https://arxiv.org/abs/2609.26457)
+  讲次 0018 · 核实 2026-12-13 · 用于：2026 年研究 agent 自改进的最新一手材料，用来校准「当前证据到哪一步」。
+
 ## Gaps
 
 - **缺公开的中文一手材料。** 国内实验室的 RSI 工作基本以英文 arXiv 发布，没有对应的中文官方解读；本课所有术语译名由自己统一，遇到分歧以 `reference/0001-glossary.html` 为准。

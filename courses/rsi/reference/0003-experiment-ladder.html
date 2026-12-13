@@ -1,0 +1,175 @@
+<!-- lc-lesson v1 -->
+  <h1>实验阶梯：L0–L5 六级最小可跑环</h1>
+  <p class="lc-lede">这是一份执行清单，不是知识点：六级按「先量噪声、再花算力、最后才谈累积」排，每级都能用单机加公开模型 API 在一周内跑完，并把结果写成可核对的记录。</p>
+
+  <p>读法：先在下面的总览里定位自己该从哪级起手，再翻到那一级，把六个字段逐项抄进实验记录。级别不是难度等级，而是<strong>证据等级</strong>——上一级的验收没过，下一级的涨点就没有解释力。</p>
+
+  <figure class="lc-fig">
+    <svg viewBox="0 0 440 300" role="img" aria-labelledby="ladder6-title">
+      <title id="ladder6-title">六级实验阶梯：从 L0 量噪声地板到 L5 元层累积，每级标注预算量级</title>
+      <defs>
+        <marker id="l6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
+        </marker>
+      </defs>
+
+      <rect x="20" y="20" width="56" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="48" y="39" font-size="12" text-anchor="middle" fill="currentColor" class="lc-svg-accent">L0</text>
+      <text x="88" y="33" font-size="11" fill="currentColor">建立噪声地板</text>
+      <text x="88" y="46" font-size="9" fill="currentColor" class="lc-svg-muted">40 题金标集 + 手写评分器，跑两遍</text>
+      <text x="418" y="39" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">≤100 次</text>
+
+      <rect x="20" y="66" width="56" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="48" y="85" font-size="12" text-anchor="middle" fill="currentColor">L1</text>
+      <text x="88" y="79" font-size="11" fill="currentColor">best-of-n 选优</text>
+      <text x="88" y="92" font-size="9" fill="currentColor" class="lc-svg-muted">同题采多条，评分器挑一条</text>
+      <text x="418" y="85" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">≤400 次</text>
+
+      <rect x="20" y="112" width="56" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="48" y="131" font-size="12" text-anchor="middle" fill="currentColor">L2</text>
+      <text x="88" y="125" font-size="11" fill="currentColor">提示自优化环</text>
+      <text x="88" y="138" font-size="9" fill="currentColor" class="lc-svg-muted">提案改写 → 评测 → 保留或回滚</text>
+      <text x="418" y="131" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">≤900 次</text>
+
+      <rect x="20" y="158" width="56" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="48" y="177" font-size="12" text-anchor="middle" fill="currentColor">L3</text>
+      <text x="88" y="171" font-size="11" fill="currentColor">脚手架与工具搜索</text>
+      <text x="88" y="184" font-size="9" fill="currentColor" class="lc-svg-muted">1–3 个工具或示例的组合搜索</text>
+      <text x="418" y="177" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">≤600 次</text>
+
+      <rect x="20" y="204" width="56" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="48" y="223" font-size="12" text-anchor="middle" fill="currentColor">L4</text>
+      <text x="88" y="217" font-size="11" fill="currentColor">记忆与技能库</text>
+      <text x="88" y="230" font-size="9" fill="currentColor" class="lc-svg-muted">成功轨迹入库，先检索再作答</text>
+      <text x="418" y="223" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">≤800 次</text>
+
+      <rect x="20" y="250" width="56" height="30" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="48" y="269" font-size="12" text-anchor="middle" fill="currentColor">L5</text>
+      <text x="88" y="263" font-size="11" fill="currentColor">元层累积</text>
+      <text x="88" y="276" font-size="9" fill="currentColor" class="lc-svg-muted">在 L2–L4 之上做跨任务叠加</text>
+      <text x="418" y="269" font-size="9" text-anchor="end" fill="currentColor" class="lc-svg-muted">≤2000 次</text>
+
+      <path fill="none" stroke-width="1.2" d="M12 24 L12 278" stroke="currentColor" marker-end="url(#l6)" class="lc-svg-muted" />
+      <text x="16" y="14" font-size="9" fill="currentColor" class="lc-svg-muted">证据等级上升</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>从上往下是执行顺序，不是难度顺序。L0 的产出是后面每一级的<strong>分母</strong>：没有噪声地板，L1 起的所有增益都无法与采样波动区分。右侧是预算量级，只写调用次数。</figcaption>
+  </figure>
+
+  <p class="lc-note"><b>预算口径：</b>本页只给调用次数的数量级（如「≤100 次」），不给任何平台报价。要换成金额，用你自己的单题成本乘上调用次数再填进实验记录——不同服务商、不同模型、是否缓存，单价差得很远，页面上写死的价格一定会过期。</p>
+
+  <p>两条纪律，违反任何一条这一页就没有意义。一、<strong>不跳级</strong>：L1 到 L5 的全部验收都以 L0 的量化为基准，跳过 L0 的增益只是「换了个参数之后看起来更好」。二、<strong>每级写一份记录</strong>：题集版本、评分器版本、调用次数、两次重复的分数、结论一句话。记录的目的是让别人（包括三个月后的你）能复算，而不是给自己发奖。</p>
+
+  <h2 id="l0">L0 · 建立噪声地板</h2>
+  <p>先别优化，先弄清「同一件事做两遍，分数能差多少」。这个差值就是后面所有增益的分母。</p>
+  <dl>
+    <dt>目标</dt>
+    <dd>量出同一模型、同一题集、同一解码参数下两次采样的分差，并把它登记为预注册阈值。</dd>
+    <dt>最小实现</dt>
+    <dd>40 题金标集（人写过标准答案与评分口径）+ 一个自己写的手写评分器；整套跑两遍，逐题记录分数与不一致的题号。</dd>
+    <dt>验收判据</dt>
+    <dd>held-out 上人工校对与评分器的一致率 ≥90%；两次采样的总分差 ≤ 预登记阈值（例如 2 分，按你自己的题量折算）。</dd>
+    <dt>预算上限</dt>
+    <dd>≤100 次调用（40 题 × 2 遍，留一点重试余量）。</dd>
+    <dt>失败信号</dt>
+    <dd>两次采样的分差大于你计划声称的增益——此时任何「涨点」都无法与噪声区分，后面五级都不该开工。</dd>
+    <dt>对应讲次</dt>
+    <dd><a href="../lessons/0015-verifier-engineering-1.html">0015</a>（评分器与金标集）；评分器该定在哪一档，用<a href="0002-judgment-framework.html">判断框架</a>的验证器三档表查。</dd>
+  </dl>
+
+  <h2 id="l1">L1 · best-of-n 选优</h2>
+  <p>最便宜的「用算力换质量」：不训练、不改提示，只是多采几条再挑一条。它的作用是给后面所有训练型方法一个<strong>免训练的对照线</strong>。</p>
+  <dl>
+    <dt>目标</dt>
+    <dd>测出「多采样 + 评分器选优」相对单次采样的增益，并确认这个增益超出 L0 的噪声区间。</dd>
+    <dt>最小实现</dt>
+    <dd>同一提示采 8 条回答，用 L0 的评分器选最高分那条；在 held-out 上跑完整题集，记录 n=1 与 n=8 的分数。</dd>
+    <dt>验收判据</dt>
+    <dd>n=8 相对 n=1 的提升超出 L0 登记的分差区间；且提升在第二次重跑中仍然成立。</dd>
+    <dt>预算上限</dt>
+    <dd>≤400 次调用（40 题 × 8 条，加少量重试）。</dd>
+    <dt>失败信号</dt>
+    <dd>增益落在噪声内——说明这个任务上「多采几条」没有价值，后面的训练型方法也大概率测不出东西。</dd>
+    <dt>对应讲次</dt>
+    <dd><a href="../lessons/0014-inference-time-self-improvement.html">0014</a>（推理时自我改进的收益曲线与饱和）；噪声区间怎么算、增益是否显著，见 0017；机制与 <a href="../lessons/0013-rlvr-verifier-to-gradient.html">第 13 讲</a> 同源：都是「采样—验证—选优」，区别只在一个改权重、一个不改。</dd>
+  </dl>
+
+  <h2 id="l2">L2 · 提示自优化环</h2>
+  <p>第一个真正的闭环：让模型改写自己的提示，用评分器决定留不留。它是最小可跑的自改进环，也是第 11 讲那些失败模式最先出现的地方。</p>
+  <dl>
+    <dt>目标</dt>
+    <dd>让提示在固定评分器下逐轮变好，并且能证明「变好」不是只在训练集上发生。</dd>
+    <dt>最小实现</dt>
+    <dd>提案（模型基于失败样例改写提示）→ 评测（held-out 评分）→ 准入（分数超过当前版本才保留）→ 回滚（否则丢弃），跑 3 轮；每轮落盘提示全文与分数。</dd>
+    <dt>验收判据</dt>
+    <dd>3 轮内 held-out 分数单调不降，末轮高于 L0 噪声区间的上界；训练集与 held-out 的分数轨迹同时记录。</dd>
+    <dt>预算上限</dt>
+    <dd>≤900 次调用（3 轮 × 每轮一轮全题评测 + 提案）。</dd>
+    <dt>失败信号</dt>
+    <dd>第 2 轮起回退，或只在训练集涨而 held-out 不动——后者是过拟合评测集的标准形状，先查题集是否被提案看到。</dd>
+    <dt>对应讲次</dt>
+    <dd><a href="../lessons/0016-verifier-engineering-2.html">0016</a>（最小 harness：提案→评测→准入→回滚→预算→日志）；失败判据对应<a href="../lessons/0011-failure-modes.html">第 11 讲</a>的 reward hacking 与污染。</dd>
+  </dl>
+
+  <h2 id="l3">L3 · 脚手架与工具搜索</h2>
+  <p>把可改对象从「提示」扩到「工具与示例的组合」。搜索空间变大，评估成本同步变大，所以这里第一次需要预筛。</p>
+  <dl>
+    <dt>目标</dt>
+    <dd>在有限组合里找出一个在 held-out 上稳定优于 L2 末态的脚手架配置。</dd>
+    <dt>最小实现</dt>
+    <dd>给同一任务配 1–3 个工具或示例（检索、计算器、若干 few-shot 示例），枚举或采样 3–6 个组合，每个组合都在同一 held-out 上评测，记录成本。</dd>
+    <dt>验收判据</dt>
+    <dd>最优组合在 held-out 上超出 L2 末态，且两次独立重跑都成立（不是某一题的偶然命中）。</dd>
+    <dt>预算上限</dt>
+    <dd>≤600 次调用（组合数 × 题集，先在小样本上粗筛再全量复核）。</dd>
+    <dt>失败信号</dt>
+    <dd>只在个别题上涨、重跑不复现——多半是工具在某几道题上碰巧可用，不是脚手架变强。</dd>
+    <dt>对应讲次</dt>
+    <dd><a href="../lessons/0016-verifier-engineering-2.html">0016</a>（准入与预算控制）；评估级联的工程原型见<a href="../lessons/0006-evolutionary-code-search.html">第 6 讲</a>的 AlphaEvolve。</dd>
+  </dl>
+
+  <h2 id="l4">L4 · 记忆与技能库</h2>
+  <p>让改进跨任务留下痕迹：成功的轨迹不再用完就丢，而是入库、检索、复用。它是「累积性」这条判据第一次被真正测量。</p>
+  <dl>
+    <dt>目标</dt>
+    <dd>证明技能库能带来可测量的跨任务增益，而不是让上下文变长、检索变慢。</dd>
+    <dt>最小实现</dt>
+    <dd>把通过验收的轨迹入库（任务描述 + 关键步骤 + 评分），新题先检索再作答；记录「命中复用」的比例与每次复用的分数变化。</dd>
+    <dt>验收判据</dt>
+    <dd>跨任务复用率大于零，且 held-out 增益同时为正；两条任意缺一，都说明库只是缓存。</dd>
+    <dt>预算上限</dt>
+    <dd>≤800 次调用（入库不耗调用，检索与重跑耗）。</dd>
+    <dt>失败信号</dt>
+    <dd>库越长越差——这是<a href="../lessons/0008-memory-and-skills.html">第 8 讲</a>讲过的技能腐化：环境或任务分布一变，旧技能就从资产变成噪声。</dd>
+    <dt>对应讲次</dt>
+    <dd><a href="../lessons/0016-verifier-engineering-2.html">0016</a>（准入与回滚）；记忆层的失败模式见<a href="../lessons/0008-memory-and-skills.html">第 8 讲</a>。</dd>
+  </dl>
+
+  <h2 id="l5">L5 · 元层累积</h2>
+  <p>最难的一级，也是这门课所有争议集中的一级：改进的改进是否也在变强，并且能跨任务族迁移。它需要 L2–L4 全部跑通才有意义。</p>
+  <dl>
+    <dt>目标</dt>
+    <dd>在至少两个任务族上，检验「改进流程本身」是否带来超出单任务上限的收益。</dd>
+    <dt>最小实现</dt>
+    <dd>把 L2 的提案器接到 L3/L4 的产物上，先在任务族 A 上跑通，再把这个流程原样搬到任务族 B，只允许换题集与评分器，不允许手改流程。</dd>
+    <dt>验收判据</dt>
+    <dd>跨任务迁移增益超过你在开工前登记的阈值（该阈值应高于单任务 L2 的典型增益）。</dd>
+    <dt>预算上限</dt>
+    <dd>≤2000 次调用（两个任务族的全流程各跑一遍）。</dd>
+    <dt>失败信号</dt>
+    <dd>迁移增益落在噪声内，或增益依赖基准污染——两种都意味着你测到的不是元层能力，而是题集与调参。</dd>
+    <dt>对应讲次</dt>
+    <dd><a href="../lessons/0018-meta-level-and-open-rsi.html">0018</a>（元层与开放式 RSI 的证据现状）；<a href="../lessons/0017-evaluation-and-contamination.html">0017</a>（污染检测与显著性判定）。</dd>
+  </dl>
+
+  <p>从哪一级起手？做工程的人通常直接跳到 L2，因为改提示最像「自改进」。但只要 L0 没做，L2 的曲线就无法解释：你分不清是提示变好了，还是这一批题恰好被采样对了。反过来，L0 与 L1 加起来不到 500 次调用，一天能跑完——<strong>这是整门课里性价比最高的一步</strong>。</p>
+
+  <p>想把某一级接进真实工作流，先读<a href="../lessons/0013-rlvr-verifier-to-gradient.html">第 13 讲</a>弄清「验证器能判什么」的边界，再按 <a href="../reference/0002-judgment-framework.html">判断框架</a> 的七问检查预算、held-out 与回滚；这三件缺一件，这一级就只是演示。</p>
+
+  <p>
+    <strong>配套：</strong>
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../lessons/0013-rlvr-verifier-to-gradient.html">第 13 讲 · RLVR</a> ·
+    <a href="../lessons/0012-state-and-governance-2026.html">第 12 讲 · 2026 现状与治理</a> ·
+    <a href="../MISSION.md">使命</a>
+  </p>

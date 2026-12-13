@@ -30,7 +30,7 @@
 
   <p>DGM 在 SWE-bench（Verified 子集）上从 <strong>20.0% 提到 50.0%</strong>，在 Polyglot（多语言）上从 <strong>14.2% 提到 30.7%</strong>。跑法是 80 轮迭代、每轮生成一个新 agent，SWE-bench 两路并行、Polyglot 四路并行；自我修改阶段由 Claude 3.5 Sonnet 驱动，Polyglot 的评测由 o3-mini 驱动。论文同时报告了两条消融：去掉自我修改、去掉开放式探索，都会变差。</p>
 
-  <p>然后是两个必须在课上讲、却常被略过的成本数字：单次 SWE-bench 运行大约<strong>两周</strong>，API 成本约 <strong>22,000 美元</strong>（论文附录 B.1）。也就是说，「20→50」不是一次实验的结果，而是一次两万美元、两周机器时间的搜索产物。任何要把这套方法搬进公司的讨论，都得先把这两个数字摆上桌。</p>
+  <p>然后是两个必须在课上讲、却常被略过的成本数字：单次 SWE-bench 运行大约<strong>两周</strong>，API 成本约 <strong>22,000 美元</strong>（论文附录 E.1）。也就是说，「20→50」不是一次实验的结果，而是一次两万美元、两周机器时间的搜索产物。任何要把这套方法搬进公司的讨论，都得先把这两个数字摆上桌。</p>
 
   <p>还有一个容易被误读的细节。论文做过「只在 Python 任务上搜索」的对照：这样在 Python 上略好，但在非 Python 上比全语言训练的更差；把只在 Python 上选出的 agent 迁到未见过的语言，它能超过初始 agent 与 Aider，但仍不如全语言版本。所以正确的说法是「有一定的跨语言可迁移性」，不是「在 Rust/C++ 上也有提升」——后者是把「可比」读成了「更好」。</p>
 
@@ -132,7 +132,7 @@
   <p>
     <strong>推荐一手资料：</strong>
     <a href="https://arxiv.org/abs/2505.22954" target="_blank" rel="noopener">Darwin Gödel Machine: Open-Ended Evolution of Self-Improving Agents（2025）</a>
-    —— 读第 4 节的实验设置与两条消融，再翻附录 B.1 的成本估算（约两周、约 22,000 美元）；「20%→50%」的口径与代价都在那里。
+    —— 读第 4 节的实验设置与两条消融，再翻附录 E.1 的成本估算（约两周、约 22,000 美元）；「20%→50%」的口径与代价都在那里。
     前置工作：<a href="https://arxiv.org/abs/2408.08435" target="_blank" rel="noopener">Automated Design of Agentic Systems（ADAS, 2024）</a>；通俗版见 <a href="https://sakana.ai/dgm/" target="_blank" rel="noopener">Sakana AI 的 DGM 介绍</a>；元层方向见 <a href="https://arxiv.org/abs/2603.19461" target="_blank" rel="noopener">Hyperagents（2026）</a>，注意它用的是「potentially」。
     相关：<a href="../lessons/0006-evolutionary-code-search.html">第 6 讲 · 进化搜索代码</a> ·
     <a href="../lessons/0008-memory-and-skills.html">第 8 讲 · 记忆与技能</a> ·
