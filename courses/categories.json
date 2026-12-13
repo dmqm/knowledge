@@ -8,6 +8,20 @@
       "courses": ["duan-yongping", "inside-the-system"]
     },
     {
+      "name": "投资理财",
+      "description": "从投资入门到公司与资产配置",
+      "order": 2,
+      "color": "wealth",
+      "courses": [
+        "investing-foundations",
+        "personal-finance-planning",
+        "company-analysis",
+        "index-funds-and-allocation",
+        "bonds-rates-and-macro",
+        "real-estate-investing"
+      ]
+    },
+    {
       "name": "经济与金融",
       "description": "从国富论到金融危机的经济学脉络",
       "order": 2,
@@ -84,13 +98,19 @@
     {
       "name": "写作与创作",
       "description": "用 AI 把想法写成可读的小说",
-      "order": 13,
+      "order": 14,
       "courses": ["ai-novel-writing"]
+    },
+    {
+      "name": "AI 工程",
+      "description": "把 AI 的产出做到可验收、可合并",
+      "order": 12,
+      "courses": ["ai-coding"]
     },
     {
       "name": "AI 创作",
       "description": "把 AI 出图从抽卡变成可控流程",
-      "order": 12,
+      "order": 13,
       "color": "aesthetic",
       "courses": ["ai-image-generation"]
     }
@@ -105,6 +125,17 @@
         "intimate-relationships-04-skills",
         "intimate-relationships-05-marriage",
         "intimate-relationships-06-long-term"
+      ]
+    },
+    {
+      "name": "投资理财",
+      "courses": [
+        "investing-foundations",
+        "personal-finance-planning",
+        "company-analysis",
+        "index-funds-and-allocation",
+        "bonds-rates-and-macro",
+        "real-estate-investing"
       ]
     }
   ],
@@ -213,6 +244,39 @@
       "tags": ["AI 绘画", "提示词", "工作流"],
       "summary": "把 AI 出图从抽卡变成可复现的流程",
       "related": ["photography"]
+    },
+    "ai-coding": {
+      "tags": ["AI 编程", "验收", "交付"],
+      "summary": "把需求写成验收单，再让 AI 动手",
+      "related": ["product-for-engineers"]
+    },
+    "investing-foundations": {
+      "tags": ["投资入门", "风险", "复利", "资产配置"],
+      "summary": "用风险、复利与分散化搭起投资认知地基",
+      "related": ["duan-yongping"]
+    },
+    "personal-finance-planning": {
+      "tags": ["财务规划", "保险", "负债", "养老金"],
+      "summary": "把现金流、保险、负债与养老排成行动清单"
+    },
+    "company-analysis": {
+      "tags": ["财报", "估值", "护城河", "公司分析"],
+      "summary": "用三张报表与估值判断一家公司值多少钱",
+      "related": ["duan-yongping"]
+    },
+    "index-funds-and-allocation": {
+      "tags": ["指数基金", "ETF", "资产配置", "定投"],
+      "summary": "用指数基金与再平衡构建长期资产组合"
+    },
+    "bonds-rates-and-macro": {
+      "tags": ["债券", "利率", "通胀", "经济周期"],
+      "summary": "看懂利率如何定价债券、股票与房产",
+      "related": ["inside-the-system", "too-big-to-fail"]
+    },
+    "real-estate-investing": {
+      "tags": ["房产", "杠杆", "租售比", "按揭"],
+      "summary": "用租售比、杠杆与政策判断房产投资",
+      "related": ["inside-the-system"]
     }
   }
 }

@@ -1,0 +1,132 @@
+<!-- lc-lesson v1 -->
+<h1>现金流量表：经营现金流与净利润的差</h1>
+<p class="lc-lede">净利润是一个会计结论，经营现金流是一笔笔真实的银行进出。两者大多数时候方向一致、金额接近，一旦分叉，分叉的方向和幅度就变成了最重要的信息：是公司在替客户垫钱，还是客户在替公司垫钱。</p>
+
+<p>本讲是教育信息，不构成投资建议。引用的公司数据来自公开披露文件，标注了会计期间与核实日期；示意图形中的中间项只表示调整方向，具体金额以年报现金流量表为准。</p>
+
+<h2>机制：间接法把净利润还原成现金</h2>
+
+<p>现金流量表的经营活动部分有两种编法。直接法按「收到的现金 − 付出的现金」逐项列示；间接法从净利润出发，做三类调整，把它还原成经营活动现金流。中国上市公司年报的主表用直接法列示「销售商品、提供劳务收到的现金」等大项，同时在附注里给出间接法调节表；美国公司（如 Apple）主表直接用间接法。两种编法结果必须相等，而<strong>间接法那张调节表才是分析的入口</strong>，因为它把「利润与现金的差」拆成了可以逐条追查的项目。</p>
+
+<p>三类调整分别是：</p>
+
+<dl>
+  <dt>加回非现金项目</dt>
+  <dd>折旧、摊销、资产减值、股权激励费用、递延所得税。这些项目已经在利润表里扣过，但没有付出现金，所以要加回。折旧摊销越大，说明这门生意越重资产；同时它也是一个提醒——折旧是真实的成本，只是付钱的时间在过去（买设备那一刻）。</dd>
+  <dt>调整营运资本变动</dt>
+  <dd>应收账款增加要从现金流里扣（货卖了但没收到钱），存货增加要扣（钱压在货上），应付账款增加要加（占用了供应商的钱）。这一项是短期波动的主要来源，也是被操纵的主要入口。</dd>
+  <dt>剔除非经营性损益</dt>
+  <dd>处置固定资产的收益、公允价值变动收益，这些计入了净利润但不属于经营活动，要挪到投资活动或单独列示。</dd>
+</dl>
+
+<p>用一句话概括这张表：<strong>净利润 + 折旧摊销 ± 营运资本变动 ± 其他 = 经营活动现金流</strong>。等式两边的差额越大，你就越要问「为什么」。</p>
+
+<h2>机制：三类现金流的组合，本身就是一种诊断</h2>
+
+<p>把经营（CFO）、投资（CFI）、筹资（CFF）三个正负号排在一起，能得到几种典型画像：</p>
+
+<ul>
+  <li><strong>CFO 正 / CFI 负 / CFF 正</strong>：赚钱、扩产、还在融资。成长期公司的常态，关键看 CFO 能不能覆盖利息支出。</li>
+  <li><strong>CFO 正 / CFI 负 / CFF 负</strong>：自己挣钱自己投，还有余力分红还债。成熟优质生意的画像。Apple 近年就接近这一档。</li>
+  <li><strong>CFO 负 / CFI 负 / CFF 正</strong>：经营不产生现金、还在投钱、全靠融资撑着。这是最需要警惕的组合，它的存续时间取决于融资窗口，而不是生意本身。</li>
+  <li><strong>CFO 正 / CFI 正 / CFF 负</strong>：在卖资产还债。短期现金流好看，但这是一次性的，卖完就没了。</li>
+</ul>
+
+<p>要注意的是，这四种画像只是起点，不是结论。同样是「CFO 正 / CFI 负」，投的是维持性资本开支还是扩张性资本开支，含义完全不同——前者是活下去的成本，后者是未来的选择权。年报的「购建固定资产、无形资产和其他长期资产支付的现金」可以和折旧额对比：长期显著高于折旧，说明在扩张；长期低于折旧，说明在吃老本。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 264" role="img" aria-labelledby="l4-bridge-title">
+    <title id="l4-bridge-title">从净利润到经营现金流的桥：加回非现金项目，扣减营运资本占用，最后得到经营活动现金流</title>
+    <text x="20" y="18" fill="currentColor" font-size="11" class="lc-svg-muted">示意：桥式调节（金额以年报调节表为准）</text>
+    <line x1="30" y1="220" x2="440" y2="220" stroke="currentColor" stroke-opacity="0.35" class="lc-svg-line"></line>
+    <rect x="40" y="90" width="74" height="130" fill="currentColor" fill-opacity="0.12"></rect>
+    <text x="77" y="82" text-anchor="middle" fill="currentColor" font-size="11">净利润</text>
+    <rect x="132" y="60" width="74" height="30" fill="currentColor" fill-opacity="0.08"></rect>
+    <text x="169" y="52" text-anchor="middle" fill="currentColor" font-size="10">＋折旧摊销</text>
+    <rect x="224" y="60" width="74" height="44" fill="currentColor" fill-opacity="0.08"></rect>
+    <text x="261" y="52" text-anchor="middle" fill="currentColor" font-size="10">±营运资本</text>
+    <rect x="316" y="60" width="74" height="22" fill="currentColor" fill-opacity="0.08"></rect>
+    <text x="353" y="52" text-anchor="middle" fill="currentColor" font-size="10">±其他</text>
+    <rect x="366" y="82" width="74" height="138" fill="currentColor" fill-opacity="0.2"></rect>
+    <text x="403" y="74" text-anchor="middle" fill="currentColor" font-size="11">经营现金流</text>
+    <path d="M114 150 L128 150" stroke="currentColor" stroke-width="2" marker-end="url(#l4-arrow)"></path>
+    <path d="M206 150 L220 150" stroke="currentColor" stroke-width="2" marker-end="url(#l4-arrow)"></path>
+    <path d="M298 150 L312 150" stroke="currentColor" stroke-width="2" marker-end="url(#l4-arrow)"></path>
+    <text x="77" y="238" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">会计结论</text>
+    <text x="261" y="238" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">不付现的成本</text>
+    <text x="403" y="238" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">真实进出</text>
+    <defs>
+      <marker id="l4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>从左到右是一次「翻译」：把权责发生制下的利润，翻译成收付实现制下的现金。中间两个台阶的方向决定最终水位——营运资本占用扩大时，现金流会低于净利润。</figcaption>
+</figure>
+
+<h2>真实案例：Apple 三年里的一次「脱钩」</h2>
+
+<p>数据取自 Apple FY2026 年报（Form 10-K，2026-11-03 提交，SEC 档案编号 0000320193-26-000026）合并现金流量表，单位亿美元，比率为本课复算，核实日期 2026-12-13。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">科目</th><th scope="col">FY2024</th><th scope="col">FY2025</th><th scope="col">FY2026</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>净利润</td><td>937.4</td><td>1,120.1</td><td>1,321.8</td></tr>
+    <tr><td>经营活动现金流</td><td>1,182.5</td><td>1,114.8</td><td>1,451.0</td></tr>
+    <tr><td>经营现金流 / 净利润</td><td>1.26</td><td>0.99</td><td>1.10</td></tr>
+    <tr><td>资本开支</td><td>94.5</td><td>127.2</td><td>90.4</td></tr>
+    <tr><td>自由现金流</td><td>1,088.1</td><td>987.7</td><td>1,360.6</td></tr>
+    <tr><td>分红 + 回购</td><td>1,101.8</td><td>1,061.3</td><td>1,021.1</td></tr>
+  </tbody>
+</table>
+
+<p><strong>FY2025 是一个极好的教学样本：净利润创了新高，经营现金流却下降了。</strong>净利润从 937.4 涨到 1,120.1（+19.5%），经营现金流从 1,182.5 掉到 1,114.8（−5.7%），比值从 1.26 直接跌到 0.99。这时候只有两种可能：一是营运资本被大量占用（应收、存货增加，或应付减少），二是非现金加回项变少了。翻当年的调节表就能定位：应收账款从 334.1 升到 397.8，存货从 72.9 降到 57.2，两者方向相反、部分抵消，剩下的差额要去看应付账款、递延收入与其他流动项目的变动。这种「一年之内的脱钩」通常不是造假，而是账期与备货节奏的正常波动——但它提醒你：<strong>单年的 CFO/NI 比值没有意义，至少要看三年趋势。</strong></p>
+
+<p><strong>FY2026 又回到了 1.10。</strong>净利润多增 201.7 亿美元，经营现金流多增 336.2 亿，说明这一年营运资本没有再大幅占用，而且利润里的非现金回加项（折旧摊销、股权激励）规模稳定。把三年放在一起看，比值在 0.99–1.26 之间波动，均值约 1.1——这就是一家现金转化率高的公司的正常区间，与它 27.6% 的净利率、以及轻资产（资本开支仅占收入 1.9%）的结构是相称的。</p>
+
+<p><strong>第三个观察是自由现金流的用途。</strong>FY2026 自由现金流 1,360.6 亿，分红加回购 1,021.1 亿，占 75.1%。这个比例是有上限的：如果某一自由现金流下滑到 900 亿，同样的分红与回购计划就会吃掉全部现金流，甚至需要动用存量现金或发债。所以判断「分红可持续性」的正确算法不是看股息率，而是看<strong>自由现金流对分红的覆盖倍数，以及公司是否在用债务维持分红</strong>。</p>
+
+<h2>决策链：四步读出现金流的真相</h2>
+
+<p><strong>第一步，算三年 CFO/NI 的区间。</strong>长期显著低于 0.8，说明利润里水分大或生意模式天然占用营运资本（工程、贸易类常见）；长期显著高于 1.5，要检查是不是靠拖欠供应商撑起来的。</p>
+
+<p><strong>第二步，拆营运资本变动。</strong>把应收、存货、应付三项的年度变动单独列出来。三项之和如果常年为负（占用现金），说明增长需要垫钱，扩张越快越缺钱——这类公司的增长必须以融资为前提，估值时要扣掉这个约束。</p>
+
+<p><strong>第三步，比较资本开支与折旧。</strong>资本开支 ÷ 折旧长期小于 1，说明在吃老本；长期大于 1.5，说明在扩张。再对照产能、在建工程、员工人数，判断扩张是不是有真实需求支撑。</p>
+
+<p><strong>第四步，算自由现金流与股东回报的关系。</strong>自由现金流 − 分红 − 回购 = 留存或缺口。连续多年为负且靠发债补，就是不可持续的资本回报政策。</p>
+
+<h2>两个常见误判</h2>
+
+<p><strong>误判一：经营现金流越高越好。</strong>把应付账款从 30 天拖到 90 天，经营现金流会立刻变好，但这是在消耗供应商关系，也可能预示流动性紧张。反过来，一家高速增长的零售公司因为大量备货导致经营现金流为负，未必是坏事——要看这些货能不能在下一个季度卖出去。</p>
+
+<p><strong>误判二：自由现金流可以全部分掉。</strong>自由现金流是「维持现有竞争力之后剩下的钱」。如果资本开支被长期压低到低于维持性投入，当年的自由现金流是被高估的，代价会在几年后以设备老化、产品落后的形式出现。判断办法是看资本开支 ÷ 折旧的三年均值，低于 1 就要打折扣。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一家公司净利润 8 亿元，经营现金流 −2 亿元，应收账款增加 6 亿元，存货增加 5 亿元，应付账款增加 1 亿元。最可能的经营状态是哪一个？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>现金流失控，应立刻压缩投资</li>
+      <li><b>增长靠垫资支撑，扩张消耗现金</b></li>
+      <li>会计差错，三张表无法勾稽</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>8 − 6 − 5 + 1 = −2，与经营现金流完全对得上，说明报表是自洽的。真正的问题是结构：利润变成了应收和存货，供应商只多给了 1 亿元的账期。这类公司每增长一块钱收入就要垫更多营运资金，扩张速度受融资能力约束。第一个选项把结果当原因；第三个选项在没有勾稽错误的情况下贸然怀疑造假，是本课要避免的思维方式。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（二十五分钟）：</b></p>
+  <ol>
+    <li>找一家公司的现金流量表附注（间接法调节表），把「净利润 → 经营现金流」的每一行抄下来。</li>
+    <li>按「非现金项目 / 营运资本 / 其他」三类归组，算出每组对差额的贡献金额与占比。</li>
+    <li>用三年数据重复一次，看哪一组是波动的主要来源。</li>
+    <li>算出「自由现金流 ÷ 分红」的覆盖倍数，再算出「资本开支 ÷ 折旧」的三年均值，写下你对这家公司现金纪律的两句判断。</li>
+  </ol>
+</aside>
+
+<p>下一讲进入最容易出事的地带：盈利质量。应收账款、存货、非经常性损益这三处，是把「看起来赚钱」变成「真的赚钱」必须过的关。<a href="./0005-earnings-quality-receivables-inventory-one-offs.html">第 5 讲：盈利质量</a>。</p>
+
+<p><strong>推荐一手资料：</strong>美国 SEC 的 EDGAR 全文检索（<a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">sec.gov/edgar/search</a>）可以按关键词在全部申报文件里搜索，例如搜「allowance for doubtful accounts」就能横向比较不同公司对坏账准备的披露口径。国内对应的是巨潮资讯网（<a href="http://www.cninfo.com.cn/new/index" target="_blank" rel="noopener">cninfo.com.cn</a>）的公告全文检索。建议从「现金流量表补充资料」这一节读起——它把间接法调节表摊开在你面前，是理解利润与现金关系最短的路径。</p>
