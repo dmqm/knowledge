@@ -61,7 +61,7 @@ Pages;任一审计失败即停止发布。
 1. 工作目录切到 `courses/<主题>/` 跑 `teach`,产出 `MISSION.md`、`lessons/*.html`、
    `reference/*.html`、`learning-records/*.md`;含 `MISSION.md` 或 `lessons/` 即被自动收录。
 2. 要分组就把目录名加进 `courses/categories.json` 的 `groups[].courses`(该文件要提交);
-   没登记的落到首页「更多主题」。
+   数组顺序就是合订本的册序与阅读顺序;没登记的落到首页「更多主题」。
 3. 想临时不发布也不出现在列表:目录名以 `.` 开头(扫描跳过)。
 4. 每门课必须有一张 `cover.svg`(独立、不重样):`viewBox="0 0 100 100"`,只画白色
    (`#fff`)并用透明度做层次;前端把它当 CSS 遮罩染成分组色,所以**不要写主题色、渐变、
@@ -75,6 +75,7 @@ Pages;任一审计失败即停止发布。
 {
   "groups": [
     {
+      "id": "wealth-society",
       "name": "财富与社会",
       "description": "看懂投资决策与政府如何参与经济",
       "order": 1,
@@ -98,9 +99,13 @@ Pages;任一审计失败即停止发布。
 }
 ```
 
-- `groups[]`:`description` 是首页分组说明(≤30 字);`order` 决定分组先后(缺省按数组顺序);
+- `groups[]`:每个分组就是一个课程组/合订本。`id` 是稳定、安全、唯一的单段名,用于
+  `#/g/<id>` 路由与静态 `api/groups/<id>.json` 文件名;缺省时按名称确定性推导。
+  `courses` 的数组顺序就是册序与连续阅读顺序,不存在或重复的课程会被忽略。
+  `description` 是首页与总览页的组说明(≤30 字);`order` 决定分组先后(缺省按数组顺序);
   `color` 只能取 `wealth / economy / mind / body / aesthetic / media / net`,缺省或未知 token
   回退中性色,新增分组不要再往 `public/app.js` 里加颜色常量。
+  未登记到任何分组的课程只会在存在时归入末尾的合成组 `id: "more"`(「更多主题」)。
 - `series[]`:顶层数组,`courses` 的顺序就是阅读顺序,扫描器据此推导每门课的 `prev`/`next`
   与 `series` 名称/序号,不必逐课手写;6 门亲密关系课就是这样登记的。
 - `courses`:按课程 id 声明 `tags`(2–4 个中文短词)与一句话 `summary`(≤30 字);
@@ -110,6 +115,23 @@ Pages;任一审计失败即停止发布。
 内容标准:**一开始就按整本书深度写**,单讲正文 2500–4000 字,讲「机制 + 真实案例 + 决策链」;
 每页配内联 SVG 示意图(离线可用、跟随主题、**不写死颜色**);外部资源 URL 必须查证可达,
 不许凭记忆编。
+
+## 课程组 / 合订本
+
+- `lib/scan.mjs` 的 `buildGroups(catalog, courses)` 输出目录里的 `groups` 摘要(含 `id`、
+  `courses`、`courseCount`、`lessonCount`);`buildGroupDetail(group, courses)` 输出组详情与
+  按册序展平的讲义序列。`GET /api/courses` 与静态 `api/courses.json` 顶层都返回 `groups`;
+  课程摘要与详情透传 `group`、`groupId`、`groupIndex`、`groupTotal`。
+- `GET /api/groups/:id` 与静态 `api/groups/<id>.json` 是同一份组详情结构(静态版不带进度);
+  `id` 必须经 `isSafeCourseId()` 校验,非法返回 400,不存在返回 404。静态导出写组文件前
+  同样校验 id 安全且不重复。
+- 路由:`#/g/<id>` 是课程组总览页(组说明、整组进度、按册目录、主入口);阅读路由仍是
+  `#/read/<courseId>/<kind>/<file>`,不把组 id 塞进 URL。阅读器目录按册分组,上一讲/下一讲
+  跨册连续,首尾按钮禁用;参考资料与学习记录仍在当前课程内。
+- 组进度、完成状态与续读目标全部由既有单课进度(`progress.json` / 静态 `localStorage`)与
+  `lastRead` 现算,不新增写接口,也不改 `progress.json` 结构。`public/route-logic.js` 里的
+  `groupStats` / `groupResumeTarget` / `groupLessonNav` / `groupMatchesTag` /
+  `groupMatchesStatus` 是浏览器与测试共用的纯函数。
 
 ## Windows 坑
 

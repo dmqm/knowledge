@@ -5,6 +5,7 @@ workspace 聚合到一个入口，在 iPhone（Safari）上随手翻开、按图
 
 - 纯 **Node.js**，零第三方依赖（用内置 `http`）。
 - 自动扫描 `courses/` 下的每个子目录（有 `MISSION.md` 或 `lessons/` 即视为一个主题）。
+- 课程组 / 合订本：首页按课程组展示，整组一条进度和续读位置，阅读器可跨册连续翻页；总览页在 `#/g/<id>`。
 - 阅读：讲义、参考资料、学习记录、资源、备注。
 - 计划：每讲标注字数与预计阅读时长（按 300 字/分钟估算），课程页一键继续。
 - 可视化：每门课的路线图与机制图，先看结构，再读细节。
@@ -103,9 +104,15 @@ node scripts/audit-covers.mjs --json            # 机器可读
 `teach` 会写入 `MISSION.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md`
 等，拾页会自动收录，无需手动登记。
 
-首页按 `courses/categories.json` 分组展示。新增主题后，把它的目录名加进某个
-`groups[].courses`；没登记的会落在「更多主题」。这个文件需要一起提交，静态发布
-才会拿到同样的分组。
+首页按 `courses/categories.json` 的课程组（合订本）展示。每个分组有稳定的 `id`，
+`groups[].courses` 的数组顺序就是册序和连续阅读顺序；组详情、整组进度与续读都由它派生。
+新增主题后，把它的目录名按阅读顺序加进某个 `groups[].courses`；没登记的课程只在存在时
+落到末尾的「更多主题」。这个文件需要一起提交，静态发布才会拿到同样的分组。
+
+课程组进度从每门课已有的讲义进度聚合，不新增存储格式或写接口：服务器读取 `progress.json`，
+静态版读取浏览器本地进度。打开 `#/g/<id>` 可看组说明、整体进度和按册目录；阅读器目录会
+按册列出整组讲义，上一讲 / 下一讲可跨越册边界，`‹ 返回` 回到进入阅读器前的课程页或总览页。
+静态导出会写出同样结构的 `api/groups/<id>.json`，并在 `api/courses.json` 顶层发布 `groups`。
 
 ## 配置
 
@@ -129,7 +136,7 @@ knowledge/
 ├─ lib/                # scan / store / auth / markdown
 ├─ public/             # 前端（index.html / app.js / styles.css）
 ├─ courses/            # 每个子目录 = 一个 teach 主题
-│  └─ categories.json  # 首页分组（不提交也没关系，会全部归到「更多主题」）
+│  └─ categories.json  # 课程组/合订本、册序与课程元数据（不提交会全部归到「更多主题」）
 ├─ data/               # progress.json（进度）、secret（会话密钥）
 └─ config.json
 ```
@@ -142,6 +149,7 @@ knowledge/
 | POST | `/api/login` `{password}` | 登录，下发会话 Cookie |
 | POST | `/api/logout` | 退出 |
 | GET | `/api/courses` | 全部主题（含进度摘要） |
+| GET | `/api/groups/:id` | 课程组详情（按册课程、讲次、组进度） |
 | POST | `/api/courses` `{name}` | 新建主题（生成 workspace 骨架） |
 | GET | `/api/courses/:id` | 主题详情（含渲染后的 Markdown） |
 | DELETE | `/api/courses/:id` | 删除主题（移入 `courses/.trash`） |
