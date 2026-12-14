@@ -11,17 +11,20 @@
 ```powershell
 node server.mjs                        # http://127.0.0.1:4321
 node server.mjs --host 0.0.0.0 --password "xxx"
-node --test                            # 全量:156 个用例,约 7s;node scripts/icons.mjs 重生成 PWA 图标
+node --test                            # 全量:165 个用例,约 7s;node scripts/icons.mjs 重生成 PWA 图标
 node --test tests/store.test.mjs       # 单文件
+node scripts/audit-standard.mjs        # 课程标准:结构/目录/元数据/字数(基线豁免历史欠账)
 node scripts/audit-visuals.mjs         # 图表审计:手绘图覆盖率、缺口、违规、提示
 node scripts/audit-covers.mjs          # 封面审计:覆盖、唯一性、单色/画布/体积
+npm run audit                          # 课程标准 + 图表 + 封面 三项审计一起跑
 node scripts/export.mjs                # 生成 dist/(静态发布产物)
 npx --yes serve dist                   # 本地预览静态版
 ```
 
-`package.json` 只映射 `start / export / test`;没有 build、lint、typecheck、codegen 步骤。
-CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 先跑图表审计与封面审计,再导出并发布到
-Pages;任一审计失败即停止发布。
+`package.json` 映射 `start / export / test / audit / check`;没有 build、lint、typecheck、codegen 步骤。
+课程标准与流程见 `docs/course-standard.md`(新课程必须遵守,`scripts/standard-baseline.json`
+只冻结历史欠账且只减不增)。CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 先跑
+全量测试、课程标准审计、图表审计与封面审计,再导出并发布到 Pages;任一失败即停止发布。
 
 ## 分层(不看代码就会猜错的)
 
@@ -86,7 +89,15 @@ Pages;任一审计失败即停止发布。
 4. 每门课必须有一张 `cover.svg`(独立、不重样):`viewBox="0 0 100 100"`,只画白色
    (`#fff`)并用透明度做层次;前端把它当 CSS 遮罩染成分组色,所以**不要写主题色、渐变、
    `<text>`、`<script>`、`<image>` 或外链**。改完跑 `node scripts/audit-covers.mjs`。
-5. `teach` / `show-me` 不在技能默认列表,装在 `C:\Users\admin\.agents\skills\` 下。
+5. 新课程与新增讲义必须满足课程标准(全文与流程见 `docs/course-standard.md`):
+   课程目录要有 `MISSION.md`、`lessons/`、`reference/`、`learning-records/`、`cover.svg`;
+   讲义首个非空白内容必须是 `<!-- lc-lesson v1 -->` 并通过内容契约;单讲正文字数
+   2500–4000 字(`lib/scan.mjs` 的 `words` 口径);`categories.json` 里 `tags` 2–4 个短词、
+   `summary` ≤30 字。提交前必须通过 `npm run audit`(或 `node scripts/audit-standard.mjs
+   --course <id>`),CI 会强制跑测试 + 三项审计。`scripts/standard-baseline.json` 只豁免
+   历史课程已存在的字数/reference/learning-records 欠账,基线只减不增,新课程与新讲义
+   永远不在豁免内;`--update-baseline` 只能清理过期条目。
+6. `teach` / `show-me` 不在技能默认列表,装在 `C:\Users\admin\.agents\skills\` 下。
 
 `courses/categories.json` 是全部课程元数据的唯一入口(该文件要提交),新字段全部可选,
 旧版只有 `groups[].name/courses` 的文件继续可用:

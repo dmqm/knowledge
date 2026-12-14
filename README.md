@@ -89,6 +89,20 @@ node scripts/audit-covers.mjs --json            # 机器可读
 只画白色、用透明度分层。前端把它当遮罩，用课程的分组色着色，所以深浅主题共用同一张图；
 写主题色、渐变、文字或外链会被审计拒绝。Pages 构建会在图表审计之后、导出之前再跑一遍。
 
+**检查课程标准（新课程必须通过）：**
+
+```powershell
+node scripts/audit-standard.mjs                 # 结构/目录登记/元数据/字数
+node scripts/audit-standard.mjs --course rsi    # 单门课
+node scripts/audit-standard.mjs --json          # 机器可读
+npm run audit                                   # 标准 + 图表 + 封面 三项审计
+npm test                                        # 全量测试
+```
+
+标准全文与新增课程流程见 [`docs/course-standard.md`](docs/course-standard.md)。历史课程在
+`scripts/standard-baseline.json` 里的欠账可豁免（只减不增），新课程与新讲义一律按标准执行；
+Pages 构建会依次跑测试、三项审计，任何一步失败都不会发布。
+
 静态版**只读**：不能新建 / 删除主题（那由 agent 用 `teach` 在本地生成），
 进度存在每台设备各自的浏览器里。技术细节见 `AGENTS.md`。
 

@@ -22,6 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Run tests
+        run: node --test
+      - name: Audit course standard
+        run: node scripts/audit-standard.mjs
       - name: Audit lesson visuals
         run: node scripts/audit-visuals.mjs
       - name: Audit course covers
