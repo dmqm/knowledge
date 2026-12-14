@@ -62,7 +62,7 @@ test('normal files survive URL encoding: CJK, spaces, #, %, and deep paths', asy
   // The public assets route goes through the same helper and must stay intact.
   const asset = await httpRequest(port, 'GET', '/assets/app.js');
   assert.equal(asset.status, 200);
-  assert.match(asset.body, /Learning Center/);
+  assert.match(asset.body, /Shiye/);
 });
 
 test('traversal attempts and missing paths are 404, never 500 and never leak', async () => {

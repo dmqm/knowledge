@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { analyzeLesson, summarizeCourse } from '../scripts/audit-visuals.mjs';
+import { analyzeLesson, isFailedReport, summarizeCourse } from '../scripts/audit-visuals.mjs';
 
 function figure(id = 'fig') {
   return `<figure class="lc-fig">
@@ -63,13 +63,60 @@ test('7px 记为错误，9px 记为提示', () => {
   assert.equal(result.warnings.filter((problem) => problem.code === 'font-size-small').length, 1);
 });
 
-test('课程覆盖按至少一讲双图判定', () => {
-  const lessons = [
-    { svg: 2, blocks: 2, gap: false, problems: [], warnings: [] },
-    { svg: 2, blocks: 2, gap: false, problems: [], warnings: [] },
-    { svg: 1, blocks: 2, gap: false, problems: [], warnings: [] },
-  ];
-  assert.equal(summarizeCourse('demo', lessons).coverageOk, true);
-  assert.equal(summarizeCourse('demo', [lessons[0]]).coverageOk, true);
-  assert.equal(summarizeCourse('demo', [lessons[2], { ...lessons[2] }]).coverageOk, false);
+function lessonWithHand(hand, extra = {}) {
+  return {
+    svg: hand,
+    roadmap: 0,
+    hand,
+    blocks: 2,
+    gap: false,
+    problems: [],
+    warnings: [],
+    ...extra,
+  };
+}
+
+test('手绘图覆盖率 60% 达标、50% 不达标', () => {
+  const six = Array.from({ length: 6 }, () => lessonWithHand(1));
+  const four = Array.from({ length: 4 }, () => lessonWithHand(0));
+  const pass = summarizeCourse('demo', [...six, ...four]);
+  assert.equal(pass.handCoverage, 0.6);
+  assert.equal(pass.coverageOk, true);
+
+  const fail = summarizeCourse('demo', [...six.slice(0, 5), ...four, lessonWithHand(0)]);
+  assert.equal(fail.handCoverage, 0.5);
+  assert.equal(fail.coverageOk, false);
+});
+
+test('路线图不计入手绘图覆盖', () => {
+  const roadmap = `<figure class="lc-fig"><svg viewBox="0 0 720 200" role="img" aria-labelledby="roadmap-title"><title id="roadmap-title">本讲路线</title></svg><figcaption>读法</figcaption></figure>`;
+  const table =
+    '<table><thead><tr><th>选项</th><th>代价</th></tr></thead><tbody><tr><td>A</td><td>高</td></tr></tbody></table>';
+  const lesson = analyzeLesson(`${roadmap}${table}`);
+  assert.equal(lesson.svg, 1);
+  assert.equal(lesson.roadmap, 1);
+  assert.equal(lesson.hand, 0);
+  assert.equal(summarizeCourse('demo', [{ ...lesson }]).coverageOk, false);
+});
+
+test('双图讲数单独报告，不作为门槛', () => {
+  const lessons = [lessonWithHand(2), lessonWithHand(1), lessonWithHand(1)];
+  const summary = summarizeCourse('demo', lessons);
+  assert.equal(summary.doubleHand, 1);
+  assert.equal(summary.handSvg, 4);
+  assert.equal(summary.coverageOk, true);
+});
+
+test('同一讲内重复 id 判为违规', () => {
+  const html = `<figure><svg viewBox="0 0 10 10" role="img" aria-labelledby="fig-t"><title id="fig-t">甲</title></svg><figcaption>读法</figcaption></figure>
+<figure><svg viewBox="0 0 10 10" role="img" aria-labelledby="fig-t"><title id="fig-t">乙</title></svg><figcaption>读法</figcaption></figure>`;
+  const result = analyzeLesson(html);
+  assert.ok(result.problems.some((problem) => problem.code === 'duplicate-id'));
+});
+
+test('文本与 JSON 报告的失败判定一致', () => {
+  assert.equal(isFailedReport('课程 1 门\nOK'), false);
+  assert.equal(isFailedReport('课程 1 门\nFAIL'), true);
+  assert.equal(isFailedReport({ failed: true }, { json: true }), true);
+  assert.equal(isFailedReport({ failed: false }, { json: true }), false);
 });

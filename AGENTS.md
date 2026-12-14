@@ -2,7 +2,7 @@
 
 给在这个仓库里工作的 agent 的说明。
 
-**这是什么**:一个**本地、手机友好**的学习门户(阅读器,不是编辑器),把 `teach` 技能产出的
+**这是什么**:**拾页**——一个**本地、手机友好**的阅读器(不是编辑器),把 `teach` 技能产出的
 多个教学 workspace 聚合到一个入口。纯 Node.js(>=18),**零第三方依赖**——只用内置模块,
 加依赖等于改架构,先说明。内容 = `courses/` 下的每个子目录(一门主题/课程)。
 
@@ -11,14 +11,16 @@
 ```powershell
 node server.mjs                        # http://127.0.0.1:4321
 node server.mjs --host 0.0.0.0 --password "xxx"
-node --test                            # 全量:112 个用例,约 8s;node scripts/icons.mjs 重生成 PWA 图标
+node --test                            # 全量:136 个用例,约 14s;node scripts/icons.mjs 重生成 PWA 图标
 node --test tests/store.test.mjs       # 单文件
+node scripts/audit-visuals.mjs         # 图表审计:手绘图覆盖率、缺口、违规、提示
 node scripts/export.mjs                # 生成 dist/(静态发布产物)
 npx --yes serve dist                   # 本地预览静态版
 ```
 
 `package.json` 只映射 `start / export / test`;没有 build、lint、typecheck、codegen 步骤。
-CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 即自动导出并发布到 Pages。
+CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 先跑图表审计,再导出并发布到 Pages;
+审计失败即停止发布。
 
 ## 分层(不看代码就会猜错的)
 
@@ -27,6 +29,8 @@ CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 即自动导出并�
   `lib/md.mjs` Markdown;`lib/safe-path.mjs` **路径包含判断,服务器与导出器共用**。
 - `public/route-logic.js` — 无 DOM 的纯路由/URL 帮助函数,**浏览器与 `node --test` 都 import**。
   新增导航/URL 逻辑放这里,别写进 `app.js`,否则测不了。
+- `public/figure-scale.js` — 由 `viewBox` 与最小字号计算 SVG 的窄屏 `min-width`,
+  同样浏览器与测试共用;阅读器注入讲义后调用,别在 CSS 里按宽度前缀写死。
 - `tests/*.test.mjs` — 全 `node:test`;`tests/helpers.mjs` 会起真实 HTTP 服务(临时端口 +
   `os.tmpdir()` 下的临时目录)。
 - `docs/superpowers/` — 历史设计文档(如 Pages 发布设计),不是规范,以代码为准。

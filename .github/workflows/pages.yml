@@ -22,6 +22,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Audit lesson visuals
+        run: node scripts/audit-visuals.mjs
       - name: Build static site
         run: node scripts/export.mjs
       - uses: actions/configure-pages@v5

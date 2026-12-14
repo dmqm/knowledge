@@ -1,4 +1,4 @@
-// Learning Center — a local, mobile-friendly portal that aggregates the
+// Shiye — a local, mobile-friendly reader that aggregates the
 // `teach` workspaces living under the content root.
 //
 // Zero third-party dependencies: it runs on Node's built-in `http` server.
@@ -234,7 +234,7 @@ function loginPage() {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>学习中心 · 登录</title>
+<title>拾页 · 登录</title>
 <style>
   :root { color-scheme: light dark; }
   body { margin:0; min-height:100dvh; display:grid; place-items:center;
@@ -252,7 +252,7 @@ function loginPage() {
 </head>
 <body>
   <form method="POST" action="/api/login">
-    <h1>学习中心</h1>
+    <h1>拾页</h1>
     <p>请输入访问密码</p>
     <input type="password" name="password" autofocus autocomplete="current-password" placeholder="密码" />
     <div class="err" id="err"></div>
@@ -664,7 +664,7 @@ server.listen(config.port, config.host, () => {
   const shown = config.host === '0.0.0.0' || config.host === '::' ? '<your-LAN-IP>' : config.host;
   const lines = [
     '',
-    '  学习中心 Learning Center 已启动',
+    '  拾页 Shiye 已启动',
     '',
     `  本机访问:  http://${config.host === '0.0.0.0' ? '127.0.0.1' : config.host}:${config.port}`,
     `  局域网:    http://${shown}:${config.port}`,

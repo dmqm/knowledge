@@ -247,6 +247,7 @@ async function writeShell() {
     .update(await fs.readFile(path.join(publicRoot, 'app.js')))
     .update(await fs.readFile(path.join(publicRoot, 'route-logic.js')))
     .update(await fs.readFile(path.join(publicRoot, 'content-contract.js')))
+    .update(await fs.readFile(path.join(publicRoot, 'figure-scale.js')))
     .digest('hex')
     .slice(0, 8);
   html = html
@@ -258,6 +259,7 @@ async function writeShell() {
     'app.js',
     'route-logic.js',
     'content-contract.js',
+    'figure-scale.js',
     'styles.css',
     'favicon.svg',
     'apple-touch-icon.png',

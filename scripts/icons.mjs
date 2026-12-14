@@ -437,7 +437,7 @@ function check() {
     'C12.9 18.9 11.8 19.8 11.8 21.2',
     'M38.4 9.6h5v21.2l-2.5-3.6-2.5 3.6z',
     'role="img"',
-    'aria-label="学习中心"',
+    'aria-label="拾页"',
   ]) {
     if (!svg.includes(needle)) problems.push(`favicon.svg 找不到同源常量: ${needle}`);
   }

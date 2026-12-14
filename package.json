@@ -1,9 +1,9 @@
 {
-  "name": "learning-center",
+  "name": "shiye",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A local, mobile-friendly learning center that aggregates `teach` workspaces.",
+  "description": "A local, mobile-friendly reader that aggregates `teach` workspaces for fast, visual reading.",
   "scripts": {
     "start": "node server.mjs",
     "export": "node scripts/export.mjs",

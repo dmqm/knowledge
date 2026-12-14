@@ -1,7 +1,7 @@
 {
-  "name": "学习中心",
-  "short_name": "学习中心",
-  "description": "本地学习门户:把 teach 生成的课程聚合到一处,随时阅读。",
+  "name": "拾页",
+  "short_name": "拾页",
+  "description": "本地阅读器:把 teach 生成的课程聚合到一处,随手翻开、按图读完。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

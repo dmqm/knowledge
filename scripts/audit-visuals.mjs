@@ -16,6 +16,8 @@ const COURSES_DIR = path.join(ROOT, 'courses');
 const MIN_BLOCKS = 2;
 const MIN_SVG_FONT = 8;
 const RECOMMENDED_SVG_FONT = 10;
+const MIN_HAND_COVERAGE = 0.6;
+const ROADMAP_ID = 'roadmap-title';
 
 function matches(html, re) {
   return html.match(re) || [];
@@ -54,6 +56,9 @@ export function analyzeLesson(raw, { file = 'lesson.html' } = {}) {
   const problems = [];
   const warnings = [];
   const svgs = svgBlocks(html);
+  // 「本讲路线」是脚本按 h2 生成的目录图，不能当作手绘机制图计入覆盖。
+  const roadmap = matches(html, new RegExp(`\\bid\\s*=\\s*["']${ROADMAP_ID}["']`, 'gi')).length;
+  const hand = Math.max(0, svgs.length - roadmap);
   const tables = tableBlocks(html).filter((block) => /<th\b/i.test(block));
   const figures = figureBlocks(html);
   const captions = figures.filter((block) => /<figcaption\b/i.test(block));
@@ -67,6 +72,16 @@ export function analyzeLesson(raw, { file = 'lesson.html' } = {}) {
       code: 'figcaption',
       message: `${figures.length - captions.length} 个 figure 缺少 figcaption`,
     });
+  }
+  const idCounts = new Map();
+  for (const match of matches(html, /\sid\s*=\s*["']([^"']+)["']/gi)) {
+    const id = match.replace(/^[^=]*=\s*["']|["']$/g, '');
+    idCounts.set(id, (idCounts.get(id) || 0) + 1);
+  }
+  for (const [id, count] of idCounts) {
+    if (count > 1) {
+      problems.push({ code: 'duplicate-id', message: `重复 id "${id}"（${count} 次）` });
+    }
   }
 
   svgs.forEach((block, index) => {
@@ -107,6 +122,8 @@ export function analyzeLesson(raw, { file = 'lesson.html' } = {}) {
     file,
     chars: stripTags(html).length,
     svg: svgs.length,
+    roadmap,
+    hand,
     tables: tables.length,
     figures: figures.length,
     captions: captions.length,
@@ -122,13 +139,20 @@ export function summarizeCourse(course, lessons) {
   const gaps = lessons.filter((lesson) => lesson.gap).length;
   const twoSvg = lessons.filter((lesson) => lesson.svg >= 2).length;
   const threeBlocks = lessons.filter((lesson) => lesson.blocks >= 3).length;
+  const handLessons = lessons.filter((lesson) => (lesson.hand ?? 0) >= 1).length;
+  const doubleHand = lessons.filter((lesson) => (lesson.hand ?? 0) >= 2).length;
+  const handSvg = lessons.reduce((sum, lesson) => sum + (lesson.hand ?? 0), 0);
+  const handCoverage = lessons.length ? handLessons / lessons.length : 0;
   const problems = lessons.reduce((sum, lesson) => sum + lesson.problems.length, 0);
   const warnings = lessons.reduce((sum, lesson) => sum + lesson.warnings.length, 0);
-  const targetTwo = Math.min(1, lessons.length);
-  const coverageOk = lessons.length > 0 && twoSvg >= targetTwo;
+  const coverageOk = lessons.length > 0 && handCoverage >= MIN_HAND_COVERAGE;
   return {
     course,
     lessons: lessons.length,
+    handSvg,
+    handLessons,
+    handCoverage,
+    doubleHand,
     gaps,
     twoSvg,
     threeBlocks,
@@ -201,10 +225,14 @@ export function report(
   const totals = {
     courses: courses.length,
     lessons: lessons.length,
+    handSvg: lessons.reduce((sum, lesson) => sum + (lesson.hand ?? 0), 0),
+    handLessons: lessons.filter((lesson) => (lesson.hand ?? 0) >= 1).length,
+    doubleHand: lessons.filter((lesson) => (lesson.hand ?? 0) >= 2).length,
     gaps: lessons.filter((lesson) => lesson.gap).length,
     problems: lessons.reduce((sum, lesson) => sum + lesson.problems.length, 0),
     warnings: lessons.reduce((sum, lesson) => sum + lesson.warnings.length, 0),
   };
+  totals.handCoverage = totals.lessons ? totals.handLessons / totals.lessons : 0;
   const coverage = course
     ? courses.every((entry) => entry.coverageOk)
     : courses.every((entry) => entry.coverageOk);
@@ -242,14 +270,20 @@ export function report(
 
   const lines = [];
   lines.push(
-    `课程 ${totals.courses} 门，讲义 ${totals.lessons} 讲，缺口 ${totals.gaps} 讲，违规 ${totals.problems} 项，提示 ${totals.warnings} 项`,
+    `课程 ${totals.courses} 门，讲义 ${totals.lessons} 讲，手绘图 ${totals.handSvg} 张（覆盖 ${totals.handLessons} 讲，${Math.round(totals.handCoverage * 100)}%），缺口 ${totals.gaps} 讲，违规 ${totals.problems} 项，提示 ${totals.warnings} 项`,
   );
-  lines.push('course,lessons,gaps,twoSvg,threeBlocks,problems,warnings,coverage');
+  lines.push(
+    'course,lessons,handSvg,handLessons,handCoveragePct,doubleHand,gaps,twoSvg,threeBlocks,problems,warnings,coverage',
+  );
   for (const entry of courses) {
     lines.push(
       [
         entry.course,
         entry.lessons,
+        entry.handSvg,
+        entry.handLessons,
+        Math.round(entry.handCoverage * 100),
+        entry.doubleHand,
         entry.gaps,
         entry.twoSvg,
         entry.threeBlocks,
@@ -275,13 +309,18 @@ export function report(
   return lines.join('\n');
 }
 
+// 文本报告是字符串，`failed` 只存在于 --json；两种模式都必须给出退出码。
+export function isFailedReport(output, { json = false } = {}) {
+  return json ? Boolean(output?.failed) : /(^|\n)FAIL\n?$/.test(String(output));
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const result = auditAll({ course: args.course });
   const output = report(result, args);
   if (args.json) console.log(JSON.stringify(output, null, 2));
   else console.log(output);
-  process.exitCode = output.failed ? 1 : 0;
+  process.exitCode = isFailedReport(output, args) ? 1 : 0;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

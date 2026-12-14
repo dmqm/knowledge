@@ -1,4 +1,4 @@
-/* Learning Center — UI. Mobile-first: this portal is mostly read on a phone. */
+/* Shiye — UI. Mobile-first: this portal is mostly read on a phone. */
 
 :root {
   --bg: #14130f;
@@ -225,7 +225,7 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
 
 /* The home page is an index, so it may use the full window width; course and
    reader pages keep a comfortable reading measure. */
-.app:has(#courselist) { max-width: 1200px; }
+.app:has(#courselist) { max-width: 1040px; }
 .app:has(#courselist) .search { max-width: 560px; }
 /* The 继续阅读 strip leads the page; on a wide screen it shares the search
    box's measure so the two don't look like unrelated widths. */
@@ -321,6 +321,22 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
 .readstats:empty { display: none; }
 .readstat { display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
 .readstat b { font-size: 14px; color: var(--text); font-weight: 600; }
+/* Folded tag filter: the control lives on this line, so opening it costs no
+   extra chrome above the first shelf. */
+.readstats .tag-toggle {
+  margin-left: auto;
+  align-self: center;
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.readstats .tag-toggle[hidden] { display: none; }
 .app:has(#courselist) .readstats { max-width: 560px; }
 
 /* ------------------------------------------------------------- categories */
@@ -634,6 +650,16 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
 .shelf-row::-webkit-scrollbar { display: none; }
 @media (min-width: 520px) { .shelf-row { grid-auto-columns: 120px; } }
 @media (min-width: 900px) { .shelf-row { grid-auto-columns: 132px; } }
+
+/* The shared "更多主题" bucket is a remainder grid, not a shelf: every
+   singleton course should be visible at once instead of hiding off the right
+   edge, which is exactly how they got lost before. */
+.shelf-row.more-row {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fill, 104px);
+}
+@media (min-width: 520px) { .shelf-row.more-row { grid-template-columns: repeat(auto-fill, 120px); } }
+@media (min-width: 900px) { .shelf-row.more-row { grid-template-columns: repeat(auto-fill, 132px); } }
 
 /* A series is one book with several volumes: the first volume in front, the
    rest peeking out as rims at the head and fore-edge. The rims are painted
@@ -974,9 +1000,40 @@ a.row:active { transform: none; opacity: 0.75; }
   padding: 12px 14px;
 }
 
-.hero h1 { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.hero h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
 .hero .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 12px; align-items: center; }
+.hero .hero-len { color: var(--muted); font-variant-numeric: tabular-nums; }
 .hero .bar { margin-top: 8px; }
+
+/* The one thing a course page is for: opening the next lesson. A full-width
+   two-line button beats a text link once the page also carries associations,
+   related courses and a ten-row lesson list. */
+.hero-cta {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--cat, var(--accent)) 45%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cat, var(--accent)) 14%, var(--panel));
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hero-cta .cta-k { font-size: 12px; font-weight: 700; color: var(--text); }
+.hero-cta .cta-t {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-cta:active { transform: scale(0.995); }
 
 /* ------------------------------------------------------- course associations */
 /* Catalogue metadata under the hero: group + tags + summary, series nav, and
@@ -1016,17 +1073,19 @@ a.row:active { transform: none; opacity: 0.75; }
 .series-name { font-size: 12px; font-weight: 600; color: var(--muted); }
 .series-link {
   display: inline-flex;
-  flex-direction: column;
-  gap: 1px;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
   min-width: 0;
+  max-width: 100%;
   padding: 2px 0;
   color: var(--text);
   font-size: 12px;
   line-height: 1.35;
   text-decoration: none;
 }
-.series-link .sl-dir { font-size: 11px; color: var(--accent); }
-.series-link .sl-title { overflow-wrap: anywhere; }
+.series-link .sl-dir { flex: 0 0 auto; font-size: 11px; color: var(--accent); }
+.series-link .sl-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .series-link:active { opacity: 0.75; }
 
 .related .section-title { margin-top: 0; }
@@ -1088,6 +1147,18 @@ a.row:active { transform: none; opacity: 0.75; }
   font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
+}
+/* Scroll-through share of this lesson, painted on scroll. Hidden on narrow
+   phones where the title already truncates against the icon row. */
+.reader .rbar .rt .rt-pct {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 430px) {
+  .reader .rbar .rt .rt-pct { display: none; }
 }
 .reader .rbar .back { flex: 0 0 auto; }
 .reader .rbar .iconbtn { width: 38px; height: 38px; }
@@ -1511,16 +1582,12 @@ a.row:active { transform: none; opacity: 0.75; }
 .lc-content figure img,
 .lc-content picture img,
 .lc-content figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
-/* Keep a readable floor for dense 720-wide charts; the figure scrolls itself
-   rather than shrinking labels below ~9px. */
-.lc-content .lc-fig > svg[viewBox^="0 0 720"][aria-labelledby^="fig-"] {
-  min-width: 560px;
-}
-@media (max-width: 640px) {
-  .lc-content .lc-fig > svg[viewBox^="0 0 720"][aria-labelledby^="fig-"] + figcaption::after {
-    content: " 图较宽，可左右滑动查看。";
-    color: var(--paper-accent, var(--accent));
-  }
+/* 图示的窄屏下限由 JS 按 viewBox 与最小字号写到 svg 的 min-width（见
+   figure-scale.js）：需要放大的图由 figure 自己横向滚动，图注末尾提示。
+   这里不再按 viewBox 前缀写死宽度。 */
+.lc-content .lc-fig.is-scrollable figcaption::after {
+  content: " 图较宽，可左右滑动查看。";
+  color: var(--paper-accent, var(--accent));
 }
 .lc-content figcaption {
   margin-top: 0.7em;

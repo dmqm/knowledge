@@ -1,4 +1,4 @@
-// Learning Center front-end. A small hash-routed single-page app, no deps.
+// Shiye front-end. A small hash-routed single-page app, no deps.
 //
 // It runs in two modes, picked by `window.__LC_STATIC__` (set by the generated
 // `assets/config.js` in a static export):
@@ -35,6 +35,9 @@ import {
   sanitizeLessonFragment,
   validateLessonFragment,
 } from './content-contract.js';
+// 图示窄屏下限：按 viewBox 与最小字号算 min-width，figure 负责横向滚动。
+// 纯函数，node --test 也 import 同一份。
+import { figureFloorWidth } from './figure-scale.js';
 
 const STATIC = typeof window !== 'undefined' && window.__LC_STATIC__ === true;
 const PROGRESS_KEY = 'lc:progress';
@@ -91,6 +94,9 @@ const INFO_ICON =
 let homeFilter = null;
 let homeShelf = 'all';
 let homeTag = null;
+// Tags are a second-level filter: the row stays folded until the reader asks
+// for it, unless a tag is already active (then it must stay on screen).
+let homeTagsOpen = false;
 
 // Arrow-key handler for the reader; swapped on every render so it can't pile up.
 let readerKeys = null;
@@ -771,7 +777,7 @@ async function render() {
 
 async function renderHome() {
   setTopbar(`
-    <div class="brand"><span class="dot"></span>学习中心</div>
+    <div class="brand"><span class="dot"></span>拾页</div>
     <div class="spacer"></div>
     ${themeButtonHTML()}
     <button class="iconbtn" id="btn-refresh" title="刷新">↻</button>
@@ -800,6 +806,7 @@ async function renderHome() {
   homeFilter = null;
   homeShelf = 'all';
   homeTag = null;
+  homeTagsOpen = false;
 
   const q = document.getElementById('q');
   q.addEventListener('keydown', (e) => {
@@ -1014,23 +1021,45 @@ function stripHTML(item, id) {
 // uses). Within a section the courses keep the shelf order (recent first), and
 // consecutive volumes of one series collapse into a single pile at the slot of
 // the earliest volume on screen.
-function shelfHTML(all, shown) {
+// A group with a single course does not earn a whole shelf on the default
+// view: its header plus row cost ~250px and leave most of the width empty.
+// Those courses share one "更多主题" shelf (the cover still names its real
+// group, and the group chip still filters to it), so the page opens on the
+// wide groups first. A focused group always keeps its own shelf.
+function shelfNameFor(c, groupCount, focus) {
+  const name = c.group || '更多主题';
+  if (name === '更多主题' || (focus && name === focus)) return name;
+  return (groupCount.get(name) || 0) > 1 ? name : '更多主题';
+}
+
+function shelfHTML(all, shown, focus = null) {
+  const groupCount = new Map();
+  for (const c of all) {
+    const name = c.group || '更多主题';
+    groupCount.set(name, (groupCount.get(name) || 0) + 1);
+  }
   const groups = [];
   const byGroup = new Map();
   for (const c of all) {
-    const name = c.group || '更多主题';
+    const name = shelfNameFor(c, groupCount, focus);
     if (!byGroup.has(name)) {
       byGroup.set(name, []);
       groups.push(name);
     }
   }
   for (const c of shown) {
-    const name = c.group || '更多主题';
+    const name = shelfNameFor(c, groupCount, focus);
     if (!byGroup.has(name)) {
       byGroup.set(name, []);
       groups.push(name);
     }
     byGroup.get(name).push(c);
+  }
+  // The shared bucket reads as "everything else", so it always closes the page.
+  const otherAt = groups.indexOf('更多主题');
+  if (otherAt >= 0) {
+    groups.splice(otherAt, 1);
+    groups.push('更多主题');
   }
 
   let seq = 0;
@@ -1072,7 +1101,7 @@ function shelfHTML(all, shown) {
     sections.push(`
       <section class="shelf" aria-label="${esc(name)}">
         <div class="shelf-head"><h2>${esc(name)}</h2><span class="shelf-count">${members.length} 门</span></div>
-        <div class="shelf-row">${cells.join('')}</div>
+        <div class="shelf-row ${name === '更多主题' ? 'more-row' : ''}">${cells.join('')}</div>
         ${strips.join('')}
       </section>`);
   }
@@ -1189,7 +1218,8 @@ function paintReadStats(courses) {
   box.innerHTML = `
     <span class="readstat"><b>${read}</b>/${total} 讲</span>
     <span class="readstat"><b>${completed}</b> 门已完成</span>
-    <span class="readstat"><b>${streak}</b> 天连续</span>`;
+    <span class="readstat"><b>${streak}</b> 天连续</span>
+    <button class="tag-toggle" id="tag-toggle" type="button" aria-controls="tagbar" aria-expanded="false" hidden>标签</button>`;
 }
 
 function paintHome(courses) {
@@ -1258,9 +1288,32 @@ function paintHome(courses) {
   }
   const tags = [...tagCounts.keys()].sort((a, b) => tagCounts.get(b) - tagCounts.get(a));
   if (homeTag && !tagCounts.has(homeTag)) homeTag = null;
+  const showTags = !!tags.length && (homeTagsOpen || !!homeTag);
+
+  // The tag row is folded by default: groups already give the catalogue its
+  // shape, and a second always-on filter line pushed the first shelf below the
+  // fold on a phone. The toggle lives on the stats line so it costs no height.
+  const tagToggle = document.getElementById('tag-toggle');
+  if (tagToggle) {
+    tagToggle.hidden = !tags.length;
+    if (tags.length) {
+      tagToggle.setAttribute('aria-expanded', String(showTags));
+      tagToggle.textContent = showTags ? '收起标签' : '标签筛选';
+      tagToggle.onclick = () => {
+        if (showTags) {
+          homeTagsOpen = false;
+          homeTag = null;
+        } else {
+          homeTagsOpen = true;
+        }
+        paintHome(courses);
+      };
+    }
+  }
+
   const tagbar = document.getElementById('tagbar');
   if (tagbar) {
-    if (!tags.length) {
+    if (!showTags) {
       tagbar.hidden = true;
       tagbar.innerHTML = '';
     } else {
@@ -1273,6 +1326,7 @@ function paintHome(courses) {
       tagbar.querySelectorAll('[data-tag]').forEach((btn) => {
         btn.onclick = () => {
           homeTag = btn.dataset.tag || null;
+          homeTagsOpen = true;
           paintHome(courses);
         };
       });
@@ -1302,7 +1356,7 @@ function paintHome(courses) {
     return true;
   });
   if (shown.length) {
-    list.innerHTML = shelfHTML(courses, shown);
+    list.innerHTML = shelfHTML(courses, shown, homeFilter);
     wireShelf(list);
     return;
   }
@@ -1321,6 +1375,7 @@ function paintHome(courses) {
     clear.onclick = () => {
       homeShelf = 'all';
       homeTag = null;
+      homeTagsOpen = false;
       homeFilter = null;
       paintHome(courses);
     };
@@ -1488,6 +1543,23 @@ function courseExtraHTML(c, homeCourse) {
     </section>`;
 }
 
+// 300 字/分钟 is a comfortable Chinese reading pace. The estimate answers
+// "can I finish this in one sitting?"; it is planning information, not a timer.
+const CHARS_PER_MINUTE = 300;
+
+function readingMinutes(words) {
+  const n = Number(words);
+  return Number.isFinite(n) && n > 0 ? Math.max(1, Math.round(n / CHARS_PER_MINUTE)) : 0;
+}
+
+function durationLabel(minutes) {
+  if (!minutes) return '';
+  if (minutes < 60) return `约 ${minutes} 分钟`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest ? `约 ${hours} 小时 ${rest} 分` : `约 ${hours} 小时`;
+}
+
 async function renderCourse(id) {
   setTopbar(`
     <button class="back" id="btn-back">‹ 返回</button>
@@ -1551,11 +1623,14 @@ async function renderCourse(id) {
   const resumeLabel =
     resumeIdx >= 0 ? lessonTitle(c.lessons[resumeIdx].title) || `第 ${resumeIdx + 1} 讲` : '';
   const resumeIsLastRead = !!(resume && (lastRead[c.id] || {}).file === resume);
-  const tabs = [
-    ['lessons', `课程 ${c.counts.lessons}`],
-    ['reference', `参考 ${c.counts.reference}`],
-    ['records', `学习记录 ${c.counts.records}`],
-  ];
+  const finished = !!c.counts.lessons && done === c.counts.lessons;
+  const ctaVerb = finished ? '再读' : resumeIsLastRead ? '继续读' : '开始读';
+  const totalWords = c.lessons.reduce((n, l) => n + (Number(l.words) || 0), 0);
+  const totalMinutes = readingMinutes(totalWords);
+  // A zero-count tab is a dead end; leaving it out keeps the tab bar honest.
+  const tabs = [['lessons', `课程 ${c.counts.lessons}`]];
+  if (c.counts.reference) tabs.push(['reference', `参考 ${c.counts.reference}`]);
+  if (c.counts.records) tabs.push(['records', `学习记录 ${c.counts.records}`]);
   if (c.hasResources) tabs.push(['resources', '资源']);
   if (c.hasNotes) tabs.push(['notes', '备注']);
 
@@ -1563,12 +1638,16 @@ async function renderCourse(id) {
     <div class="hero" data-cat-key="${catKey}">
       <h1>${esc(c.title)}</h1>
       <div class="meta">
-        <span class="pill ${done === c.counts.lessons && c.counts.lessons ? 'good' : ''}">${done}/${c.counts.lessons} 已完成</span>
-        <button class="linkbtn" id="btn-toggle-mission">查看使命</button>
-        ${resume ? `<button class="linkbtn" id="btn-resume">${resumeIsLastRead ? '继续读' : '开始读'} · ${esc(resumeLabel)}</button>` : ''}
+        <span class="pill ${finished ? 'good' : ''}">${done}/${c.counts.lessons} 已完成</span>
+        ${c.counts.lessons ? `<span class="hero-len">${c.counts.lessons} 讲${totalMinutes ? ` · ${durationLabel(totalMinutes)}` : ''}</span>` : ''}
+        <button class="linkbtn" id="btn-toggle-mission">课程说明</button>
         <span class="dirpath">courses/${esc(c.id)}</span>
       </div>
       ${c.counts.lessons ? `<div class="bar"><span style="width:${c.counts.lessons ? Math.round((done / c.counts.lessons) * 100) : 0}%"></span></div>` : ''}
+      ${resume ? `<button class="hero-cta" id="btn-resume" type="button">
+        <span class="cta-k">${ctaVerb}${resumeIdx >= 0 ? ` · 第 ${resumeIdx + 1} 讲` : ''}</span>
+        <span class="cta-t">${esc(resumeLabel)}</span>
+      </button>` : ''}
     </div>
     <div id="mission" class="prose" hidden style="margin-top:14px">${c.missionHtml || '<p class="faint">尚未填写 MISSION.md</p>'}</div>
     ${extra}
@@ -1656,7 +1735,12 @@ function lessonRows(lessons) {
     .map((l, i) => {
       const done = (state.progress[l.file] || {}).status === 'done';
       const isNext = i === nextIdx;
-      const sub = isNext ? `继续读${l.words ? ` · ${l.words} 字` : ''}` : l.words ? `${l.words} 字` : '';
+      const words = Number(l.words) || 0;
+      const minutes = readingMinutes(words);
+      const meta = [words ? `${words} 字` : '', minutes ? `约 ${minutes} 分钟` : '']
+        .filter(Boolean)
+        .join(' · ');
+      const sub = isNext ? `继续读${meta ? ` · ${meta}` : ''}` : meta;
       return `
       <div class="row ${done ? 'done' : ''} ${isNext ? 'next-up' : ''}" data-open="1" data-file="${esc(l.file)}" title="${esc(l.title)}">
         <span class="idx">${String(i + 1).padStart(2, '0')}</span>
@@ -2184,7 +2268,7 @@ function setReaderPageMode(reader, requested) {
       pagedOverflowLessons.add(key);
       reader.dataset.pageMode = 'scroll';
       removeSnapTrack(scroll);
-      toast('本讲含超高图表，已切回滚动阅读');
+      toast('本讲含超宽或超高图表，已切回滚动阅读');
       return;
     }
     buildSnapTrack(scroll);
@@ -2319,6 +2403,32 @@ function rebaseEngineUrls(content, baseUrl) {
   }
 }
 
+// Give every figure's SVG a min-width that keeps its smallest label readable
+// on narrow screens (see figure-scale.js). The fragment cannot carry style
+// itself (content contract forbids it); this runs after injection and only
+// changes layout, never the drawing.
+function applyFigureFloors(root) {
+  for (const figure of root.querySelectorAll('figure')) {
+    const svg = figure.querySelector('svg');
+    if (!svg) continue;
+    const sizes = Array.from(svg.querySelectorAll('[font-size]'), (el) =>
+      el.getAttribute('font-size'),
+    );
+    const floor = figureFloorWidth(svg.getAttribute('viewBox'), sizes);
+    if (!floor) continue;
+    svg.style.minWidth = `${floor}px`;
+    figure.dataset.figureFloor = String(floor);
+  }
+}
+
+// A figure that now overflows its column scrolls itself; the caption says so.
+// Re-run after resize because only the container width changes.
+function syncFigureScrollHints(root) {
+  for (const figure of root.querySelectorAll('figure[data-figure-floor]')) {
+    figure.classList.toggle('is-scrollable', figure.scrollWidth > figure.clientWidth + 1);
+  }
+}
+
 function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
   const reader = document.querySelector('.reader');
   const scroll = document.getElementById('lc-scroll');
@@ -2327,6 +2437,8 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
 
   content.innerHTML = html;
   rebaseEngineUrls(content, baseUrl);
+  applyFigureFloors(content);
+  requestAnimationFrame(() => syncFigureScrollHints(content));
   content.addEventListener('click', (event) => {
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
     if (!link) return;
@@ -2357,10 +2469,12 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
       ? scroll.scrollWidth - scroll.clientWidth
       : scroll.scrollHeight - scroll.clientHeight;
     const position = paged ? scroll.scrollLeft : scroll.scrollTop;
+    const pct = max > 0 ? Math.min(100, Math.round((position / max) * 100)) : 0;
     if (prog && prog.firstElementChild) {
-      const pct = max > 0 ? Math.min(100, Math.round((position / max) * 100)) : 0;
       prog.firstElementChild.style.width = `${pct}%`;
     }
+    const pctEl = document.getElementById('r-pct');
+    if (pctEl) pctEl.textContent = max > 0 && position > 0 ? `${pct}%` : '';
     return paged ? null : position || 0;
   };
   const update = () => {
@@ -2391,6 +2505,7 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
     resizeQueued = true;
     requestAnimationFrame(() => {
       resizeQueued = false;
+      syncFigureScrollHints(content);
       if (!scroll.isConnected || reader.dataset.pageMode !== 'paged') return;
       syncColumnWidth(scroll);
       if (engineColumnOverflows(scroll)) {
@@ -2540,6 +2655,7 @@ async function renderReader(id, kind, file) {
               ? `<span class="rt-pos" id="r-pos" title="${esc(posLabel)}" aria-label="${esc(posLabel)}">${esc(pos)}</span>`
               : ''
           }
+          <span class="rt-pct" id="r-pct" aria-hidden="true"></span>
         </div>
         <button class="iconbtn" id="r-course" title="课程信息" aria-label="课程信息">${INFO_ICON}</button>
         <button class="iconbtn" id="r-cat" title="课程目录" aria-label="课程目录" aria-expanded="false" aria-controls="r-cat-panel" ${
@@ -2683,10 +2799,12 @@ async function renderReader(id, kind, file) {
         const doc = win.document;
         const root = doc.documentElement;
         const max = (root.scrollHeight || doc.body.scrollHeight) - win.innerHeight;
+        const pct = max > 0 ? Math.min(100, Math.round((win.scrollY / max) * 100)) : 0;
         if (prog) {
-          const pct = max > 0 ? Math.min(100, Math.round((win.scrollY / max) * 100)) : 0;
           prog.firstElementChild.style.width = `${pct}%`;
         }
+        const pctEl = document.getElementById('r-pct');
+        if (pctEl) pctEl.textContent = max > 0 && win.scrollY > 0 ? `${pct}%` : '';
         return win.scrollY;
       };
       const update = () => {

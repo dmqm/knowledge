@@ -1,11 +1,13 @@
-# 学习中心 · Learning Center
+# 拾页 · Shiye
 
-一个**本地、手机友好**的学习门户：把你用 [`teach`](../../.agents/skills/teach) 技能产出的多个教学
-workspace 聚合到一个入口，在 iPhone（Safari）上远程浏览、阅读、管理。
+一个**本地、手机友好**的阅读器：把你用 [`teach`](../../.agents/skills/teach) 技能产出的多个教学
+workspace 聚合到一个入口，在 iPhone（Safari）上随手翻开、按图读完。
 
 - 纯 **Node.js**，零第三方依赖（用内置 `http`）。
 - 自动扫描 `courses/` 下的每个子目录（有 `MISSION.md` 或 `lessons/` 即视为一个主题）。
 - 阅读：讲义、参考资料、学习记录、资源、备注。
+- 计划：每讲标注字数与预计阅读时长（按 300 字/分钟估算），课程页一键继续。
+- 可视化：每门课的路线图与机制图，先看结构，再读细节。
 - 白天 / 夜间两种阅读模式，右上角一键切换，选择记在本地；首次打开跟随系统。
 - 管理：学习进度标记、全站搜索、新建 / 删除主题。
 - 默认**只监听本机**；要跨设备访问时显式开启局域网 / 加密码。
@@ -41,12 +43,12 @@ node server.mjs --host 0.0.0.0 --password "你的密码"
 
 ## 发布到 GitHub Pages（手机随时随地阅读）
 
-把学习中心发布成一个**只读**静态站点，手机随时能看。阅读进度记在浏览器本地，
+把拾页发布成一个**只读**静态站点，手机随时能看。阅读进度记在浏览器本地，
 `git push` 后自动重新构建发布。
 
 **一次性设置（只做一次）：**
 
-1. 在 GitHub 新建一个 **public** 仓库（例如 `learning-center`）。
+1. 在 GitHub 新建一个 **public** 仓库（例如 `shiye`）。
 2. 在本地 `knowledge/` 目录把代码推上去（首次需关联远程仓库）。
 3. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**。
 4. 等一次 Action 跑完，手机打开 `https://<你的用户名>.github.io/<仓库名>/`。
@@ -63,12 +65,16 @@ npx --yes serve dist      # 用任意静态服务器打开
 **检查课程图表密度：**
 
 ```powershell
-node scripts/audit-visuals.mjs                  # 全量：缺口、违规、提示
+node scripts/audit-visuals.mjs                  # 全量：手绘图覆盖率、缺口、违规、提示
 node scripts/audit-visuals.mjs --course rsi     # 单门课
-node scripts/audit-visuals.mjs --baseline       # 只看基线统计
+node scripts/audit-visuals.mjs --baseline       # 只看基线统计（跳过缺口与覆盖判定）
 node scripts/audit-visuals.mjs --json           # 机器可读
 node scripts/add-visual-roadmaps.mjs --write --course rsi  # 给单图讲补“本讲路线”
 ```
+
+审计把「本讲路线」图与手绘机制图分开统计：每门课至少 60% 的讲义要含手绘图，
+路线图不计入；报告同时列出手绘图总数与含 2 张以上手绘图的讲数。
+`main` 推送触发 Pages 构建时会先跑这条命令，失败即不发布。
 
 静态版**只读**：不能新建 / 删除主题（那由 agent 用 `teach` 在本地生成），
 进度存在每台设备各自的浏览器里。技术细节见 `AGENTS.md`。
@@ -83,7 +89,7 @@ node scripts/add-visual-roadmaps.mjs --write --course rsi  # 给单图讲补“�
 ```
 
 `teach` 会写入 `MISSION.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md`
-等，学习中心会自动收录，无需手动登记。
+等，拾页会自动收录，无需手动登记。
 
 首页按 `courses/categories.json` 分组展示。新增主题后，把它的目录名加进某个
 `groups[].courses`；没登记的会落在「更多主题」。这个文件需要一起提交，静态发布
