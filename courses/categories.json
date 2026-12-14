@@ -1,75 +1,13 @@
 {
   "groups": [
     {
-      "id": "wealth-society",
-      "name": "财富与社会",
-      "description": "看懂投资决策与政府如何参与经济",
+      "id": "b-philosophy-psychology",
+      "name": "B 哲学与心理",
+      "description": "中图法 B84：认知偏误与心理学七讲",
       "order": 1,
-      "color": "wealth",
-      "courses": [
-        "duan-yongping",
-        "inside-the-system"
-      ]
-    },
-    {
-      "id": "investing",
-      "name": "投资理财",
-      "description": "从投资入门到公司与资产配置",
-      "order": 2,
-      "color": "wealth",
-      "courses": [
-        "investing-foundations",
-        "personal-finance-planning",
-        "company-analysis",
-        "index-funds-and-allocation",
-        "bonds-rates-and-macro",
-        "real-estate-investing"
-      ]
-    },
-    {
-      "id": "economy-finance",
-      "name": "经济与金融",
-      "description": "从国富论到金融危机的经济学脉络",
-      "order": 3,
-      "color": "economy",
-      "courses": [
-        "wealth-of-nations",
-        "too-big-to-fail"
-      ]
-    },
-    {
-      "id": "cognition-work",
-      "name": "认知与工作",
-      "description": "训练判断力,把对的东西做出来",
-      "order": 4,
       "color": "mind",
       "courses": [
-        "thinking-fast-and-slow"
-      ]
-    },
-    {
-      "id": "product-ops",
-      "name": "产品与运营",
-      "description": "从判断做什么到把用户做起来",
-      "order": 5,
-      "color": "mind",
-      "courses": [
-        "product-for-engineers",
-        "product-ops-01-foundations",
-        "product-ops-02-user-operations",
-        "product-ops-03-content-operations",
-        "product-ops-04-activity-operations",
-        "product-ops-05-growth-experiments",
-        "product-ops-06-community-operations"
-      ]
-    },
-    {
-      "id": "psychology",
-      "name": "心理学",
-      "description": "从认知机制到临床与行为改变",
-      "order": 6,
-      "color": "mind",
-      "courses": [
+        "thinking-fast-and-slow",
         "psychology-01-foundations",
         "psychology-02-social-influence",
         "psychology-03-emotion-regulation",
@@ -80,81 +18,10 @@
       ]
     },
     {
-      "id": "body-health",
-      "name": "身体与健康",
-      "description": "用饮食、训练与护肤管理身体",
-      "order": 7,
-      "color": "body",
-      "courses": [
-        "nutrition-foundations",
-        "healthy-eating-patterns",
-        "glucose-revolution",
-        "fasting-power",
-        "fitness",
-        "skincare",
-        "sleep-health"
-      ]
-    },
-    {
-      "id": "driving",
-      "name": "驾驶与出行",
-      "description": "把日常驾驶拆成可练、可自检的专项动作",
-      "order": 8,
-      "color": "body",
-      "courses": [
-        "driving-skills-01-control",
-        "driving-skills-02-parking",
-        "driving-skills-03-weather",
-        "driving-skills-04-road-emergency"
-      ]
-    },
-    {
-      "id": "photography",
-      "name": "摄影与审美",
-      "description": "用手机把日常拍成值得回看的照片",
-      "order": 9,
-      "color": "aesthetic",
-      "courses": [
-        "photography"
-      ]
-    },
-    {
-      "id": "media-critique",
-      "name": "媒介与批判",
-      "description": "看清媒介与技术如何塑造判断",
-      "order": 10,
-      "color": "media",
-      "courses": [
-        "amusing-ourselves-to-death",
-        "disappearance-of-childhood",
-        "technopoly"
-      ]
-    },
-    {
-      "id": "networking",
-      "name": "网络与协议",
-      "description": "吃透实时音视频协议并独立排障",
-      "order": 11,
-      "color": "net",
-      "courses": [
-        "webrtc"
-      ]
-    },
-    {
-      "id": "rsi-future",
-      "name": "智能与未来",
-      "description": "用证据判断 AI 自我改进到哪一步",
-      "order": 12,
-      "color": "net",
-      "courses": [
-        "rsi"
-      ]
-    },
-    {
-      "id": "relationships",
-      "name": "情感与关系",
-      "description": "系统补上情感教育,从恋爱到长期",
-      "order": 13,
+      "id": "c-society-relationships",
+      "name": "C 社会与关系",
+      "description": "中图法 C913.1：从恋爱到长期关系",
+      "order": 2,
       "color": "mind",
       "courses": [
         "intimate-relationships-01-foundations",
@@ -166,53 +33,123 @@
       ]
     },
     {
-      "id": "pets",
-      "name": "生活与宠物",
-      "description": "从机制到决策,学会负责地养猫养狗",
-      "order": 14,
-      "color": "body",
+      "id": "f-economy-finance",
+      "name": "F 经济与金融",
+      "description": "中图法 F0/F8：经济学脉络与投资决策",
+      "order": 3,
+      "color": "wealth",
       "courses": [
-        "pets"
+        "wealth-of-nations",
+        "duan-yongping",
+        "inside-the-system",
+        "too-big-to-fail",
+        "investing-foundations",
+        "personal-finance-planning",
+        "company-analysis",
+        "index-funds-and-allocation",
+        "bonds-rates-and-macro",
+        "real-estate-investing"
       ]
     },
     {
-      "id": "short-drama",
-      "name": "影视与创作",
-      "description": "把短剧从选题做到投流发行",
-      "order": 15,
-      "color": "aesthetic",
+      "id": "f27-business-operations",
+      "name": "F27 企业与运营",
+      "description": "中图法 F27：产品、运营与公司分析",
+      "order": 4,
+      "color": "economy",
       "courses": [
-        "short-drama"
+        "product-for-engineers",
+        "product-ops-01-foundations",
+        "product-ops-02-user-operations",
+        "product-ops-03-content-operations",
+        "product-ops-04-activity-operations",
+        "product-ops-05-growth-experiments",
+        "product-ops-06-community-operations"
       ]
     },
     {
-      "id": "ai-novel",
-      "name": "写作与创作",
-      "description": "用 AI 把想法写成可读的小说",
-      "order": 16,
+      "id": "g-culture-sports",
+      "name": "G 文化与体育",
+      "description": "中图法 G206/G8：媒介批判与身体训练",
+      "order": 5,
+      "color": "media",
+      "courses": [
+        "amusing-ourselves-to-death",
+        "disappearance-of-childhood",
+        "technopoly",
+        "fitness"
+      ]
+    },
+    {
+      "id": "i-literature",
+      "name": "I 文学",
+      "description": "中图法 I054：用 AI 把想法写成小说",
+      "order": 6,
       "color": "aesthetic",
       "courses": [
         "ai-novel-writing"
       ]
     },
     {
-      "id": "ai-engineering",
-      "name": "AI 工程",
-      "description": "把 AI 的产出做到可验收、可合并",
-      "order": 17,
-      "color": "net",
+      "id": "j-art",
+      "name": "J 艺术",
+      "description": "中图法 J4/J9：手机摄影与短剧创作",
+      "order": 7,
+      "color": "aesthetic",
       "courses": [
-        "ai-coding"
+        "photography",
+        "short-drama"
       ]
     },
     {
-      "id": "ai-image",
-      "name": "AI 创作",
-      "description": "把 AI 出图从抽卡变成可控流程",
-      "order": 18,
-      "color": "aesthetic",
+      "id": "r-medicine-health",
+      "name": "R 医学与健康",
+      "description": "中图法 R1：营养、代谢、护肤与睡眠",
+      "order": 8,
+      "color": "body",
       "courses": [
-        "ai-image-generation"
+        "nutrition-foundations",
+        "healthy-eating-patterns",
+        "glucose-revolution",
+        "fasting-power",
+        "skincare",
+        "sleep-health"
+      ]
+    },
+    {
+      "id": "s-agriculture-life",
+      "name": "S 农业与生活",
+      "description": "中图法 S829：猫狗照护与行为",
+      "order": 9,
+      "color": "body",
+      "courses": [
+        "pets"
+      ]
+    },
+    {
+      "id": "t-computing-communication",
+      "name": "T 计算机与通信",
+      "description": "中图法 TP18/TP391/TN919：AI 与实时通信",
+      "order": 10,
+      "color": "net",
+      "courses": [
+        "ai-coding",
+        "ai-image-generation",
+        "rsi",
+        "webrtc"
+      ]
+    },
+    {
+      "id": "u-transport",
+      "name": "U 交通运输",
+      "description": "中图法 U471：日常驾驶与应急",
+      "order": 11,
+      "color": "economy",
+      "courses": [
+        "driving-skills-01-control",
+        "driving-skills-02-parking",
+        "driving-skills-03-weather",
+        "driving-skills-04-road-emergency"
       ]
     }
   ],
