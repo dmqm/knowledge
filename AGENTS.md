@@ -62,6 +62,26 @@ Pages;任一审计失败即停止发布。
    `reference/*.html`、`learning-records/*.md`;含 `MISSION.md` 或 `lessons/` 即被自动收录。
 2. 要分组就把目录名加进 `courses/categories.json` 的 `groups[].courses`(该文件要提交);
    数组顺序就是合订本的册序与阅读顺序;没登记的落到首页「更多主题」。
+   分组按《中国图书馆分类法》(中图法) 组织,**新课程必须归入下列现有分组之一**,追加到该组
+   `courses` 末尾;只有 11 组都不合适时才按中图法基本大类新建组:
+
+   | 组 id | 组名 | 中图类 | 范围 |
+   | --- | --- | --- | --- |
+   | `b-philosophy-psychology` | B 哲学与心理 | B84 | 心理学、认知与决策偏误 |
+   | `c-society-relationships` | C 社会与关系 | C913.1 | 亲密关系、婚姻与家庭 |
+   | `f-economy-finance` | F 经济与金融 | F0/F8 | 经济学、投资、金融与房产 |
+   | `f27-business-operations` | F27 企业与运营 | F27 | 产品、运营与公司分析 |
+   | `g-culture-sports` | G 文化与体育 | G206/G8 | 媒介批判、传播与体育健身 |
+   | `i-literature` | I 文学 | I054 | 小说与写作 |
+   | `j-art` | J 艺术 | J4/J9 | 摄影、影视与短剧 |
+   | `r-medicine-health` | R 医学与健康 | R1 | 营养、代谢、护肤与睡眠 |
+   | `s-agriculture-life` | S 农业与生活 | S829 | 宠物照护 |
+   | `t-computing-communication` | T 计算机与通信 | TP18/TP391/TN919 | AI、图像生成与实时通信 |
+   | `u-transport` | U 交通运输 | U471 | 驾驶与出行 |
+
+   组名保留 `类号 + 中文类名`,本组 `description` 以 `中图法 <类号>：` 开头;不要自造
+   「AI」之类独立大类——人工智能属 TP18,归 T;计算机应用属 TP39;计算数学属 O24。
+   新建组时 id 用小写安全 slug,`node --test tests/catalog.test.mjs` 会校验每门课恰好登记一次。
 3. 想临时不发布也不出现在列表:目录名以 `.` 开头(扫描跳过)。
 4. 每门课必须有一张 `cover.svg`(独立、不重样):`viewBox="0 0 100 100"`,只画白色
    (`#fff`)并用透明度做层次;前端把它当 CSS 遮罩染成分组色,所以**不要写主题色、渐变、
@@ -75,12 +95,12 @@ Pages;任一审计失败即停止发布。
 {
   "groups": [
     {
-      "id": "wealth-society",
-      "name": "财富与社会",
-      "description": "看懂投资决策与政府如何参与经济",
+      "id": "b-philosophy-psychology",
+      "name": "B 哲学与心理",
+      "description": "中图法 B84：认知偏误与心理学七讲",
       "order": 1,
-      "color": "wealth",
-      "courses": ["duan-yongping", "inside-the-system"]
+      "color": "mind",
+      "courses": ["thinking-fast-and-slow", "psychology-01-foundations"]
     }
   ],
   "series": [
