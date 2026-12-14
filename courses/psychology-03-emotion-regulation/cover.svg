@@ -1,0 +1,12 @@
+<!-- psychology-03-emotion-regulation: 心脏、情绪波形与调节旋钮 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 76C22 60 17 43 27 33C35 25 44 31 44 39C44 31 53 25 61 33C71 43 66 60 44 76Z"/>
+    <polyline points="14,52 26,52 32,41 38,63 44,52 60,52"/>
+    <circle cx="76" cy="72" r="10"/>
+    <line x1="76" y1="72" x2="82" y2="66"/>
+    <circle cx="76" cy="72" r="2.5" fill="#fff"/>
+    <line x1="69" y1="63" x2="72" y2="66"/>
+    <line x1="86" y1="70" x2="82" y2="72"/>
+  </g>
+</svg>

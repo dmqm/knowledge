@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- intimate-relationships-02-self: 镜子与人形轮廓 -->
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="32" cy="40" rx="16" ry="22"/>
+    <ellipse cx="32" cy="40" rx="9" ry="14" stroke-opacity="0.45"/>
+    <path d="M32 62L24 86M32 62L40 86M20 86h24"/>
+    <circle cx="72" cy="36" r="8"/>
+    <path d="M58 86V70a14 14 0 0 1 28 0v16"/>
+  </g>
+</svg>

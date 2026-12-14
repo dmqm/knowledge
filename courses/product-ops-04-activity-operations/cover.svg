@@ -1,0 +1,11 @@
+<!-- product-ops-04-activity-operations: 活动运营 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="18,44 50,30 50,70 18,56"/>
+    <path d="M30 61 L30 74 M24 74 H36"/>
+    <path d="M56 38 L66 32 M58 50 H70 M56 62 L66 68"/>
+    <path d="M80 14 L82 20 L88 22 L82 24 L80 30 L78 24 L72 22 L78 20 Z"/>
+    <circle cx="84" cy="44" r="3"/>
+    <circle cx="66" cy="82" r="3"/>
+  </g>
+</svg>

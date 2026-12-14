@@ -58,7 +58,18 @@ async function appLib() {
   return import(pathToFileURL(path.join(app, 'lib', 'scan.mjs')).href);
 }
 
-const CATALOG_FIELDS = ['tags', 'summary', 'color', 'series', 'prev', 'next', 'related'];
+const CATALOG_FIELDS = [
+  'tags',
+  'summary',
+  'color',
+  'groupId',
+  'groupIndex',
+  'groupTotal',
+  'series',
+  'prev',
+  'next',
+  'related',
+];
 
 test('static api/courses.json matches the shared summary builder', async () => {
   const lib = await appLib();
@@ -71,13 +82,17 @@ test('static api/courses.json matches the shared summary builder', async () => {
     await fs.readFile(path.join(app, 'dist', 'api', 'courses.json'), 'utf8'),
   );
   assert.deepEqual(actual.courses, expected);
-  // `{courses, groups}` — and with no categories.json the declared group list
-  // is empty (no virtual 「更多主题」 section).
+  // `{courses, groups}` — with no categories.json every course lands in the
+  // synthetic trailing 「更多主题」 group.
+  const catalog = await lib.readCatalog(path.join(app, 'courses'));
   assert.deepEqual(
     actual.groups,
-    lib.buildGroups(await lib.readCatalog(path.join(app, 'courses'))),
+    lib.buildGroups(catalog, courses),
   );
-  assert.deepEqual(actual.groups, []);
+  assert.deepEqual(
+    actual.groups.map((group) => [group.id, group.name, group.courses]),
+    [['more', '更多主题', ['demo', 'doomed', 'long']]],
+  );
 
   for (const entry of actual.courses) {
     for (const field of CATALOG_FIELDS) {
@@ -88,6 +103,21 @@ test('static api/courses.json matches the shared summary builder', async () => {
 
   // A missing categories.json is reported once, but the export still succeeds.
   assert.match(result.stderr, /未找到 categories\.json/);
+
+  const groupFile = JSON.parse(
+    await fs.readFile(path.join(app, 'dist', 'api', 'groups', 'more.json'), 'utf8'),
+  );
+  assert.deepEqual(groupFile, {
+    group: lib.buildGroupDetail(actual.groups[0], courses),
+  });
+  assert.deepEqual(
+    groupFile.group.lessons.map((lesson) => [lesson.courseId, lesson.file]),
+    [
+      ['demo', '01.html'],
+      ['doomed', '01.html'],
+      ['long', '01.html'],
+    ],
+  );
 });
 
 test('static api/courses/<id>.json matches the shared detail builder', async () => {
@@ -130,15 +160,46 @@ test('an old categories.json (groups only) still exports groups and new fields',
   const list = JSON.parse(
     await fs.readFile(path.join(app, 'dist', 'api', 'courses.json'), 'utf8'),
   );
-  // An old-format file (no description/order/color) still publishes the group,
-  // with the documented defaults.
+  // An old-format file (no id/description/order/color) still publishes groups
+  // with derived ids, the documented defaults, and the ungrouped fallback.
   assert.deepEqual(list.groups, [
-    { name: '测试组', description: '', order: 0, color: null },
+    {
+      id: '测试组',
+      name: '测试组',
+      description: '',
+      order: 0,
+      color: null,
+      courses: ['demo', 'long'],
+      courseCount: 2,
+      lessonCount: 2,
+    },
+    {
+      id: 'more',
+      name: '更多主题',
+      description: '',
+      order: Number.MAX_SAFE_INTEGER,
+      color: null,
+      courses: ['doomed'],
+      courseCount: 1,
+      lessonCount: 1,
+    },
   ]);
   const byId = new Map(list.courses.map((course) => [course.id, course]));
   assert.equal(byId.get('demo').group, '测试组');
+  assert.deepEqual(
+    [byId.get('demo').groupId, byId.get('demo').groupIndex, byId.get('demo').groupTotal],
+    ['测试组', 1, 2],
+  );
   assert.equal(byId.get('long').group, '测试组');
+  assert.deepEqual(
+    [byId.get('long').groupId, byId.get('long').groupIndex, byId.get('long').groupTotal],
+    ['测试组', 2, 2],
+  );
   assert.equal(byId.get('doomed').group, '更多主题');
+  assert.deepEqual(
+    [byId.get('doomed').groupId, byId.get('doomed').groupIndex, byId.get('doomed').groupTotal],
+    ['more', 1, 1],
+  );
   for (const field of CATALOG_FIELDS) {
     assert.ok(field in byId.get('demo'), `demo is missing ${field}`);
   }
@@ -166,4 +227,13 @@ test('an old categories.json (groups only) still exports groups and new fields',
   assert.deepEqual(detail.related, [
     { id: 'long', title: 'Long', group: '测试组', color: null },
   ]);
+
+  const lib = await appLib();
+  const courses = await lib.scanCourses(path.join(app, 'courses'));
+  for (const group of list.groups) {
+    const file = JSON.parse(
+      await fs.readFile(path.join(app, 'dist', 'api', 'groups', `${group.id}.json`), 'utf8'),
+    );
+    assert.deepEqual(file, { group: lib.buildGroupDetail(group, courses) });
+  }
 });

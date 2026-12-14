@@ -1,0 +1,18 @@
+<!-- driving-skills-03-weather: 雨雪雾与夜间驾驶 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="30" cy="27" r="8" fill="#fff" stroke="none"/>
+    <circle cx="44" cy="23" r="10" fill="#fff" stroke="none"/>
+    <circle cx="58" cy="28" r="7" fill="#fff" stroke="none"/>
+    <rect x="30" y="27" width="28" height="7" fill="#fff" stroke="none"/>
+    <line x1="34" y1="40" x2="31" y2="48"/>
+    <line x1="46" y1="40" x2="43" y2="48"/>
+    <line x1="58" y1="41" x2="55" y2="49"/>
+    <path d="M18 74V62h9l9-10h24l9 10h9v12Z"/>
+    <circle cx="32" cy="76" r="5"/>
+    <circle cx="66" cy="76" r="5"/>
+    <line x1="18" y1="80" x2="14" y2="75"/>
+    <line x1="17" y1="83" x2="13" y2="83"/>
+    <line x1="14" y1="84" x2="86" y2="84" stroke-opacity="0.5"/>
+  </g>
+</svg>

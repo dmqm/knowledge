@@ -1,0 +1,133 @@
+<!-- lc-lesson v1 -->
+<h1>前后夹击的出库：什么时候必须倒出去</h1>
+<p class="lc-lede">前后都有车时，出库不是「往前一拐」那么简单。先看前方余量、车位方向和通道宽度，再决定是前进出库还是倒车出库；选错方向，方向盘打满也出不去。</p>
+
+<h2>一、被两辆车夹住的车位</h2>
+
+<p>脱敏合成案例：一位司机在路边侧方车位被前后两辆车夹住，前后各剩不到半米。他想着「往前一拐就出去了」，于是向右打满前进，车头刚出去一点，右前角就蹭上了前车的左后角。他退回原位，又试了两次，每次都差一点。最后还是旁边一位老司机告诉他：这种前后余量，应该先倒一点，把车尾退到后车旁边，再向右打满前进。</p>
+
+<p>前后夹击的出库，核心是<strong>用一次反向移动换取转向空间</strong>。车要转弯，需要车头或车尾有摆动的余地；前后余量不够时，直接前进会让车头扫到前车，直接倒车会让车尾撞到后车。正确做法是先朝一个方向移动一点，把另一端的空间「让」出来，再打方向。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 340" role="img" aria-labelledby="fig-tight-exit">
+    <title id="fig-tight-exit">前后夹击时先倒一点再前进的出库路径</title>
+    <rect x="60" y="60" width="560" height="220" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.25"></rect>
+    <rect x="120" y="80" width="120" height="44" rx="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="180" y="108" text-anchor="middle" font-size="12" fill="currentColor">前车</text>
+    <rect x="300" y="80" width="120" height="44" rx="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="360" y="108" text-anchor="middle" font-size="12" fill="currentColor">你的车</text>
+    <rect x="480" y="80" width="120" height="44" rx="9" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="540" y="108" text-anchor="middle" font-size="12" fill="currentColor">后车</text>
+
+    <path d="M360 124 L360 178" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#exit2-arrow)"></path>
+    <path d="M360 178 C 300 210 240 214 196 200" stroke="currentColor" stroke-opacity="0.55" stroke-width="2.5" fill="none" marker-end="url(#exit2-arrow)"></path>
+    <text x="250" y="238" font-size="12" fill="currentColor">先倒一点，再向右打满</text>
+
+    <rect x="300" y="160" width="120" height="44" rx="9" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="6 5"></rect>
+    <text x="360" y="188" text-anchor="middle" font-size="11" fill="currentColor">倒车后的位置</text>
+
+    <defs>
+      <marker id="exit2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>你的车被前后车夹住，先直线倒一点，让车头前方多出一段空间，再向右打满前进，车头才能绕过前车。<b>结论：</b>出库方向不是固定的，取决于前后余量。误读是「出库当然向前开」，结果车头扫上前车。</figcaption>
+</figure>
+
+<h2>二、先判断，再选方向</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">情形</th>
+      <th scope="col">推荐</th>
+      <th scope="col">原因</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>前方余量大、后方贴死</td><td>直接前进</td><td>车头有空间摆出</td></tr>
+    <tr><td>前方余量小、后方有余量</td><td>先倒一点再前进</td><td>用后方空间换转向角</td></tr>
+    <tr><td>前后都很紧、通道窄</td><td>分两次移动，必要时请人指挥</td><td>一次打满必刮</td></tr>
+    <tr><td>后方是墙或柱子</td><td>只能前进，慢速多次修正</td><td>倒车没有空间</td></tr>
+    <tr><td>车头朝里、倒车出库</td><td>先直倒到能看见通道，再打方向</td><td>避免车头扫邻车</td></tr>
+  </tbody>
+</table>
+
+<p>判断余量时，不要只看车头到前车的距离，还要看<strong>车头扫过的弧线</strong>。方向盘打满前进时，车头右角或左角会画一个弧，弧的最外点可能比直线距离更靠近前车。一个简单的估算方法是：把方向盘打满，让车极慢地动一点，看车头角与前车的距离是在变大还是变小；变小就停，退回一点，换个方向。</p>
+
+<p>倒车出库时同理，但风险换到车尾和车头另一侧。倒车时车头会向外扫，如果旁边有车或柱子，车头角可能先碰上。倒车出库前先回头确认两侧，倒的过程中偶尔抬头看车头与邻车的距离，不要全程只盯影像。</p>
+
+<h2>三、倒车出库：什么时候该退</h2>
+
+<p>有些车位只能倒出去：车头朝里停的垂直车位、前方被墙或柱子挡住的车位、前方通道太窄无法完成转弯的车位。倒车出库的原则和倒车入库相反——先让车尾直线退到能看见通道的位置，再打方向。不要一挂倒挡就向一侧打满，那样车尾会先扫向邻车，车头也会向另一侧甩。</p>
+
+<p>倒车出库的距离要分两段：第一段直线退，退到后视镜能看到通道两侧来车为止；第二段再打方向，让车尾进入通道。如果通道很窄，第二段可能还要分两次：先退到通道里，停住，回正，再前进调整车头。不要试图用一次弧线完成所有动作，空间不够时，多一次直线移动比一次大角度转弯安全。</p>
+
+<p>倒车出库的盲区比倒车入库更大，因为你对通道来车的判断主要靠后视镜和影像，侧面视线被邻车挡住。如果两侧都是大车，最好请同行者下车，站在你能看见的侧前方，帮你观察通道来车。约定手势：举手表示停，招手表示继续，手掌朝下压表示慢一点。指挥者不要站在车尾正后方或车辆行进路线上。</p>
+
+<h2>四、通道宽度与多次移动</h2>
+
+<p>出库前先看通道宽度。通道至少要能让你的车在转弯时车头不碰到对侧墙或车，才能一次转出去；如果通道只比车宽一点，任何一次打满都会让车头或车尾扫到边界。判断方法是：把车停在车位里，目测通道最窄处与车长的关系；不确定就下车看，或者先让同行的车示范一次。</p>
+
+<p>多次移动不是丢脸，而是窄车位的正常操作。原则是「每次只做一件事」：这次只倒一点，下次只前进一点，每次停住、回正、重新观察。不要在一次移动里同时倒车、打方向、看三个镜子，那样任何一个小偏差都会累积。移动次数多了，方向盘的角度和车身的姿态都会变得可控，反而比一次冒险更快。</p>
+
+<p>出库汇入通道后，不要立刻加速。先确认车身完全进入车道、方向盘回正、两侧后视镜里没有贴得太近的车，再正常行驶。很多刮蹭发生在「已经出来了」的那几秒：车尾还在车位附近，驾驶员注意力已经转到前方，结果车尾扫到邻车或柱子。出库完成的标志不是车头出来，而是整辆车都离开车位、进入稳定车道。</p>
+
+<h2>五、出库前的观察顺序</h2>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-exit-observation">
+    <title id="fig-exit-observation">出库前的观察顺序：灯、镜、回头、探出</title>
+    <rect x="40" y="80" width="120" height="50" rx="8" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <text x="100" y="110" text-anchor="middle" font-size="12" fill="currentColor">打灯</text>
+    <rect x="190" y="80" width="120" height="50" rx="8" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <text x="250" y="110" text-anchor="middle" font-size="12" fill="currentColor">看镜</text>
+    <rect x="340" y="80" width="120" height="50" rx="8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.55"></rect>
+    <text x="400" y="110" text-anchor="middle" font-size="12" fill="currentColor">回头</text>
+    <rect x="490" y="80" width="130" height="50" rx="8" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <text x="555" y="110" text-anchor="middle" font-size="12" fill="currentColor">缓慢探出</text>
+
+    <path d="M160 105 L186 105" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" marker-end="url(#obs-arrow)"></path>
+    <path d="M310 105 L336 105" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" marker-end="url(#obs-arrow)"></path>
+    <path d="M460 105 L486 105" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" marker-end="url(#obs-arrow)"></path>
+
+    <path d="M400 130 L400 190 L250 190" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-dasharray="5 5"></path>
+    <text x="260" y="182" font-size="12" fill="currentColor">盲区有车：等</text>
+    <text x="300" y="242" text-anchor="middle" font-size="12" fill="currentColor">探出后再次确认通道来车，再驶入</text>
+
+    <defs>
+      <marker id="obs-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>出库前按灯、镜、回头、探出的顺序做；回头发现盲区有车就等，不要抢。<b>结论：</b>出库的最后一个动作是「探出后再次确认」，不是「打灯就走」。误读是打了灯就默认别人会让你。</figcaption>
+</figure>
+
+<p>出库时如果两侧都停着大车，你的视线几乎为零。这种情况下最安全的做法是让车头极慢地探出一小段，探到能看见通道来车为止，再决定是否继续。不要一次性把车头全部探出，也不要在探出后停在通道中间等。如果通道车流不断，可以请同行者下车帮忙看，或者等一个明显的空档。</p>
+
+<h2>六、开门空间与下车安全</h2>
+
+<p>出库前还要确认车门能开。前后夹击时，你的车门可能被前车或后车挡住一部分；如果从驾驶位下不去，不要硬挤，先看副驾一侧是否安全，再从副驾下车。下车前用「荷兰式开门」——用离车门远的那只手开门，身体自然转向后方，能看到后方来车和骑车人。开门前先看后视镜，再把门开一条缝，确认安全后再推开。</p>
+
+<p>出窄位时如果一次出不来，不要反复揉方向，往前开一点重新摆位，通常比在原地来回打方向更快，也更少刮蹭。</p>
+
+<aside class="lc-note"><b>一句话：</b>前后夹击时，先判断前后余量，再用一次反向移动换转向空间；出库前灯、镜、回头、探出，一步都不能省。真正出库完成的标志，是整辆车都进入稳定车道，而不是车头刚出来。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>前后都只剩半米时，为什么不能直接向右打满前进？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>方向盘会锁死</li>
+      <li><b>车头扫过的弧线会碰到前车</b></li>
+      <li>后轮会原地打滑</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>打满前进时车头角画一条向外的弧，弧的最外点比直线距离更靠近前车，半米余量不够。方向盘不会锁死；低速下后轮也不会明显打滑。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Waiting and parking（238–252）与 Using the road（159–203），关于驶出车位、观察与让行的规则：<a href="https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252">gov.uk — Waiting and parking</a>。</p>
+
+<p>下一讲是泊车事故的高发点与责任框架：柱角、出入口、倒车路径、开门区，以及事故后先做什么。有不清楚的地方，回到对话里问你的老师。</p>

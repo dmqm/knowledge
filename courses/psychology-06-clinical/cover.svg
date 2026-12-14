@@ -1,0 +1,16 @@
+<!-- psychology-06-clinical: 头部轮廓、对话气泡与十字创可贴 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="40" cy="46" r="15"/>
+    <path d="M17 86C17 73 26 67 40 67C54 67 63 73 63 86"/>
+    <path d="M60 15H81A5 5 0 0 1 86 20V33A5 5 0 0 1 81 38H72L63 46V38H60A5 5 0 0 1 55 33V20A5 5 0 0 1 60 15Z"/>
+    <circle cx="64" cy="27" r="2" fill="#fff"/>
+    <circle cx="71" cy="27" r="2" fill="#fff"/>
+    <circle cx="78" cy="27" r="2" fill="#fff"/>
+    <polygon points="71,58 79,58 79,64 85,64 85,72 79,72 79,78 71,78 71,72 65,72 65,64 71,64"/>
+    <circle cx="68" cy="68" r="2" fill="#fff"/>
+    <circle cx="82" cy="68" r="2" fill="#fff"/>
+    <circle cx="75" cy="61" r="2" fill="#fff"/>
+    <circle cx="75" cy="75" r="2" fill="#fff"/>
+  </g>
+</svg>

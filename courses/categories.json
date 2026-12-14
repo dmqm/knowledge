@@ -1,13 +1,18 @@
 {
   "groups": [
     {
+      "id": "wealth-society",
       "name": "财富与社会",
       "description": "看懂投资决策与政府如何参与经济",
       "order": 1,
       "color": "wealth",
-      "courses": ["duan-yongping", "inside-the-system"]
+      "courses": [
+        "duan-yongping",
+        "inside-the-system"
+      ]
     },
     {
+      "id": "investing",
       "name": "投资理财",
       "description": "从投资入门到公司与资产配置",
       "order": 2,
@@ -22,23 +27,31 @@
       ]
     },
     {
+      "id": "economy-finance",
       "name": "经济与金融",
       "description": "从国富论到金融危机的经济学脉络",
-      "order": 2,
+      "order": 3,
       "color": "economy",
-      "courses": ["wealth-of-nations", "too-big-to-fail"]
+      "courses": [
+        "wealth-of-nations",
+        "too-big-to-fail"
+      ]
     },
     {
+      "id": "cognition-work",
       "name": "认知与工作",
       "description": "训练判断力,把对的东西做出来",
-      "order": 3,
+      "order": 4,
       "color": "mind",
-      "courses": ["thinking-fast-and-slow"]
+      "courses": [
+        "thinking-fast-and-slow"
+      ]
     },
     {
+      "id": "product-ops",
       "name": "产品与运营",
       "description": "从判断做什么到把用户做起来",
-      "order": 3.5,
+      "order": 5,
       "color": "mind",
       "courses": [
         "product-for-engineers",
@@ -51,9 +64,10 @@
       ]
     },
     {
+      "id": "psychology",
       "name": "心理学",
       "description": "从认知机制到临床与行为改变",
-      "order": 3.75,
+      "order": 6,
       "color": "mind",
       "courses": [
         "psychology-01-foundations",
@@ -66,51 +80,82 @@
       ]
     },
     {
+      "id": "body-health",
       "name": "身体与健康",
       "description": "用饮食、训练与护肤管理身体",
-      "order": 4,
+      "order": 7,
       "color": "body",
       "courses": [
+        "nutrition-foundations",
+        "healthy-eating-patterns",
         "glucose-revolution",
         "fasting-power",
         "fitness",
         "skincare",
-        "nutrition-foundations",
-        "healthy-eating-patterns",
         "sleep-health"
       ]
     },
     {
+      "id": "driving",
+      "name": "驾驶与出行",
+      "description": "把日常驾驶拆成可练、可自检的专项动作",
+      "order": 8,
+      "color": "body",
+      "courses": [
+        "driving-skills-01-control",
+        "driving-skills-02-parking",
+        "driving-skills-03-weather",
+        "driving-skills-04-road-emergency"
+      ]
+    },
+    {
+      "id": "photography",
       "name": "摄影与审美",
       "description": "用手机把日常拍成值得回看的照片",
-      "order": 5,
+      "order": 9,
       "color": "aesthetic",
-      "courses": ["photography"]
+      "courses": [
+        "photography"
+      ]
     },
     {
+      "id": "media-critique",
       "name": "媒介与批判",
       "description": "看清媒介与技术如何塑造判断",
-      "order": 6,
+      "order": 10,
       "color": "media",
-      "courses": ["amusing-ourselves-to-death", "disappearance-of-childhood", "technopoly"]
+      "courses": [
+        "amusing-ourselves-to-death",
+        "disappearance-of-childhood",
+        "technopoly"
+      ]
     },
     {
+      "id": "networking",
       "name": "网络与协议",
       "description": "吃透实时音视频协议并独立排障",
-      "order": 7,
+      "order": 11,
       "color": "net",
-      "courses": ["webrtc"]
+      "courses": [
+        "webrtc"
+      ]
     },
     {
+      "id": "rsi-future",
       "name": "智能与未来",
       "description": "用证据判断 AI 自我改进到哪一步",
-      "order": 8,
-      "courses": ["rsi"]
+      "order": 12,
+      "color": "net",
+      "courses": [
+        "rsi"
+      ]
     },
     {
+      "id": "relationships",
       "name": "情感与关系",
       "description": "系统补上情感教育,从恋爱到长期",
-      "order": 9,
+      "order": 13,
+      "color": "mind",
       "courses": [
         "intimate-relationships-01-foundations",
         "intimate-relationships-02-self",
@@ -121,36 +166,54 @@
       ]
     },
     {
+      "id": "pets",
       "name": "生活与宠物",
       "description": "从机制到决策,学会负责地养猫养狗",
-      "order": 10,
-      "courses": ["pets"]
+      "order": 14,
+      "color": "body",
+      "courses": [
+        "pets"
+      ]
     },
     {
+      "id": "short-drama",
       "name": "影视与创作",
       "description": "把短剧从选题做到投流发行",
-      "order": 11,
+      "order": 15,
       "color": "aesthetic",
-      "courses": ["short-drama"]
+      "courses": [
+        "short-drama"
+      ]
     },
     {
+      "id": "ai-novel",
       "name": "写作与创作",
       "description": "用 AI 把想法写成可读的小说",
-      "order": 14,
-      "courses": ["ai-novel-writing"]
+      "order": 16,
+      "color": "aesthetic",
+      "courses": [
+        "ai-novel-writing"
+      ]
     },
     {
+      "id": "ai-engineering",
       "name": "AI 工程",
       "description": "把 AI 的产出做到可验收、可合并",
-      "order": 12,
-      "courses": ["ai-coding"]
+      "order": 17,
+      "color": "net",
+      "courses": [
+        "ai-coding"
+      ]
     },
     {
+      "id": "ai-image",
       "name": "AI 创作",
       "description": "把 AI 出图从抽卡变成可控流程",
-      "order": 13,
+      "order": 18,
       "color": "aesthetic",
-      "courses": ["ai-image-generation"]
+      "courses": [
+        "ai-image-generation"
+      ]
     }
   ],
   "series": [
@@ -205,217 +268,498 @@
         "nutrition-foundations",
         "healthy-eating-patterns"
       ]
+    },
+    {
+      "name": "驾驶实操",
+      "courses": [
+        "driving-skills-01-control",
+        "driving-skills-02-parking",
+        "driving-skills-03-weather",
+        "driving-skills-04-road-emergency"
+      ]
     }
   ],
   "courses": {
     "psychology-01-foundations": {
-      "tags": ["普通心理学", "认知", "学习"],
+      "tags": [
+        "普通心理学",
+        "认知",
+        "学习"
+      ],
       "summary": "用感知、记忆与学习机制改进日常判断"
     },
     "psychology-02-social-influence": {
-      "tags": ["社会心理", "说服", "群体"],
+      "tags": [
+        "社会心理",
+        "说服",
+        "群体"
+      ],
       "summary": "看穿情境与说服技术如何改变判断"
     },
     "psychology-03-emotion-regulation": {
-      "tags": ["情绪", "压力", "调节"],
+      "tags": [
+        "情绪",
+        "压力",
+        "调节"
+      ],
       "summary": "识别压力反应，选择可执行的调节策略",
-      "related": ["thinking-fast-and-slow"]
+      "related": [
+        "thinking-fast-and-slow"
+      ]
     },
     "psychology-04-personality": {
-      "tags": ["人格", "动机", "测评"],
+      "tags": [
+        "人格",
+        "动机",
+        "测评"
+      ],
       "summary": "用大五与动机理论描述差异而不贴标签"
     },
     "psychology-05-development": {
-      "tags": ["发展心理", "依恋", "毕生"],
+      "tags": [
+        "发展心理",
+        "依恋",
+        "毕生"
+      ],
       "summary": "用毕生发展证据理解自己、孩子与父母",
-      "related": ["intimate-relationships-01-foundations"]
+      "related": [
+        "intimate-relationships-01-foundations"
+      ]
     },
     "psychology-06-clinical": {
-      "tags": ["异常心理", "治疗", "求助"],
+      "tags": [
+        "异常心理",
+        "治疗",
+        "求助"
+      ],
       "summary": "区分症状与诊断，知道何时该求助"
     },
     "psychology-07-habits": {
-      "tags": ["习惯", "成瘾", "行为改变"],
+      "tags": [
+        "习惯",
+        "成瘾",
+        "行为改变"
+      ],
       "summary": "用习惯回路与环境设计落地行为改变",
-      "related": ["fitness"]
+      "related": [
+        "fitness"
+      ]
     },
     "duan-yongping": {
-      "tags": ["投资", "商业", "决策"],
+      "tags": [
+        "投资",
+        "商业",
+        "决策"
+      ],
       "summary": "把「买股票就是买公司」拆成判断顺序"
     },
     "inside-the-system": {
-      "tags": ["中国经济", "财政", "政府"],
+      "tags": [
+        "中国经济",
+        "财政",
+        "政府"
+      ],
       "summary": "理解政府如何参与经济,看懂身边新闻"
     },
     "wealth-of-nations": {
-      "tags": ["经济学", "经典", "市场"],
+      "tags": [
+        "经济学",
+        "经典",
+        "市场"
+      ],
       "summary": "读完国富论,理解分工、价格与增长机制"
     },
     "too-big-to-fail": {
-      "tags": ["金融危机", "银行", "监管"],
+      "tags": [
+        "金融危机",
+        "银行",
+        "监管"
+      ],
       "summary": "复盘 2008 危机,读懂大而不倒的机制"
     },
     "thinking-fast-and-slow": {
-      "tags": ["认知偏误", "决策", "心理"],
+      "tags": [
+        "认知偏误",
+        "决策",
+        "心理"
+      ],
       "summary": "识别直觉与偏误,在决策前多一秒觉察"
     },
     "product-for-engineers": {
-      "tags": ["产品思维", "需求", "工程师"],
+      "tags": [
+        "产品思维",
+        "需求",
+        "工程师"
+      ],
       "summary": "让工程师判断该不该做、值不值得做"
     },
     "product-ops-01-foundations": {
-      "tags": ["运营体系", "指标", "入门"],
+      "tags": [
+        "运营体系",
+        "指标",
+        "入门"
+      ],
       "summary": "把运营目标拆成指标树与可执行动作"
     },
     "product-ops-02-user-operations": {
-      "tags": ["用户运营", "留存", "分层"],
+      "tags": [
+        "用户运营",
+        "留存",
+        "分层"
+      ],
       "summary": "分层、激活、留存与召回的用户生命周期运营",
-      "related": ["product-for-engineers"]
+      "related": [
+        "product-for-engineers"
+      ]
     },
     "product-ops-03-content-operations": {
-      "tags": ["内容运营", "选题", "分发"],
+      "tags": [
+        "内容运营",
+        "选题",
+        "分发"
+      ],
       "summary": "管好内容的供给、匹配与消费三段"
     },
     "product-ops-04-activity-operations": {
-      "tags": ["活动运营", "策划", "复盘"],
+      "tags": [
+        "活动运营",
+        "策划",
+        "复盘"
+      ],
       "summary": "从策划到风控复盘做一场可控的活动"
     },
     "product-ops-05-growth-experiments": {
-      "tags": ["数据分析", "增长", "实验"],
+      "tags": [
+        "数据分析",
+        "增长",
+        "实验"
+      ],
       "summary": "读懂实验与漏斗,用数据推动决策",
-      "related": ["thinking-fast-and-slow"]
+      "related": [
+        "thinking-fast-and-slow"
+      ]
     },
     "product-ops-06-community-operations": {
-      "tags": ["社群运营", "私域", "转化"],
+      "tags": [
+        "社群运营",
+        "私域",
+        "转化"
+      ],
       "summary": "从冷启动到规模化运营社群与私域"
     },
     "glucose-revolution": {
-      "tags": ["血糖", "饮食", "健康"],
+      "tags": [
+        "血糖",
+        "饮食",
+        "健康"
+      ],
       "summary": "用进食顺序与搭配压低血糖峰值"
     },
     "fasting-power": {
-      "tags": ["断食", "代谢", "健康"],
+      "tags": [
+        "断食",
+        "代谢",
+        "健康"
+      ],
       "summary": "读懂断食机制,设计风险可控的空腹方案"
     },
     "fitness": {
-      "tags": ["力量训练", "减脂", "体成分", "营养"],
+      "tags": [
+        "力量训练",
+        "减脂",
+        "体成分",
+        "营养"
+      ],
       "summary": "用训练与证据管理体成分,减脂同时保住肌肉"
     },
     "skincare": {
-      "tags": ["护肤", "皮肤", "成分", "健康"],
+      "tags": [
+        "护肤",
+        "皮肤",
+        "成分",
+        "健康"
+      ],
       "summary": "用皮肤科证据判断清洁、保湿与防晒"
     },
     "photography": {
-      "tags": ["摄影", "手机", "生活"],
+      "tags": [
+        "摄影",
+        "手机",
+        "生活"
+      ],
       "summary": "用手机把日常拍成值得回看的照片"
     },
     "amusing-ourselves-to-death": {
-      "tags": ["媒介", "批判", "传播"],
+      "tags": [
+        "媒介",
+        "批判",
+        "传播"
+      ],
       "summary": "识别媒介如何重塑讨论与理解"
     },
     "disappearance-of-childhood": {
-      "tags": ["媒介", "童年", "社会"],
+      "tags": [
+        "媒介",
+        "童年",
+        "社会"
+      ],
       "summary": "看懂童年这一社会结构如何被抹去"
     },
     "technopoly": {
-      "tags": ["技术", "批判", "文化"],
+      "tags": [
+        "技术",
+        "批判",
+        "文化"
+      ],
       "summary": "看清技术如何让文化交出判断力"
     },
     "webrtc": {
-      "tags": ["实时通信", "音视频", "协议"],
+      "tags": [
+        "实时通信",
+        "音视频",
+        "协议"
+      ],
       "summary": "吃透协议细节,自己搭实时音视频链路"
     },
     "rsi": {
-      "tags": ["AI 前沿", "自我改进", "评估"],
+      "tags": [
+        "AI 前沿",
+        "自我改进",
+        "评估"
+      ],
       "summary": "用证据判断 AI 自我改进到哪一步"
     },
     "intimate-relationships-01-foundations": {
-      "tags": ["亲密关系", "依恋", "入门"],
+      "tags": [
+        "亲密关系",
+        "依恋",
+        "入门"
+      ],
       "summary": "用依恋与关系阶段解释彼此的行为"
     },
     "intimate-relationships-02-self": {
-      "tags": ["亲密关系", "自我", "边界"],
+      "tags": [
+        "亲密关系",
+        "自我",
+        "边界"
+      ],
       "summary": "看懂依恋模式与原生家庭脚本"
     },
     "intimate-relationships-03-dynamics": {
-      "tags": ["亲密关系", "健康关系", "判据"],
+      "tags": [
+        "亲密关系",
+        "健康关系",
+        "判据"
+      ],
       "summary": "用可观察判据评估关系是否健康"
     },
     "intimate-relationships-04-skills": {
-      "tags": ["亲密关系", "沟通", "冲突"],
+      "tags": [
+        "亲密关系",
+        "沟通",
+        "冲突"
+      ],
       "summary": "把沟通、冲突与亲密变成可练习的技能"
     },
     "intimate-relationships-05-marriage": {
-      "tags": ["亲密关系", "婚姻", "现实议题"],
+      "tags": [
+        "亲密关系",
+        "婚姻",
+        "现实议题"
+      ],
       "summary": "婚前把彩礼、婚房与家庭边界谈清楚"
     },
     "intimate-relationships-06-long-term": {
-      "tags": ["亲密关系", "长期关系", "危机"],
+      "tags": [
+        "亲密关系",
+        "长期关系",
+        "危机"
+      ],
       "summary": "为长期关系与可能遇到的危机做准备"
     },
     "pets": {
-      "tags": ["宠物", "猫狗", "行为", "照护"],
+      "tags": [
+        "宠物",
+        "猫狗",
+        "行为",
+        "照护"
+      ],
       "summary": "用机制与证据做养猫养狗的日常决策"
     },
     "short-drama": {
-      "tags": ["短剧", "影视", "剧本", "投流"],
+      "tags": [
+        "短剧",
+        "影视",
+        "剧本",
+        "投流"
+      ],
       "summary": "从选题、剧本到拍摄、投流,走通短剧制作全链路"
     },
     "ai-novel-writing": {
-      "tags": ["AI写作", "小说", "创作", "工作流"],
+      "tags": [
+        "AI写作",
+        "小说",
+        "创作",
+        "工作流"
+      ],
       "summary": "从构思到改稿的 AI 小说实战流水线"
     },
     "ai-image-generation": {
-      "tags": ["AI 绘画", "提示词", "工作流"],
+      "tags": [
+        "AI 绘画",
+        "提示词",
+        "工作流"
+      ],
       "summary": "把 AI 出图从抽卡变成可复现的流程",
-      "related": ["photography"]
+      "related": [
+        "photography"
+      ]
     },
     "ai-coding": {
-      "tags": ["AI 编程", "验收", "交付"],
+      "tags": [
+        "AI 编程",
+        "验收",
+        "交付"
+      ],
       "summary": "把需求写成验收单，再让 AI 动手",
-      "related": ["product-for-engineers"]
+      "related": [
+        "product-for-engineers"
+      ]
     },
     "investing-foundations": {
-      "tags": ["投资入门", "风险", "复利", "资产配置"],
+      "tags": [
+        "投资入门",
+        "风险",
+        "复利",
+        "资产配置"
+      ],
       "summary": "用风险、复利与分散化搭起投资认知地基",
-      "related": ["duan-yongping"]
+      "related": [
+        "duan-yongping"
+      ]
     },
     "personal-finance-planning": {
-      "tags": ["财务规划", "保险", "负债", "养老金"],
+      "tags": [
+        "财务规划",
+        "保险",
+        "负债",
+        "养老金"
+      ],
       "summary": "把现金流、保险、负债与养老排成行动清单"
     },
     "company-analysis": {
-      "tags": ["财报", "估值", "护城河", "公司分析"],
+      "tags": [
+        "财报",
+        "估值",
+        "护城河",
+        "公司分析"
+      ],
       "summary": "用三张报表与估值判断一家公司值多少钱",
-      "related": ["duan-yongping"]
+      "related": [
+        "duan-yongping"
+      ]
     },
     "index-funds-and-allocation": {
-      "tags": ["指数基金", "ETF", "资产配置", "定投"],
+      "tags": [
+        "指数基金",
+        "ETF",
+        "资产配置",
+        "定投"
+      ],
       "summary": "用指数基金与再平衡构建长期资产组合"
     },
     "bonds-rates-and-macro": {
-      "tags": ["债券", "利率", "通胀", "经济周期"],
+      "tags": [
+        "债券",
+        "利率",
+        "通胀",
+        "经济周期"
+      ],
       "summary": "看懂利率如何定价债券、股票与房产",
-      "related": ["inside-the-system", "too-big-to-fail"]
+      "related": [
+        "inside-the-system",
+        "too-big-to-fail"
+      ]
     },
     "real-estate-investing": {
-      "tags": ["房产", "杠杆", "租售比", "按揭"],
+      "tags": [
+        "房产",
+        "杠杆",
+        "租售比",
+        "按揭"
+      ],
       "summary": "用租售比、杠杆与政策判断房产投资",
-      "related": ["inside-the-system"]
+      "related": [
+        "inside-the-system"
+      ]
     },
     "nutrition-foundations": {
-      "tags": ["营养学", "标签", "证据", "日常饮食"],
+      "tags": [
+        "营养学",
+        "标签",
+        "证据",
+        "日常饮食"
+      ],
       "summary": "用证据、标签与餐盘搭起营养学地基",
-      "related": ["glucose-revolution", "fasting-power", "fitness"]
+      "related": [
+        "glucose-revolution",
+        "fasting-power",
+        "fitness"
+      ]
     },
     "healthy-eating-patterns": {
-      "tags": ["饮食模式", "钠糖", "外食", "长期坚持"],
+      "tags": [
+        "饮食模式",
+        "钠糖",
+        "外食",
+        "长期坚持"
+      ],
       "summary": "把指南变成外卖、聚餐与日常的吃法",
-      "related": ["glucose-revolution", "fasting-power", "fitness"]
+      "related": [
+        "glucose-revolution",
+        "fasting-power",
+        "fitness"
+      ]
     },
     "sleep-health": {
-      "tags": ["睡眠", "失眠", "昼夜节律"],
+      "tags": [
+        "睡眠",
+        "失眠",
+        "昼夜节律"
+      ],
       "summary": "用机制、记录与 CBT-I 改善睡眠并识别就医信号"
+    },
+    "driving-skills-01-control": {
+      "tags": [
+        "控车",
+        "视线",
+        "车感"
+      ],
+      "summary": "用视线、踏板与参照点建立稳定的车感"
+    },
+    "driving-skills-02-parking": {
+      "tags": [
+        "倒车入库",
+        "侧方停车",
+        "地库"
+      ],
+      "summary": "把倒库、侧方与地库拆成可修正的动作"
+    },
+    "driving-skills-03-weather": {
+      "tags": [
+        "雨雪",
+        "雾天",
+        "夜间"
+      ],
+      "summary": "在低附着与低能见度下控制车速与车距"
+    },
+    "driving-skills-04-road-emergency": {
+      "tags": [
+        "高速",
+        "山路",
+        "应急"
+      ],
+      "summary": "高速、山路与突发故障的第一动作"
     }
   }
 }

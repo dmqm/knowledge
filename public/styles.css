@@ -223,13 +223,139 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
   padding: 16px 16px calc(env(safe-area-inset-bottom) + 40px);
 }
 
-/* The home page is an index, so it may use the full window width; course and
-   reader pages keep a comfortable reading measure. */
-.app:has(#courselist) { max-width: 1040px; }
+/* The home page is a library: full window width, with a filter rail and a
+   cover wall. Course and reader pages keep a comfortable reading measure. */
+.app:has(#courselist) { max-width: 1240px; }
 .app:has(#courselist) .search { max-width: 560px; }
 /* The 继续阅读 strip leads the page; on a wide screen it shares the search
    box's measure so the two don't look like unrelated widths. */
 .app:has(#courselist) #resume { max-width: 560px; }
+
+/* --- library shell -------------------------------------------------------
+   Phone: everything stacks in reading order (resume → search → stats →
+   filters → grid). Desktop: the top band puts 继续阅读 beside search, and
+   the filter rail sits left of the cover wall. One DOM, two shapes. */
+.lib-top { display: block; }
+.lib-top-side { display: grid; gap: 10px; align-content: start; }
+.lib-top .search { margin-top: 0; }
+.lib-top-side .readstats { margin: 0; }
+.library { display: block; margin-top: 12px; }
+.lib-rail { min-width: 0; }
+.lib-main { min-width: 0; }
+.rail-label { display: none; }
+.lib-head {
+  margin: 0 2px 10px;
+  font-size: 12px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.lib-head .linkbtn { margin-left: 6px; }
+
+/* A live search takes over the shelf instead of appending results below 49
+   covers (where nobody scrolled to find them). */
+#liveres:not([hidden]) ~ .lib-head,
+#liveres:not([hidden]) ~ #courselist { display: none; }
+#liveres .rows { max-width: 780px; }
+
+/* The cover wall: 3 columns on a phone, 5–6 on a desktop. */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 14px 10px;
+  align-items: start;
+}
+.book-grid .series-strip { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 20px 16px;
+  }
+}
+
+/* The course-group wall: 2 columns on a phone, 4+ on a desktop. It keeps the
+   same cover language as the course wall but treats each group as one book. */
+.book-grid.group-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+@media (min-width: 700px) {
+  .book-grid.group-grid {
+    grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+    gap: 22px 16px;
+  }
+}
+@media (min-width: 1100px) {
+  .book-grid.group-grid {
+    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .lib-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .lib-top:has(#resume:empty) { display: block; }
+  /* No continue-reading card: put the stats strip beside the search box
+     instead of leaving half the band blank. */
+  .lib-top:has(#resume:empty) .lib-top-side {
+    max-width: none;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .lib-top:has(#resume:empty) .readstats { max-width: none; }
+  .lib-top #resume:not(:empty) { margin-bottom: 0; }
+  .library {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+    margin-top: 16px;
+  }
+  .lib-rail {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+  }
+  .rail-label {
+    display: block;
+    margin: 14px 2px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .rail-label:first-child { margin-top: 0; }
+  .rail-label[hidden] { display: none; }
+  .lib-rail .tabs { flex-direction: column; margin: 0; }
+  .lib-rail .tabs button { display: flex; justify-content: space-between; text-align: left; }
+  .lib-rail .chips {
+    flex-direction: column;
+    overflow: visible;
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .lib-rail .chip { width: 100%; justify-content: space-between; }
+  /* 150+ tags: a wrapped, height-capped block stays scannable instead of
+     turning the rail into a five-thousand-pixel column. */
+  .lib-rail #tagbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 40vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .lib-rail #tagbar .chip { width: auto; }
+  .lib-rail .cat-desc { margin-top: 8px; }
+}
 
 .section-title {
   font-size: 12px;
@@ -603,6 +729,29 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
 .cv-t-l { font-size: 17px; -webkit-line-clamp: 3; line-clamp: 3; }
 .cv-t-m { font-size: 15px; -webkit-line-clamp: 4; line-clamp: 4; }
 .cv-t-s { font-size: 13px; -webkit-line-clamp: 4; line-clamp: 4; }
+/* The catalogue's one-line summary fills the middle of a cover that a short
+   title would leave blank, and gives the reader something to choose by. */
+.cv-summary {
+  flex: 0 1 auto;
+  margin-top: 5px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+/* Narrow covers (three across a phone) only fit a kicker, title and tags;
+   a shrink-clipped summary line reads as broken text, so drop it there. */
+@media (max-width: 699px) {
+  .cv-summary { display: none; }
+}
+@media (min-width: 700px) {
+  .cv-summary { font-size: 10.5px; -webkit-line-clamp: 4; line-clamp: 4; }
+}
+.strip-row .cv-summary { display: none; }
 .cv-tags {
   flex: 0 0 auto;
   display: flex;
@@ -622,44 +771,107 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
   white-space: nowrap;
 }
 
-/* --- shelves --------------------------------------------------------------
-   One row per catalogue group, books standing on a shelf line. The row scrolls
-   sideways on a phone; its padding is what the pile's spine edges use, so the
-   scroller never widens the document. */
-.shelf { margin-top: 16px; }
-.shelf-head { display: flex; align-items: baseline; gap: 8px; margin: 0 2px 2px; }
-.shelf-head h2 { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
-.shelf-head .shelf-count {
-  font-size: 11px;
-  color: var(--faint);
-  font-variant-numeric: tabular-nums;
+/* ------------------------------------------------- cover illustrations ---- */
+/* Each course ships one `cover.svg` mask: white paint only, so the plate can be
+   painted with the course's group colour (`--cat`) and both themes share one
+   asset. The plate is a flex child above the type; without a cover (or without
+   mask support) the original typographic cover is untouched. */
+.cover.has-art { aspect-ratio: 5 / 7.9; }
+/* Three-across phone covers are narrow, and the plate already costs ~70px of
+   the height; give the type row a little more depth so a long title plus tags
+   is never clipped by the card's own overflow. */
+@media (max-width: 699px) {
+  .cover.has-art { aspect-ratio: 5 / 9; }
 }
-.shelf-row {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 104px;
-  align-items: end;
-  gap: 10px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 9px 10px 12px 2px;
-  border-bottom: 1px solid var(--border-soft);
+.cover.has-art.cv-v0,
+.cover.has-art.cv-v1 { padding-top: 0; }
+.cv-art {
+  flex: 0 0 auto;
+  display: block;
+  aspect-ratio: 1.55;
+  margin: 0 -9px 8px -13px;
+  padding: 6px 9px;
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel));
+  border-bottom: 1px solid color-mix(in srgb, var(--cat) 24%, var(--border-soft));
+  overflow: hidden;
 }
-.shelf-row::-webkit-scrollbar { display: none; }
-@media (min-width: 520px) { .shelf-row { grid-auto-columns: 120px; } }
-@media (min-width: 900px) { .shelf-row { grid-auto-columns: 132px; } }
+.cv-art-ink,
+.hero-art-ink,
+.gv-art-ink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cat);
+  -webkit-mask-image: var(--art);
+  mask-image: var(--art);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* v2 is the framed, centred variant: a round bookplate instead of a band. */
+.cover.cv-v2.has-art .cv-art {
+  width: 62%;
+  aspect-ratio: 1;
+  margin: 0 auto 8px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--cat) 35%, var(--border-soft));
+  border-radius: 50%;
+}
+/* The resume card's cover is fixed-size: drop the kicker and clamp the title
+   so the plate cannot push the type out of the book. */
+.rc-cover.has-art { padding-top: 0; }
+.rc-cover.has-art .cv-art {
+  width: auto;
+  aspect-ratio: 1.8;
+  margin: 0 -8px 7px -11px;
+  padding: 5px 7px;
+  border-radius: 3px;
+}
+.rc-cover.has-art .cv-kicker { display: none; }
+.rc-cover.has-art .cv-title { -webkit-line-clamp: 2; line-clamp: 2; }
+/* Expanded series covers are narrow; a squatter plate leaves room for tags. */
+.strip-row .cover.has-art { aspect-ratio: 5 / 9.3; }
+.strip-row .cover.has-art .cv-art {
+  aspect-ratio: 2 / 1;
+  margin: 0 -8px 6px -10px;
+  padding: 4px 7px;
+}
+.strip-row .cover.has-art .cv-tags { display: none; }
 
-/* The shared "更多主题" bucket is a remainder grid, not a shelf: every
-   singleton course should be visible at once instead of hiding off the right
-   edge, which is exactly how they got lost before. */
-.shelf-row.more-row {
-  grid-auto-flow: row;
-  grid-template-columns: repeat(auto-fill, 104px);
+/* Course page hero: a bookplate beside the title. */
+.hero-head { display: flex; align-items: center; gap: 12px; }
+.hero-head h1 { flex: 1; min-width: 0; }
+.hero-art {
+  display: block;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--cat) 30%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel));
 }
-@media (min-width: 520px) { .shelf-row.more-row { grid-template-columns: repeat(auto-fill, 120px); } }
-@media (min-width: 900px) { .shelf-row.more-row { grid-template-columns: repeat(auto-fill, 132px); } }
+@media (max-width: 420px) {
+  .hero-art { width: 58px; height: 58px; padding: 5px; }
+}
+@media (max-width: 359px) {
+  .rc-cover.has-art .cv-art { margin: 0 -6px 6px -8px; }
+}
+/* No mask support: hide the plate and let the typographic cover use its old
+   proportions, rather than showing a solid colour block. */
+@supports not (mask-image: url(x)) and not (-webkit-mask-image: url(x)) {
+  .cv-art,
+  .hero-art,
+  .gv-art { display: none; }
+  .cover.has-art { aspect-ratio: 5 / 7; }
+  .cover.has-art.cv-v0 { padding-top: 11px; }
+  .cover.has-art.cv-v1 { padding-top: 19px; }
+  .rc-cover.has-art .cv-kicker { display: flex; }
+  .rc-cover.has-art .cv-title { -webkit-line-clamp: 3; line-clamp: 3; }
+}
 
 /* A series is one book with several volumes: the first volume in front, the
    rest peeking out as rims at the head and fore-edge. The rims are painted
@@ -781,12 +993,85 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
 
 @media (max-width: 359px) {
   /* 320px: the reading card's cover shrinks so the title keeps a usable
-     column; the shelf itself already scrolls sideways without pushing the
-     document wider. */
+     column; the grid reflows to narrower covers without pushing the document
+     wider. */
   .rc-cover { width: 70px; height: 94px; padding: 7px 6px 7px 8px; }
   .rc-cover .cv-title { font-size: 12px; }
   .rc-title { font-size: 15px; }
-  .shelf-row { grid-auto-columns: 96px; }
+}
+
+/* --- course-group cards -------------------------------------------------- */
+.group-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.group-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.group-card-main:active { transform: scale(0.995); }
+.group-covers {
+  position: relative;
+  min-width: 0;
+  margin: 7px 7px 0 0;
+}
+.group-card .group-covers .cover { width: 100%; }
+.group-card .group-covers .cv-badge { font-size: 8px; }
+.group-card .group-covers .cv-title { font-size: 15px; }
+.group-card .group-covers .cv-t-xl { font-size: 19px; }
+.group-card .group-covers .cv-t-l { font-size: 16px; }
+.group-card .group-covers .cv-t-m { font-size: 14px; }
+.group-card .group-covers .cv-t-s { font-size: 12.5px; }
+.group-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 2px;
+}
+.group-card-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.group-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.group-card-state { overflow: hidden; text-overflow: ellipsis; }
+.group-card-state.reading { color: var(--accent); }
+.group-card-state.done { color: var(--good); }
+.group-card-info .bar { height: 4px; margin-top: 3px; }
+.group-card-open {
+  align-self: flex-start;
+  padding: 1px 2px;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.group-card-open:active { opacity: 0.7; }
+@media (hover: hover) {
+  .group-card-main:hover .cover {
+    border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
+  }
 }
 
 .bar { height: 6px; border-radius: 999px; background: var(--panel-2); overflow: hidden; margin-top: 12px; }
@@ -1035,6 +1320,107 @@ a.row:active { transform: none; opacity: 0.75; }
 }
 .hero-cta:active { transform: scale(0.995); }
 
+/* --- course-group overview ---------------------------------------------- */
+.group-hero-top { display: flex; align-items: flex-start; gap: 14px; }
+.group-hero .group-covers {
+  flex: 0 0 96px;
+  width: 96px;
+  margin: 7px 7px 0 0;
+}
+.group-hero .group-covers .cv-badge { font-size: 8px; }
+.group-hero .group-covers .cv-title { font-size: 14px; }
+.group-hero .group-covers .cv-t-xl { font-size: 17px; }
+.group-hero .group-covers .cv-t-l { font-size: 14px; }
+.group-hero .group-covers .cv-t-m { font-size: 13px; }
+.group-hero-main { flex: 1; min-width: 0; }
+.group-hero-kicker {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cat, var(--accent));
+}
+.group-hero h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; overflow-wrap: anywhere; }
+.group-hero-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.group-hero-meta { margin-top: 12px; }
+.group-hero .bar { margin-top: 8px; }
+.group-toc-title { margin-top: 18px; }
+.group-toc { display: grid; gap: 12px; margin-top: 2px; }
+.group-volume {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+.group-volume-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+/* One bookplate per volume. The home shelf folds a group into a single book,
+   so this row is the only place each member's own art stays visible; it sits
+   before the index and follows the group colour through --cat. */
+.group-volume-head.has-art { padding: 8px 12px; }
+.gv-art {
+  display: block;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--cat) 24%, var(--border-soft));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel-2));
+}
+.group-volume-idx {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cat, var(--accent));
+  font-variant-numeric: tabular-nums;
+}
+.group-volume-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.group-volume-title:hover { text-decoration: underline; }
+.group-volume-meta {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.group-volume-summary {
+  padding: 7px 12px 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-soft);
+}
+.group-volume-lessons { margin: 0; padding: 8px; gap: 4px; }
+.group-volume-lessons .row {
+  background: var(--panel-2);
+  border-color: var(--border-soft);
+  text-decoration: none;
+}
+.group-volume-lessons .row.done .idx { color: var(--good); }
+.group-row-state { flex: 0 0 auto; font-size: 12px; }
+.group-empty { margin-top: 14px; }
+@media (max-width: 420px) {
+  .group-hero-top { gap: 10px; }
+  .group-hero .group-covers { flex-basis: 82px; width: 82px; margin-top: 6px; }
+  .group-hero h1 { font-size: 20px; }
+}
+
 /* ------------------------------------------------------- course associations */
 /* Catalogue metadata under the hero: group + tags + summary, series nav, and
    related courses. Every child is optional and the whole section is omitted
@@ -1058,6 +1444,8 @@ a.row:active { transform: none; opacity: 0.75; }
   background: color-mix(in srgb, var(--cat, var(--accent)) 16%, var(--panel-2));
   border-color: color-mix(in srgb, var(--cat, var(--accent)) 35%, var(--border));
 }
+.group-link { text-decoration: none; }
+.group-link:active { opacity: 0.75; }
 .course-summary { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
 .series-nav {
@@ -1365,6 +1753,61 @@ a.row:active { transform: none; opacity: 0.75; }
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .reader .rrow.on .idx { background: var(--accent); color: #fff; }
+
+/* Multi-volume catalogue: each volume is a native <details> so the current
+   volume opens by default and another volume expands in place. */
+.reader .rpanel-head .rpanel-link {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.reader .rpanel-head .rpanel-link + .iconbtn { margin-left: 4px; }
+.reader .rbook-list { display: grid; gap: 6px; }
+.reader .rbook {
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.reader .rbook > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+.reader .rbook > summary::-webkit-details-marker { display: none; }
+.reader .rbook-caret {
+  flex: 0 0 auto;
+  width: 12px;
+  color: var(--faint);
+  transition: transform 0.15s ease;
+}
+.reader .rbook[open] > summary .rbook-caret { transform: rotate(90deg); }
+.reader .rbook-idx {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.reader .rbook-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader .rbook-count { flex: 0 0 auto; font-size: 11px; color: var(--faint); }
+.reader .rbook-lessons { display: grid; gap: 2px; padding: 0 4px 4px; }
+.reader .rbook-lessons .rrow { padding: 8px; }
+.reader .rbook-empty { padding: 8px 10px 4px; font-size: 12px; }
+@media (max-width: 360px) {
+  .reader .rpanel-head .faint { display: none; }
+}
 
 /* Typography tiers: one labelled row of segmented buttons each. */
 .reader .rprefs-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }

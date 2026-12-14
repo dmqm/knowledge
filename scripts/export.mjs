@@ -17,11 +17,12 @@ import { fileURLToPath } from 'node:url';
 import {
   buildCourseDetail,
   buildCourseSummary,
+  buildGroupDetail,
   buildGroups,
   scanCourses,
   exists,
 } from '../lib/scan.mjs';
-import { isSameOrInside, realPath } from '../lib/safe-path.mjs';
+import { isSafeCourseId, isSameOrInside, realPath } from '../lib/safe-path.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -248,6 +249,7 @@ async function writeShell() {
     .update(await fs.readFile(path.join(publicRoot, 'route-logic.js')))
     .update(await fs.readFile(path.join(publicRoot, 'content-contract.js')))
     .update(await fs.readFile(path.join(publicRoot, 'figure-scale.js')))
+    .update(await fs.readFile(path.join(publicRoot, 'cover-art.js')))
     .digest('hex')
     .slice(0, 8);
   html = html
@@ -260,6 +262,7 @@ async function writeShell() {
     'route-logic.js',
     'content-contract.js',
     'figure-scale.js',
+    'cover-art.js',
     'styles.css',
     'favicon.svg',
     'apple-touch-icon.png',
@@ -313,13 +316,26 @@ async function main() {
   });
 
   await writeShell();
+  const groups = buildGroups(catalog, courses);
   await writeJson(path.join(outDir, 'api', 'courses.json'), {
     // `done` is recomputed in the browser from localStorage, so the static list
     // ships the lesson file names for it to count against.
     courses: courses.map((course) => buildCourseSummary(course, { lessons: true, courses })),
-    // Same `{ name, description, order, color }` entries as GET /api/courses.
-    groups: buildGroups(catalog),
+    // Same group summaries as GET /api/courses.
+    groups,
   });
+
+  const seenGroupIds = new Set();
+  for (const group of groups) {
+    if (!isSafeCourseId(group.id) || seenGroupIds.has(group.id)) {
+      throw new Error(`课程组 id 不合法或重复: ${group.id}`);
+    }
+    seenGroupIds.add(group.id);
+    await writeJson(
+      path.join(outDir, 'api', 'groups', `${group.id}.json`),
+      { group: buildGroupDetail(group, courses) },
+    );
+  }
 
   for (const course of courses) {
     const dir = path.join(contentRoot, course.id);

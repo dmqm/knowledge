@@ -155,3 +155,51 @@ test('progress API rejects prototype keys, unknown courses and bad files', async
   assert.equal(cleared.status, 200);
   assert.deepEqual(JSON.parse(cleared.body).lessons, {});
 });
+
+test('GET /api/groups/:id returns ordered group detail and rejects unsafe or unknown ids', async () => {
+  const done = await httpRequest(port, 'POST', '/api/progress', {
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ course: 'demo', file: '01.html', status: 'done' }),
+  });
+  assert.equal(done.status, 200);
+
+  const list = JSON.parse((await httpRequest(port, 'GET', '/api/courses')).body);
+  const more = list.groups.find((group) => group.id === 'more');
+  assert.ok(more, 'fallback more group missing from /api/courses');
+  assert.deepEqual(more.courses, ['demo']);
+  const demo = list.courses.find((course) => course.id === 'demo');
+  assert.deepEqual([demo.groupId, demo.groupIndex, demo.groupTotal], ['more', 1, 1]);
+
+  const res = await httpRequest(port, 'GET', '/api/groups/more');
+  assert.equal(res.status, 200);
+  const body = JSON.parse(res.body);
+  assert.equal(body.group.id, 'more');
+  assert.equal(body.group.name, '更多主题');
+  assert.deepEqual(
+    body.group.courses.map((course) => course.id),
+    ['demo'],
+  );
+  assert.deepEqual(
+    body.group.lessons.map((lesson) => [lesson.courseId, lesson.file, lesson.index]),
+    [['demo', '01.html', 1]],
+  );
+  assert.equal(body.progress.demo['01.html'].status, 'done');
+
+  assert.equal((await httpRequest(port, 'GET', '/api/groups/nope')).status, 404);
+
+  const before = await snapshot();
+  const variants = [
+    '/api/groups/..%2Foutside',
+    '/api/groups/..%5Coutside',
+    '/api/groups/%2Fetc%2Fpasswd',
+    '/api/groups/..%00',
+    '/api/groups/CON',
+    '/api/groups/%E0%A4%A',
+  ];
+  for (const target of variants) {
+    const bad = await httpRequest(port, 'GET', target);
+    assert.ok(rejected(bad.status), `${target} -> ${bad.status}`);
+    assert.ok(!bad.body.includes('TOP-SECRET'), `${target} leaked content`);
+  }
+  assert.deepEqual(await snapshot(), before);
+});

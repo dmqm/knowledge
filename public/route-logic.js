@@ -49,15 +49,24 @@ export function readerHash(courseId, kind, file) {
   return `#/read/${encodeSegment(courseId)}/${kind}/${encodeSegment(file)}`;
 }
 
+// Course-group overview route. The group id is validated server-side/export-
+// side before it becomes a filename; here we only make sure it is encoded once.
+export function groupHash(groupId) {
+  const id = String(groupId ?? '').trim();
+  return id ? `#/g/${encodeSegment(id)}` : '#/';
+}
+
 // Where the reader's ‹ 返回 button goes. This is decided when a render *enters*
 // the reader: arriving from a course page keeps the user on that course page
-// (the only door back to mission / reference / records), while the shelf, a
-// search result or a fresh deep link all return to the shelf. Hopping between
-// lessons does not change it, so "next, next, back" lands on the shelf — never
-// on the previous lesson.
+// (the only door back to mission / reference / records), arriving from a
+// course-group overview keeps the group page, while the shelf, a search result
+// or a fresh deep link all return to the shelf. Hopping between lessons does
+// not change it, so "next, next, back" lands on the shelf — never on the
+// previous lesson.
 export function readerReturnHash(fromPath) {
-  const match = String(fromPath || '').match(/^\/c\/([^/]+)\/?$/);
-  return match && match[1] ? `#/c/${match[1]}` : '#/';
+  const match = String(fromPath || '').match(/^\/(c|g)\/([^/]+)\/?$/);
+  if (!match || !match[2]) return '#/';
+  return match[1] === 'g' ? `#/g/${match[2]}` : `#/c/${match[2]}`;
 }
 
 // Search-index urls are already encoded by the scanner. Parse them without
@@ -181,6 +190,209 @@ export function resumeY(lastRead, courseId, file, stashedY = null) {
   if (!rec || rec.file !== file) return 0;
   const y = Number(rec.y);
   return Number.isFinite(y) && y > 0 ? y : 0;
+}
+
+// ------------------------------------------------------------- course groups ---
+// A group is one bound volume: several courses in a fixed order. Everything
+// below is pure data — no DOM, no storage — so the browser and node:test share
+// the same aggregation, resume and cross-volume navigation rules.
+
+function groupCourseIds(group) {
+  const raw = Array.isArray(group && group.courses) ? group.courses : [];
+  return raw
+    .map((entry) => (typeof entry === 'string' ? entry : entry && entry.id))
+    .filter((id) => typeof id === 'string' && id);
+}
+
+export function groupCourseList(group, courses) {
+  const byId = new Map(
+    (Array.isArray(courses) ? courses : [])
+      .filter((course) => course && typeof course.id === 'string')
+      .map((course) => [course.id, course]),
+  );
+  return groupCourseIds(group)
+    .map((id) => byId.get(id))
+    .filter(Boolean);
+}
+
+// Aggregate done/total/pct and reading state across a group. Accepts server
+// summaries (`done`/`total`), static summaries (`lessons` + local progress),
+// or group-detail courses (`lessons` objects + per-course progress map).
+export function groupStats(courses, progressByCourse = null) {
+  let done = 0;
+  let total = 0;
+  for (const course of Array.isArray(courses) ? courses : []) {
+    if (!course || typeof course !== 'object') continue;
+    const files = lessonFileNames(course.lessons);
+    const id = typeof course.id === 'string' ? course.id : '';
+    const map =
+      progressByCourse && id && progressByCourse[id] && typeof progressByCourse[id] === 'object'
+        ? progressByCourse[id]
+        : null;
+    if (map && Array.isArray(course.lessons)) {
+      const stats = courseStats(files, map);
+      done += stats.done;
+      total += stats.total;
+      continue;
+    }
+    if (Array.isArray(course.lessons)) {
+      const count = files.length;
+      const courseDone = Number(course.done);
+      total += count;
+      if (Number.isFinite(courseDone) && courseDone > 0) done += Math.min(count, courseDone);
+      continue;
+    }
+    const courseTotal = Number(course.total);
+    const courseDone = Number(course.done);
+    if (Number.isFinite(courseTotal) && courseTotal > 0) total += courseTotal;
+    if (Number.isFinite(courseDone) && courseDone > 0) done += courseDone;
+  }
+  done = Math.min(done, total);
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const status = total > 0 && done >= total ? 'done' : done > 0 ? 'reading' : 'unread';
+  return { done, total, pct, status };
+}
+
+function courseLessonEntries(course) {
+  const raw = Array.isArray(course && course.lessons) ? course.lessons : [];
+  if (raw.length) {
+    const out = [];
+    for (const lesson of raw) {
+      const file = typeof lesson === 'string' ? lesson : lesson && lesson.file;
+      if (!file) continue;
+      out.push({
+        file,
+        title: lesson && typeof lesson === 'object' && typeof lesson.title === 'string' ? lesson.title : '',
+      });
+    }
+    return out;
+  }
+  const first = course && course.firstLesson;
+  return typeof first === 'string' && first ? [{ file: first, title: '' }] : [];
+}
+
+// Resume inside a whole group: the latest still-valid lastRead among member
+// courses wins; with no history, the first lesson of the first volume. The
+// returned target always carries its owning courseId so same-named files in
+// different volumes can never collide.
+export function groupResumeTarget(group, lastRead) {
+  const courses = Array.isArray(group && group.courses) ? group.courses : [];
+  const recs = lastRead && typeof lastRead === 'object' ? lastRead : {};
+  let best = null;
+  for (const [index, course] of courses.entries()) {
+    if (!course || typeof course.id !== 'string' || !course.id) continue;
+    const rec = recs[course.id];
+    if (!rec || typeof rec !== 'object' || typeof rec.file !== 'string' || !rec.file) continue;
+    const hasLessonList = Array.isArray(course.lessons);
+    const lessons = courseLessonEntries(course);
+    const knownEmpty = (hasLessonList && lessons.length === 0) || Number(course.total) === 0;
+    if (knownEmpty) continue;
+    // Server course summaries omit `lessons` (only `total` + `firstLesson`
+    // ship), so their remembered file cannot be validated here and is trusted.
+    // When a real lesson list came along, a missing file is stale and dropped.
+    const hit = hasLessonList ? lessons.find((lesson) => lesson.file === rec.file) : null;
+    if (hasLessonList && !hit) continue;
+    const at = Number.isFinite(Number(rec.at)) ? Number(rec.at) : 0;
+    if (best && at <= best.at) continue;
+    const y = Number(rec.y);
+    best = {
+      courseId: course.id,
+      courseTitle: typeof course.title === 'string' ? course.title : '',
+      courseIndex: index + 1,
+      file: hit ? hit.file : rec.file,
+      title: (hit && hit.title) || (typeof rec.title === 'string' ? rec.title : ''),
+      y: Number.isFinite(y) && y > 0 ? y : 0,
+      at,
+    };
+  }
+  if (best) return best;
+  for (const [index, course] of courses.entries()) {
+    if (!course || typeof course.id !== 'string' || !course.id) continue;
+    const first = courseLessonEntries(course)[0];
+    if (!first) continue;
+    return {
+      courseId: course.id,
+      courseTitle: typeof course.title === 'string' ? course.title : '',
+      courseIndex: index + 1,
+      file: first.file,
+      title: first.title,
+      y: 0,
+      at: 0,
+    };
+  }
+  return null;
+}
+
+function flattenGroupLessons(group) {
+  const provided = Array.isArray(group && group.lessons) ? group.lessons : null;
+  if (provided) {
+    return provided
+      .filter((lesson) => lesson && lesson.courseId && lesson.file)
+      .map((lesson, index) => ({
+        ...lesson,
+        index: Number.isFinite(lesson.index) ? lesson.index : index + 1,
+      }));
+  }
+  const out = [];
+  const courses = Array.isArray(group && group.courses) ? group.courses : [];
+  for (const [courseIndex0, course] of courses.entries()) {
+    if (!course || typeof course.id !== 'string' || !course.id) continue;
+    for (const lesson of courseLessonEntries(course)) {
+      out.push({
+        courseId: course.id,
+        courseTitle: typeof course.title === 'string' ? course.title : '',
+        courseIndex: courseIndex0 + 1,
+        file: lesson.file,
+        title: lesson.title,
+        index: out.length + 1,
+      });
+    }
+  }
+  return out;
+}
+
+// Current position and cross-volume neighbours for one lesson in a group.
+export function groupLessonNav(group, courseId, file) {
+  const list = flattenGroupLessons(group);
+  const at = list.findIndex(
+    (lesson) => lesson.courseId === courseId && lesson.file === file,
+  );
+  if (at === -1) {
+    return { index: -1, total: list.length, current: null, prev: null, next: null };
+  }
+  const pick = (i) => {
+    const entry = list[i];
+    if (!entry) return null;
+    return {
+      courseId: entry.courseId,
+      courseTitle: entry.courseTitle || '',
+      courseIndex: Number(entry.courseIndex) || 0,
+      file: entry.file,
+      title: entry.title || '',
+      index: entry.index,
+    };
+  };
+  return {
+    index: list[at].index,
+    total: list.length,
+    current: pick(at),
+    prev: pick(at - 1),
+    next: pick(at + 1),
+  };
+}
+
+export function groupMatchesTag(group, courses, tag) {
+  const wanted = String(tag ?? '').trim();
+  if (!wanted) return true;
+  return groupCourseList(group, courses).some(
+    (course) => Array.isArray(course.tags) && course.tags.includes(wanted),
+  );
+}
+
+export function groupMatchesStatus(group, courses, status, progressByCourse = null) {
+  const wanted = String(status ?? 'all');
+  if (!wanted || wanted === 'all') return true;
+  return groupStats(groupCourseList(group, courses), progressByCourse).status === wanted;
 }
 
 // ------------------------------------------------------------- bookshelf ----

@@ -1,0 +1,12 @@
+<!-- product-ops-05-growth-experiments: 数据分析与增长实验 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 50 H34 M34 50 L54 30 M34 50 L54 70"/>
+    <circle cx="54" cy="30" r="4"/>
+    <circle cx="54" cy="70" r="4"/>
+    <rect x="58" y="58" width="7" height="26" fill="#fff" fill-opacity="0.75" stroke="none"/>
+    <rect x="69" y="48" width="7" height="36" fill="#fff" fill-opacity="0.85" stroke="none"/>
+    <rect x="80" y="38" width="7" height="46" fill="#fff" stroke="none"/>
+    <path d="M54 84 H88"/>
+  </g>
+</svg>

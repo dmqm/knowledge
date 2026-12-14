@@ -22,11 +22,14 @@ import {
   applyCatalog,
   buildCourseDetail,
   buildCourseSummary,
+  buildGroupDetail,
   buildGroups,
   readCatalog,
   readCourseStubs,
   scanCourses,
 } from '../lib/scan.mjs';
+import { isSafeCourseId } from '../lib/safe-path.mjs';
+import { repoRoot } from './helpers.mjs';
 
 async function makeRoot(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'lc-catalog-'));
@@ -73,16 +76,50 @@ test('1. a legacy categories.json (groups only) still groups the home page', asy
   assert.deepEqual(catalog.courses, {});
 
   // The published group list is exactly what the file declares — the implicit
-  // 「更多主题」 bucket is per-course, never a section of its own.
+  // 「更多主题」 bucket joins the list only when ungrouped courses exist.
   assert.deepEqual(buildGroups(catalog), [
-    { name: '甲', description: '', order: 0, color: null },
+    {
+      id: '甲',
+      name: '甲',
+      description: '',
+      order: 0,
+      color: null,
+      courses: ['a', 'b'],
+      courseCount: 2,
+      lessonCount: 0,
+    },
   ]);
 
   const courses = await scanCourses(root);
   assert.deepEqual(ids(courses), ['a', 'b', 'loose']);
+  assert.deepEqual(buildGroups(catalog, courses), [
+    {
+      id: '甲',
+      name: '甲',
+      description: '',
+      order: 0,
+      color: null,
+      courses: ['a', 'b'],
+      courseCount: 2,
+      lessonCount: 2,
+    },
+    {
+      id: 'more',
+      name: '更多主题',
+      description: '',
+      order: Number.MAX_SAFE_INTEGER,
+      color: null,
+      courses: ['loose'],
+      courseCount: 1,
+      lessonCount: 1,
+    },
+  ]);
 
   const a = byId(courses, 'a');
   assert.equal(a.group, '甲');
+  assert.equal(a.groupId, '甲');
+  assert.equal(a.groupIndex, 1);
+  assert.equal(a.groupTotal, 2);
   assert.equal(a.groupOrder, 0);
   assert.equal(a.color, null);
   assert.deepEqual(a.tags, []);
@@ -97,6 +134,9 @@ test('1. a legacy categories.json (groups only) still groups the home page', asy
   // Ungrouped courses land in the default group, after ordered groups.
   const loose = byId(courses, 'loose');
   assert.equal(loose.group, '更多主题');
+  assert.equal(loose.groupId, 'more');
+  assert.equal(loose.groupIndex, 1);
+  assert.equal(loose.groupTotal, 1);
   assert.equal(loose.groupOrder, Number.MAX_SAFE_INTEGER);
   assert.deepEqual(loose.related, []);
   assert.equal(courses[courses.length - 1].id, 'loose');
@@ -106,6 +146,9 @@ test('1. a legacy categories.json (groups only) still groups the home page', asy
   const entry = buildCourseSummary(a, { courses });
   assert.equal(entry.id, 'a');
   assert.equal(entry.group, '甲');
+  assert.equal(entry.groupId, '甲');
+  assert.equal(entry.groupIndex, 1);
+  assert.equal(entry.groupTotal, 2);
   assert.equal(entry.color, null);
   assert.deepEqual(entry.tags, []);
   assert.equal(entry.summary, '');
@@ -133,6 +176,7 @@ test('2. a missing categories.json yields a warning and the default group', asyn
   const courses = await scanCourses(root);
   assert.equal(courses.length, 1);
   assert.equal(courses[0].group, '更多主题');
+  assert.equal(courses[0].groupId, 'more');
   assert.equal(courses[0].color, null);
   assert.deepEqual(courses[0].tags, []);
 });
@@ -182,6 +226,9 @@ test('4. metadata for an unknown course id never creates a ghost course', async 
   assert.equal(real.summary, 'exists');
   // The series lists a ghost first, so the surviving course starts the series.
   assert.equal(real.series, '幽灵系列');
+  assert.equal(real.groupId, '甲');
+  assert.equal(real.groupIndex, 1);
+  assert.equal(real.groupTotal, 1);
   assert.equal(real.prev, null);
   assert.equal(real.next, null);
   assert.deepEqual(real.related, []);
@@ -223,9 +270,37 @@ test('5. groups[].order overrides array position and colors pass through raw', a
 
   // The home page orders sections by `order`, not by their position in the
   // file; description/color pass through (trimmed), undeclared ones are ''/null.
-  assert.deepEqual(buildGroups(await readCatalog(root)), [
-    { name: '甲', description: '甲组说明', order: 1, color: 'not-a-known-token' },
-    { name: '乙', description: '', order: 2, color: 'mind' },
+  assert.deepEqual(buildGroups(await readCatalog(root), courses), [
+    {
+      id: '甲',
+      name: '甲',
+      description: '甲组说明',
+      order: 1,
+      color: 'not-a-known-token',
+      courses: ['early'],
+      courseCount: 1,
+      lessonCount: 1,
+    },
+    {
+      id: '乙',
+      name: '乙',
+      description: '',
+      order: 2,
+      color: 'mind',
+      courses: ['late'],
+      courseCount: 1,
+      lessonCount: 1,
+    },
+    {
+      id: 'more',
+      name: '更多主题',
+      description: '',
+      order: Number.MAX_SAFE_INTEGER,
+      color: null,
+      courses: ['plain'],
+      courseCount: 1,
+      lessonCount: 1,
+    },
   ]);
 
   // Numeric strings are accepted as an order too.
@@ -390,4 +465,128 @@ test('8. auto related: group +2, shared tag +1, explicit first, capped at 5', as
   const tagged = await scanCourses(root);
   assert.deepEqual(byId(tagged, 'a').related, ['h']);
   assert.deepEqual(byId(tagged, 'h').related, ['a']);
+});
+
+test('9. group ids are safe/unique, first membership wins, and group detail preserves volume order', async (t) => {
+  const root = await makeRoot(t);
+  for (const id of ['a', 'b', 'c']) await addCourse(root, id, { mtime: 100 });
+  await writeCatalog(root, {
+    groups: [
+      {
+        id: 'investing',
+        name: '投资',
+        description: ' 投资说明 ',
+        order: 1,
+        color: 'wealth',
+        courses: ['a', 'b', 'a', 'ghost'],
+      },
+      { id: 'investing', name: '重复组', order: 2, courses: ['c', 'b'] },
+      { name: '乙组', order: 3, courses: ['a'] },
+    ],
+  });
+
+  const catalog = await readCatalog(root);
+  assert.deepEqual(
+    catalog.groups.map((group) => group.id),
+    ['investing', 'investing-2', '乙组'],
+  );
+  assert.equal(catalog.groups[0].description, '投资说明');
+
+  const courses = await scanCourses(root);
+  const a = byId(courses, 'a');
+  const b = byId(courses, 'b');
+  const c = byId(courses, 'c');
+  assert.deepEqual([a.groupId, a.groupIndex, a.groupTotal], ['investing', 1, 2]);
+  assert.deepEqual([b.groupId, b.groupIndex, b.groupTotal], ['investing', 2, 2]);
+  // b already belongs to the first group, so the second group only keeps c.
+  assert.deepEqual([c.groupId, c.groupIndex, c.groupTotal], ['investing-2', 1, 1]);
+
+  const groups = buildGroups(catalog, courses);
+  assert.deepEqual(
+    groups.map((group) => [group.id, group.courses, group.courseCount, group.lessonCount]),
+    [
+      ['investing', ['a', 'b'], 2, 2],
+      ['investing-2', ['c'], 1, 1],
+      ['乙组', [], 0, 0],
+    ],
+  );
+
+  const detail = buildGroupDetail(groups[0], courses);
+  assert.deepEqual(
+    detail.courses.map((course) => course.id),
+    ['a', 'b'],
+  );
+  assert.deepEqual(
+    detail.lessons.map((lesson) => [lesson.index, lesson.courseId, lesson.file]),
+    [
+      [1, 'a', '01.html'],
+      [2, 'b', '01.html'],
+    ],
+  );
+  assert.deepEqual(detail.counts, {
+    courses: 2,
+    lessons: 2,
+    words: detail.lessons.reduce((sum, lesson) => sum + lesson.words, 0),
+  });
+  assert.equal(detail.courses[0].groupIndex, 1);
+  assert.equal(detail.courses[1].groupIndex, 2);
+  assert.equal(detail.courses[0].firstLesson, '01.html');
+
+  const empty = buildGroupDetail(groups[2], courses);
+  assert.deepEqual(empty.counts, { courses: 0, lessons: 0, words: 0 });
+  assert.deepEqual(empty.courses, []);
+  assert.deepEqual(empty.lessons, []);
+});
+
+test('10. ungrouped courses form the trailing more group; declared more id does not collide', async (t) => {
+  const root = await makeRoot(t);
+  for (const id of ['c', 'a', 'b']) await addCourse(root, id, { mtime: 100 });
+  await writeCatalog(root, {
+    groups: [
+      { id: 'known', name: '已知', order: 1, courses: ['b'] },
+      { id: 'more', name: '自定义组', order: 2, courses: [] },
+    ],
+  });
+
+  const catalog = await readCatalog(root);
+  const courses = await scanCourses(root);
+  const a = byId(courses, 'a');
+  const c = byId(courses, 'c');
+  assert.equal(a.groupId, 'more-2');
+  assert.equal(a.groupIndex, 1);
+  assert.equal(a.groupTotal, 2);
+  assert.equal(c.groupId, 'more-2');
+  assert.equal(c.groupIndex, 2);
+
+  const groups = buildGroups(catalog, courses);
+  assert.deepEqual(
+    groups.map((group) => [group.id, group.name, group.courses]),
+    [
+      ['known', '已知', ['b']],
+      ['more', '自定义组', []],
+      ['more-2', '更多主题', ['a', 'c']],
+    ],
+  );
+});
+
+test('11. real categories.json assigns every course exactly once with safe unique group ids', async () => {
+  const root = path.join(repoRoot, 'courses');
+  const catalog = await readCatalog(root);
+  assert.equal(catalog.warning, null);
+  const groupIds = catalog.groups.map((group) => group.id);
+  assert.equal(new Set(groupIds).size, groupIds.length, 'group ids must be unique');
+  for (const group of catalog.groups) {
+    assert.ok(isSafeCourseId(group.id), `unsafe group id: ${group.id}`);
+    assert.ok(group.name && group.description && group.color, `incomplete group: ${group.name}`);
+    assert.ok(Number.isFinite(group.order), `missing order: ${group.name}`);
+    assert.ok(group.courses.length > 0, `empty real group: ${group.name}`);
+  }
+
+  const dirs = (await fs.readdir(root, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith('.'))
+    .map((entry) => entry.name)
+    .sort();
+  const assigned = catalog.groups.flatMap((group) => group.courses);
+  assert.equal(new Set(assigned).size, assigned.length, 'a course belongs to multiple groups');
+  assert.deepEqual([...assigned].sort(), dirs);
 });

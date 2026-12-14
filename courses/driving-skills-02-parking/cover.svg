@@ -1,0 +1,17 @@
+<!-- driving-skills-02-parking: 泊车入库 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="18" y1="18" x2="82" y2="18"/>
+    <line x1="18" y1="18" x2="18" y2="82"/>
+    <line x1="50" y1="18" x2="50" y2="82"/>
+    <line x1="82" y1="18" x2="82" y2="82"/>
+    <line x1="18" y1="82" x2="82" y2="82"/>
+    <path d="M28 64V32h10q8 0 8 9t-8 9H28"/>
+    <rect x="58" y="30" width="20" height="40" rx="3"/>
+    <rect x="62" y="36" width="12" height="9" rx="1" stroke-opacity="0.6"/>
+    <rect x="55" y="35" width="4" height="7" rx="1"/>
+    <rect x="77" y="35" width="4" height="7" rx="1"/>
+    <rect x="55" y="57" width="4" height="7" rx="1"/>
+    <rect x="77" y="57" width="4" height="7" rx="1"/>
+  </g>
+</svg>

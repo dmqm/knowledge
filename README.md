@@ -76,6 +76,18 @@ node scripts/add-visual-roadmaps.mjs --write --course rsi  # 给单图讲补“�
 路线图不计入；报告同时列出手绘图总数与含 2 张以上手绘图的讲数。
 `main` 推送触发 Pages 构建时会先跑这条命令，失败即不发布。
 
+**检查封面插图：**
+
+```powershell
+node scripts/audit-covers.mjs                   # 全量：覆盖、唯一性、单色/画布/体积
+node scripts/audit-covers.mjs --course rsi      # 单门课
+node scripts/audit-covers.mjs --json            # 机器可读
+```
+
+每门课在 `courses/<id>/cover.svg` 放一张独立封面：`viewBox="0 0 100 100"`、
+只画白色、用透明度分层。前端把它当遮罩，用课程的分组色着色，所以深浅主题共用同一张图；
+写主题色、渐变、文字或外链会被审计拒绝。Pages 构建会在图表审计之后、导出之前再跑一遍。
+
 静态版**只读**：不能新建 / 删除主题（那由 agent 用 `teach` 在本地生成），
 进度存在每台设备各自的浏览器里。技术细节见 `AGENTS.md`。
 

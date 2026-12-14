@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- intimate-relationships-04-skills: 两个对话气泡与螺丝刀剪影 -->
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="14" width="36" height="24" rx="6"/>
+    <polyline points="26,38 21,48 34,38"/>
+    <rect x="48" y="27" width="38" height="22" rx="6"/>
+    <polyline points="74,49 80,59 68,49"/>
+    <rect x="16" y="66" width="20" height="16" rx="7" fill="#fff" stroke="none"/>
+    <line x1="36" y1="74" x2="72" y2="74" stroke-width="5"/>
+    <polygon points="72,70 86,74 72,78" fill="#fff" stroke="none"/>
+  </g>
+</svg>

@@ -9,6 +9,13 @@ import {
   createRetryLoader,
   decodeSegment,
   encodeSegment,
+  groupCourseList,
+  groupHash,
+  groupLessonNav,
+  groupMatchesStatus,
+  groupMatchesTag,
+  groupResumeTarget,
+  groupStats,
   loadLocalProgress,
   readerHash,
   readerReturnHash,
@@ -140,6 +147,205 @@ test('readerReturnHash keeps the course page the reader came from', () => {
   assert.equal(readerReturnHash('/c/%E4%B8%AD%E6%96%87'), '#/c/%E4%B8%AD%E6%96%87');
   // Extra segments are not a course page.
   assert.equal(readerReturnHash('/c/webrtc/extra'), '#/');
+});
+
+test('groupHash and readerReturnHash keep the course-group overview route', () => {
+  assert.equal(groupHash('investing'), '#/g/investing');
+  assert.equal(groupHash('课程 组'), '#/g/%E8%AF%BE%E7%A8%8B%20%E7%BB%84');
+  assert.equal(groupHash(''), '#/');
+  assert.equal(readerReturnHash('/g/investing'), '#/g/investing');
+  assert.equal(readerReturnHash('/g/investing/'), '#/g/investing');
+  assert.equal(readerReturnHash('/g/%E6%8A%95%E8%B5%84'), '#/g/%E6%8A%95%E8%B5%84');
+  assert.equal(readerReturnHash('/g/investing/extra'), '#/');
+});
+
+// --- course groups ----------------------------------------------------------
+
+const GROUP = {
+  id: 'investing',
+  name: '投资理财',
+  courses: [
+    {
+      id: 'c1',
+      title: '第一册',
+      lessons: [
+        { file: '01.html', title: '一之一' },
+        { file: '02.html', title: '一之二' },
+      ],
+    },
+    {
+      id: 'c2',
+      title: '第二册',
+      lessons: [
+        { file: '01.html', title: '二之一' },
+        { file: '02.html', title: '二之二' },
+      ],
+    },
+  ],
+};
+
+test('groupStats aggregates server summaries, static lessons and per-course progress', () => {
+  const summaries = [
+    { id: 'c1', total: 2, done: 1 },
+    { id: 'c2', total: 2, done: 0 },
+  ];
+  assert.deepEqual(groupStats(summaries), { done: 1, total: 4, pct: 25, status: 'reading' });
+
+  const staticCourses = [
+    { id: 'c1', lessons: ['01.html', '02.html'], done: 2 },
+    { id: 'c2', lessons: ['01.html', '02.html'], done: 2 },
+  ];
+  assert.deepEqual(groupStats(staticCourses), { done: 4, total: 4, pct: 100, status: 'done' });
+
+  const progressByCourse = {
+    c1: { '01.html': { status: 'done' } },
+    c2: { '02.html': { status: 'done' } },
+  };
+  assert.deepEqual(groupStats(GROUP.courses, progressByCourse), {
+    done: 2,
+    total: 4,
+    pct: 50,
+    status: 'reading',
+  });
+  assert.deepEqual(groupStats(GROUP.courses, {}), {
+    done: 0,
+    total: 4,
+    pct: 0,
+    status: 'unread',
+  });
+  assert.deepEqual(groupStats(null), { done: 0, total: 0, pct: 0, status: 'unread' });
+});
+
+test('groupResumeTarget picks the latest valid lastRead across volumes, else the first lesson', () => {
+  const lastRead = {
+    c1: { file: '02.html', y: 120, at: 100 },
+    c2: { file: '01.html', y: 640, at: 300 },
+  };
+  assert.deepEqual(groupResumeTarget(GROUP, lastRead), {
+    courseId: 'c2',
+    courseTitle: '第二册',
+    courseIndex: 2,
+    file: '01.html',
+    title: '二之一',
+    y: 640,
+    at: 300,
+  });
+
+  // A stale file is ignored; another valid record still wins.
+  assert.deepEqual(
+    groupResumeTarget(GROUP, {
+      c1: { file: '02.html', y: 120, at: 100 },
+      c2: { file: 'gone.html', y: 9, at: 999 },
+    }),
+    {
+      courseId: 'c1',
+      courseTitle: '第一册',
+      courseIndex: 1,
+      file: '02.html',
+      title: '一之二',
+      y: 120,
+      at: 100,
+    },
+  );
+
+  assert.deepEqual(groupResumeTarget(GROUP, {}), {
+    courseId: 'c1',
+    courseTitle: '第一册',
+    courseIndex: 1,
+    file: '01.html',
+    title: '一之一',
+    y: 0,
+    at: 0,
+  });
+  assert.equal(groupResumeTarget({ courses: [] }, lastRead), null);
+  assert.equal(groupResumeTarget(null, lastRead), null);
+});
+
+test('groupResumeTarget trusts server summaries without a lesson array but drops known-empty courses', () => {
+  const summaries = {
+    id: 'investing',
+    courses: [
+      { id: 'c1', title: '第一册', total: 3, firstLesson: '01.html' },
+      { id: 'c2', title: '第二册', total: 2, firstLesson: '01.html' },
+      { id: 'empty', title: '空册', total: 0, firstLesson: null },
+    ],
+  };
+  assert.deepEqual(
+    groupResumeTarget(summaries, {
+      c1: { file: '01.html', y: 10, at: 10 },
+      c2: { file: '02.html', y: 320, at: 50, title: '二之二' },
+      empty: { file: 'ghost.html', y: 999, at: 999 },
+    }),
+    {
+      courseId: 'c2',
+      courseTitle: '第二册',
+      courseIndex: 2,
+      file: '02.html',
+      title: '二之二',
+      y: 320,
+      at: 50,
+    },
+  );
+  assert.deepEqual(groupResumeTarget(summaries, {}), {
+    courseId: 'c1',
+    courseTitle: '第一册',
+    courseIndex: 1,
+    file: '01.html',
+    title: '',
+    y: 0,
+    at: 0,
+  });
+});
+
+test('groupLessonNav navigates across volumes with courseId+file targets and disables edges', () => {
+  const mid = groupLessonNav(GROUP, 'c1', '02.html');
+  assert.equal(mid.index, 2);
+  assert.equal(mid.total, 4);
+  assert.deepEqual(
+    [mid.prev.courseId, mid.prev.file, mid.next.courseId, mid.next.file],
+    ['c1', '01.html', 'c2', '01.html'],
+  );
+
+  const first = groupLessonNav(GROUP, 'c1', '01.html');
+  assert.equal(first.index, 1);
+  assert.equal(first.prev, null);
+  assert.deepEqual([first.next.courseId, first.next.file], ['c1', '02.html']);
+
+  const across = groupLessonNav(GROUP, 'c2', '01.html');
+  assert.equal(across.index, 3);
+  assert.deepEqual([across.prev.courseId, across.prev.file], ['c1', '02.html']);
+
+  const last = groupLessonNav(GROUP, 'c2', '02.html');
+  assert.equal(last.index, 4);
+  assert.equal(last.next, null);
+
+  const missing = groupLessonNav(GROUP, 'c2', 'nope.html');
+  assert.deepEqual(missing, {
+    index: -1,
+    total: 4,
+    current: null,
+    prev: null,
+    next: null,
+  });
+});
+
+test('group filter helpers match tags and status across member courses', () => {
+  const courses = [
+    { id: 'c1', tags: ['投资', '入门'], total: 2, done: 2 },
+    { id: 'c2', tags: ['债券'], total: 2, done: 0 },
+  ];
+  const group = { id: 'investing', courses: ['c1', 'c2'] };
+  assert.deepEqual(
+    groupCourseList(group, courses).map((course) => course.id),
+    ['c1', 'c2'],
+  );
+  assert.equal(groupMatchesTag(group, courses, '债券'), true);
+  assert.equal(groupMatchesTag(group, courses, '不存在'), false);
+  assert.equal(groupMatchesTag(group, courses, ''), true);
+  assert.equal(groupMatchesStatus(group, courses, 'all'), true);
+  assert.equal(groupMatchesStatus(group, courses, 'reading'), true);
+  assert.equal(groupMatchesStatus(group, courses, 'done'), false);
+  assert.equal(groupMatchesStatus({ id: 'done', courses: ['c1'] }, courses, 'done'), true);
 });
 
 // --- resume target ----------------------------------------------------------

@@ -1,0 +1,19 @@
+<!-- driving-skills-04-road-emergency: 高速山路与应急处置 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="26" y1="88" x2="46" y2="60"/>
+    <line x1="74" y1="88" x2="54" y2="60"/>
+    <line x1="50" y1="88" x2="50" y2="60" stroke-dasharray="5 6"/>
+    <polygon points="50,12 74,52 26,52"/>
+    <line x1="50" y1="26" x2="50" y2="40"/>
+    <circle cx="50" cy="46" r="3" fill="#fff" stroke="none"/>
+    <circle cx="74" cy="25" r="9"/>
+    <circle cx="74" cy="25" r="3.5"/>
+    <line x1="77.5" y1="25" x2="81.5" y2="25"/>
+    <line x1="75.75" y1="28.03" x2="77.75" y2="31.5"/>
+    <line x1="72.25" y1="28.03" x2="70.25" y2="31.5"/>
+    <line x1="70.5" y1="25" x2="66.5" y2="25"/>
+    <line x1="72.25" y1="21.97" x2="70.25" y2="18.5"/>
+    <line x1="75.75" y1="21.97" x2="77.75" y2="18.5"/>
+  </g>
+</svg>

@@ -11,16 +11,17 @@
 ```powershell
 node server.mjs                        # http://127.0.0.1:4321
 node server.mjs --host 0.0.0.0 --password "xxx"
-node --test                            # 全量:136 个用例,约 14s;node scripts/icons.mjs 重生成 PWA 图标
+node --test                            # 全量:156 个用例,约 7s;node scripts/icons.mjs 重生成 PWA 图标
 node --test tests/store.test.mjs       # 单文件
 node scripts/audit-visuals.mjs         # 图表审计:手绘图覆盖率、缺口、违规、提示
+node scripts/audit-covers.mjs          # 封面审计:覆盖、唯一性、单色/画布/体积
 node scripts/export.mjs                # 生成 dist/(静态发布产物)
 npx --yes serve dist                   # 本地预览静态版
 ```
 
 `package.json` 只映射 `start / export / test`;没有 build、lint、typecheck、codegen 步骤。
-CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 先跑图表审计,再导出并发布到 Pages;
-审计失败即停止发布。
+CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 先跑图表审计与封面审计,再导出并发布到
+Pages;任一审计失败即停止发布。
 
 ## 分层(不看代码就会猜错的)
 
@@ -62,7 +63,10 @@ CI(`.github/workflows/pages.yml`)用 Node 22,`main` 上 push 先跑图表审计,
 2. 要分组就把目录名加进 `courses/categories.json` 的 `groups[].courses`(该文件要提交);
    没登记的落到首页「更多主题」。
 3. 想临时不发布也不出现在列表:目录名以 `.` 开头(扫描跳过)。
-4. `teach` / `show-me` 不在技能默认列表,装在 `C:\Users\admin\.agents\skills\` 下。
+4. 每门课必须有一张 `cover.svg`(独立、不重样):`viewBox="0 0 100 100"`,只画白色
+   (`#fff`)并用透明度做层次;前端把它当 CSS 遮罩染成分组色,所以**不要写主题色、渐变、
+   `<text>`、`<script>`、`<image>` 或外链**。改完跑 `node scripts/audit-covers.mjs`。
+5. `teach` / `show-me` 不在技能默认列表,装在 `C:\Users\admin\.agents\skills\` 下。
 
 `courses/categories.json` 是全部课程元数据的唯一入口(该文件要提交),新字段全部可选,
 旧版只有 `groups[].name/courses` 的文件继续可用:

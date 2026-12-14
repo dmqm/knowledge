@@ -19,6 +19,7 @@ import {
   applyCatalog,
   buildCourseDetail,
   buildCourseSummary,
+  buildGroupDetail,
   buildGroups,
   exists,
   readCatalog,
@@ -328,6 +329,9 @@ async function buildDetail(contentRoot, store, id) {
   if (stub) {
     for (const key of [
       'group',
+      'groupId',
+      'groupIndex',
+      'groupTotal',
       'groupOrder',
       'color',
       'tags',
@@ -515,7 +519,7 @@ const server = http.createServer(async (req, res) => {
           ).length;
           return buildCourseSummary(course, { done, courses });
         }),
-        groups: buildGroups(catalog),
+        groups: buildGroups(catalog, courses),
       });
       return;
     }
@@ -538,6 +542,41 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       sendJson(res, 200, { ok: true, id: result.id });
+      return;
+    }
+
+    const groupMatch = pathname.match(/^\/api\/groups\/([^/]+)$/);
+    if (groupMatch && req.method === 'GET') {
+      let id;
+      try {
+        id = decodeURIComponent(groupMatch[1]);
+      } catch {
+        sendJson(res, 400, { error: '参数不合法' });
+        return;
+      }
+      if (!isSafeCourseId(id)) {
+        sendJson(res, 400, { error: '参数不合法' });
+        return;
+      }
+      let catalog = null;
+      const courses = await scanCourses(config.contentRoot, {
+        onCatalogWarning: reportCatalogWarning,
+        onLessonWarning: reportLessonWarning,
+        onCatalog: (value) => {
+          catalog = value;
+        },
+      });
+      const group = buildGroups(catalog, courses).find((entry) => entry.id === id);
+      if (!group) {
+        sendJson(res, 404, { error: '未找到该课程组' });
+        return;
+      }
+      const full = await store.get();
+      const progress = {};
+      for (const courseId of group.courses) {
+        progress[courseId] = (full.courses[courseId] || {}).lessons || {};
+      }
+      sendJson(res, 200, { group: buildGroupDetail(group, courses), progress });
       return;
     }
 

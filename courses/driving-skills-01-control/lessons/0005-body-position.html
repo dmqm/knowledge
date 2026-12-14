@@ -1,0 +1,130 @@
+<!-- lc-lesson v1 -->
+<h1>车身位置感：用参照点判断左右与前后</h1>
+<p class="lc-lede">你坐在车的左前角，不是坐在车的正中央，所以「感觉在中间」往往已经偏右了。这一讲用三个参照点，把左右轮、车头和车尾的位置变成可重复的判断。</p>
+
+<h2>一、限宽墩前的犹豫</h2>
+
+<p>脱敏合成案例：一位司机遇到村口的限宽墩，目测觉得能过，结果右后轮蹭上了水泥墩。他下车看，发现左侧还有将近半米，右侧却已经贴死。他明明「感觉车在中间」，为什么偏了这么多？</p>
+
+<p>原因很简单：左舵车的驾驶员坐在车身左侧，你的眼睛到左轮的距离，比到右轮的距离近得多。人判断「我在中间」，依据的是眼睛到两侧的视角是否对称，而不是车身到两侧的实际距离。视角对称时，车身其实已经偏右。窄路、限宽墩、靠边停车、地库柱子，都是这个偏差最容易暴露的地方。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-driver-offset">
+    <title id="fig-driver-offset">驾驶员不在车身中线导致左右距离感不对称</title>
+    <rect x="230" y="50" width="180" height="220" rx="14" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <line x1="320" y1="50" x2="320" y2="270" stroke="currentColor" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="6 6"></line>
+    <circle cx="288" cy="150" r="10" fill="currentColor" fill-opacity="0.5"></circle>
+    <text x="288" y="126" text-anchor="middle" font-size="12" fill="currentColor">驾驶员</text>
+
+    <line x1="288" y1="160" x2="214" y2="276" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"></line>
+    <line x1="288" y1="160" x2="424" y2="276" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="5 5"></line>
+
+    <rect x="196" y="60" width="26" height="44" rx="5" fill="currentColor" fill-opacity="0.2"></rect>
+    <rect x="240" y="60" width="26" height="44" rx="5" fill="currentColor" fill-opacity="0.2"></rect>
+    <rect x="374" y="60" width="26" height="44" rx="5" fill="currentColor" fill-opacity="0.2"></rect>
+    <rect x="418" y="60" width="26" height="44" rx="5" fill="currentColor" fill-opacity="0.2"></rect>
+
+    <text x="120" y="96" font-size="12" fill="currentColor">左轮</text>
+    <text x="470" y="96" font-size="12" fill="currentColor">右轮</text>
+    <text x="120" y="120" font-size="12" fill="currentColor">近、容易判断</text>
+    <text x="466" y="120" font-size="12" fill="currentColor">远、容易低估</text>
+  </svg>
+  <figcaption><b>怎么读：</b>淡色矩形是车身，虚线是车身中线，圆点是驾驶员位置。驾驶员明显偏左，到左轮的视线短、到右轮的视线长。<b>结论：</b>「视角对称」不等于「车身居中」，窄路会车时必须靠参照点或后视镜，而不是靠感觉。误读是以为坐得越高、看得越远，左右判断就越准。</figcaption>
+</figure>
+
+<h2>二、三个参照点，各管一件事</h2>
+
+<p>参照点的原理是<strong>三点一线</strong>：你的眼睛、车上的某个固定点、地面上的目标，连成一条线。车不动时这条线是固定的，所以同一个参照点总能对应同一个地面位置。不同车型的参照点不同，但可以按下面的方法在自己的车上标定。</p>
+
+<p>标定之前先记住：参照点只对「当前坐姿」有效。座椅调高、靠背角度变了，眼睛的位置就变了，同一条线落到地面上的点也会前后移动。换人开过、洗车时座椅被挪过，都要重新确认。轮胎气压也会影响，气压低时车身下沉几厘米，参照点同样会漂。</p>
+
+<dl>
+  <dt>左雨刮节点</dt>
+  <dd>多数车在引擎盖左侧、雨刮臂根部附近。当它压住左侧车道线时，左轮通常距线约 30–50 厘米。用来判断左侧余量、靠边时防止左轮压线。</dd>
+  <dt>引擎盖中线或车标</dt>
+  <dd>对准车道中心或限宽墩正中，用来让车身居中。它对应的是车头中心，不是驾驶员视线中心。</dd>
+  <dt>右后视镜</dt>
+  <dd>靠边停车时看右后视镜里车身与路沿的缝隙，比看车头准。缝隙约一个拳头宽时，右轮距路沿大约 20–30 厘米。</dd>
+</dl>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">要判断的</th>
+      <th scope="col">参照点</th>
+      <th scope="col">标定方法</th>
+      <th scope="col">常见误差</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>左轮位置</td><td>左雨刮节点</td><td>空地压线，下车看左轮与线距离</td><td>座椅高度变了，参照点会漂</td></tr>
+    <tr><td>右轮位置</td><td>引擎盖右侧三分之一</td><td>空地压线，下车看右轮与线距离</td><td>右舵车或宽体车不适用</td></tr>
+    <tr><td>车头距离</td><td>引擎盖前沿</td><td>缓慢靠近锥桶，记录看不到锥桶底部时的距离</td><td>坐姿高低影响很大</td></tr>
+    <tr><td>车尾距离</td><td>后视镜 + 影像</td><td>倒车靠近锥桶，记录影像标线与实际距离</td><td>影像广角有畸变</td></tr>
+    <tr><td>靠边距离</td><td>右后视镜</td><td>停稳后看车身与路沿的缝隙</td><td>路沿高度不同，视觉缝隙会变</td></tr>
+  </tbody>
+</table>
+
+<h2>三、驾驶位视角：参照点落在哪里</h2>
+
+<p>把参照点放到驾驶员视角里看，会更容易理解。你看到的是引擎盖、雨刮和一小段路面；地面上的车道线在视野里是从下往上收拢的。左雨刮节点压住左侧线时，左轮其实在线内侧；引擎盖中心对准车道中心时，车身才大致居中。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-driver-view">
+    <title id="fig-driver-view">驾驶员视角下引擎盖、雨刮节点与车道线的对应</title>
+    <path d="M60 260 L150 120 L530 120 L620 260 Z" fill="currentColor" fill-opacity="0.08"></path>
+    <path d="M150 120 L530 120" stroke="currentColor" stroke-opacity="0.45" stroke-width="3"></path>
+    <path d="M110 260 L250 120" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="8 7"></path>
+    <path d="M570 260 L430 120" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="8 7"></path>
+
+    <circle cx="250" cy="150" r="6" fill="currentColor"></circle>
+    <text x="262" y="154" font-size="12" fill="currentColor">左雨刮节点</text>
+    <circle cx="340" cy="132" r="6" fill="currentColor"></circle>
+    <text x="352" y="128" font-size="12" fill="currentColor">引擎盖中心</text>
+
+    <text x="118" y="216" font-size="12" fill="currentColor">左侧车道线</text>
+    <text x="520" y="216" font-size="12" fill="currentColor">右侧车道线</text>
+    <text x="300" y="282" text-anchor="middle" font-size="12" fill="currentColor">视野下缘：车头前约 3–5 米</text>
+  </svg>
+  <figcaption><b>怎么读：</b>梯形是引擎盖在视野里的形状，两条虚线是左右车道线。左雨刮节点压住左线时，左轮还在线内侧；引擎盖中心对准车道中心时，车身大致居中。<b>结论：</b>参照点必须用自己的坐姿在空地上标定一次，别人的点位换到你身上会偏。误读是照搬网上的「雨刮对线」口诀而不验证。</figcaption>
+</figure>
+
+<h2>四、前后距离：引擎盖遮住哪里</h2>
+
+<p>跟车和停车时，引擎盖会遮住前方地面。遮住的位置不同，实际距离也不同：看到前车后轮接地、看到前车保险杠下沿、看到前车车牌，对应的距离依次缩短。具体数值因车头高度和坐姿而异，但顺序是通用的：<strong>能看到的地面越低，离前车越近</strong>。</p>
+
+<p>一个安全的习惯是：停车时至少能看到前车后轮接地。这样即使前车溜车或你需要绕出去，也有余量。如果只能看到前车保险杠上沿，说明已经贴得很近，起步时容易追尾。倒车时同理，后视镜里看到后车完整车头，比看到它的车牌更安全。</p>
+
+<p>还要把后视镜算进车身宽度。外后视镜通常比车身每侧多出十几到二十厘米，窄路会车时，你判断「车身能过」不等于「镜子能过」。错车时如果两侧都很紧，宁可把速度降到 crawl，让对方先过，或者收起后视镜再走。后视镜刮掉一块，往往比多等十秒贵得多。</p>
+
+<p>前后距离的判断同样要留冗余。你看到的是引擎盖遮住的地面，不是前车真实的保险杠位置；前车如果是高底盘 SUV 或货车，视觉上的「贴近」会比实际更早出现。停车时给自己留一个「能开门、能绕出去」的余量，比精确到厘米更有意义。真正需要精确到厘米的场合，比如侧方停车，就交给后视镜和影像，不要用引擎盖估。</p>
+
+<h2>五、窄路与限宽墩的通过顺序</h2>
+
+<ol>
+  <li>减速到能随时停住，不要带着速度赌宽度。</li>
+  <li>把引擎盖中心对准通道中心，先让车身居中。</li>
+  <li>看左雨刮节点与左侧障碍的距离，再看右后视镜里右侧余量，两边都确认再进。</li>
+  <li>进入后不要大幅修方向，保持直线；需要修正时只动一点点。</li>
+  <li>通过后看后视镜确认车尾也过来了，再加速。</li>
+</ol>
+
+<p>车头右角是另一个盲区。右前角离驾驶员远，又没有参照物，贴墙转弯或从车位开出时最容易刮。一个笨但有效的办法是：不确定就停，挂倒挡退一点，把车头摆正再转。低速多倒一把，比在墙上留一道漆便宜。倒车影像和雷达可以帮忙，但它们对低矮障碍（石墩、路沿、儿童）并不总是可靠，最终仍要回到参照点和下车查看。</p>
+
+<aside class="lc-note"><b>一句话：</b>位置感不是天赋，是参照点。把自己的三个点标定一次，比开十年「凭感觉」更可靠。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>靠边停车时，判断右轮离路沿多远最可靠的方法是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>看车头正前方</li>
+      <li><b>看右后视镜里的缝隙</b></li>
+      <li>凭方向盘的阻力</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>右后视镜能直接看到车身与路沿的相对位置，缝隙约一个拳头宽时右轮距路沿大约 20–30 厘米。车头正前方看不到右后轮；方向盘阻力与距离无关。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Waiting and parking（238–252）与 Using the road（159–203），关于靠边、停车与车道位置的基本规则：<a href="https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252">gov.uk — Waiting and parking</a>。</p>
+<p>下一讲把位置感推进到转弯：为什么前轮过去了，后轮却压线。内轮差是所有窄路转弯和倒库的共同难点。有不清楚的地方，回到对话里问你的老师，也可以把你在自己车上的标定结果带回来一起核对，或者拍下你常走的窄路一起判断余量。</p>

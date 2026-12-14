@@ -1,0 +1,132 @@
+<!-- lc-lesson v1 -->
+<h1>转向几何与内轮差：为什么后轮会压线</h1>
+<p class="lc-lede">转弯时，前轮画一个大圆，后轮画一个更小的圆。你以为车是整体转过去的，其实后轮一直在抄近路。这一讲把这条近路算清楚，让你在窄路、地库和倒库时提前留量。</p>
+
+<h2>一、后轮蹭上柱子那一刻</h2>
+
+<p>脱敏合成案例：一位司机在地库右转，车头顺利绕过柱子，他以为过去了，结果右后轮眉蹭上了柱角。下车看，前轮离柱子还有二十多厘米，后轮却已经贴死。他想不通：方向盘打的是前轮，为什么受伤的是后轮？</p>
+
+<p>因为汽车不是一块整体平移的板。前轮可以转向，后轮只能跟着走；转弯时，后轮走的圆比前轮小，越靠近内侧的后轮，半径越小。前后轮轨迹之间的这条环形差距，就是<strong>内轮差</strong>。车头过去了，不代表车尾也过去了；前轮让开了柱子，后轮可能正好切进去。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 320" role="img" aria-labelledby="fig-inner-difference">
+    <title id="fig-inner-difference">右转时前后轮轨迹与内轮差</title>
+    <circle cx="210" cy="300" r="230" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="7 7"></circle>
+    <circle cx="210" cy="300" r="180" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="3"></circle>
+    <circle cx="210" cy="300" r="150" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="7 7"></circle>
+
+    <rect x="330" y="70" width="54" height="96" rx="10" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.55" transform="rotate(18 357 118)"></rect>
+    <rect x="338" y="70" width="12" height="22" rx="4" fill="currentColor" fill-opacity="0.3"></rect>
+    <rect x="364" y="70" width="12" height="22" rx="4" fill="currentColor" fill-opacity="0.3"></rect>
+    <rect x="338" y="144" width="12" height="22" rx="4" fill="currentColor" fill-opacity="0.3"></rect>
+    <rect x="364" y="144" width="12" height="22" rx="4" fill="currentColor" fill-opacity="0.3"></rect>
+
+    <path d="M410 190 L300 250" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" marker-end="url(#inner-arrow)"></path>
+    <text x="322" y="238" font-size="12" fill="currentColor">内轮差</text>
+
+    <text x="440" y="120" font-size="12" fill="currentColor">前轮轨迹：大圆</text>
+    <text x="410" y="278" font-size="12" fill="currentColor">后轮轨迹：小圆</text>
+    <text x="150" y="60" font-size="12" fill="currentColor">内侧</text>
+
+    <defs>
+      <marker id="inner-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>同一辆车右转，前内轮走实线大圆，后内轮走内侧虚线小圆，两圆之间的径向距离就是内轮差。车越靠近内侧，后轮越容易切进前轮已经让开的空间。<b>结论：</b>转弯时不能只按车头判断；要给后轮留出比车头更多的内测余量。误读是「车头过了就都过了」。</figcaption>
+</figure>
+
+<h2>二、内轮差由什么决定</h2>
+
+<p>内轮差的大小主要看两个量：<strong>轴距</strong>和<strong>转弯半径</strong>。轴距越长，前后轮之间的距离越大，同样的转向角下后轮抄近路抄得越多；转弯半径越小（方向打得越满），内轮差也越大。所以长轴距的车、地库里的急弯、贴着内侧的右转，是内轮差最容易咬人的组合。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">车辆类型（示意）</th>
+      <th scope="col">轴距</th>
+      <th scope="col">急弯时内轮差</th>
+      <th scope="col">驾驶含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>小型两厢车</td><td>约 2.5 米</td><td>约 0.5–0.7 米</td><td>窄路右转仍要留意右后轮</td></tr>
+    <tr><td>中型轿车</td><td>约 2.8 米</td><td>约 0.7–1.0 米</td><td>地库柱子要提前让</td></tr>
+    <tr><td>中大型 SUV</td><td>约 3.0 米</td><td>约 0.9–1.2 米</td><td>右转贴内侧很容易压路沿</td></tr>
+    <tr><td>轻型货车</td><td>约 3.5 米以上</td><td>约 1.5 米以上</td><td>必须外摆，给后轮留整条车道</td></tr>
+  </tbody>
+</table>
+
+<p>表中数值是按常见轴距与满舵转弯半径估算的示意值，不同车型差异很大，不是任何一辆车的实测数据。它想说明的是数量级：家用车的内轮差接近一米，货车可以超过一米五。你感觉「后轮就在我后面」，实际上它已经内切了将近一个车门的宽度。</p>
+
+<p>再往深一层看，转弯时两只前轮的角度其实也不一样。内侧前轮的转角比外侧更大，因为两只轮子要围绕同一个圆心画不同半径的圆；这就是阿克曼转向几何。它的目的不是让车「更灵活」，而是让四个轮子尽量都做纯滚动，减少轮胎侧滑和磨损。对驾驶者的含义是：方向盘角度不等于车身角度，前轮转了多少，车身转过去的角度永远更小、更慢。</p>
+
+<p>这也解释了一个常见错觉：方向盘打满了，车头转得很快，你会以为整车都跟着转过去了。实际上车尾还在沿着更小的圆慢慢跟，等你从车头视角觉得「已经摆正」，车尾可能还没进入车道。判断车身是否摆正，要看后视镜或车窗外的车道线，不要只看车头。</p>
+
+<h2>三、转弯时怎么留量</h2>
+
+<ol>
+  <li><strong>先外后内。</strong>右转前先把车靠到车道左侧一点（不越线），给后轮留出内切的空间，再打方向。</li>
+  <li><strong>看右后视镜。</strong>车头开始转之后，扫一眼右后视镜，确认右后轮与路沿、柱子的距离，而不是只看车头。</li>
+  <li><strong>不要贴内侧起步。</strong>在路口右转时贴着右路沿起步，后轮几乎没有余量；宁可多打一点方向，让车身画一个大一点的弧。</li>
+  <li><strong>窄路转弯宁可倒一把。</strong>如果估算后轮会压到，停车、倒一点、把车身摆正再转，比硬蹭过去便宜。</li>
+</ol>
+
+<p>右转还有一个具体的观察顺序：进入路口前看右后视镜，确认右后方没有非机动车或行人；车头开始转之后，视线在右后视镜与前方之间来回扫；车身过半时再看一次右后视镜，确认右后轮与路沿的距离。这个顺序不是形式，它把「车头已经过去」和「车尾还没过去」这两件事分开了。</p>
+
+<p>左转和掉头同样有内轮差，只是方向相反。掉头时如果贴着左侧路沿打满方向，左后轮会切向路沿；正确的做法是先靠右一点，给左后轮留出空间。掉头前还要确认对向车道没有来车、路口没有禁止掉头标志，这些属于法规与观察层面，和几何同样重要。</p>
+
+<p>遇到大车右转，要特别小心。铰接车或长轴距货车的内轮差可以超过一米五，右转时后轮会扫过前轮内侧的一大片区域，骑车人和行人如果站在那个区域里，司机从后视镜里根本看不到。这就是常说的「死亡弯月」。作为小车驾驶者或行人，原则只有一条：<strong>不要站在任何正在右转的大车右侧</strong>，等它完全转过去再走。</p>
+
+<h2>四、倒车时，车头会向外扫</h2>
+
+<p>内轮差在倒车时换了一个方向：倒车入位时，车尾向内走，<strong>车头会向外扫</strong>。很多人倒库时只盯后视镜里的车尾，忽略了车头右角或左角正在扫向旁边的车。停车场里被倒车车辆刮到前翼子板的事故，很多就是这么来的。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-reverse-swing">
+    <title id="fig-reverse-swing">倒车入位时车头向外扫过的区域</title>
+    <rect x="70" y="70" width="90" height="150" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <rect x="520" y="70" width="90" height="150" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <rect x="300" y="180" width="70" height="110" rx="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55"></rect>
+    <rect x="300" y="70" width="70" height="110" rx="10" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="6 6"></rect>
+
+    <path d="M300 290 C 250 260 230 220 236 170 C 240 136 260 112 290 100" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#swing-arrow)"></path>
+    <text x="170" y="118" font-size="12" fill="currentColor">车头扫出</text>
+    <text x="386" y="250" font-size="12" fill="currentColor">车尾入位</text>
+    <text x="78" y="246" font-size="12" fill="currentColor">邻车</text>
+    <text x="528" y="246" font-size="12" fill="currentColor">邻车</text>
+
+    <defs>
+      <marker id="swing-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>实线车是当前车身，虚线是倒车前的起始位置。车尾向车位里倒时，车头画了一条向外的弧线，扫过邻车侧面。<b>结论：</b>倒库不能只看车尾，入位前先确认车头扫过的区域没有车和人。误读是「倒车只看后视镜就够了」。</figcaption>
+</figure>
+
+<p>避免车头扫到邻车，靠的是起始位置：倒库前把车开到与前车平行、留出足够横向距离的位置，让车头在扫的过程中有空间。如果车位很窄，宁可多倒一把、分两次入位，也不要在一次弧线里把车头扫过邻车。</p>
+
+<h2>五、在空地上看见自己的内轮差</h2>
+
+<p>内轮差光看文字很难有体感，最有效的办法是去空地做一次可视化练习：用几个锥桶摆一条直角弯，低速右转，让朋友站在安全位置看你右后轮的轨迹，或者转完后下车看右后轮压过的位置。多数人第一次会惊讶——自己以为已经留够的距离，后轮实际切进去了半米。练两三次，你就会对「该往外让多少」形成身体记忆，而不是每次靠猜。</p>
+
+<aside class="lc-note"><b>一句话：</b>前轮决定方向，后轮决定你会不会刮。转弯看车头，留量看后轮，倒车还要看车头扫出去的那一侧。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>右转时车头已经绕过柱子，最应该继续确认什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>左前轮的位置</li>
+      <li><b>右后轮与柱子的距离</b></li>
+      <li>方向盘还剩多少角度</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>后轮走的是更小的圆，会切进前轮已经让开的空间，所以车头过去后最危险的是右后轮。左前轮在另一侧；方向盘角度不能告诉你后轮离柱子多远。</p>
+  </details>
+</aside>
+
+<p>主源：IIHS 关于大型车辆盲区与「off-tracking」（内轮差）的说明：<a href="https://www.iihs.org/topics/large-trucks">IIHS — Large trucks</a>；家用车的转向几何可参考阿克曼转向的基本原理。具体车型的转弯半径与内轮差以车辆说明书或实测为准。</p>
+
+<p>下一讲把观察范围从车头扩展到车身两侧：变道时后视镜看不到的那块盲区，到底有多大，以及为什么回头那一眼不能省。有不清楚的地方，回到对话里问你的老师。</p>

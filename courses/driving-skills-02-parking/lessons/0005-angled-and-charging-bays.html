@@ -1,0 +1,128 @@
+<!-- lc-lesson v1 -->
+<h1>斜列车位与充电车位</h1>
+<p class="lc-lede">斜列车位进入快，但出库时盲区更大；充电车位多了一根线缆和一条「充完就走」的规则。两种车位都不难，难的是别把「能停」当成「停对」。</p>
+
+<h2>一、斜列车位的两种进法</h2>
+
+<p>脱敏合成案例：一位司机在商场外看到一排斜列车位，车头直接扎进去，停得很顺。取车时他倒车出位，左右视线被两辆 SUV 挡住，车尾刚退出去就差点撞上一辆直行的电动车。他事后说：「进去的时候觉得这个车位特别简单，出来才发现根本看不见。」</p>
+
+<p>斜列车位的角度通常在 45° 到 60° 之间。车头朝里停进去确实容易，因为转弯角度小、一次就能进；但出库时要倒车，车尾先进入通道，而驾驶员还坐在车位深处，左右两侧的视线被邻车挡住。车头朝外停（倒车进入斜列车位）则相反：进去时难一点，出来时车头朝外，视线最好。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 320" role="img" aria-labelledby="fig-angled-parking">
+    <title id="fig-angled-parking">斜列车位车头进与倒车进的轨迹差异</title>
+    <rect x="40" y="70" width="600" height="190" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.25"></rect>
+    <line x1="40" y1="250" x2="640" y2="250" stroke="currentColor" stroke-opacity="0.5" stroke-width="3"></line>
+
+    <line x1="240" y1="70" x2="200" y2="250" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"></line>
+    <line x1="340" y1="70" x2="300" y2="250" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"></line>
+    <line x1="440" y1="70" x2="400" y2="250" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"></line>
+
+    <rect x="250" y="168" width="46" height="76" rx="8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.5" transform="rotate(-33 273 206)"></rect>
+    <text x="170" y="150" font-size="12" fill="currentColor">车头进：出来盲退</text>
+
+    <rect x="352" y="168" width="46" height="76" rx="8" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-opacity="0.55" transform="rotate(147 375 206)"></rect>
+    <text x="404" y="150" font-size="12" fill="currentColor">倒车进：出来朝外</text>
+
+    <path d="M120 230 L236 200" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#angled-arrow)"></path>
+    <path d="M470 230 L390 202" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#angled-arrow)"></path>
+
+    <defs>
+      <marker id="angled-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>左侧车头朝里，出库时车尾先进入通道，视线被邻车挡住；右侧倒车进入，出库时车头朝外，驾驶员能直接看到通道来车。<b>结论：</b>斜列车位优先倒车进入，除非现场标线或管理规则要求车头朝里。误读是「斜列好进，所以车头进最省事」。</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">车位类型</th>
+      <th scope="col">推荐进法</th>
+      <th scope="col">主要风险</th>
+      <th scope="col">注意</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>45° 斜列</td><td>倒车进入</td><td>出库盲区、邻车开门</td><td>进去前确认通道来车</td></tr>
+    <tr><td>60° 斜列</td><td>倒车进入</td><td>转弯角度大，车头易扫</td><td>起始位置留够横向距离</td></tr>
+    <tr><td>单行道斜列</td><td>按箭头方向</td><td>逆行进入</td><td>看地面箭头，不逆停</td></tr>
+    <tr><td>充电车位</td><td>倒车进入</td><td>线缆绊人、占位</td><td>充完即走，枪归位</td></tr>
+  </tbody>
+</table>
+
+<p>倒车进入斜列车位的动作和垂直倒库类似，但起始位置不同：你要让车身与通道平行，车尾对准车位斜口，再打方向切入。因为车位本身有角度，打方向的时机比垂直车位更早一点，切入角度也更小。第一次停某个斜列区，可以先把车停在通道里观察一下角度，再开始倒。</p>
+
+<p>角度越大，进法和风险越接近垂直车位：60° 斜列的车尾摆动空间小，倒车时车头容易扫到邻车；45° 斜列则更接近侧方停车，车尾要先摆进去，再把车头收进来。判断方法很简单：看地面白线与通道的夹角，角度越接近直角，越要按垂直倒库的节奏来；角度越平，越要留出车头摆动的空间。</p>
+
+<p>出库时的观察顺序不能省。即使车头朝外，斜列车位的两侧仍然有邻车挡住视线，通道里可能有直行的车、电动车或行人。正确顺序是：打灯，看左右后视镜，回头确认盲区，把车头缓缓探出车位，再次确认通道来车，最后驶入。不要因为「车头朝外能看见」就直接一脚油门出去，车头探出的那一刻，侧面来车可能正好进入你的盲区。</p>
+
+<h2>二、充电车位的额外风险</h2>
+
+<p>充电车位首先是一条规则：<strong>不充电就不要停</strong>。充电位是补能资源，不是普通车位；充满后长时间占着不走，会让真正需要充电的人排队。很多停车场对超时占位收取占位费，具体标准看现场公示。把充电位当普通车位，既不合规，也容易引发冲突。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-charging-bay">
+    <title id="fig-charging-bay">充电车位的车位、充电桩与线缆走向</title>
+    <rect x="60" y="60" width="560" height="180" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <rect x="110" y="80" width="130" height="140" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></rect>
+    <rect x="290" y="80" width="130" height="140" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></rect>
+    <rect x="470" y="80" width="120" height="140" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></rect>
+
+    <rect x="130" y="110" width="42" height="82" rx="8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <rect x="310" y="110" width="42" height="82" rx="8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.5"></rect>
+
+    <rect x="200" y="64" width="18" height="26" rx="4" fill="currentColor" fill-opacity="0.35"></rect>
+    <rect x="380" y="64" width="18" height="26" rx="4" fill="currentColor" fill-opacity="0.35"></rect>
+    <rect x="540" y="64" width="18" height="26" rx="4" fill="currentColor" fill-opacity="0.35"></rect>
+
+    <path d="M209 90 C 220 110 210 140 176 160" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="5 5"></path>
+    <path d="M389 90 C 400 110 390 140 356 160" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="5 5"></path>
+
+    <text x="209" y="116" font-size="12" fill="currentColor">桩</text>
+    <text x="389" y="116" font-size="12" fill="currentColor">桩</text>
+    <text x="150" y="264" font-size="12" fill="currentColor">车头朝外，线缆不横穿通道</text>
+
+    <defs>
+      <marker id="charge-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>充电桩通常位于车位后方或侧方，线缆从桩连到车头充电口。车头朝外停，线缆不会横穿通道；车头朝里停，线缆可能跨过车位或人行通道。<b>结论：</b>充电车位不仅要把车停进去，还要让线缆不绊人、不挡路。误读是「能插上枪就行」。</figcaption>
+</figure>
+
+<p>线缆是充电车位特有的绊倒风险。充电时尽量让线缆贴着车身或车位边缘走，不要横跨人行通道；行人多的地方，可以用线缆架或把线挂在桩上。充完电把充电枪放回桩内，不要随手扔在地上——枪头沾水、被车压，都会损坏设备。雷雨天气尽量不在露天充电，具体以充电运营商的安全提示为准。</p>
+
+<p>充电车位的宽度有时比普通车位窄，因为桩体占了一部分空间。倒车进入时，注意右侧或左侧的桩体，不要蹭到；车头朝里停时，还要注意充电口的位置，别让线缆绷得太紧。第一次使用某个充电站，可以先下车看一眼桩的位置和线缆长度，再决定怎么停。</p>
+
+<p>充电过程中的安全细节也值得单独记：插枪前确认枪头和接口干燥、无异物；充电时不要强行拔枪，按桩上的停止按钮或 App 结束充电后再拔；不要让儿童在充电线缆附近玩耍；雷雨、积水时尽量避免露天充电。不同运营商的设备操作略有差异，以桩体屏幕和现场提示为准。遇到故障，不要自己拆枪或拍打桩体，联系运营商客服。</p>
+
+<p>选充电位也有优先级。靠近出入口的充电位最方便，但也最容易被不充电的车占用；靠近电梯的充电位通常最紧张。如果只是补一点电，优先选快充位并控制在必要的电量；如果是长时间停放过夜，优先选慢充位，充完及时挪到普通车位（如果停车场允许）。把充电位留给真正需要的人，是一种成本很低、收益很高的公共习惯。</p>
+
+<p>最后提醒一句：充电车位的地面常有防撞杆、线槽或排水沟，倒车时不要只看桩，也要看地面。线槽盖板松动、排水沟篦子翘起，都可能卡住车轮或绊倒行人。停车前绕车看一眼，比停完再发现问题省事。</p>
+
+<p>充电接口并不完全统一。国内常见的有交流慢充口、直流快充口，部分车型还需要转接头；不同运营商的枪线粗细、长度、锁止方式也不同。第一次去某个充电站，先确认自己的车支持哪种接口、枪线能不能够到充电口，再决定车头朝里还是朝外。不要硬拽枪线，也不要在枪头没锁止的情况下启动充电。</p>
+
+<p>如果车位旁边有充电桩但你不充电，也不要把车停进去「顺便占一下」。充电位通常有明显的绿色标识和地锁，管理方可能收取占位费；更重要的是，你占的这一个位置，可能让另一位车主多排半小时。把车停到普通车位，是成本最低的公德，也能避免离开时发现车被贴条或上锁。</p>
+
+<aside class="lc-note"><b>一句话：</b>斜列车位优先倒车进，充电车位只给需要充电的车；停进去只是开始，线缆不绊人、充完就走才算停对。把这两个习惯做好，斜列区和充电站都会少很多摩擦。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>斜列车位为什么通常建议倒车进入？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>倒车进入的速度更快</li>
+      <li><b>出库时车头朝外，视线更好</b></li>
+      <li>倒车进入不需要打方向</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>斜列车位车头朝里停，出库时要倒车盲退，左右视线被邻车挡住；倒车进入则出库时车头朝外，能直接看到通道来车。倒车进入并不更快，也需要打方向。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Waiting and parking（238–252）关于按标线停车与不妨碍他人的规则：<a href="https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252">gov.uk — Waiting and parking</a>。充电车位的使用规则、占位费与安全要求以当地停车场和充电运营商公示为准。</p>
+
+<p>下一讲进入地下车库：坡道、柱距、限高与盲弯，四个地库特有的风险点。有不清楚的地方，回到对话里问你的老师。</p>
