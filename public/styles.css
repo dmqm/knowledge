@@ -131,7 +131,7 @@ a { color: var(--accent); text-decoration: none; }
 /* Interactive things: kill the 300ms double-tap-zoom delay on older mobile
    browsers and the accidental text-select on long-press. */
 button, .row, .card, .reading-card, .tabs button, .tab,
-.rbar .back, .rbar .iconbtn, .rbar a, .rfoot .fbtn, .rfoot .navbtn {
+.rbar .back, .rbar .iconbtn, .rbar a, .rfoot .fbtn {
   touch-action: manipulation;
   user-select: none;
 }
@@ -1567,8 +1567,9 @@ a.row:active { transform: none; opacity: 0.75; }
   background: var(--accent);
 }
 
-/* Reading actions live at the bottom: after finishing a 3000-word lesson the
-   thumb is already down there, and it never has to travel back to the top. */
+/* Reading has one continuation action, not a state dashboard: after finishing
+   a 3000-word lesson the thumb is already down there. "Next" is also the
+   completion gesture; the previous and done-toggle buttons are gone. */
 .rfoot {
   position: relative;
   isolation: isolate;
@@ -1597,64 +1598,51 @@ a.row:active { transform: none; opacity: 0.75; }
   appearance: none;
   flex: 1;
   min-width: 0;
-  min-height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
   color: var(--text);
   font: inherit;
-  font-weight: 600;
-  font-size: 14px;
-  white-space: nowrap;
   cursor: pointer;
   font-family: inherit;
-}
-.rfoot .fbtn:disabled { opacity: 0.35; cursor: default; }
-.rfoot .fbtn:not(:disabled):active { transform: scale(0.97); }
-
-/* The lesson stepper: two circular chevrons flanking the finish button.
-   Fixed-size circles stay out of the way of the text, and the finish button
-   takes whatever width is left — it is the only action worth mis-tapping. */
-.rfoot .navbtn {
-  appearance: none;
-  flex: 0 0 44px;
-  width: 44px;
-  height: 44px;
-  align-self: center;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  background: var(--panel);
-  color: var(--text);
-  cursor: pointer;
+  text-align: left;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
-.rfoot .navbtn:disabled { opacity: 0.3; cursor: default; }
-.rfoot .navbtn:not(:disabled):active { transform: scale(0.92); }
-.rfoot .navbtn .chev {
-  width: 22px;
-  height: 22px;
-  display: block;
-}
-.rfoot .navbtn .chev-left { transform: rotate(0deg); }
-.rfoot .navbtn .chev-right { transform: rotate(180deg); }
-
-/* The done toggle stays narrow so 上一讲 / 下一讲 keep most of the width. */
-.rfoot .fbtn.done {
-  flex: 1 1 auto;
-  min-height: 48px;
+.rfoot .fbtn:disabled { opacity: 0.45; cursor: default; }
+.rfoot .fbtn:not(:disabled):active { transform: scale(0.98); }
+.rfoot .fbtn-main {
+  flex: 0 0 auto;
   font-size: 15px;
-  border-radius: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.rfoot .fbtn-sub {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12px;
   color: var(--muted);
-  border-color: var(--border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.rfoot .fbtn.done.on {
-  background: var(--good);
-  border-color: var(--good);
-  color: var(--on-good);
+.rfoot .fbtn-arrow {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
 }
+.rfoot .fbtn.finish {
+  border-color: color-mix(in srgb, var(--good) 38%, var(--border));
+  background: color-mix(in srgb, var(--good) 10%, var(--panel));
+}
+.rfoot .fbtn.finish .fbtn-arrow { color: var(--good); }
 .reader-load { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; background: var(--bg); transition: opacity 0.2s ease; }
 .reader-load::after {
   content: "";
@@ -2169,8 +2157,8 @@ a.row:active { transform: none; opacity: 0.75; }
 
 /* Chrome auto-hide: bars fade down/up instead of unmounting, so nothing jumps
    while scrolling. Only the bars go inert — the lesson underneath keeps every
-   tap. They come back on an upward scroll or the first tap (see
-   wireReaderChrome), and never on an idle timer. */
+   tap. Scrolling folds them away and never brings them back; a tap on
+   non-interactive content toggles them (see wireReaderChrome). */
 .reader .rbar,
 .reader .rfoot,
 .reader .rprog { transition: opacity 0.22s ease, transform 0.22s ease; }
@@ -2181,8 +2169,8 @@ a.row:active { transform: none; opacity: 0.75; }
    background at the top and bottom of the screen (the scroll area stayed
    inset), which read as the lesson stopping short. Hidden bars leave the flow
    so the content owns the full height; wireReaderChrome shifts scrollTop by the
-   reclaimed amount, so the line under the thumb does not jump when they return
-   on the first upward scroll or tap. */
+   reclaimed amount, so the line under the thumb does not jump when they toggle
+   via tap. */
 .reader.chrome-hidden .rbar,
 .reader.chrome-hidden .rfoot,
 .reader.chrome-hidden .rprog {

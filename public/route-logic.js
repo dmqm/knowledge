@@ -381,6 +381,23 @@ export function groupLessonNav(group, courseId, file) {
   };
 }
 
+// What the reader's single bottom action should do. Reading is linear: "next"
+// is also the completion gesture, so there is no separate done toggle.
+export function readerNextAction({ isLesson = false, next = null, done = false, courseId = '' } = {}) {
+  if (!isLesson) return null;
+  if (next && typeof next === 'object' && next.courseId && next.file) {
+    const crossVolume = Boolean(courseId && next.courseId !== courseId);
+    const volume = crossVolume && Number(next.courseIndex) > 0 ? ` · 第 ${Number(next.courseIndex)} 册` : '';
+    return {
+      kind: 'next',
+      label: `下一讲${volume}`,
+      title: typeof next.title === 'string' ? next.title.trim() : '',
+    };
+  }
+  if (done) return { kind: 'return', label: '返回课程', title: '' };
+  return { kind: 'finish', label: '读完本讲', title: '' };
+}
+
 export function groupMatchesTag(group, courses, tag) {
   const wanted = String(tag ?? '').trim();
   if (!wanted) return true;

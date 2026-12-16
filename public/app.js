@@ -22,6 +22,7 @@ import {
   groupStats,
   loadLocalProgress,
   readerHash,
+  readerNextAction,
   readerReturnHash,
   resumeFile,
   resumeY,
@@ -81,15 +82,6 @@ const state = {
   progressWarning: null,
 };
 const groupDetailCache = new Map();
-
-// A chevron for the reader's circular nav buttons. Inline SVG instead of a
-// text arrow: the glyph stays crisp at any size and inherits the button's
-// colour, so it follows the theme without extra rules.
-const chevron = (dir) =>
-  `<svg class="chev chev-${dir}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">` +
-  `<path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.2" ` +
-  `stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-
 
 // Catalogue icon for the reading bar: a stacked list, the same shape the
 // course page uses for its lesson rows.
@@ -343,6 +335,9 @@ async function setProgress(courseId, file, status) {
     method: 'POST',
     body: JSON.stringify({ course: courseId, file, status }),
   });
+  // A navigation started before this request settled may have cached the old
+  // group progress; drop it again so the next course/group view is fresh.
+  groupDetailCache.clear();
 }
 
 // --- search ------------------------------------------------------------------
@@ -2594,20 +2589,28 @@ function readerSelectionActive(frame = null) {
   return false;
 }
 
-// Chrome auto-hide: fade the bars on scroll-down and bring them back on
-// scroll-up, a keypress, or the first tap on the page. There is deliberately no
-// idle timer — a bar that vanishes while you are reading a paragraph is the
-// bug this replaced, and a timer made "sit still, then tap" a dead button.
-// A live selection, or an open sheet, pins them visible.
+function readerInteractiveTarget(target) {
+  if (!target || typeof target.closest !== 'function') return null;
+  return target.closest(
+    'a[href], button, summary, input, textarea, select, label, [role="button"], [contenteditable="true"]',
+  );
+}
+
+// Chrome is for reading, not for scrolling: any meaningful scroll folds the
+// bars away and scrolling never brings them back (including scrolling up to
+// re-read a paragraph). A deliberate tap on non-interactive content toggles
+// them; links, summaries and buttons keep working on the first tap. There is
+// deliberately no idle timer, and a live selection or open sheet pins the bars
+// visible.
 //
-// The hidden state is `pointer-events: none` on the bars only, so a tap lands
-// on the lesson underneath. The first such tap is swallowed in the capture
-// phase: it brings the bars back and does nothing else (no page turn, no link).
-// Returns { onScroll, destroy } — scroll handlers must call onScroll.
+// The hidden state is `pointer-events: none` on the bars only, so taps land on
+// the lesson underneath. Returns the controls needed by the content handlers;
+// scroll handlers must call onScroll.
 function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
   let lastY = null;
   let destroyed = false;
 
+  const isHidden = () => reader.classList.contains('chrome-hidden');
   const currentY = () => {
     if (frame) {
       try {
@@ -2629,6 +2632,14 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
     if (destroyed) return;
     setHidden(false);
   };
+  const toggle = () => {
+    if (destroyed) return;
+    if (anyReaderPanelOpen() || readerSelectionActive(frame)) {
+      show();
+      return;
+    }
+    setHidden(!isHidden());
+  };
   // Hidden bars leave the layout flow (styles.css), which moves the content's
   // top edge up by the bar height. Shift scrollTop by the same amount so the
   // line under the thumb stays put when they slide back in. Only the engine
@@ -2645,12 +2656,10 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
     lastY = currentY();
   };
   const onScroll = () => {
-    // In paged mode a scroll is a page turn; keep the bars up rather than
-    // hiding them mid-flip.
-    if (reader.dataset.pageMode === 'paged') {
-      show();
-      return;
-    }
+    // A paged-mode scroll is a page turn, not a reading scroll. The bars stay
+    // under explicit tap control there.
+    if (reader.dataset.pageMode === 'paged') return;
+    if (isHidden()) return;
     const y = currentY();
     if (lastY == null) {
       lastY = y;
@@ -2659,49 +2668,47 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
     const delta = y - lastY;
     if (Math.abs(delta) < 6) return;
     lastY = y;
-    if (delta > 0) hide();
-    else show();
-  };
-  // Capture phase, so a swallowed tap never reaches the paging handler or the
-  // lesson's own links. Visible chrome passes straight through.
-  const onChromeClick = (event) => {
-    if (destroyed || !reader.classList.contains('chrome-hidden')) return;
-    show();
-    event.preventDefault();
-    event.stopPropagation();
+    hide();
   };
   const onSelectionChange = () => {
     if (readerSelectionActive(frame)) show();
   };
+  const onFrameClick = (event) => {
+    if (destroyed || readerSelectionActive(frame)) return;
+    if (readerInteractiveTarget(event.target)) return;
+    toggle();
+  };
 
   reader.addEventListener('keydown', show);
-  reader.addEventListener('click', onChromeClick, true);
   document.addEventListener('selectionchange', onSelectionChange);
   if (frame) {
     // Inside the legacy iframe the parent never sees the tap (different
-    // document), so the same two hooks are mirrored onto its own document.
+    // document), so the selection/keyboard/tap hooks live on its own document.
     try {
       frame.contentDocument.addEventListener('selectionchange', onSelectionChange);
-      frame.contentDocument.addEventListener('click', onChromeClick, true);
+      frame.contentDocument.addEventListener('click', onFrameClick);
       frame.contentDocument.addEventListener('keydown', show);
     } catch {
       // cross-origin frame — page-level listeners still work
     }
   }
-  // Start from the current position (the restored one, if any), so the very
-  // first downward nudge already counts as scroll-down and folds the bars.
+  // Start from the restored position, so the first real scroll folds the bars
+  // instead of being mistaken for a jump from zero.
   lastY = currentY();
 
   return {
     onScroll,
+    show,
+    hide,
+    toggle,
+    isHidden,
     destroy() {
       destroyed = true;
-      reader.removeEventListener('click', onChromeClick, true);
       document.removeEventListener('selectionchange', onSelectionChange);
       try {
         if (frame) {
           frame.contentDocument.removeEventListener('selectionchange', onSelectionChange);
-          frame.contentDocument.removeEventListener('click', onChromeClick, true);
+          frame.contentDocument.removeEventListener('click', onFrameClick);
           frame.contentDocument.removeEventListener('keydown', show);
         }
       } catch {
@@ -2951,15 +2958,24 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
   scroll.addEventListener('scroll', chrome.onScroll, { passive: true });
 
   scroll.addEventListener('click', (event) => {
-    if (reader.dataset.pageMode !== 'paged') return;
-    if (event.target instanceof Element && event.target.closest('a')) return;
-    // 折叠块的题头点按只用于展开/收起，不得被翻译成翻页
-    if (event.target instanceof Element && event.target.closest('summary')) return;
     if (readerSelectionActive()) return;
-    const rect = scroll.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    if (x < rect.width * 0.22) scrollReaderPage(-1);
-    else if (x > rect.width * 0.78) scrollReaderPage(1);
+    // Links, summaries and controls keep their own click. Everything else is
+    // reader chrome: in paged mode the outer thirds turn pages and the middle
+    // toggles the bars; in scroll mode the tap toggles the bars.
+    if (readerInteractiveTarget(event.target)) return;
+    if (reader.dataset.pageMode === 'paged') {
+      const rect = scroll.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      if (x < rect.width * 0.22) {
+        scrollReaderPage(-1);
+        return;
+      }
+      if (x > rect.width * 0.78) {
+        scrollReaderPage(1);
+        return;
+      }
+    }
+    chrome.toggle();
   });
 
   let resizeQueued = false;
@@ -3286,12 +3302,31 @@ async function renderReader(id, kind, file) {
   const groupOverviewLink = groupOverviewId
     ? `<a class="rpanel-link" href="${esc(groupHash(groupOverviewId))}">合订本总览</a>`
     : '';
-  const prevLabel = prev
-    ? `上一讲${prev.courseId !== id && prev.courseIndex ? `（第 ${prev.courseIndex} 册）` : ''}`
-    : '上一讲';
-  const nextLabel = next
-    ? `下一讲${next.courseId !== id && next.courseIndex ? `（第 ${next.courseIndex} 册）` : ''}`
-    : '下一讲';
+  // One bottom action, not a three-button state machine. A failed load still
+  // lets the reader skip to the next lesson, but never marks the missing file
+  // as finished.
+  const nextAction = readerNextAction({
+    isLesson,
+    next,
+    done: loadFailed ? true : done,
+    courseId: id,
+  });
+  const nextTitle =
+    nextAction && nextAction.kind === 'next' ? lessonTitle(nextAction.title) : '';
+  const nextAria = nextAction
+    ? nextAction.kind === 'next' && nextTitle
+      ? `${nextAction.label}：${nextTitle}`
+      : nextAction.label
+    : '';
+  const footerHTML = nextAction
+    ? `<div class="rfoot">
+        <button class="fbtn next${nextAction.kind === 'finish' ? ' finish' : ''}" id="r-next-action" data-action="${esc(nextAction.kind)}" aria-label="${esc(nextAria)}">
+          <span class="fbtn-main">${esc(nextAction.label)}</span>
+          ${nextTitle ? `<span class="fbtn-sub">${esc(nextTitle)}</span>` : ''}
+          <span class="fbtn-arrow" aria-hidden="true">${nextAction.kind === 'finish' ? '✓' : '→'}</span>
+        </button>
+      </div>`
+    : '';
   const rbarTitle = [volumeLabel, state.course && state.course.title, file]
     .filter(Boolean)
     .join(' · ');
@@ -3323,11 +3358,7 @@ async function renderReader(id, kind, file) {
             ? readerErrorHTML(`讲义加载失败（HTTP ${fetched.status}）`)
             : `<iframe id="r-frame" src="${esc(frameSrc)}" referrerpolicy="no-referrer"></iframe>`
       }
-      <div class="rfoot">
-        <button class="navbtn" id="r-prev" title="${esc(prevLabel)}" aria-label="${esc(prevLabel)}" ${prev ? '' : 'disabled'}>${chevron('left')}</button>
-        <button class="fbtn done ${done ? 'on' : ''}" id="r-done" title="${isLesson ? '标记完成' : '只有讲义可以标记完成'}" ${isLesson ? '' : 'disabled'}>${done ? '已完成' : '✓ 完成'}</button>
-        <button class="navbtn" id="r-next" title="${esc(nextLabel)}" aria-label="${esc(nextLabel)}" ${next ? '' : 'disabled'}>${chevron('right')}</button>
-      </div>
+      ${footerHTML}
       <div class="rpanel" id="r-cat-panel" hidden>
         <div class="rpanel-sheet" role="dialog" aria-label="${esc(catalogTitle)}">
           <div class="rpanel-head">
@@ -3492,8 +3523,65 @@ async function renderReader(id, kind, file) {
     if (!target || !target.courseId || !target.file) return;
     go(readerHash(target.courseId, 'lessons', target.file));
   };
-  if (prev) document.getElementById('r-prev').onclick = () => gotoLesson(prev);
-  if (next) document.getElementById('r-next').onclick = () => gotoLesson(next);
+  const courseHref = `#/c/${encodeURIComponent(id)}`;
+  const persistCurrentDone = async () => {
+    if (!isLesson || loadFailed) return true;
+    if ((state.progress[file] || {}).status === 'done') return true;
+    // Keep the map reference we optimistically write to: crossing to another
+    // volume can replace state.progress before a failed request rolls back.
+    const progressMap = state.progress;
+    const before = progressMap[file];
+    progressMap[file] = { status: 'done' };
+    try {
+      await setProgress(id, file, 'done');
+      return true;
+    } catch (err) {
+      if (progressMap[file] && progressMap[file].status === 'done') {
+        if (before === undefined) delete progressMap[file];
+        else progressMap[file] = before;
+      }
+      toast(`本讲进度未保存：${err.message}`);
+      return false;
+    }
+  };
+  let advancing = false;
+  const advanceToNext = () => {
+    if (advancing || !next) return;
+    advancing = true;
+    if (isLesson && !loadFailed) void persistCurrentDone();
+    gotoLesson(next);
+  };
+  const paintFooterReturn = () => {
+    const actionBtn = document.getElementById('r-next-action');
+    if (!actionBtn) return;
+    actionBtn.disabled = false;
+    actionBtn.dataset.action = 'return';
+    actionBtn.classList.remove('finish');
+    actionBtn.innerHTML =
+      '<span class="fbtn-main">返回课程</span><span class="fbtn-arrow" aria-hidden="true">→</span>';
+    actionBtn.setAttribute('aria-label', '返回课程');
+    actionBtn.onclick = () => go(courseHref);
+  };
+  const actionBtn = document.getElementById('r-next-action');
+  if (actionBtn && nextAction) {
+    if (nextAction.kind === 'next') {
+      actionBtn.onclick = advanceToNext;
+    } else if (nextAction.kind === 'return') {
+      actionBtn.onclick = () => go(courseHref);
+    } else if (nextAction.kind === 'finish') {
+      actionBtn.onclick = async () => {
+        if (actionBtn.disabled) return;
+        actionBtn.disabled = true;
+        const ok = await persistCurrentDone();
+        if (!ok) {
+          actionBtn.disabled = false;
+          return;
+        }
+        toast('本讲已读完');
+        paintFooterReturn();
+      };
+    }
+  }
 
   // Arrow keys read like a book on a desktop browser; an open sheet takes the
   // keyboard first, so arrows inside the catalogue do not skip a lesson.
@@ -3505,7 +3593,7 @@ async function renderReader(id, kind, file) {
     }
     if (anyReaderPanelOpen()) return;
     if (e.key === 'ArrowLeft' && prev) gotoLesson(prev);
-    else if (e.key === 'ArrowRight' && next) gotoLesson(next);
+    else if (e.key === 'ArrowRight' && next) advanceToNext();
   };
   document.addEventListener('keydown', readerKeys);
 
@@ -3560,27 +3648,6 @@ async function renderReader(id, kind, file) {
     };
   }
 
-  const btn = document.getElementById('r-done');
-  btn.onclick = async () => {
-    const wasDone = (state.progress[file] || {}).status === 'done';
-    const nowDone = !wasDone;
-    const before = state.progress[file]; // exact prior value, for rollback
-    state.progress[file] = nowDone ? { status: 'done' } : undefined;
-    btn.classList.toggle('on', nowDone);
-    btn.textContent = nowDone ? '已完成' : '✓ 完成';
-    try {
-      await setProgress(id, file, nowDone ? 'done' : 'none');
-      toast(nowDone ? '已标记完成' : '已取消完成');
-    } catch (err) {
-      // The write didn't land: put the button and memory back so the UI never
-      // claims something that wasn't saved. Tapping again retries.
-      if (before === undefined) delete state.progress[file];
-      else state.progress[file] = before;
-      btn.classList.toggle('on', wasDone);
-      btn.textContent = wasDone ? '已完成' : '✓ 完成';
-      toast(`${err.message} — 未保存，再点一次重试`);
-    }
-  };
 }
 
 // ---------------------------------------------------------------- search ----
