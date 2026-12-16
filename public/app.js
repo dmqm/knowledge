@@ -108,6 +108,26 @@ let homeTag = null;
 // Tags are a second-level filter: the row stays folded until the reader asks
 // for it, unless a tag is already active (then it must stay on screen).
 let homeTagsOpen = false;
+// The shelf's primary unit is now one book; the omnibus (course group) view
+// stays one tap away. The choice is remembered per browser.
+const SHELF_VIEW_KEY = 'lc:shelf-view';
+const BOOK_PAGE = 60;
+let homeBookLimit = BOOK_PAGE;
+function readShelfView() {
+  try {
+    return localStorage.getItem(SHELF_VIEW_KEY) === 'groups' ? 'groups' : 'books';
+  } catch {
+    return 'books';
+  }
+}
+function writeShelfView(view) {
+  try {
+    localStorage.setItem(SHELF_VIEW_KEY, view);
+  } catch {
+    // storage disabled — the view still switches for this session
+  }
+}
+let homeView = readShelfView();
 
 // Arrow-key handler for the reader; swapped on every render so it can't pile up.
 let readerKeys = null;
@@ -855,7 +875,10 @@ async function renderHome() {
       </aside>
       <main class="lib-main">
         <div id="liveres" hidden></div>
-        <div class="lib-head"><span id="lib-count"></span></div>
+        <div class="lib-head">
+          <span id="lib-count"></span>
+          <div class="view-toggle" id="view-toggle" role="group" aria-label="书架视图"></div>
+        </div>
         <div id="courselist"></div>
       </main>
     </div>
@@ -864,6 +887,7 @@ async function renderHome() {
   homeShelf = 'all';
   homeTag = null;
   homeTagsOpen = false;
+  homeBookLimit = BOOK_PAGE;
 
   const q = document.getElementById('q');
   q.addEventListener('keydown', (e) => {
@@ -1127,14 +1151,13 @@ function paintResume(courses, cards = null) {
     1;
   box.innerHTML = `
     <a class="reading-card" data-group="${esc(card.group.id)}" data-cat-key="${esc(card.catKey)}"
-       title="${esc(card.group.name)}"
+       title="${esc(c.title)}"
        href="${esc(readerHash(c.id, 'lessons', r.file))}">
       <span class="rc-cover ${groupCoverClass(card, { card: false })}">${groupCoverBody(card, { big: true })}</span>
       <span class="rc-body">
-        <span class="rc-kicker">在读 · 合订本</span>
-        <span class="rc-title">${esc(card.group.name)}</span>
-        <span class="rc-lesson">第 ${courseIndex} 册 · ${esc(c.title)}</span>
-        <span class="rc-lesson">${esc(title)}</span>
+        <span class="rc-kicker">在读${card.group.name ? ` · ${esc(card.group.name)}` : ''}</span>
+        <span class="rc-title">${esc(c.title)}</span>
+        <span class="rc-lesson">${card.members.length > 1 ? `第 ${courseIndex} 册 · ` : ''}${esc(title)}</span>
         ${card.stats.total
           ? `<span class="rc-prog">
                <span class="bar"><span style="width:${card.stats.pct}%"></span></span>
@@ -1414,43 +1437,136 @@ function courseProgress(c) {
   return { total, done };
 }
 
-function paintReadStats(cards) {
+function paintReadStats({ done = 0, total = 0, completed = 0, unit = '组' } = {}) {
   const box = document.getElementById('readstats');
   if (!box) return;
-  let read = 0;
-  let total = 0;
-  let completed = 0;
-  for (const card of cards) {
-    read += card.stats.done;
-    total += card.stats.total;
-    if (card.stats.status === 'done') completed += 1;
-  }
   const streak = computeStreak(readLastRead(), Date.now());
   box.innerHTML = `
-    <span class="readstat"><b>${read}</b>/${total} 讲</span>
-    <span class="readstat"><b>${completed}</b> 组已完成</span>
+    <span class="readstat"><b>${done}</b>/${total} 讲</span>
+    <span class="readstat"><b>${completed}</b> ${unit}已完成</span>
     <span class="readstat"><b>${streak}</b> 天连续</span>
     <button class="tag-toggle" id="tag-toggle" type="button" aria-controls="tagbar" aria-expanded="false" hidden>标签</button>`;
+}
+
+// One row per book on the shelf. Catalogue groups keep their order and their
+// own volume order; a course the catalogue never registered still gets a row
+// under its raw group name so it cannot vanish from the wall.
+function homeBookEntries(courses, groupCards) {
+  const list = Array.isArray(courses) ? courses : [];
+  const entries = [];
+  const seen = new Set();
+  for (const card of groupCards) {
+    for (const [index, course] of card.members.entries()) {
+      if (!course || !course.id || seen.has(course.id)) continue;
+      seen.add(course.id);
+      entries.push({
+        course,
+        groupCard: card,
+        groupIndex: index + 1,
+        groupTotal: card.members.length,
+        synthetic: false,
+      });
+    }
+  }
+  for (const course of list) {
+    if (!course || !course.id || seen.has(course.id)) continue;
+    seen.add(course.id);
+    const group = {
+      id: course.groupId || `course-${course.id}`,
+      name: course.group || '更多主题',
+      description: '',
+      color: course.color || null,
+      courses: [course.id],
+    };
+    entries.push({
+      course,
+      groupCard: {
+        group,
+        members: [course],
+        stats: groupStats([course]),
+        target: null,
+        catKey: courseCat(course),
+      },
+      groupIndex: 1,
+      groupTotal: 1,
+      synthetic: true,
+    });
+  }
+  return entries;
 }
 
 function paintHome(courses, cards = null) {
   const list = document.getElementById('courselist');
   if (!list) return;
   const groupCards = cards || homeGroupCards(courses);
-  paintReadStats(groupCards);
+  const entries = homeBookEntries(courses, groupCards);
+  const booksView = homeView !== 'groups';
+
+  // View switch: 单本 (default) / 合订本.
+  const viewToggle = document.getElementById('view-toggle');
+  if (viewToggle) {
+    viewToggle.innerHTML = [
+      ['books', '单本'],
+      ['groups', '合订本'],
+    ]
+      .map(
+        ([key, label]) =>
+          `<button type="button" data-view="${key}" class="${homeView === key ? 'active' : ''}" aria-pressed="${homeView === key}">${label}</button>`,
+      )
+      .join('');
+    viewToggle.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.onclick = () => {
+        if (homeView === btn.dataset.view) return;
+        homeView = btn.dataset.view;
+        writeShelfView(homeView);
+        homeBookLimit = BOOK_PAGE;
+        paintHome(courses, groupCards);
+      };
+    });
+  }
+
+  // Stats line follows the active unit: books in 单本 view, groups in 合订本.
+  if (booksView) {
+    let done = 0;
+    let total = 0;
+    let completed = 0;
+    for (const entry of entries) {
+      const stats = courseProgress(entry.course);
+      done += stats.done;
+      total += stats.total;
+      if (shelfStatus(entry.course, state.progress) === 'done') completed += 1;
+    }
+    paintReadStats({ done, total, completed, unit: '本' });
+  } else {
+    let done = 0;
+    let total = 0;
+    let completed = 0;
+    for (const card of groupCards) {
+      done += card.stats.done;
+      total += card.stats.total;
+      if (card.stats.status === 'done') completed += 1;
+    }
+    paintReadStats({ done, total, completed, unit: '组' });
+  }
 
   const statusCount = { reading: 0, unread: 0, done: 0 };
-  for (const card of groupCards) statusCount[card.stats.status] += 1;
+  if (booksView) {
+    for (const entry of entries) statusCount[shelfStatus(entry.course, state.progress)] += 1;
+  } else {
+    for (const card of groupCards) statusCount[card.stats.status] += 1;
+  }
+  const unitTotal = booksView ? entries.length : groupCards.length;
   const shelfbar = document.getElementById('shelfbar');
   if (shelfbar) {
     shelfbar.innerHTML = SHELF_TABS.map(([key, label]) => {
-      const n = key === 'all' ? groupCards.length : statusCount[key];
+      const n = key === 'all' ? unitTotal : statusCount[key] || 0;
       const active = homeShelf === key;
       return `<button data-shelf="${key}" class="${active ? 'active' : ''}" role="tab" aria-selected="${active}">${label}<span>${n}</span></button>`;
     }).join('');
     shelfbar.querySelectorAll('[data-shelf]').forEach((btn) => {
       btn.onclick = () => {
         homeShelf = btn.dataset.shelf;
+        homeBookLimit = BOOK_PAGE;
         paintHome(courses, groupCards);
       };
     });
@@ -1466,16 +1582,23 @@ function paintHome(courses, cards = null) {
       bar.innerHTML = '';
     } else {
       bar.hidden = false;
-      const groupCount = (id) =>
-        groupCards.filter((card) => card.group.id === id).length;
+      const countInGroup = (id) =>
+        booksView
+          ? entries.filter((e) => e.groupCard.group.id === id).length
+          : groupCards.filter((card) => card.group.id === id).length;
+      const totalChips = booksView ? entries.length : groupCards.length;
       const chip = (value, label, n) =>
         `<button class="chip ${(homeFilter || '') === value ? 'active' : ''}" data-cat="${esc(value)}">${esc(label)}<span>${n}</span></button>`;
       bar.innerHTML =
-        chip('', '全部', groupCards.length) +
-        groups.map((g) => chip(g.id, g.name, groupCount(g.id) || 0)).join('');
+        chip('', booksView ? '全部分类' : '全部', totalChips) +
+        groups
+          .filter((g) => countInGroup(g.id) > 0)
+          .map((g) => chip(g.id, g.name, countInGroup(g.id)))
+          .join('');
       bar.querySelectorAll('[data-cat]').forEach((btn) => {
         btn.onclick = () => {
           homeFilter = btn.dataset.cat || null;
+          homeBookLimit = BOOK_PAGE;
           paintHome(courses, groupCards);
         };
       });
@@ -1483,16 +1606,24 @@ function paintHome(courses, cards = null) {
     }
   }
 
-  // Tag chips count course groups, not courses: if any volume in a group
-  // carries the tag, the whole group matches.
+  // Tags: in 单本 view they count books; in 合订本 view they count groups (any
+  // matching volume puts the whole group on the shelf).
   const tagCounts = new Map();
-  for (const card of groupCards) {
-    const tagsInGroup = new Set();
-    for (const course of card.members) {
-      for (const tag of courseTags(course)) tagsInGroup.add(tag);
+  if (booksView) {
+    for (const entry of entries) {
+      for (const tag of new Set(courseTags(entry.course))) {
+        tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+      }
     }
-    for (const tag of tagsInGroup) {
-      tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+  } else {
+    for (const card of groupCards) {
+      const tagsInGroup = new Set();
+      for (const course of card.members) {
+        for (const tag of courseTags(course)) tagsInGroup.add(tag);
+      }
+      for (const tag of tagsInGroup) {
+        tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+      }
     }
   }
   const tags = [...tagCounts.keys()].sort((a, b) => tagCounts.get(b) - tagCounts.get(a));
@@ -1501,9 +1632,9 @@ function paintHome(courses, cards = null) {
   const tagLabel = document.getElementById('tag-label');
   if (tagLabel) tagLabel.hidden = !showTags;
 
-  // The tag row is folded by default: groups already give the catalogue its
-  // shape, and a second always-on filter line pushed the first shelf below the
-  // fold on a phone. The toggle lives on the stats line so it costs no height.
+  // The tag row is folded by default: the group chips already give the
+  // catalogue its shape, and a second always-on filter line pushed the first
+  // shelf below the fold on a phone. The toggle lives on the stats line.
   const tagToggle = document.getElementById('tag-toggle');
   if (tagToggle) {
     tagToggle.hidden = !tags.length;
@@ -1517,6 +1648,7 @@ function paintHome(courses, cards = null) {
         } else {
           homeTagsOpen = true;
         }
+        homeBookLimit = BOOK_PAGE;
         paintHome(courses, groupCards);
       };
     }
@@ -1532,12 +1664,13 @@ function paintHome(courses, cards = null) {
       const tagChip = (value, label, n) =>
         `<button class="chip ${(homeTag || '') === value ? 'active' : ''}" data-tag="${esc(value)}">${esc(label)}<span>${n}</span></button>`;
       tagbar.innerHTML =
-        tagChip('', '全部标签', groupCards.length) +
+        tagChip('', '全部标签', unitTotal) +
         tags.map((t) => tagChip(t, t, tagCounts.get(t) || 0)).join('');
       tagbar.querySelectorAll('[data-tag]').forEach((btn) => {
         btn.onclick = () => {
           homeTag = btn.dataset.tag || null;
           homeTagsOpen = true;
+          homeBookLimit = BOOK_PAGE;
           paintHome(courses, groupCards);
         };
       });
@@ -1546,7 +1679,7 @@ function paintHome(courses, cards = null) {
   }
 
   // Group description: only for a concrete selected group the catalogue
-  // actually describes. "全部" and synthetic buckets (更多主题) show nothing.
+  // actually describes. "全部分类" and synthetic buckets show nothing.
   const descBox = document.getElementById('catdesc');
   if (descBox) {
     const chosen = homeFilter
@@ -1565,6 +1698,103 @@ function paintHome(courses, cards = null) {
     }
   }
 
+  const clearFilters = () => {
+    homeShelf = 'all';
+    homeTag = null;
+    homeTagsOpen = false;
+    homeFilter = null;
+    homeBookLimit = BOOK_PAGE;
+    paintHome(courses, groupCards);
+  };
+  const filtered = !!(homeFilter || homeTag || homeShelf !== 'all');
+  const count = document.getElementById('lib-count');
+
+  if (booksView) {
+    const shownEntries = entries.filter((entry) => {
+      if (homeFilter && entry.groupCard.group.id !== homeFilter) return false;
+      if (homeTag && !courseTags(entry.course).includes(homeTag)) return false;
+      if (homeShelf !== 'all' && shelfStatus(entry.course, state.progress) !== homeShelf) {
+        return false;
+      }
+      return true;
+    });
+    if (count) {
+      count.innerHTML = filtered
+        ? `筛选结果 · ${shownEntries.length} 本 <button class="linkbtn" id="lib-clear" type="button">清除筛选</button>`
+        : `全部书籍 · ${entries.length} 本`;
+    }
+    const clearBtn = document.getElementById('lib-clear');
+    if (clearBtn) clearBtn.onclick = clearFilters;
+    if (!shownEntries.length) {
+      if (!courses.length && !groupCards.length) {
+        list.innerHTML = emptyState();
+        return;
+      }
+      list.innerHTML = `
+        <div class="empty">
+          <div class="big">📚</div>
+          <p>没有符合条件的书籍。</p>
+          <p><button class="linkbtn" id="clear-filters" type="button">清除筛选</button></p>
+        </div>`;
+      const clear = list.querySelector('#clear-filters');
+      if (clear) clear.onclick = clearFilters;
+      return;
+    }
+
+    // One page at a time, so a catalogue of hundreds of covers never paints
+    // every card at once. Sections follow the catalogue group order.
+    const visible = shownEntries.slice(0, homeBookLimit);
+    const knownGroupIds = new Set(groupCards.map((card) => card.group.id));
+    const groupTotals = new Map();
+    for (const entry of entries) {
+      const gid = entry.groupCard.group.id;
+      groupTotals.set(gid, (groupTotals.get(gid) || 0) + 1);
+    }
+    const sections = [];
+    const sectionByGroup = new Map();
+    for (const entry of visible) {
+      const gid = entry.groupCard.group.id;
+      if (!sectionByGroup.has(gid)) {
+        const section = { entry, items: [] };
+        sectionByGroup.set(gid, section);
+        sections.push(section);
+      }
+      sectionByGroup.get(gid).items.push(entry);
+    }
+    const sectionHTML = sections
+      .map(({ entry, items }) => {
+        const { group } = entry.groupCard;
+        const overview = knownGroupIds.has(group.id)
+          ? `<a class="shelf-more" href="${esc(groupHash(group.id))}">组总览 ›</a>`
+          : '';
+        return `<section class="shelf-section" data-cat-key="${esc(entry.groupCard.catKey)}">
+          <div class="shelf-head">
+            <h2>${esc(group.name)}</h2>
+            <span class="shelf-count">${groupTotals.get(group.id) || items.length} 本</span>
+            ${overview}
+          </div>
+          <div class="book-grid">${items.map((item) => coverHTML(item.course)).join('')}</div>
+        </section>`;
+      })
+      .join('');
+    const remaining = shownEntries.length - visible.length;
+    list.innerHTML = `${sectionHTML}${
+      remaining > 0
+        ? `<button class="btn ghost load-more" id="lib-more" type="button">显示更多 · 还有 ${remaining} 本</button>`
+        : ''
+    }`;
+    wireBookGrid(list);
+    const more = document.getElementById('lib-more');
+    if (more) {
+      more.onclick = () => {
+        homeBookLimit += BOOK_PAGE;
+        paintHome(courses, groupCards);
+      };
+    }
+    return;
+  }
+
+  // 合订本 view: one card per course group (the previous home default).
   const shown = groupCards.filter((card) => {
     if (homeShelf !== 'all' && !groupMatchesStatus(card.group, courses, homeShelf)) {
       return false;
@@ -1573,16 +1803,7 @@ function paintHome(courses, cards = null) {
     if (homeTag && !groupMatchesTag(card.group, courses, homeTag)) return false;
     return true;
   });
-  const clearFilters = () => {
-    homeShelf = 'all';
-    homeTag = null;
-    homeTagsOpen = false;
-    homeFilter = null;
-    paintHome(courses, groupCards);
-  };
   if (shown.length) {
-    const filtered = !!(homeFilter || homeTag || homeShelf !== 'all');
-    const count = document.getElementById('lib-count');
     if (count) {
       count.innerHTML = filtered
         ? `筛选结果 · ${shown.length} 组 <button class="linkbtn" id="lib-clear" type="button">清除筛选</button>`
@@ -1596,13 +1817,13 @@ function paintHome(courses, cards = null) {
     wireGroupGrid(list, shown);
     return;
   }
-  const count = document.getElementById('lib-count');
-  const filtered = !!(homeFilter || homeTag || homeShelf !== 'all');
   if (count) {
-    count.textContent = filtered
-      ? '筛选结果 · 0 组'
+    count.innerHTML = filtered
+      ? `筛选结果 · 0 组 <button class="linkbtn" id="lib-clear" type="button">清除筛选</button>`
       : `全部课程组 · ${groupCards.length} 组`;
   }
+  const clearBtnEmpty = document.getElementById('lib-clear');
+  if (clearBtnEmpty) clearBtnEmpty.onclick = clearFilters;
   if (!courses.length && !groupCards.length) {
     list.innerHTML = emptyState();
     return;
@@ -1688,13 +1909,6 @@ async function renderGroup(id) {
         ? '继续读'
         : '开始读';
 
-  const flatIndex = new Map(
-    (Array.isArray(group.lessons) ? group.lessons : []).map((lesson) => [
-      `${lesson.courseId}\u0000${lesson.file}`,
-      lesson.index,
-    ]),
-  );
-
   const volumes = members
     .map((course, courseIndex0) => {
       const courseIndex = Number(course.groupIndex) || courseIndex0 + 1;
@@ -1706,53 +1920,48 @@ async function renderGroup(id) {
       const done = lessons.filter(
         (lesson) => (courseProgress[lesson.file] || {}).status === 'done',
       ).length;
-      // Each volume keeps its own cover: the home shelf now stacks a group into
-      // one book, so this header is where the individual books stay identifiable
-      // by their art rather than by title alone.
-      const volumeArt = coverArtHTML(course, STATIC, { className: 'gv-art' });
-      const lessonRows = lessons.length
-        ? `<div class="rows group-volume-lessons">${lessons
-            .map((lesson, lessonIndex0) => {
-              const isDone = (courseProgress[lesson.file] || {}).status === 'done';
-              const words = Number(lesson.words) || 0;
-              const minutes = readingMinutes(words);
-              const meta = [words ? `${words} 字` : '', minutes ? `约 ${minutes} 分钟` : '']
-                .filter(Boolean)
-                .join(' · ');
-              const sub = [`第 ${courseIndex} 册`, meta].filter(Boolean).join(' · ');
-              const globalIndex =
-                flatIndex.get(`${course.id}\u0000${lesson.file}`) || lessonIndex0 + 1;
-              return `
-                <a class="row ${isDone ? 'done' : ''}"
-                   href="${esc(groupLessonHref(course.id, lesson.file))}"
-                   title="${esc(lesson.title)}">
-                  <span class="idx">${String(globalIndex).padStart(2, '0')}</span>
-                  <div class="body">
-                    <div class="t">${esc(lessonTitle(lesson.title))}</div>
-                    ${sub ? `<div class="s">${esc(sub)}</div>` : ''}
-                  </div>
-                  <span class="faint group-row-state" aria-hidden="true">${isDone ? '✓' : '›'}</span>
-                </a>`;
-            })
-            .join('')}</div>`
-        : emptyPanel('这一册还没有讲义。');
+      const total = lessons.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const words = lessons.reduce((n, lesson) => n + (Number(lesson.words) || 0), 0);
+      const minutes = readingMinutes(words);
+      const resume = resumeFile(course, lastRead);
+      const resumeIdx = resume ? lessons.findIndex((lesson) => lesson.file === resume) : -1;
+      const rec = lastRead[course.id] || null;
+      const finished = total > 0 && done === total;
+      const ctaVerb = finished ? '再读' : rec || done > 0 ? '继续读' : '开始读';
+      const resumeNote = resumeIdx >= 0 ? `第 ${resumeIdx + 1} 讲` : '';
+      const meta = [total ? `${done}/${total} 讲` : '暂无讲义', minutes ? `约 ${minutes} 分钟` : '']
+        .filter(Boolean)
+        .join(' · ');
+      const art = coverArtHTML(course, STATIC, { className: 'gv-art' });
+      const cover =
+        art ||
+        `<span class="gv-cover-fallback" aria-hidden="true">${esc(
+          (course.title || '?').trim().charAt(0) || '?',
+        )}</span>`;
+      const courseHref = `#/c/${encodeURIComponent(course.id)}`;
+      const resumeHref = resume ? readerHash(course.id, 'lessons', resume) : courseHref;
       return `
-        <section class="group-volume">
-          <div class="group-volume-head${volumeArt ? ' has-art' : ''}">
-            ${volumeArt}
-            <span class="group-volume-idx">第 ${courseIndex} 册</span>
-            <a class="group-volume-title" href="#/c/${encodeURIComponent(course.id)}">${esc(
-              course.title,
-            )}</a>
-            <span class="group-volume-meta">${done}/${lessons.length} 讲</span>
+        <article class="group-volume-card">
+          <a class="gv-cover" href="${courseHref}" aria-label="${esc(course.title)} · 目录">${cover}</a>
+          <div class="gv-body">
+            <div class="gv-top">
+              <span class="group-volume-idx">第 ${courseIndex} 册</span>
+              <span class="group-volume-meta">${esc(meta)}</span>
+            </div>
+            <a class="gv-title" href="${courseHref}">${esc(course.title)}</a>
+            ${course.summary ? `<p class="gv-summary">${esc(course.summary)}</p>` : ''}
+            ${total ? `<div class="bar"><span style="width:${pct}%"></span></div>` : ''}
+            <div class="gv-actions">
+              ${
+                total
+                  ? `<a class="gv-btn primary" href="${esc(resumeHref)}" data-volume-resume="${esc(course.id)}">${ctaVerb}${resumeNote ? ` · ${resumeNote}` : ''}</a>`
+                  : ''
+              }
+              <a class="gv-btn" href="${courseHref}">本书目录${total ? ` · ${total} 讲` : ''}</a>
+            </div>
           </div>
-          ${
-            course.summary
-              ? `<div class="group-volume-summary">${esc(course.summary)}</div>`
-              : ''
-          }
-          ${lessonRows}
-        </section>`;
+        </article>`;
     })
     .join('');
 
@@ -1761,7 +1970,7 @@ async function renderGroup(id) {
       <div class="group-hero-top">
         ${groupStackHTML(card)}
         <div class="group-hero-main">
-          <div class="group-hero-kicker">课程组 · 合订本</div>
+          <div class="group-hero-kicker">课程组 · 共 ${members.length} 册</div>
           <h1>${esc(group.name)}</h1>
           ${
             group.description
@@ -1792,7 +2001,7 @@ async function renderGroup(id) {
     </div>
     ${
       members.length
-        ? `<div class="section-title group-toc-title">合订本目录</div>
+        ? `<div class="section-title group-toc-title">本组各册 · 点一本进入单书</div>
            <div class="group-toc" data-cat-key="${esc(catKey)}">${volumes}</div>`
         : `<div class="empty group-empty">
              <div class="big">📚</div>
@@ -1807,6 +2016,16 @@ async function renderGroup(id) {
       resume.onclick = () => stashRestoreAndGo(target.courseId, target.file, target.y);
     }
   }
+  document.querySelectorAll('[data-volume-resume]').forEach((link) => {
+    link.onclick = (e) => {
+      const cid = link.dataset.volumeResume;
+      const course = members.find((c) => c.id === cid);
+      const file = course ? resumeFile(course, lastRead) : null;
+      if (!course || !file) return;
+      e.preventDefault();
+      stashRestoreAndGo(cid, file, resumeY(lastRead, cid, file));
+    };
+  });
 }
 
 // Progress changed without a full re-render (ticking a lesson on the course
@@ -1938,10 +2157,22 @@ function courseExtraHTML(c, homeCourse) {
     : Array.isArray(homeCourse && homeCourse.related)
       ? homeCourse.related
       : [];
+  // Same-group volumes are listed by groupSiblingsHTML below, with their
+  // volume number and reading progress; keeping them in 相关课程 too would show
+  // the same ten cards twice. Manual cross-group links stay here.
+  const siblingIds = new Set();
+  if (groupId) {
+    const catalogGroup = (state.groups || []).find((g) => g && g.id === groupId);
+    if (catalogGroup && Array.isArray(catalogGroup.courses) && catalogGroup.courses.length > 1) {
+      for (const id of catalogGroup.courses) siblingIds.add(id);
+    }
+  }
   const related = [];
   for (const ref of rawRelated) {
     const link = linkTarget(ref, c.id);
-    if (link && !related.some((x) => x.id === link.id)) related.push(link);
+    if (link && !siblingIds.has(link.id) && !related.some((x) => x.id === link.id)) {
+      related.push(link);
+    }
   }
 
   const hasMeta = !!(group || tags.length || summary);
@@ -1991,6 +2222,48 @@ function courseExtraHTML(c, homeCourse) {
           </div>`
         : ''}
     </section>`;
+}
+
+// Other volumes in the same catalogue group, so a reader who landed on one
+// book (from search, the shelf or a deep link) can step sideways without
+// going back through the omnibus page.
+function groupSiblingsHTML(c, homeCourse, courses) {
+  const list = Array.isArray(courses) ? courses : [];
+  const groupId = (homeCourse && homeCourse.groupId) || c.groupId || '';
+  const groupName = (homeCourse && homeCourse.group) || c.group || '';
+  let members = [];
+  if (groupId) {
+    const found = (state.groups || []).find((g) => g && g.id === groupId);
+    if (found && Array.isArray(found.courses)) {
+      members = found.courses.map((id) => list.find((x) => x && x.id === id)).filter(Boolean);
+    }
+  }
+  if (!members.length && groupName) members = list.filter((x) => x && x.group === groupName);
+  if (members.length <= 1) return '';
+  const rows = members
+    .map((course, index) => {
+      const current = course.id === c.id;
+      const stats = courseProgress(course);
+      const meta = [
+        `第 ${index + 1} 册`,
+        stats.total ? `${stats.done}/${stats.total} 讲` : '暂无讲义',
+      ].join(' · ');
+      const href = `#/c/${encodeURIComponent(course.id)}`;
+      return `<a class="card relcard sibling${current ? ' current' : ''}" href="${esc(href)}"${
+        current ? ' aria-current="page"' : ''
+      } title="${esc(course.title)}">
+      <span class="tile">${esc(String(course.title || '?').trim().charAt(0) || '?')}</span>
+      <div class="tile-txt">
+        <h3>${esc(course.title)}</h3>
+        <div class="meta"><span>${esc(meta)}</span></div>
+      </div>
+    </a>`;
+    })
+    .join('');
+  return `<div class="related group-siblings">
+    <div class="section-title">本组其它册 · ${esc(groupName)}（${members.length} 册）</div>
+    <div class="cards related-cards">${rows}</div>
+  </div>`;
 }
 
 // 300 字/分钟 is a comfortable Chinese reading pace. The estimate answers
@@ -2064,6 +2337,7 @@ async function renderCourse(id) {
     color: c.color || (homeCourse && homeCourse.color),
   });
   const extra = courseExtraHTML(c, homeCourse);
+  const siblings = groupSiblingsHTML(c, homeCourse, state.courses);
   // The detail payload now carries `cover`; the cached list is the fallback for
   // an older server response. Decorative: the title is printed beside it.
   const heroArt = coverArtHTML(
@@ -2108,6 +2382,7 @@ async function renderCourse(id) {
     </div>
     <div id="mission" class="prose" hidden style="margin-top:14px">${c.missionHtml || '<p class="faint">尚未填写 MISSION.md</p>'}</div>
     ${extra}
+    ${siblings}
     <div class="tabs" id="tabs">
       ${tabs.map(([k, label], i) => `<button data-tab="${k}" class="${i === 0 ? 'active' : ''}">${esc(label)}</button>`).join('')}
     </div>
@@ -3322,6 +3597,37 @@ function readerCatalogMarkup(group, { courseId, file, isLesson }) {
   return `<div class="rbook-list">${books}</div>`;
 }
 
+// Catalogue for the book currently open: its own lessons, numbered 1..N.
+// The omnibus drawer stays available as a second tab, but the default sheet
+// answers "where am I in this book" first.
+function readerBookCatalog(group, { courseId, file, isLesson }) {
+  const courses = Array.isArray(group && group.courses) ? group.courses : [];
+  const position = courses.findIndex((course) => course.id === courseId);
+  const course = position >= 0 ? courses[position] : { id: courseId, lessons: [] };
+  const lessons = Array.isArray(course.lessons) ? course.lessons : [];
+  if (!lessons.length) return '<div class="faint">这本书还没有讲义。</div>';
+  const number = Number(course.groupIndex) || position + 1 || 1;
+  const rows = lessons
+    .map((lesson, index) => {
+      const on = isLesson && lesson.file === file;
+      return `<button type="button" class="rrow ${on ? 'on' : ''}"
+              data-lesson-course="${esc(courseId)}" data-lesson="${esc(lesson.file)}"${
+                on ? ' aria-current="true"' : ''
+              }>
+        <span class="idx">${String(index + 1).padStart(2, '0')}</span>
+        <span class="t">${esc(lessonTitle(lesson.title))}</span>
+      </button>`;
+    })
+    .join('');
+  const head =
+    courses.length > 1
+      ? `<div class="rcat-book-head"><span class="rbook-idx">第 ${number} 册</span><b>${esc(
+          course.title || courseId,
+        )}</b><span class="faint">${lessons.length} 讲</span></div>`
+      : '';
+  return `<div class="rcat-book">${head}<div class="rlist">${rows}</div></div>`;
+}
+
 async function renderReader(id, kind, file) {
   setTopbar('');
 
@@ -3385,6 +3691,26 @@ async function renderReader(id, kind, file) {
   }
   const prev = nav.prev;
   const next = nav.next;
+  // Reading is bounded by the book. bookPrev/bookNext stay inside this course;
+  // prevVolume/nextVolume are the explicit boundary crossings into a sibling
+  // volume of the same catalogue group.
+  const bookTarget = (index) => {
+    if (!isLesson || index < 0 || index >= lessons.length) return null;
+    const lesson = lessons[index];
+    if (!lesson) return null;
+    return {
+      courseId: id,
+      courseTitle: (state.course && state.course.title) || '',
+      courseIndex: Number(state.course && state.course.groupIndex) || 1,
+      file: lesson.file,
+      title: lesson.title || '',
+      index: index + 1,
+    };
+  };
+  const bookPrev = bookTarget(at - 1);
+  const bookNext = bookTarget(at + 1);
+  const prevVolume = isLesson && prev && prev.courseId !== id ? prev : null;
+  const nextVolume = isLesson && next && next.courseId !== id ? next : null;
   // Reference pages are linked from lessons too, so the reader can sit on one
   // after an in-page click; show its real title, not the file name.
   const docs =
@@ -3477,23 +3803,33 @@ async function renderReader(id, kind, file) {
     (groupCoursePosition >= 0 ? groupCoursePosition + 1 : 1);
   const volumeLabel =
     groupCourses.length > 1 && currentCourseIndex ? `第 ${currentCourseIndex} 册` : '';
-  const pos = isLesson && nav.index > 0 ? `${nav.index} / ${nav.total}` : '';
+  const bookIndex = isLesson && at >= 0 ? at + 1 : nav.index;
+  const bookTotal = isLesson && at >= 0 ? lessons.length : nav.total;
+  const pos = bookIndex > 0 ? `${bookIndex} / ${bookTotal}` : '';
   const posLabel =
-    isLesson && nav.index > 0
-      ? `${volumeLabel ? `${volumeLabel} · ` : ''}第 ${nav.index} 讲 / 共 ${nav.total} 讲`
+    bookIndex > 0
+      ? `${volumeLabel ? `${volumeLabel} · ` : ''}${at >= 0 ? '本书' : ''}第 ${bookIndex} 讲 / 共 ${bookTotal} 讲`
       : '';
-  // The drawer is built from the group catalogue, not from the current route,
-  // so it stays usable on reference pages and can jump across volumes.
+  // The drawer opens on the book itself. For a multi-volume group the whole
+  // omnibus stays one tab away instead of being the default wall of rows.
   const catalog = readerCatalogMarkup(readerGroup, { courseId: id, file, isLesson });
-  const catalogTitle = groupCourses.length > 1 ? '合订本目录' : '课程目录';
-  const catalogCounts =
-    groupCourses.length > 1
-      ? `${groupCourses.length} 册 · ${totalCatalogLessons} 讲`
-      : `共 ${totalCatalogLessons} 讲`;
+  const multiVolume = groupCourses.length > 1;
+  const catalogTitle = multiVolume ? '目录' : '课程目录';
+  const catalogCounts = multiVolume
+    ? `本书 ${lessons.length} 讲 · 全组 ${totalCatalogLessons} 讲`
+    : `共 ${totalCatalogLessons} 讲`;
+  const catalogBody = multiVolume
+    ? `<div class="rcat-tabs" role="tablist" aria-label="目录范围">
+        <button type="button" class="rcat-tab on" data-rcat-scope="book" role="tab" aria-selected="true">本书（${lessons.length} 讲）</button>
+        <button type="button" class="rcat-tab" data-rcat-scope="group" role="tab" aria-selected="false">合订本（${groupCourses.length} 册）</button>
+      </div>
+      <div class="rcat-pane" data-rcat-pane="book">${readerBookCatalog(readerGroup, { courseId: id, file, isLesson })}</div>
+      <div class="rcat-pane" data-rcat-pane="group" hidden>${catalog}</div>`
+    : catalog;
   const groupOverviewId =
     (group && group.id) || (state.course && state.course.groupId) || '';
   const groupOverviewLink = groupOverviewId
-    ? `<a class="rpanel-link" href="${esc(groupHash(groupOverviewId))}">合订本总览</a>`
+    ? `<a class="rpanel-link" href="${esc(groupHash(groupOverviewId))}">组总览</a>`
     : '';
   const rbarTitle = [volumeLabel, state.course && state.course.title, file]
     .filter(Boolean)
@@ -3534,7 +3870,7 @@ async function renderReader(id, kind, file) {
             ${groupOverviewLink}
             <button type="button" class="iconbtn" data-close-panel title="关闭" aria-label="关闭">✕</button>
           </div>
-          ${catalog || '<div class="faint">这门课还没有讲义。</div>'}
+          ${catalogBody || '<div class="faint">这门课还没有讲义。</div>'}
         </div>
       </div>
       <div class="rpanel" id="r-prefs" hidden>
@@ -3721,11 +4057,13 @@ async function renderReader(id, kind, file) {
     }
   };
   let advancing = false;
+  const advanceTarget = bookNext || nextVolume;
+  const backTarget = bookPrev || prevVolume;
   const advanceToNext = () => {
-    if (advancing || !next) return;
+    if (advancing || !advanceTarget) return;
     advancing = true;
     if (isLesson && !loadFailed) void persistCurrentDone();
-    gotoLesson(next);
+    gotoLesson(advanceTarget);
   };
   let edgeBusy = false;
   const openLessonAtEdge = (target, open) => {
@@ -3738,30 +4076,43 @@ async function renderReader(id, kind, file) {
   };
   edgeHandler = (edge) => {
     if (edgeBusy) return;
-    const action = readerEdgeTarget({ edge, isLesson, prev, next });
-    if (!action) return;
-    if (action.kind === 'next') {
+    const action = readerEdgeTarget({ edge, isLesson, prev: bookPrev, next: bookNext });
+    if (action && action.kind === 'next') {
       edgeBusy = true;
       if (!loadFailed) void persistCurrentDone();
       openLessonAtEdge(action.target, action.open);
       return;
     }
-    if (action.kind === 'prev') {
+    if (action && action.kind === 'prev') {
       edgeBusy = true;
       openLessonAtEdge(action.target, action.open);
       return;
     }
-    if (action.kind === 'finish') {
+    if (action && action.kind === 'finish') {
       if (loadFailed) return;
+      // A book's last lesson ends the book. When the book belongs to a
+      // multi-volume group, continuing is still one swipe away — but the
+      // crossing into the next volume is announced, never silent.
       edgeBusy = true;
       persistCurrentDone().then((ok) => {
         if (!ok) {
           edgeBusy = false;
           return;
         }
-        toast('本讲已读完');
-        go(courseHref);
+        if (nextVolume) {
+          toast(`本册已读完 · 进入下一册《${nextVolume.courseTitle || ''}》`);
+          openLessonAtEdge(nextVolume, 'start');
+        } else {
+          toast('本册已读完');
+          go(courseHref);
+        }
       });
+      return;
+    }
+    if (!action && edge === 'start' && prevVolume) {
+      edgeBusy = true;
+      toast(`回到上一册《${prevVolume.courseTitle || ''}》`);
+      openLessonAtEdge(prevVolume, 'end');
     }
   };
 
@@ -3774,8 +4125,8 @@ async function renderReader(id, kind, file) {
       return;
     }
     if (anyReaderPanelOpen()) return;
-    if (e.key === 'ArrowLeft' && prev) gotoLesson(prev);
-    else if (e.key === 'ArrowRight' && next) advanceToNext();
+    if (e.key === 'ArrowLeft' && backTarget) gotoLesson(backTarget);
+    else if (e.key === 'ArrowRight' && advanceTarget) advanceToNext();
   };
   document.addEventListener('keydown', readerKeys);
 
@@ -3804,6 +4155,19 @@ async function renderReader(id, kind, file) {
     row.onclick = () => {
       setReaderPanel(null);
       go(readerHash(row.dataset.lessonCourse || id, 'lessons', row.dataset.lesson));
+    };
+  });
+  document.querySelectorAll('#r-cat-panel [data-rcat-scope]').forEach((tab) => {
+    tab.onclick = () => {
+      const scope = tab.dataset.rcatScope;
+      document.querySelectorAll('#r-cat-panel [data-rcat-scope]').forEach((item) => {
+        const on = item === tab;
+        item.classList.toggle('on', on);
+        item.setAttribute('aria-selected', String(on));
+      });
+      document.querySelectorAll('#r-cat-panel [data-rcat-pane]').forEach((pane) => {
+        pane.hidden = pane.dataset.rcatPane !== scope;
+      });
     };
   });
 
