@@ -21,8 +21,8 @@ import {
   groupResumeTarget,
   groupStats,
   loadLocalProgress,
+  readerEdgeTarget,
   readerHash,
-  readerNextAction,
   readerReturnHash,
   resumeFile,
   resumeY,
@@ -182,6 +182,11 @@ function writeLocalLesson(courseId, file, status) {
 // the engine container in the reflow pipeline, the iframe window in legacy.
 let activeReader = null;
 let activeReaderY = null;
+// Edge overscroll navigation is locked briefly after a jump so a continuing
+// swipe/wheel gesture cannot skip through two lessons before the new reader
+// has even painted.
+let edgeNavLockUntil = 0;
+const OPEN_AT_END = Number.MAX_SAFE_INTEGER;
 
 // Write the live position, then drop both references. The order matters: the
 // offset has to be read while the container is still attached. Nothing is
@@ -2388,8 +2393,8 @@ function applyEnginePrefs(content, prefs) {
   content.style.setProperty('--lc-measure', `${prefs.measure ?? 720}px`);
   const reader = content.closest('.reader');
   if (!reader) return;
-  // The paged scroll surface and the footer are siblings of the content, so the
-  // measure also has to live on the reader for them to align to it.
+  // The paged scroll surface is a sibling of the content, so the measure also
+  // has to live on the reader for the two to align.
   reader.style.setProperty('--lc-measure', `${prefs.measure ?? 720}px`);
   reader.dataset.paper = prefs.paper;
   setReaderPageMode(reader, prefs.pageMode);
@@ -2718,6 +2723,173 @@ function wireReaderChrome(reader, { scroll = null, frame = null } = {}) {
   };
 }
 
+// Continue-scroll navigation. Only once the container is already at an edge,
+// dragging or wheeling further in that direction for a short distance opens
+// the neighbouring lesson. A normal flick that merely lands at the end never
+// jumps on its own; in paged mode the same rule applies horizontally.
+function wireReaderEdgeScroll(scroll, { reader, onEdge }) {
+  const TOUCH_PULL = 56;
+  const WHEEL_PULL = 80;
+  const COOLDOWN = 700;
+  let destroyed = false;
+  let touch = null;
+  let pull = 0;
+  let pullEdge = null;
+  let pulled = false;
+  let wheelAcc = 0;
+  let wheelEdge = null;
+  let wheelTimer = 0;
+
+  const isPaged = () => reader.dataset.pageMode === 'paged';
+  const metrics = () => {
+    if (isPaged()) {
+      return {
+        pos: scroll.scrollLeft || 0,
+        max: Math.max(0, scroll.scrollWidth - scroll.clientWidth),
+      };
+    }
+    return {
+      pos: scroll.scrollTop || 0,
+      max: Math.max(0, scroll.scrollHeight - scroll.clientHeight),
+    };
+  };
+  const atStart = () => metrics().pos <= 2;
+  const atEnd = () => {
+    const m = metrics();
+    return m.max <= 2 || m.pos >= m.max - 2;
+  };
+  const resetPull = () => {
+    pull = 0;
+    pullEdge = null;
+  };
+  const onTouchStart = (event) => {
+    pulled = false;
+    if (event.touches.length !== 1) {
+      touch = null;
+      resetPull();
+      return;
+    }
+    const t = event.touches[0];
+    touch = { id: t.identifier, x: t.clientX, y: t.clientY };
+    resetPull();
+  };
+  const onTouchMove = (event) => {
+    if (!touch || destroyed || pulled) return;
+    let t = null;
+    for (const item of event.touches) {
+      if (item.identifier === touch.id) {
+        t = item;
+        break;
+      }
+    }
+    if (!t) return;
+    const dx = touch.x - t.clientX;
+    const dy = touch.y - t.clientY;
+    touch.x = t.clientX;
+    touch.y = t.clientY;
+    if (readerSelectionActive()) {
+      resetPull();
+      return;
+    }
+    let edge = null;
+    let amount = 0;
+    if (isPaged()) {
+      if (atEnd() && dx > 0) {
+        edge = 'end';
+        amount = dx;
+      } else if (atStart() && dx < 0) {
+        edge = 'start';
+        amount = -dx;
+      }
+    } else if (atEnd() && dy > 0) {
+      edge = 'end';
+      amount = dy;
+    } else if (atStart() && dy < 0) {
+      edge = 'start';
+      amount = -dy;
+    }
+    if (!edge) {
+      resetPull();
+      return;
+    }
+    if (pullEdge !== edge) {
+      pullEdge = edge;
+      pull = 0;
+    }
+    pull += amount;
+    if (pull < TOUCH_PULL) return;
+    pulled = true;
+    pull = 0;
+    if (Date.now() < edgeNavLockUntil) return;
+    edgeNavLockUntil = Date.now() + COOLDOWN;
+    onEdge(edge);
+  };
+  const onTouchEnd = () => {
+    touch = null;
+    pulled = false;
+    resetPull();
+  };
+  const onWheel = (event) => {
+    if (destroyed || event.ctrlKey || Date.now() < edgeNavLockUntil) return;
+    const unit =
+      event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? scroll.clientHeight : 1;
+    const dx = event.deltaX * unit;
+    const dy = event.deltaY * unit;
+    let edge = null;
+    let amount = 0;
+    if (isPaged()) {
+      if (atEnd() && dx > 0) {
+        edge = 'end';
+        amount = dx;
+      } else if (atStart() && dx < 0) {
+        edge = 'start';
+        amount = -dx;
+      }
+    } else if (atEnd() && dy > 0) {
+      edge = 'end';
+      amount = dy;
+    } else if (atStart() && dy < 0) {
+      edge = 'start';
+      amount = -dy;
+    }
+    if (!edge) {
+      wheelAcc = 0;
+      wheelEdge = null;
+      return;
+    }
+    if (wheelEdge !== edge) {
+      wheelEdge = edge;
+      wheelAcc = 0;
+    }
+    wheelAcc += amount;
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => {
+      wheelAcc = 0;
+      wheelEdge = null;
+    }, 220);
+    if (wheelAcc < WHEEL_PULL) return;
+    wheelAcc = 0;
+    wheelEdge = null;
+    edgeNavLockUntil = Date.now() + COOLDOWN;
+    onEdge(edge);
+  };
+
+  scroll.addEventListener('touchstart', onTouchStart, { passive: true });
+  scroll.addEventListener('touchmove', onTouchMove, { passive: true });
+  scroll.addEventListener('touchend', onTouchEnd, { passive: true });
+  scroll.addEventListener('touchcancel', onTouchEnd, { passive: true });
+  scroll.addEventListener('wheel', onWheel, { passive: true });
+  return () => {
+    destroyed = true;
+    clearTimeout(wheelTimer);
+    scroll.removeEventListener('touchstart', onTouchStart);
+    scroll.removeEventListener('touchmove', onTouchMove);
+    scroll.removeEventListener('touchend', onTouchEnd);
+    scroll.removeEventListener('touchcancel', onTouchEnd);
+    scroll.removeEventListener('wheel', onWheel);
+  };
+}
+
 // `requested` is the stored preference; the applied mode can be `scroll` when
 // this lesson overflowed a column before (remembered for the visit).
 function setReaderPageMode(reader, requested) {
@@ -2899,7 +3071,7 @@ function syncFigureScrollHints(root) {
   }
 }
 
-function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
+function wireEngineContent({ html, restoreY, rememberY, baseUrl, onEdge = null }) {
   const reader = document.querySelector('.reader');
   const scroll = document.getElementById('lc-scroll');
   const content = document.getElementById('lc-content');
@@ -2925,7 +3097,27 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
   activeReaderY = () =>
     reader.dataset.pageMode === 'paged' ? 0 : scroll.scrollTop || 0;
   applyReaderPrefs(readerPrefs());
-  if (restoreY) scroll.scrollTop = Number(restoreY) || 0;
+  const jump = (apply) => {
+    const prior = scroll.style.scrollBehavior;
+    scroll.style.scrollBehavior = 'auto';
+    apply();
+    scroll.style.scrollBehavior = prior;
+  };
+  if (Number(restoreY) === OPEN_AT_END) {
+    // Entering a lesson from its bottom edge (upward overscroll): jump after
+    // the paged layout has measured its columns, so scrollWidth is final.
+    requestAnimationFrame(() => {
+      if (!scroll.isConnected) return;
+      jump(() => {
+        if (reader.dataset.pageMode === 'paged') scroll.scrollLeft = scroll.scrollWidth;
+        else scroll.scrollTop = scroll.scrollHeight;
+      });
+    });
+  } else if (restoreY) {
+    jump(() => {
+      scroll.scrollTop = Number(restoreY) || 0;
+    });
+  }
   const load = document.getElementById('r-load');
   if (load) load.hidden = true;
 
@@ -2977,6 +3169,7 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
     }
     chrome.toggle();
   });
+  const destroyEdge = onEdge ? wireReaderEdgeScroll(scroll, { reader, onEdge }) : null;
 
   let resizeQueued = false;
   const onResize = () => {
@@ -3001,6 +3194,7 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl }) {
 
   readerChromeDestroy = () => {
     chrome.destroy();
+    if (destroyEdge) destroyEdge();
     window.removeEventListener('resize', onResize);
     window.removeEventListener('orientationchange', onResize);
   };
@@ -3275,7 +3469,6 @@ async function renderReader(id, kind, file) {
   // file://) still goes to the iframe, which may load where fetch could not.
   const loadFailed = !fetched.ok && fetched.status >= 400;
   activeReaderKey = `${id}/${kind}/${file}`;
-  const done = (state.progress[file] || {}).status === 'done';
   const prefs = readerPrefs();
   const groupCoursePosition = groupCourses.findIndex((course) => course.id === id);
   const currentCourseIndex =
@@ -3301,31 +3494,6 @@ async function renderReader(id, kind, file) {
     (group && group.id) || (state.course && state.course.groupId) || '';
   const groupOverviewLink = groupOverviewId
     ? `<a class="rpanel-link" href="${esc(groupHash(groupOverviewId))}">合订本总览</a>`
-    : '';
-  // One bottom action, not a three-button state machine. A failed load still
-  // lets the reader skip to the next lesson, but never marks the missing file
-  // as finished.
-  const nextAction = readerNextAction({
-    isLesson,
-    next,
-    done: loadFailed ? true : done,
-    courseId: id,
-  });
-  const nextTitle =
-    nextAction && nextAction.kind === 'next' ? lessonTitle(nextAction.title) : '';
-  const nextAria = nextAction
-    ? nextAction.kind === 'next' && nextTitle
-      ? `${nextAction.label}：${nextTitle}`
-      : nextAction.label
-    : '';
-  const footerHTML = nextAction
-    ? `<div class="rfoot">
-        <button class="fbtn next${nextAction.kind === 'finish' ? ' finish' : ''}" id="r-next-action" data-action="${esc(nextAction.kind)}" aria-label="${esc(nextAria)}">
-          <span class="fbtn-main">${esc(nextAction.label)}</span>
-          ${nextTitle ? `<span class="fbtn-sub">${esc(nextTitle)}</span>` : ''}
-          <span class="fbtn-arrow" aria-hidden="true">${nextAction.kind === 'finish' ? '✓' : '→'}</span>
-        </button>
-      </div>`
     : '';
   const rbarTitle = [volumeLabel, state.course && state.course.title, file]
     .filter(Boolean)
@@ -3358,7 +3526,6 @@ async function renderReader(id, kind, file) {
             ? readerErrorHTML(`讲义加载失败（HTTP ${fetched.status}）`)
             : `<iframe id="r-frame" src="${esc(frameSrc)}" referrerpolicy="no-referrer"></iframe>`
       }
-      ${footerHTML}
       <div class="rpanel" id="r-cat-panel" hidden>
         <div class="rpanel-sheet" role="dialog" aria-label="${esc(catalogTitle)}">
           <div class="rpanel-head">
@@ -3400,6 +3567,7 @@ async function renderReader(id, kind, file) {
   // Registered up front so the position is flushed on the way out even when the
   // user never scrolled; nothing is written until then.
   if (isLesson && !loadFailed) activeReader = { id, file, title: label };
+  let edgeHandler = null;
 
   if (loadFailed) {
     // Nothing to instrument: the error panel is already in the content slot.
@@ -3409,7 +3577,15 @@ async function renderReader(id, kind, file) {
   } else if (usingEngine) {
     // New pipeline: the fragment is already validated + sanitized and goes into
     // the parent-page container. No iframe, no cross-document patching.
-    wireEngineContent({ html: engineHTML, restoreY: openY, rememberY, baseUrl: new URL(src, location.href).href });
+    wireEngineContent({
+      html: engineHTML,
+      restoreY: openY,
+      rememberY,
+      baseUrl: new URL(src, location.href).href,
+      onEdge: (edge) => {
+        if (edgeHandler) edgeHandler(edge);
+      },
+    });
   } else {
     // Legacy pipeline: unchanged full-document iframe. Its own styles, theme
     // injection and chrome hiding stay exactly as before.
@@ -3445,7 +3621,7 @@ async function renderReader(id, kind, file) {
         }
       }
       // An in-lesson link navigates the iframe without touching the parent, so
-      // the title, prev/next, done button and rememberY would stay bound to the
+      // the title, prev/next and rememberY would stay bound to the
       // old lesson (and progress would be recorded against it). Mirror the
       // frame's real location into the hash — the single navigation source —
       // then let render() rebuild the reader from it. No polling: `load` is the
@@ -3551,37 +3727,43 @@ async function renderReader(id, kind, file) {
     if (isLesson && !loadFailed) void persistCurrentDone();
     gotoLesson(next);
   };
-  const paintFooterReturn = () => {
-    const actionBtn = document.getElementById('r-next-action');
-    if (!actionBtn) return;
-    actionBtn.disabled = false;
-    actionBtn.dataset.action = 'return';
-    actionBtn.classList.remove('finish');
-    actionBtn.innerHTML =
-      '<span class="fbtn-main">返回课程</span><span class="fbtn-arrow" aria-hidden="true">→</span>';
-    actionBtn.setAttribute('aria-label', '返回课程');
-    actionBtn.onclick = () => go(courseHref);
+  let edgeBusy = false;
+  const openLessonAtEdge = (target, open) => {
+    if (!target || !target.courseId || !target.file) return;
+    stashRestoreAndGo(
+      target.courseId,
+      target.file,
+      open === 'end' ? OPEN_AT_END : 0,
+    );
   };
-  const actionBtn = document.getElementById('r-next-action');
-  if (actionBtn && nextAction) {
-    if (nextAction.kind === 'next') {
-      actionBtn.onclick = advanceToNext;
-    } else if (nextAction.kind === 'return') {
-      actionBtn.onclick = () => go(courseHref);
-    } else if (nextAction.kind === 'finish') {
-      actionBtn.onclick = async () => {
-        if (actionBtn.disabled) return;
-        actionBtn.disabled = true;
-        const ok = await persistCurrentDone();
+  edgeHandler = (edge) => {
+    if (edgeBusy) return;
+    const action = readerEdgeTarget({ edge, isLesson, prev, next });
+    if (!action) return;
+    if (action.kind === 'next') {
+      edgeBusy = true;
+      if (!loadFailed) void persistCurrentDone();
+      openLessonAtEdge(action.target, action.open);
+      return;
+    }
+    if (action.kind === 'prev') {
+      edgeBusy = true;
+      openLessonAtEdge(action.target, action.open);
+      return;
+    }
+    if (action.kind === 'finish') {
+      if (loadFailed) return;
+      edgeBusy = true;
+      persistCurrentDone().then((ok) => {
         if (!ok) {
-          actionBtn.disabled = false;
+          edgeBusy = false;
           return;
         }
         toast('本讲已读完');
-        paintFooterReturn();
-      };
+        go(courseHref);
+      });
     }
-  }
+  };
 
   // Arrow keys read like a book on a desktop browser; an open sheet takes the
   // keyboard first, so arrows inside the catalogue do not skip a lesson.

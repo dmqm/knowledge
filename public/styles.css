@@ -131,7 +131,7 @@ a { color: var(--accent); text-decoration: none; }
 /* Interactive things: kill the 300ms double-tap-zoom delay on older mobile
    browsers and the accidental text-select on long-press. */
 button, .row, .card, .reading-card, .tabs button, .tab,
-.rbar .back, .rbar .iconbtn, .rbar a, .rfoot .fbtn {
+.rbar .back, .rbar .iconbtn, .rbar a {
   touch-action: manipulation;
   user-select: none;
 }
@@ -272,21 +272,21 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
   }
 }
 
-/* The course-group wall: 2 columns on a phone, 4+ on a desktop. It keeps the
-   same cover language as the course wall but treats each group as one book. */
+/* The course-group wall: 3 compact columns on a phone, 6 on a desktop. Each
+   group is one book, so the home page is a shelf rather than a poster wall. */
 .book-grid.group-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
 }
 @media (min-width: 700px) {
   .book-grid.group-grid {
-    grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
-    gap: 22px 16px;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 20px 16px;
   }
 }
 @media (min-width: 1100px) {
   .book-grid.group-grid {
-    grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   }
 }
 
@@ -1068,6 +1068,31 @@ button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
   text-decoration: none;
 }
 .group-card-open:active { opacity: 0.7; }
+@media (max-width: 699px) {
+  .group-card { gap: 4px; }
+  .group-card-main { gap: 5px; }
+  .group-covers { margin: 4px 4px 0 0; }
+  .group-card .group-covers .cover { padding: 7px 6px 7px 8px; }
+  .group-card .group-covers .cover.has-art { aspect-ratio: 5 / 7.6; }
+  .group-card .group-covers .cv-art {
+    aspect-ratio: 1.7;
+    margin: 0 -6px 5px -8px;
+    padding: 4px 6px;
+  }
+  .group-card .group-covers .cv-badge { margin-bottom: 4px; padding: 2px 4px; font-size: 7px; }
+  .group-card .group-covers .cv-kicker { gap: 3px; font-size: 8px; }
+  .group-card .group-covers .cv-title { margin-top: 4px; font-size: 11.5px; line-height: 1.28; }
+  .group-card .group-covers .cv-t-xl { font-size: 13.5px; }
+  .group-card .group-covers .cv-t-l { font-size: 12px; }
+  .group-card .group-covers .cv-t-m { font-size: 11px; }
+  .group-card .group-covers .cv-t-s { font-size: 10px; }
+  .group-card .group-covers .bar { display: none; }
+  .group-card-desc { display: none; }
+  .group-card-info { gap: 2px; padding: 0; }
+  .group-card-meta { gap: 3px; font-size: 9.5px; }
+  .group-card-info .bar { height: 3px; margin-top: 2px; }
+  .group-card-open { padding: 0; font-size: 10px; }
+}
 @media (hover: hover) {
   .group-card-main:hover .cover {
     border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
@@ -1567,82 +1592,6 @@ a.row:active { transform: none; opacity: 0.75; }
   background: var(--accent);
 }
 
-/* Reading has one continuation action, not a state dashboard: after finishing
-   a 3000-word lesson the thumb is already down there. "Next" is also the
-   completion gesture; the previous and done-toggle buttons are gone. */
-.rfoot {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px);
-  /* A 1920px window stretched the single 完成 pill into a blank bar. Keep the
-     footer on the same measure as the lesson; phones are narrower, so nothing
-     changes there. */
-  width: 100%;
-  max-width: calc(var(--lc-measure, 720px) + 40px);
-  margin-inline: auto;
-}
-.rfoot::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: color-mix(in srgb, var(--bg) 90%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-top: 1px solid var(--border-soft);
-}
-.rfoot .fbtn {
-  appearance: none;
-  flex: 1;
-  min-width: 0;
-  min-height: 52px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 9px 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-  font-family: inherit;
-  text-align: left;
-  transition: transform 0.12s ease, background-color 0.12s ease;
-}
-.rfoot .fbtn:disabled { opacity: 0.45; cursor: default; }
-.rfoot .fbtn:not(:disabled):active { transform: scale(0.98); }
-.rfoot .fbtn-main {
-  flex: 0 0 auto;
-  font-size: 15px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.rfoot .fbtn-sub {
-  flex: 1 1 auto;
-  min-width: 0;
-  font-size: 12px;
-  color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.rfoot .fbtn-arrow {
-  flex: 0 0 auto;
-  margin-left: auto;
-  color: var(--accent);
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
-}
-.rfoot .fbtn.finish {
-  border-color: color-mix(in srgb, var(--good) 38%, var(--border));
-  background: color-mix(in srgb, var(--good) 10%, var(--panel));
-}
-.rfoot .fbtn.finish .fbtn-arrow { color: var(--good); }
 .reader-load { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; background: var(--bg); transition: opacity 0.2s ease; }
 .reader-load::after {
   content: "";
@@ -2160,19 +2109,15 @@ a.row:active { transform: none; opacity: 0.75; }
    tap. Scrolling folds them away and never brings them back; a tap on
    non-interactive content toggles them (see wireReaderChrome). */
 .reader .rbar,
-.reader .rfoot,
 .reader .rprog { transition: opacity 0.22s ease, transform 0.22s ease; }
 .reader.chrome-hidden .rbar { opacity: 0; transform: translateY(-12px); pointer-events: none; }
-.reader.chrome-hidden .rfoot { opacity: 0; transform: translateY(12px); pointer-events: none; }
 .reader.chrome-hidden .rprog { opacity: 0; }
 /* An invisible bar must not keep its strip. Fading alone left ~60px of blank
-   background at the top and bottom of the screen (the scroll area stayed
-   inset), which read as the lesson stopping short. Hidden bars leave the flow
-   so the content owns the full height; wireReaderChrome shifts scrollTop by the
-   reclaimed amount, so the line under the thumb does not jump when they toggle
-   via tap. */
+   background at the top (the scroll area stayed inset), which read as the
+   lesson stopping short. Hidden bars leave the flow so the content owns the
+   full height; wireReaderChrome shifts scrollTop by the reclaimed amount, so
+   the line under the thumb does not jump when they toggle via tap. */
 .reader.chrome-hidden .rbar,
-.reader.chrome-hidden .rfoot,
 .reader.chrome-hidden .rprog {
   position: absolute;
   left: 0;
@@ -2180,11 +2125,9 @@ a.row:active { transform: none; opacity: 0.75; }
   z-index: 2;
 }
 .reader.chrome-hidden .rbar { top: 0; }
-.reader.chrome-hidden .rfoot { bottom: 0; }
 .reader.chrome-hidden .rprog { top: 0; }
 @media (prefers-reduced-motion: reduce) {
   .reader .rbar,
-  .reader .rfoot,
   .reader .rprog { transition: none; }
 }
 

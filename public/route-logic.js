@@ -381,21 +381,26 @@ export function groupLessonNav(group, courseId, file) {
   };
 }
 
-// What the reader's single bottom action should do. Reading is linear: "next"
-// is also the completion gesture, so there is no separate done toggle.
-export function readerNextAction({ isLesson = false, next = null, done = false, courseId = '' } = {}) {
+// What continuing to scroll past an edge of a lesson should do. Reading is
+// linear: past the end opens the next lesson (or finishes the current one),
+// past the start opens the previous lesson. The target opens at the edge the
+// reader is moving toward — next at the top, previous at the bottom — so
+// repeated swipes keep flowing through the book without hunting for the spot.
+export function readerEdgeTarget({ edge, isLesson = false, prev = null, next = null } = {}) {
   if (!isLesson) return null;
-  if (next && typeof next === 'object' && next.courseId && next.file) {
-    const crossVolume = Boolean(courseId && next.courseId !== courseId);
-    const volume = crossVolume && Number(next.courseIndex) > 0 ? ` · 第 ${Number(next.courseIndex)} 册` : '';
-    return {
-      kind: 'next',
-      label: `下一讲${volume}`,
-      title: typeof next.title === 'string' ? next.title.trim() : '',
-    };
+  if (edge === 'end') {
+    if (next && typeof next === 'object' && next.courseId && next.file) {
+      return { kind: 'next', target: next, open: 'start' };
+    }
+    return { kind: 'finish', target: null, open: null };
   }
-  if (done) return { kind: 'return', label: '返回课程', title: '' };
-  return { kind: 'finish', label: '读完本讲', title: '' };
+  if (edge === 'start') {
+    if (prev && typeof prev === 'object' && prev.courseId && prev.file) {
+      return { kind: 'prev', target: prev, open: 'end' };
+    }
+    return null;
+  }
+  return null;
 }
 
 export function groupMatchesTag(group, courses, tag) {
