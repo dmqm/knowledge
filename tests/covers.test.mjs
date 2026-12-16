@@ -113,10 +113,10 @@ test('审计报告缺图、重复与违规', async (t) => {
   assert.equal(result.totals.duplicates, 2);
 });
 
-test('仓库内 53 门课都有唯一封面', async () => {
+test('仓库内 55 门课都有唯一封面', async () => {
   const result = await auditCovers();
-  assert.equal(result.totals.courses, 53);
-  assert.equal(result.totals.covers, 53);
-  assert.equal(result.totals.unique, 53);
+  assert.equal(result.totals.courses, 55);
+  assert.equal(result.totals.covers, 55);
+  assert.equal(result.totals.unique, 55);
   assert.deepEqual(result.problems, []);
 });

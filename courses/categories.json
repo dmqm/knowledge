@@ -93,12 +93,14 @@
     {
       "id": "j-art",
       "name": "J 艺术",
-      "description": "中图法 J4/J9：手机摄影与短剧创作",
+      "description": "中图法 J4/J9：摄影取景、人像引导与短剧创作",
       "order": 7,
       "color": "aesthetic",
       "courses": [
         "photography",
-        "short-drama"
+        "short-drama",
+        "framing-eye",
+        "her-portrait"
       ]
     },
     {
@@ -213,6 +215,13 @@
         "driving-skills-02-parking",
         "driving-skills-03-weather",
         "driving-skills-04-road-emergency"
+      ]
+    },
+    {
+      "name": "摄影师的视角",
+      "courses": [
+        "framing-eye",
+        "her-portrait"
       ]
     }
   ],
@@ -697,6 +706,22 @@
         "应急"
       ],
       "summary": "高速、山路与突发故障的第一动作"
+    },
+    "framing-eye": {
+      "tags": [
+        "取景",
+        "构图",
+        "摄影"
+      ],
+      "summary": "不限定题材：景、物、街与人的取景判断"
+    },
+    "her-portrait": {
+      "tags": [
+        "人像",
+        "摄影",
+        "引导"
+      ],
+      "summary": "给女朋友拍照：取景、姿势、表情与现场引导"
     }
   }
 }
