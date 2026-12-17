@@ -18,7 +18,7 @@ import {
   groupStats,
   loadLocalProgress,
   readerHash,
-  readerNextAction,
+  readerEdgeTarget,
   readerReturnHash,
   resumeFile,
   resumeY,
@@ -330,36 +330,37 @@ test('groupLessonNav navigates across volumes with courseId+file targets and dis
   });
 });
 
-test('readerNextAction keeps one bottom action: next, finish, or return', () => {
-  const next = { courseId: 'c1', courseIndex: 1, file: '02.html', title: '第二讲' };
-  assert.deepEqual(readerNextAction({ isLesson: true, next, done: false, courseId: 'c1' }), {
+test('readerEdgeTarget maps overscroll at lesson edges to the neighbour', () => {
+  const prev = { courseId: 'c1', file: '01.html', title: '第一讲' };
+  const next = { courseId: 'c2', courseIndex: 2, file: '01.html', title: '新册第一讲' };
+  // Past the bottom opens the next lesson at its top; past the top opens the
+  // previous lesson at its bottom so repeated upward swipes keep going back.
+  assert.deepEqual(readerEdgeTarget({ edge: 'end', isLesson: true, prev, next }), {
     kind: 'next',
-    label: '下一讲',
-    title: '第二讲',
+    target: next,
+    open: 'start',
   });
-  // Crossing a volume tells the reader where they are going.
-  assert.deepEqual(
-    readerNextAction({
-      isLesson: true,
-      next: { courseId: 'c2', courseIndex: 2, file: '01.html', title: '新册第一讲' },
-      courseId: 'c1',
-    }),
-    { kind: 'next', label: '下一讲 · 第 2 册', title: '新册第一讲' },
-  );
-  assert.deepEqual(readerNextAction({ isLesson: true, next: null, done: false }), {
+  assert.deepEqual(readerEdgeTarget({ edge: 'start', isLesson: true, prev, next }), {
+    kind: 'prev',
+    target: prev,
+    open: 'end',
+  });
+  // The end of the last lesson finishes it; the start of the first is a no-op.
+  assert.deepEqual(readerEdgeTarget({ edge: 'end', isLesson: true, prev, next: null }), {
     kind: 'finish',
-    label: '读完本讲',
-    title: '',
+    target: null,
+    open: null,
   });
-  assert.deepEqual(readerNextAction({ isLesson: true, next: null, done: true }), {
-    kind: 'return',
-    label: '返回课程',
-    title: '',
-  });
-  // Reference pages and records have no bottom action at all.
-  assert.equal(readerNextAction({ isLesson: false, next, done: true }), null);
-  // Malformed targets cannot become a bogus "next" button.
-  assert.equal(readerNextAction({ isLesson: true, next: { file: '02.html' } }).kind, 'finish');
+  assert.equal(readerEdgeTarget({ edge: 'start', isLesson: true, prev: null, next }), null);
+});
+
+test('readerEdgeTarget ignores non-lessons and malformed targets', () => {
+  const next = { courseId: 'c1', file: '02.html' };
+  assert.equal(readerEdgeTarget({ edge: 'end', isLesson: false, next }), null);
+  assert.equal(readerEdgeTarget({ edge: 'start', isLesson: false, prev: next }), null);
+  assert.equal(readerEdgeTarget({ edge: 'end', isLesson: true, next: { file: '02.html' } }).kind, 'finish');
+  assert.equal(readerEdgeTarget({ edge: 'start', isLesson: true, prev: { file: '01.html' } }), null);
+  assert.equal(readerEdgeTarget({ edge: 'sideways', isLesson: true, prev: next, next }), null);
 });
 
 test('group filter helpers match tags and status across member courses', () => {
