@@ -19,8 +19,6 @@
 
 - [r/AskEconomics（Reddit）](https://www.reddit.com/r/AskEconomics/)
   有经济学研究者参与、版规要求引用来源的问答社区。用在哪：把课上形成的判断拿去接受检验，尤其是"斯密这句话今天还成立吗"这类问题。
-- [地头：本机 `teach` 老师（OpenCode 里的这个 agent）](https://opencode.ai)
-  你的私人教师，最懂你的目标与进度。用在哪：读原书卡住、想加一讲、或发现讲解与原文对不上时，直接追问。
 
 ## Gaps
 

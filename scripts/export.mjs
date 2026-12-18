@@ -23,6 +23,7 @@ import {
   exists,
 } from '../lib/scan.mjs';
 import { isSafeCourseId, isSameOrInside, realPath } from '../lib/safe-path.mjs';
+import { stripTeacherPrompts } from '../lib/static-trim.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -128,7 +129,16 @@ async function copyDir(src, dest) {
     const from = path.join(src, entry.name);
     const to = path.join(dest, entry.name);
     if (entry.isDirectory()) await copyDir(from, to);
-    else if (entry.isFile()) await copyFile(from, to);
+    else if (entry.isFile()) {
+      if (entry.name.toLowerCase().endsWith('.html')) {
+        // 手机静态在线阅读没有可问的老师：导出时去掉讲义里的「回去问老师」尾注。
+        await fs.mkdir(path.dirname(to), { recursive: true });
+        const html = await readText(from);
+        await fs.writeFile(to, stripTeacherPrompts(html));
+      } else {
+        await copyFile(from, to);
+      }
+    }
   }
 }
 
@@ -163,7 +173,7 @@ async function buildSearchIndex(courses) {
         label: lesson.title,
         kind: 'lesson',
         url: lesson.url,
-        text: stripTags(raw),
+        text: stripTags(stripTeacherPrompts(raw)),
       });
     }
 
