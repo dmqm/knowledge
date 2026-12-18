@@ -403,6 +403,50 @@ export function readerEdgeTarget({ edge, isLesson = false, prev = null, next = n
   return null;
 }
 
+// After an edge jump the new lesson opens pinned to one edge: the next lesson
+// at its top (`start`), the previous one at its bottom (`end`). The gesture
+// that caused the jump can still emit wheel/touch events for a moment, so the
+// arrival guard absorbs those inputs until the stream has been quiet for this
+// long; a later, deliberate scroll works normally.
+export const EDGE_SCROLL_QUIET_MS = 200;
+
+export function edgeArrivalOffset({
+  edge = 'start',
+  paged = false,
+  scrollHeight = 0,
+  scrollWidth = 0,
+  clientHeight = 0,
+  clientWidth = 0,
+} = {}) {
+  if (edge !== 'end') return 0;
+  const total = Number(paged ? scrollWidth : scrollHeight) || 0;
+  const viewport = Number(paged ? clientWidth : clientHeight) || 0;
+  return Math.max(0, total - viewport);
+}
+
+export function edgeInputGuard({
+  edge = 'start',
+  now = 0,
+  quietMs = EDGE_SCROLL_QUIET_MS,
+} = {}) {
+  const wait = Number(quietMs) > 0 ? Number(quietMs) : EDGE_SCROLL_QUIET_MS;
+  return {
+    edge: edge === 'end' ? 'end' : 'start',
+    quietMs: wait,
+    expiresAt: (Number(now) || 0) + wait,
+  };
+}
+
+export function holdEdgeInputGuard(guard, now = 0) {
+  if (!guard || typeof guard !== 'object') return null;
+  const quietMs = Number(guard.quietMs) > 0 ? Number(guard.quietMs) : EDGE_SCROLL_QUIET_MS;
+  return { ...guard, quietMs, expiresAt: (Number(now) || 0) + quietMs };
+}
+
+export function edgeInputGuardActive(guard, now = 0) {
+  return Boolean(guard && Number(now) < Number(guard.expiresAt));
+}
+
 export function groupMatchesTag(group, courses, tag) {
   const wanted = String(tag ?? '').trim();
   if (!wanted) return true;

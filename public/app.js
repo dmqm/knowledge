@@ -12,6 +12,9 @@ import {
   courseStats,
   createRetryLoader,
   decodeSegment,
+  edgeArrivalOffset,
+  edgeInputGuard,
+  edgeInputGuardActive,
   encodeSegment,
   groupCourseList,
   groupHash,
@@ -20,6 +23,7 @@ import {
   groupMatchesTag,
   groupResumeTarget,
   groupStats,
+  holdEdgeInputGuard,
   loadLocalProgress,
   readerEdgeTarget,
   readerHash,
@@ -207,6 +211,17 @@ let activeReaderY = null;
 // has even painted.
 let edgeNavLockUntil = 0;
 const OPEN_AT_END = Number.MAX_SAFE_INTEGER;
+// Set only by an overscroll jump, consumed by the matching reader render. The
+// arrival shield uses it to absorb the tail of the gesture that caused the
+// jump instead of letting it scroll the freshly mounted lesson.
+let pendingEdgeArrival = null;
+
+function takeEdgeArrival(courseId, file) {
+  const arrival = pendingEdgeArrival;
+  pendingEdgeArrival = null;
+  if (!arrival || arrival.courseId !== courseId || arrival.file !== file) return null;
+  return arrival.edge;
+}
 
 // Write the live position, then drop both references. The order matters: the
 // offset has to be read while the container is still attached. Nothing is
@@ -826,6 +841,7 @@ async function render() {
     readerKeys = null;
   }
   const { path, params } = parseHash();
+  if (!path.startsWith('/read/')) pendingEdgeArrival = null;
   trackRoutePath(path);
   let m;
   if ((m = path.match(/^\/g\/(.+)$/))) return renderGroup(decodeSegment(m[1]));
@@ -3346,7 +3362,92 @@ function syncFigureScrollHints(root) {
   }
 }
 
-function wireEngineContent({ html, restoreY, rememberY, baseUrl, onEdge = null }) {
+// The gesture that triggered an edge jump can keep emitting wheel/touch events
+// after the next lesson mounts. Absorb that tail and pin the fresh container to
+// the edge it opened at until the input stream has been quiet for one window;
+// after release, a deliberate scroll works normally.
+function wireEdgeArrivalShield(scroll, { reader, edge }) {
+  if (!scroll || !edge) return () => {};
+  let guard = edgeInputGuard({ edge, now: Date.now() });
+  let released = false;
+  let timer = 0;
+
+  function pin() {
+    if (released || !scroll.isConnected) return;
+    const paged = reader.dataset.pageMode === 'paged';
+    const target = edgeArrivalOffset({
+      edge: guard.edge,
+      paged,
+      scrollHeight: scroll.scrollHeight,
+      scrollWidth: scroll.scrollWidth,
+      clientHeight: scroll.clientHeight,
+      clientWidth: scroll.clientWidth,
+    });
+    const current = paged ? scroll.scrollLeft : scroll.scrollTop;
+    if (Math.abs(current - target) <= 1) return;
+    const prior = scroll.style.scrollBehavior;
+    scroll.style.scrollBehavior = 'auto';
+    if (paged) scroll.scrollLeft = target;
+    else scroll.scrollTop = target;
+    scroll.style.scrollBehavior = prior;
+  }
+
+  function release() {
+    if (released) return;
+    released = true;
+    clearTimeout(timer);
+    scroll.removeEventListener('wheel', onWheel, true);
+    scroll.removeEventListener('touchmove', onTouchMove, true);
+    scroll.removeEventListener('scroll', onScroll, true);
+  }
+
+  function hold(event) {
+    const now = Date.now();
+    if (!edgeInputGuardActive(guard, now)) {
+      release();
+      return;
+    }
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    guard = holdEdgeInputGuard(guard, now);
+    clearTimeout(timer);
+    timer = setTimeout(release, guard.quietMs);
+    pin();
+  }
+
+  function onWheel(event) {
+    if (event.ctrlKey) return;
+    hold(event);
+  }
+
+  function onTouchMove(event) {
+    hold(event);
+  }
+
+  function onScroll() {
+    if (released) return;
+    if (!edgeInputGuardActive(guard, Date.now())) {
+      release();
+      return;
+    }
+    pin();
+  }
+
+  scroll.addEventListener('wheel', onWheel, { passive: false, capture: true });
+  scroll.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+  scroll.addEventListener('scroll', onScroll, { passive: true, capture: true });
+  timer = setTimeout(release, guard.quietMs);
+  return release;
+}
+
+function wireEngineContent({
+  html,
+  restoreY,
+  rememberY,
+  baseUrl,
+  onEdge = null,
+  arrivalEdge = null,
+}) {
   const reader = document.querySelector('.reader');
   const scroll = document.getElementById('lc-scroll');
   const content = document.getElementById('lc-content');
@@ -3444,6 +3545,9 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl, onEdge = null }
     }
     chrome.toggle();
   });
+  const releaseEdgeShield = arrivalEdge
+    ? wireEdgeArrivalShield(scroll, { reader, edge: arrivalEdge })
+    : null;
   const destroyEdge = onEdge ? wireReaderEdgeScroll(scroll, { reader, onEdge }) : null;
 
   let resizeQueued = false;
@@ -3470,6 +3574,7 @@ function wireEngineContent({ html, restoreY, rememberY, baseUrl, onEdge = null }
   readerChromeDestroy = () => {
     chrome.destroy();
     if (destroyEdge) destroyEdge();
+    if (releaseEdgeShield) releaseEdgeShield();
     window.removeEventListener('resize', onResize);
     window.removeEventListener('orientationchange', onResize);
   };
@@ -3795,6 +3900,8 @@ async function renderReader(id, kind, file) {
   // file://) still goes to the iframe, which may load where fetch could not.
   const loadFailed = !fetched.ok && fetched.status >= 400;
   activeReaderKey = `${id}/${kind}/${file}`;
+  const arrivedEdge = takeEdgeArrival(id, file);
+  const arrivalEdge = isLesson ? arrivedEdge : null;
   const prefs = readerPrefs();
   const groupCoursePosition = groupCourses.findIndex((course) => course.id === id);
   const currentCourseIndex =
@@ -3918,6 +4025,7 @@ async function renderReader(id, kind, file) {
       restoreY: openY,
       rememberY,
       baseUrl: new URL(src, location.href).href,
+      arrivalEdge,
       onEdge: (edge) => {
         if (edgeHandler) edgeHandler(edge);
       },
@@ -4068,6 +4176,11 @@ async function renderReader(id, kind, file) {
   let edgeBusy = false;
   const openLessonAtEdge = (target, open) => {
     if (!target || !target.courseId || !target.file) return;
+    pendingEdgeArrival = {
+      courseId: target.courseId,
+      file: target.file,
+      edge: open === 'end' ? 'end' : 'start',
+    };
     stashRestoreAndGo(
       target.courseId,
       target.file,

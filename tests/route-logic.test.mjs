@@ -8,7 +8,11 @@ import {
   courseStats,
   createRetryLoader,
   decodeSegment,
+  EDGE_SCROLL_QUIET_MS,
   encodeSegment,
+  edgeArrivalOffset,
+  edgeInputGuard,
+  edgeInputGuardActive,
   groupCourseList,
   groupHash,
   groupLessonNav,
@@ -16,6 +20,7 @@ import {
   groupMatchesTag,
   groupResumeTarget,
   groupStats,
+  holdEdgeInputGuard,
   loadLocalProgress,
   readerHash,
   readerEdgeTarget,
@@ -361,6 +366,34 @@ test('readerEdgeTarget ignores non-lessons and malformed targets', () => {
   assert.equal(readerEdgeTarget({ edge: 'end', isLesson: true, next: { file: '02.html' } }).kind, 'finish');
   assert.equal(readerEdgeTarget({ edge: 'start', isLesson: true, prev: { file: '01.html' } }), null);
   assert.equal(readerEdgeTarget({ edge: 'sideways', isLesson: true, prev: next, next }), null);
+});
+
+test('edgeArrivalOffset pins the next lesson to the top and the previous to the bottom', () => {
+  assert.equal(edgeArrivalOffset({ edge: 'start', scrollHeight: 4000, clientHeight: 800 }), 0);
+  assert.equal(edgeArrivalOffset({ edge: 'end', scrollHeight: 4000, clientHeight: 800 }), 3200);
+  assert.equal(
+    edgeArrivalOffset({ edge: 'end', paged: true, scrollWidth: 5000, clientWidth: 700 }),
+    4300,
+  );
+  assert.equal(
+    edgeArrivalOffset({ edge: 'end', scrollHeight: 500, clientHeight: 800 }),
+    0,
+    'a lesson shorter than one screen clamps to zero',
+  );
+});
+
+test('edgeInputGuard absorbs a continuing gesture and releases after quiet', () => {
+  const guard = edgeInputGuard({ edge: 'end', now: 1000 });
+  assert.equal(guard.edge, 'end');
+  assert.equal(guard.quietMs, EDGE_SCROLL_QUIET_MS);
+  assert.equal(edgeInputGuardActive(guard, 1000), true);
+  assert.equal(edgeInputGuardActive(guard, 1000 + EDGE_SCROLL_QUIET_MS - 1), true);
+  assert.equal(edgeInputGuardActive(guard, 1000 + EDGE_SCROLL_QUIET_MS), false);
+
+  const held = holdEdgeInputGuard(guard, 1100);
+  assert.equal(edgeInputGuardActive(held, 1200), true, 'continuing input extends the window');
+  assert.equal(edgeInputGuardActive(held, 1100 + EDGE_SCROLL_QUIET_MS), false);
+  assert.equal(holdEdgeInputGuard(null, 1200), null);
 });
 
 test('group filter helpers match tags and status across member courses', () => {
