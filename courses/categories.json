@@ -1,6 +1,16 @@
 {
   "groups": [
     {
+      "id": "a-marxism-mao",
+      "name": "A 马克思主义与毛泽东思想",
+      "description": "中图法 A4：精读《毛泽东选集》1–5 卷",
+      "order": 0,
+      "color": "mind",
+      "courses": [
+        "mao-selected-works"
+      ]
+    },
+    {
       "id": "b-philosophy-psychology",
       "name": "B 哲学与心理",
       "description": "中图法 B84：认知偏误与心理学七讲",
@@ -722,6 +732,14 @@
         "引导"
       ],
       "summary": "给女朋友拍照：取景、姿势、表情与现场引导"
+    },
+    "mao-selected-works": {
+      "tags": [
+        "毛泽东选集",
+        "思想史",
+        "精读"
+      ],
+      "summary": "按五卷顺序读懂原著、历史语境与方法论"
     }
   }
 }
