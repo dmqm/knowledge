@@ -14,7 +14,8 @@
         "psychology-04-personality",
         "psychology-05-development",
         "psychology-06-clinical",
-        "psychology-07-habits"
+        "psychology-07-habits",
+        "this-is-human-nature"
       ]
     },
     {
@@ -330,6 +331,18 @@
         "心理"
       ],
       "summary": "识别直觉与偏误,在决策前多一秒觉察"
+    },
+    "this-is-human-nature": {
+      "tags": [
+        "人性",
+        "社会心理",
+        "处世"
+      ],
+      "summary": "精读《这就是人性》，分辨经验洞察与过度概括",
+      "related": [
+        "thinking-fast-and-slow",
+        "psychology-02-social-influence"
+      ]
     },
     "product-for-engineers": {
       "tags": [
