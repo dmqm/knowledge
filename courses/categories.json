@@ -3,11 +3,15 @@
     {
       "id": "a-marxism-mao",
       "name": "A 马克思主义与毛泽东思想",
-      "description": "中图法 A4：精读《毛泽东选集》1–5 卷",
+      "description": "中图法 A4：逐卷精读《毛泽东选集》1–5 卷",
       "order": 0,
       "color": "mind",
       "courses": [
-        "mao-selected-works"
+        "mao-selected-works-01",
+        "mao-selected-works-02",
+        "mao-selected-works-03",
+        "mao-selected-works-04",
+        "mao-selected-works-05"
       ]
     },
     {
@@ -232,6 +236,16 @@
       "courses": [
         "framing-eye",
         "her-portrait"
+      ]
+    },
+    {
+      "name": "《毛泽东选集》五卷精读",
+      "courses": [
+        "mao-selected-works-01",
+        "mao-selected-works-02",
+        "mao-selected-works-03",
+        "mao-selected-works-04",
+        "mao-selected-works-05"
       ]
     }
   ],
@@ -733,13 +747,45 @@
       ],
       "summary": "给女朋友拍照：取景、姿势、表情与现场引导"
     },
-    "mao-selected-works": {
+    "mao-selected-works-01": {
       "tags": [
-        "毛泽东选集",
-        "思想史",
-        "精读"
+        "第一卷",
+        "阶级分析",
+        "实践论"
       ],
-      "summary": "按五卷顺序读懂原著、历史语境与方法论"
+      "summary": "第一卷 18 篇：阶级分析、红色政权与两论"
+    },
+    "mao-selected-works-02": {
+      "tags": [
+        "第二卷",
+        "持久战",
+        "新民主主义"
+      ],
+      "summary": "第二卷 40 篇：持久战、统一战线与新民主主义"
+    },
+    "mao-selected-works-03": {
+      "tags": [
+        "第三卷",
+        "整风",
+        "文艺座谈"
+      ],
+      "summary": "第三卷 31 篇：整风、文艺座谈会与联合政府"
+    },
+    "mao-selected-works-04": {
+      "tags": [
+        "第四卷",
+        "解放战争",
+        "党委会"
+      ],
+      "summary": "第四卷 70 篇：解放战争、土改与建国准备"
+    },
+    "mao-selected-works-05": {
+      "tags": [
+        "第五卷",
+        "十大关系",
+        "两类矛盾"
+      ],
+      "summary": "第五卷 70 篇：建国初期、十大关系与两类矛盾"
     }
   }
 }
