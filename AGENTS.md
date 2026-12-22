@@ -11,7 +11,7 @@
 ```powershell
 node server.mjs                        # http://127.0.0.1:4321
 node server.mjs --host 0.0.0.0 --password "xxx"
-node --test                            # 全量:165 个用例,约 7s;node scripts/icons.mjs 重生成 PWA 图标
+node --test                            # 全量:177 个用例,约 9s;node scripts/icons.mjs 重生成 PWA 图标
 node --test tests/store.test.mjs       # 单文件
 node scripts/audit-standard.mjs        # 课程标准:结构/目录/元数据/字数(基线豁免历史欠账)
 node scripts/audit-visuals.mjs         # 图表审计:手绘图覆盖率、缺口、违规、提示
@@ -66,10 +66,11 @@ npx --yes serve dist                   # 本地预览静态版
 2. 要分组就把目录名加进 `courses/categories.json` 的 `groups[].courses`(该文件要提交);
    数组顺序就是合订本的册序与阅读顺序;没登记的落到首页「更多主题」。
    分组按《中国图书馆分类法》(中图法) 组织,**新课程必须归入下列现有分组之一**,追加到该组
-   `courses` 末尾;只有 11 组都不合适时才按中图法基本大类新建组:
+   `courses` 末尾;只有 12 组都不合适时才按中图法基本大类新建组:
 
    | 组 id | 组名 | 中图类 | 范围 |
    | --- | --- | --- | --- |
+   | `a-marxism-mao` | A 马克思主义与毛泽东思想 | A4 | 《毛泽东选集》精读 |
    | `b-philosophy-psychology` | B 哲学与心理 | B84 | 心理学、认知与决策偏误 |
    | `c-society-relationships` | C 社会与关系 | C913.1 | 亲密关系、婚姻与家庭 |
    | `f-economy-finance` | F 经济与金融 | F0/F8 | 经济学、投资、金融与房产 |
