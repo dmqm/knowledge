@@ -42,4 +42,4 @@
 ## Workflow follow-up
 
 - 验收通过后运行 `openspec archive add-course-groups` 更新主 specs（新增 `course-groups`，同步 `course-catalog` 与 `reader-experience`）。
-- 用户确认后再提交并推送 `main`，由 Pages 审计与导出流程发布。
+- 确认后再提交并推送 `main`，由 Pages 审计与导出流程发布。

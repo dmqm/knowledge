@@ -2,7 +2,7 @@
 
 ## 1. 准备与基线
 
-- [x] 1.1 确认 `teach` 技能可用：用 `skill` 工具加载 `teach`；若注册表不可用，读取 `C:\Users\admin\.agents\skills\teach\SKILL.md` 并确认步骤可执行。验证：能完整拿到该技能的操作流程
+- [x] 1.1 确认 `teach` 技能可用：用 `skill` 工具加载 `teach`；若注册表不可用，读取 `~/.agents/skills/teach/SKILL.md` 并确认步骤可执行。验证：能完整拿到该技能的操作流程
 - [x] 1.2 记录门户基线：在仓库根运行 `node --test`，确认全部用例通过；运行 `node server.mjs` 冒烟后停止。验证：测试退出码 0，首页可访问
 - [x] 1.3 准备内容核验命令（讲数 / 单讲字数 / SVG 数量 / 外链清单），在现有课程上试跑。验证：统计结果与已知数据一致（如 `thinking-fast-and-slow` 为 14 讲）
 

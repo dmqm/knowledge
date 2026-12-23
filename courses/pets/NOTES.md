@@ -1,6 +1,6 @@
 # 宠物课工作笔记（NOTES.md）
 
-**格式基线（2026-12-11 确认）：本课程采用「现有 teach 讲义格式」产出，即自包含 HTML 文件 + `../assets/style.css` 共享样式 + 可选内联 SVG，不采用 `reflow-reader` 计划的「内容与版式分离」新格式。** 理由有三条：一、`openspec/changes/reflow-reader/` 目前只有 proposal / design / tasks，`tasks.md` 全部未勾选，仓库里还没有 `lib/content-contract.mjs`，也没有任何 `lc-lesson v1` 标记的讲义；新格式的判定器、净化器、迁移脚本都尚未存在。二、`teach` 技能（`C:\Users\admin\.agents\skills\teach\`）当前约定的就是「自包含 HTML 讲义」，本课程按技能现状产出才能被门户直接扫描、被静态导出直接复制。三、`proposal.md` 已写明：新格式若先落地则按新格式，否则按现有格式产出并纳入 `reflow-reader` 的存量迁移批次。因此本课是**存量课程**，等 `reflow-reader` 落地后与其余 20 门课同批迁移；迁移责任不在本课程。
+**格式基线（2026-12-11 确认）：本课程采用「现有 teach 讲义格式」产出，即自包含 HTML 文件 + `../assets/style.css` 共享样式 + 可选内联 SVG，不采用 `reflow-reader` 计划的「内容与版式分离」新格式。** 理由有三条：一、`openspec/changes/reflow-reader/` 目前只有 proposal / design / tasks，`tasks.md` 全部未勾选，仓库里还没有 `lib/content-contract.mjs`，也没有任何 `lc-lesson v1` 标记的讲义；新格式的判定器、净化器、迁移脚本都尚未存在。二、`teach` 技能（`~/.agents/skills/teach/`）当前约定的就是「自包含 HTML 讲义」，本课程按技能现状产出才能被门户直接扫描、被静态导出直接复制。三、`proposal.md` 已写明：新格式若先落地则按新格式，否则按现有格式产出并纳入 `reflow-reader` 的存量迁移批次。因此本课是**存量课程**，等 `reflow-reader` 落地后与其余 20 门课同批迁移；迁移责任不在本课程。
 
 ## 术语约定
 

@@ -35,4 +35,4 @@
 
 ## Workflow follow-up
 
-- 用户确认后 push `main`，由 Pages workflow 自动导出发布。
+- 确认后 push `main`，由 Pages workflow 自动导出发布。

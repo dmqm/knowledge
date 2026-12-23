@@ -125,5 +125,5 @@
 
 ## Workflow follow-up
 
-- 交付期内不 push：等用户确认后随 `main` push 发布 Pages。
+- 交付期内不 push：等确认后随 `main` push 发布 Pages。
 - 归档 change 前跑 `openspec validate add-psychology-series --strict`。

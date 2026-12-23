@@ -21,7 +21,7 @@
 
 ## 4. 集成验收
 
-- [x] 4.1 逐讲机械校验：23 讲各含 1 个练习块、3 个 `<details>`、≥2 个 `<svg>`、正文 3000–8000 字；验收：写一次性 `node -e` 检查脚本跑出 23/23 通过，输出落 `AppData\Local\Temp\opencode\20261211-photography-depth\verify.txt`
+- [x] 4.1 逐讲机械校验：23 讲各含 1 个练习块、3 个 `<details>`、≥2 个 `<svg>`、正文 3000–8000 字；验收：写一次性 `node -e` 检查脚本跑出 23/23 通过，输出落 `%TEMP%\opencode\20261211-photography-depth\verify.txt`
 - [x] 4.2 段落级重复筛查（连续三句以上相似）；验收：脚本输出无三讲以上重复段落，命中项已改写
 - [x] 4.3 跑 `node --test` 与 `node scripts/export.mjs`；验收：测试全绿、导出无异常，`dist/` 中新增图片可见
 - [x] 4.4 跑 `openspec validate deepen-photography-course --strict`；验收：退出码 0

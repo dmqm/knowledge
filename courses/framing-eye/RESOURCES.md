@@ -17,7 +17,7 @@
 - **[国际摄影中心 ICP](https://www.icp.org/)**（[展览](https://www.icp.org/exhibitions)）
   —— 看整组照片的编排与距离变化。
 
-### 你手上的两台机（官方规格，一手来源）
+### 本课的两台示例机（官方规格，一手来源）
 
 - **[Apple — iPhone Air 技术规格](https://support.apple.com/zh-cn/125092)** · **[Apple 中国 — iPhone Air](https://www.apple.com.cn/iphone-air/)**
   —— 26 mm 单摄、2× 裁切 52 mm、无超广角/长焦；夜景模式与智能 HDR。

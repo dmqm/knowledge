@@ -49,5 +49,5 @@
 
 ## Workflow follow-up
 
-- 用户确认交付后归档本 change（`openspec archive add-rsi-course`）。
+- 确认交付后归档本 change（`openspec archive add-rsi-course`）。
 - 归档后按 `openspec validate --strict` 复查 `rsi-curriculum` spec 是否进入主 spec。

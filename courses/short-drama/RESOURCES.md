@@ -1,6 +1,6 @@
 # 短剧制作资源清单（RESOURCES.md）
 
-本课所有关键结论、数字与外链都从下面这些来源推出，不凭印象写。每条注明**标题、URL、对应讲次、核实日期、证据层级**与用途。所有 URL 于 **2026-12-11** 用 PowerShell `Invoke-WebRequest` 逐条实测（先 HEAD，失败或需确认正文时改 GET，桌面浏览器 UA），只保留返回 2xx 且能打开正文的条目；4xx/5xx、连接失败与反爬挑战页一律不收录。实测状态码清单见 `C:\Users\admin\AppData\Local\Temp\opencode\short-drama-links-p0.txt`。
+本课所有关键结论、数字与外链都从下面这些来源推出，不凭印象写。每条注明**标题、URL、对应讲次、核实日期、证据层级**与用途。所有 URL 于 **2026-12-11** 用 PowerShell `Invoke-WebRequest` 逐条实测（先 HEAD，失败或需确认正文时改 GET，桌面浏览器 UA），只保留返回 2xx 且能打开正文的条目；4xx/5xx、连接失败与反爬挑战页一律不收录。实测状态码清单见 `%TEMP%\opencode\short-drama-links-p0.txt`。
 
 证据层级只有五档，正文引用时按这五档标注：
 

@@ -8,7 +8,7 @@
 - 仓库实测（2026-12-11）：20 门课有 `lessons/`，讲义正文 224 个 HTML、`reference/` 44 个，合计 **268 个待迁移文件**（proposal 的「约 300 讲」按此实数执行）。`node --test` 现状 **74 用例全绿**。
 - 现阅读器是「加壳」：父页渲染 chrome，讲义以同源 iframe 加载；字号靠 `body.style.zoom`、行距/页宽靠注入 `<style id="lc-reader-prefs">`、主题靠把 `data-theme` 写进 iframe 文档（`syncReaderTheme`）、讲义自带 chrome 靠注入 `lc-embed` 样式隐藏。所有手段都是**事后打补丁**，这是无法统一排版的根因。
 - 讲义实态（抽样 photography / thinking-fast-and-slow）：每课独立 `assets/style.css`，正文里混着 `kicker`/`lede`/`toc`/`card`/`pill` 等私有类、内联 SVG 引用课程样式里的 `.s-rule`/`.f-wash` 等类、`<picture>` 外链课程内图片、讲间相对链接。内容本身语义化程度高，**可机械剥离**。
-- teach 技能（`C:\Users\admin\.agents\skills\teach\SKILL.md`）约定「每课一个自含 HTML + 共享 workspace 样式表」——新契约要改的正是这一条。
+- teach 技能（`~/.agents/skills/teach/SKILL.md`）约定「每课一个自含 HTML + 共享 workspace 样式表」——新契约要改的正是这一条。
 - 硬约束（不可协商，后文不再重复论证）：零第三方依赖；服务器与静态导出行为一致；移动端优先；`public/index.html` 四个绝对路径锚点不动；现有 74 用例口径不放松。
 
 ## Goals / Non-Goals
@@ -82,7 +82,7 @@
 - **翻页模式**：双模式并存，用户可选、记忆在偏好里。
   - **滚动（默认）**：移动端优先，保留 iOS 动量滚动与地址栏收缩行为；沿用现有 `READER_RESTORE_KEY` 滚动恢复机制（从 iframe 内滚动改为容器滚动，机制不变）。
   - **左右翻页（paged，opt-in）**：纯 CSS 多栏方案——内容容器定高 `100dvh − chrome`，`column-width: <容器宽>`，横向 scroll-snap `mandatory` 对齐栏边界；`figure/table/svg/dl` 设 `break-inside: avoid`。无 JS 分页、无 DOM 切割。已知局限：极高图或超宽表在栏内溢出时该讲自动退回滚动模式（按讲记忆一次即可，不做复杂检测）。
-  - 被否：**JS 按屏切块**——图表/SVG 高度不确定，测量脆弱、维护贵；**只做滚动**——用户明确要「翻页感」；**只做分栏**——移动端长文体验倒退。
+  - 被否：**JS 按屏切块**——图表/SVG 高度不确定，测量脆弱、维护贵；**只做滚动**——需求要「翻页感」；**只做分栏**——移动端长文体验倒退。
 - **主题体系**：现有 `data-theme`（light/dark，写在 `<html>`，控制全站）**不动**；阅读器新增 `data-paper` 属性写在阅读容器上，取值 `auto | warm | sepia | dark`：`auto` 跟随全局主题；`warm` 暖白纸、`sepia` 米色护眼、`dark` 纯夜。纸张色板由 `styles.css` 变量定义，SVG 辅助类与 `currentColor` 自动跟随——这正是「内容不带版式」换来的主题自由度。已有七分组色 token 词汇表（`wealth/economy/…`）不新增颜色常量进 `app.js`（遵守 AGENTS 约定）。
 - **chrome 自动隐藏**：阅读器顶/底栏在向下滚动或 2.5s 无交互后淡出，向上滚动或点击正文中央唤回；文本选区激活期间 MUST NOT 隐藏（避免挡住选择手柄）。点击两侧边缘 = 前/后翻页（paged 模式下）。
 - **偏好升级**：沿用现有迁移模式——同一个 `lc:reader-prefs` 键内加 `v: 2`：
@@ -119,7 +119,7 @@
 
 **选型**：
 
-- **改哪些文件**（`C:\Users\admin\.agents\skills\teach\`）：
+- **改哪些文件**（`~/.agents/skills/teach/`）：
   1. 新增 `LESSON-CONTENT-FORMAT.md`：与既有 `MISSION-FORMAT.md`/`LEARNING-RECORD-FORMAT.md` 同族，内容 = Decision 1 的契约全文（标记、白名单、角色类与 SVG 词汇表、示例骨架、validator 用法）。teach 产出讲义时的唯一格式权威。
   2. 修改 `SKILL.md`：`## Lessons` 节——「single self-contained HTML」改为「正文片段，格式见 LESSON-CONTENT-FORMAT.md；排版由学习门户阅读器接管，讲义 MUST NOT 携带样式」；`## Assets` 节——「共享样式表是每个 workspace 的第一个组件」整段作废，改为「`assets/` 只放图片与媒体组件；样式与排版属于阅读器，不属于 workspace」。
   3. `reference/*.html` 的约定随 LESSON-CONTENT-FORMAT.md 同步（同一契约、同一标记）。
@@ -131,7 +131,7 @@
 - **只改 SKILL.md 不加 FORMAT 文件**：契约细节（白名单、SVG 词汇表）塞进 SKILL.md 会让技能主体膨胀，且与现有 `*-FORMAT.md` 的组织惯例相悖。
 - **让 teach 继续产自含 HTML、门户侧再转换**：每讲都要多一道转换、两份格式真相，长期必漂移。
 
-**对迁移/回滚的影响**：teach 技能是 `C:\Users\admin\.agents\` 下的独立资产，不进本仓库 git；其更新与仓库内迁移解耦，任一侧先/后落地都不阻塞另一侧。回滚 = 恢复 SKILL.md 原文与删除新 FORMAT 文件，无数据面影响。
+**对迁移/回滚的影响**：teach 技能是 `~/.agents/` 下的独立资产，不进本仓库 git；其更新与仓库内迁移解耦，任一侧先/后落地都不阻塞另一侧。回滚 = 恢复 SKILL.md 原文与删除新 FORMAT 文件，无数据面影响。
 
 ### Decision 5：书架封面 —— 前端运行时生成式排版封面
 

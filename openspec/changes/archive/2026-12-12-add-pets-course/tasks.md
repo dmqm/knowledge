@@ -50,6 +50,6 @@
 
 ## Workflow follow-up
 
-- 用户确认交付后归档本 change（`openspec archive add-pets-course`）。
+- 确认交付后归档本 change（`openspec archive add-pets-course`）。
 - 归档后按 `openspec validate --strict` 复查 `pets-curriculum` spec 是否进入主 spec。
 - 若 `reflow-reader` 在本课程之后落地，将 `courses/pets/` 纳入其存量迁移批次。

@@ -44,5 +44,5 @@
 
 ## Workflow follow-up
 
-- 用户确认交付后再归档本 change（`openspec archive deepen-photography-course`）。
+- 确认交付后再归档本 change（`openspec archive deepen-photography-course`）。
 - 归档后按 `openspec validate --strict` 复查 spec 是否随归档进入主 spec。

@@ -47,4 +47,4 @@
 ## Workflow follow-up
 
 - 完成 review 后运行 `openspec validate add-sleep-health-course --strict`，通过后再归档变更。
-- 交付期内不 push；等用户确认后随 `main` push 发布 Pages。
+- 交付期内不 push；等确认后随 `main` push 发布 Pages。

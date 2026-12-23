@@ -2,7 +2,7 @@
 
 ## Context
 
-门户的课程内容约定见 `C:\Users\admin\knowledge\AGENTS.md`：内容只能由 agent 用 `teach` 技能生成，不放 `public/index.html` 的绝对路径锚点，不新增依赖；课程被 `lib/scan.mjs` 自动收录，`scripts/export.mjs` 按同一套规则导出静态版。已有同类先例：`courses/pets/`（12 讲 + 2 份速查）与 `courses/glucose-revolution/`（8 讲 + 2 份速查），其 OpenSpec 能力分别落在 `pets-curriculum`、`course-catalog`。
+门户的课程内容约定见 `~/knowledge\AGENTS.md`：内容只能由 agent 用 `teach` 技能生成，不放 `public/index.html` 的绝对路径锚点，不新增依赖；课程被 `lib/scan.mjs` 自动收录，`scripts/export.mjs` 按同一套规则导出静态版。已有同类先例：`courses/pets/`（12 讲 + 2 份速查）与 `courses/glucose-revolution/`（8 讲 + 2 份速查），其 OpenSpec 能力分别落在 `pets-curriculum`、`course-catalog`。
 
 本变更不触碰服务端与前端代码。设计要回答的只有一件事：这门课怎么组织内容、怎么保证证据与安全边界，以及怎么被门户正确收录。
 

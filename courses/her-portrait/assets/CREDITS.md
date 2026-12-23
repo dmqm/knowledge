@@ -1,4 +1,4 @@
-# 拍她：给女朋友拍照的摄影师视角 · 图片来源与署名
+# 拍她：日常人像的摄影师视角 · 图片来源与署名
 
 本课程所有真实照片均为**公有领域（Public domain）或 CC0** 作品，取自 Wikimedia Commons、美国大都会艺术博物馆 Open Access 与既有摄影课已核验资产。
 每张注明作者、作品、年份、许可与原始页面；`assets/img/opt/` 为课程实际引用的派生尺寸（640 / 1000 webp 与 jpg 兜底），`assets/img/_originals/` 保留下载原件。

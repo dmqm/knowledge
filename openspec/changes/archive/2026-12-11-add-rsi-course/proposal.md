@@ -2,7 +2,7 @@
 
 ## Why
 
-用户持续关注 RSI（Recursive Self-Improvement，递归自我改进），已产出一份 9052 字、63 个来源逐条实测的调研 memo（`C:\Users\admin\AppData\Local\Temp\opencode\rsi-research\memo.md`），结论是这一主题足以支撑「整本书深度」的课程。knowledge 门户现有 13 门课，但没有覆盖 AI 前沿方向的课程；2025–2026 正是 RSI 从论文概念进入工程实践（AlphaEvolve、DGM、GEPA、SEAL、自动化 AI 研发）的时间窗，现在把调研沉淀成课，比继续散落在会话里更有价值。
+课程缘起是 RSI（Recursive Self-Improvement，递归自我改进）：已产出一份 9052 字、63 个来源逐条实测的调研 memo，结论是这一主题足以支撑「整本书深度」的课程。knowledge 门户现有 13 门课，但没有覆盖 AI 前沿方向的课程；2025–2026 正是 RSI 从论文概念进入工程实践（AlphaEvolve、DGM、GEPA、SEAL、自动化 AI 研发）的时间窗，现在把调研沉淀成课，比继续散落在会话里更有价值。
 
 ## What Changes
 

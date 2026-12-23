@@ -2,7 +2,7 @@
 
 ## 1. 骨架与材料（P0 准备）
 
-- [x] 1.1 确认讲义格式基线：查看 `openspec status --change reflow-reader --json` 与 `C:\Users\admin\.agents\skills\teach\SKILL.md`，决定本课按当前自包含 HTML 旧格式还是新格式产出，并把结论与理由写进 `courses/ai-novel-writing/NOTES.md`；验收：`NOTES.md` 首段明确写出所选格式、依据的 change 状态与 `teach` 约定版本
+- [x] 1.1 确认讲义格式基线：查看 `openspec status --change reflow-reader --json` 与 `~/.agents/skills/teach/SKILL.md`，决定本课按当前自包含 HTML 旧格式还是新格式产出，并把结论与理由写进 `courses/ai-novel-writing/NOTES.md`；验收：`NOTES.md` 首段明确写出所选格式、依据的 change 状态与 `teach` 约定版本
 - [x] 1.2 新建 `courses/ai-novel-writing/` 并写 `MISSION.md`（标题「AI 小说写作：从构思到成稿的实战流水线」，含 Why / Success looks like / Constraints / Out of scope 四部分；Out of scope 写明「不提供法律意见、不教规避检测、不承诺可出版」）；验收：`Select-String -Path courses/ai-novel-writing/MISSION.md -Pattern "Why","Success looks like","Constraints","Out of scope","法律意见"` 五条均命中
 - [x] 1.3 写 `RESOURCES.md`：按 12 讲列出来源（模型官方文档与评测、出版/版权机构规范、写作手艺经典、可信社区实践），每条含标题、URL、核实日期、对应讲次与证据层级；验收：条目数 ≥ 36，每讲 ≥ 3 条，`Select-String -Pattern "https?://"` 命中数与条目数一致
 - [x] 1.4 用 `teach` 生成 `reference/0001-prompt-workflow-cheatsheet.html`（提示词结构、全流程步骤、常见故障与改写方向）与 `reference/0002-revision-checklist.html`（结构/场景/句子/文字四层改稿清单）；验收：两文件存在、各含内联 SVG ≥ 1 且无硬编码颜色、断网可打开、清单条目 ≥ 20
@@ -48,6 +48,6 @@
 
 ## Workflow follow-up
 
-- 用户确认交付后归档本 change（`openspec archive add-ai-novel-writing-course`）。
+- 确认交付后归档本 change（`openspec archive add-ai-novel-writing-course`）。
 - 归档后按 `openspec validate --strict` 复查 `ai-novel-writing-curriculum` spec 是否进入主 spec。
 - 若 `reflow-reader` 的批量迁移在本课之后落地，将 `courses/ai-novel-writing/` 纳入其迁移批次。

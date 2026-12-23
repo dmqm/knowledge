@@ -14,7 +14,7 @@
 - [x] 2.2 生成 `lessons/0013-rlvr-verifier-to-gradient.html`：验证器如何进梯度、可验证奖励的可行域、「RLVR 是否扩展能力」两派证据并列；开头一段「接第 4、5 讲」；验收：正文 ≥3000 字、内联 SVG ≥1 且只用 `currentColor`/CSS 变量、尾页三题带解析，正文中不出现「反向传播」「分布式训练」的展开式讲解（检索命中处须为「本讲不涉及」一句）
 - [x] 2.3 生成 `lessons/0015-verifier-engineering-1.html`：从模糊目标到可执行评分器（单测、property-based、held-out、金标集、LLM-as-judge 校准与偏差），给出一段可跑的评分器骨架；验收：正文 ≥3000 字、含一段 Python 评分器代码块、回链 `reference/0003` 的 `#l0`/`#l1` 锚点存在
 - [x] 2.4 复核 2.1–2.3 的外链与数字：验收：逐条 `Invoke-WebRequest -Method Head`（失败再 GET）实测并记录状态码与日期；数字回一手来源，无法核实的成本数字不写
-- [x] 2.5 写 `learning-records/0003-deepen-decisions.md`：记录扩写决策、P1 后的反馈闸门、待验证假设（含「用户是否愿意装 API 跑 L0/L1」）；验收：文件存在且含「未验证假设」与「反馈条件」两节
+- [x] 2.5 写 `learning-records/0003-deepen-decisions.md`：记录扩写决策、P1 后的反馈闸门、待验证假设（含「读者是否愿意装 API 跑 L0/L1」）；验收：文件存在且含「未验证假设」与「反馈条件」两节
 - [x] 2.6 P1 批验收：`node scripts/migrate-lesson.mjs --check --course rsi`、`node scripts/export.mjs` 与 `node --test`；验收：三条命令退出码均 0，测试全通过（基线 112 个用例，不减少）
 
 ## 3. P2：0014 推理时自我改进 + 0016 验证器工程（二）
@@ -46,5 +46,5 @@
 
 ## Workflow follow-up
 
-- 用户确认交付后再归档本 change（`openspec archive deepen-rsi-course`）。
+- 确认交付后再归档本 change（`openspec archive deepen-rsi-course`）。
 - 归档后按 `openspec validate --strict` 复查 spec 是否随归档进入主 spec。

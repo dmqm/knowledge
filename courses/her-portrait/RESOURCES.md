@@ -1,4 +1,4 @@
-# 拍她：给女朋友拍照的摄影师视角 Resources
+# 拍她：日常人像的摄影师视角 Resources
 
 > 链接沿用《日常摄影实践》已实测可达的来源（2026-10-16 核验）；新增图片来源经 Wikimedia Commons API 与 Met Collection API 于 2026-12-17 核验许可（PD / CC0）与文件下载（HTTP 200），逐张记录在 `assets/CREDITS.md`。本机打不开 `wikipedia.org`、`reddit.com`；`metmuseum.org` 页面可能返回 429，元数据与图片以 `collectionapi.metmuseum.org` 为准。
 
@@ -17,7 +17,7 @@
 - **[国际摄影中心 ICP](https://www.icp.org/)**（[展览](https://www.icp.org/exhibitions)）
   —— 看完整的人像/纪实展览如何组成叙事。
 
-### 你手上的两台机（官方规格，一手来源）
+### 本课的两台示例机（官方规格，一手来源）
 
 - **[Apple — iPhone Air 技术规格](https://support.apple.com/zh-cn/125092)**
   —— 单摄 26 mm、2× 裁切 52 mm、新一代人像与摄影风格；本课涉及功能与限制以此为准。

@@ -26,7 +26,7 @@ P3 四讲的实测结果（正文汉字数不含 HTML 标签）：
 
 1. **字数**：`node -e "…"` 统计 0009–0012，结果 3720 / 3678 / 3928 / 3929，均在区间内。
 2. **颜色与 JS**：对四讲执行 `Select-String '#[0-9a-fA-F]{3,8}\b|rgb\(|rgba\(|<script'`，0 命中。
-3. **外链实测**：抽取四讲全部 `http(s)` URL，去重后 17 条，逐条 `Invoke-WebRequest`（HEAD 失败改 GET），全部返回 200；清单写在 `C:\Users\admin\AppData\Local\Temp\opencode\short-drama-links-p3.txt`。
+3. **外链实测**：抽取四讲全部 `http(s)` URL，去重后 17 条，逐条 `Invoke-WebRequest`（HEAD 失败改 GET），全部返回 200；清单写在 `%TEMP%\opencode\short-drama-links-p3.txt`。
 4. **导出与测试**：`node scripts/export.mjs` 退出码 0（24 个主题 / 271 篇讲义），`dist/files/short-drama/lessons` 下为 12 个 html；`node --test` 退出码 0（74 通过、0 失败）。
 5. **口径收口**：`MISSION.md` 写明 12 讲；`RESOURCES.md` 覆盖第 1–12 讲；`categories.json` 在「影视与创作」组登记 `short-drama`；课程目录内检索「12 讲」有命中，检索未完成标记（如「以后再补」「此处省略」）0 命中（`.LESSON-SPEC.md` 第 13 条的示例词已改成同义表述，保留原意）。
 6. **结构核对**：12 个 lesson 文件编号 0001–0012 连续，每讲含 `<svg`、`viewBox="0 0 420`、`.ask`、`.foot`。

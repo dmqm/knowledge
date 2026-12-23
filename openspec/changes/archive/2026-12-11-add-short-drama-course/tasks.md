@@ -51,6 +51,6 @@
 
 ## Workflow follow-up
 
-- 用户确认交付后归档本 change（`openspec archive add-short-drama-course`）。
+- 确认交付后归档本 change（`openspec archive add-short-drama-course`）。
 - 归档后按 `openspec validate --strict` 复查 `short-drama-curriculum` spec 是否进入主 spec。
 - 若 `reflow-reader` 在本课程之后落地，将 `courses/short-drama/` 纳入其存量迁移批次。

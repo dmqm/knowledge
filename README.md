@@ -1,6 +1,6 @@
 # 拾页 · Shiye
 
-一个**本地、手机友好**的阅读器：把你用 [`teach`](../../.agents/skills/teach) 技能产出的多个教学
+一个**本地、手机友好**的阅读器：把你用 `teach` 技能产出的多个教学
 workspace 聚合到一个入口，在 iPhone（Safari）上随手翻开、按图读完。
 
 - 纯 **Node.js**，零第三方依赖（用内置 `http`）。
@@ -16,7 +16,7 @@ workspace 聚合到一个入口，在 iPhone（Safari）上随手翻开、按图
 ## 快速开始
 
 ```powershell
-# 在本目录（C:\Users\admin\knowledge）下
+# 在本目录（knowledge/）下
 node server.mjs
 ```
 
@@ -112,7 +112,7 @@ Pages 构建会依次跑测试、三项审计，任何一步失败都不会发�
 
 ```powershell
 # 在 OpenCode 中把工作目录切到某个主题目录，然后运行 /teach
-# 例如： C:\Users\admin\knowledge\courses\rust
+# 例如： knowledge\courses\rust
 ```
 
 `teach` 会写入 `MISSION.md`、`lessons/*.html`、`reference/*.html`、`learning-records/*.md`

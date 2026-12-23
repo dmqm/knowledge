@@ -22,7 +22,7 @@
 
 - [x] 4.1 新建 `scripts/migrate-lesson.mjs`：`--course/--all/--dry-run/--check` 四旗标；含字数守恒断言（≥98%）与相对链接存在断言；幂等。验证：对 photography `--dry-run` 产出报告，`--check` 对未迁移文件退出非零
 - [x] 4.2 试点迁移 photography（lessons + reference 全部文件）：三条验收命令（`--check --course photography` 归零、`node --test` 全绿、`node scripts/export.mjs` 成功）+ 抽 2 讲 × 双端（手机/桌面）× 双纸（warm/dark）× 双模式（scroll/paged）目检。验证：命令退出码全 0，目检通过后该批独立 commit
-- [x] 4.3 teach 约定更新（`C:\Users\admin\.agents\skills\teach\`）：新增 `LESSON-CONTENT-FORMAT.md`（契约全文），`SKILL.md` 的 Lessons/Assets 两节改为「讲义为正文片段、不携带样式」，经 skill-creator 更新并核对 `.skill-lock.json`。验证：按新约定手写一篇最小示例讲义并通过 `--check`
+- [x] 4.3 teach 约定更新（`~/.agents/skills/teach/`）：新增 `LESSON-CONTENT-FORMAT.md`（契约全文），`SKILL.md` 的 Lessons/Assets 两节改为「讲义为正文片段、不携带样式」，经 skill-creator 更新并核对 `.skill-lock.json`。验证：按新约定手写一篇最小示例讲义并通过 `--check`
 
 ## 5. 批量迁移（Phase 2，批次 1–7，每批 ≤3 门课，在读优先排序）
 

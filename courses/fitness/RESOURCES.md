@@ -1,6 +1,6 @@
 # 健身锻炼（减脂塑形）Resources
 
-本清单只收录核查日（2026-12-12）实测可达、且与课程结论直接相关的高信任来源。链接核查记录见课程回执与 `C:\Users\admin\AppData\Local\Temp\opencode\fitness-course\links.txt`。证据分级：专业学会立场文件 / 指南 > 系统综述与同行评议研究 > 小样本试验 > 经验或厂商主张。
+本清单只收录核查日（2026-12-12）实测可达、且与课程结论直接相关的高信任来源。链接核查记录见课程回执与 `%TEMP%\opencode\fitness-course\links.txt`。证据分级：专业学会立场文件 / 指南 > 系统综述与同行评议研究 > 小样本试验 > 经验或厂商主张。
 
 ## Knowledge
 

@@ -98,7 +98,7 @@ npx --yes serve dist                   # 本地预览静态版
    --course <id>`),CI 会强制跑测试 + 三项审计。`scripts/standard-baseline.json` 只豁免
    历史课程已存在的字数/reference/learning-records 欠账,基线只减不增,新课程与新讲义
    永远不在豁免内;`--update-baseline` 只能清理过期条目。
-6. `teach` / `show-me` 不在技能默认列表,装在 `C:\Users\admin\.agents\skills\` 下。
+6. `teach` / `show-me` 不在技能默认列表,装在 `~/.agents/skills/` 下。
 
 `courses/categories.json` 是全部课程元数据的唯一入口(该文件要提交),新字段全部可选,
 旧版只有 `groups[].name/courses` 的文件继续可用:

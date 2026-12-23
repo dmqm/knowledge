@@ -12,7 +12,7 @@
 - [x] 2.2 用 Pillow 生成每张 `-640.webp`（≤120 KB）、`-1000.webp`（≤120 KB）与 `.jpg`（长边 1280、≤250 KB），保留 `_originals`；校验尺寸与体积
 - [x] 2.3 在两门课中按讲引用照片（每讲至少 1 个真实案例图或裁切对照，同一作品引用不超过 2 讲），`figcaption` 写清作者、年份与读法。验证：全量讲义的 `<img>` 均有 alt、CREDITS 覆盖 100%
 
-## 3. 《拍她：给女朋友拍照的摄影师视角》（her-portrait，13 讲）
+## 3. 《拍她：日常人像的摄影师视角》（her-portrait，13 讲）
 
 - [x] 3.1 模块一（0001 摄影师视角、0002 开拍前、0003 穿搭妆发与配色）
 - [x] 3.2 模块二（0004 现场用光、0005 取景 I、0006 取景 II）
@@ -39,4 +39,4 @@
 
 ## Workflow follow-up
 
-- 用户确认后提交并 push，由 Pages workflow 发布；归档 change：`openspec archive add-photographer-perspective-courses`。
+- 确认后提交并 push，由 Pages workflow 发布；归档 change：`openspec archive add-photographer-perspective-courses`。

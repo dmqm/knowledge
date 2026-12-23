@@ -1,6 +1,6 @@
 # 短剧课工作笔记（NOTES.md）
 
-**格式基线（2026-12-11 确认）：本课程采用「现有 teach 讲义格式」产出，即自包含 HTML + `../assets/style.css` 共享样式 + 内联 SVG、零 JavaScript，不采用 `reflow-reader` 计划的「内容与版式分离」新格式。** 理由有四条：一、`openspec/changes/reflow-reader/` 仍未完成（`tasks.md` 的第 7、22 项未勾选），仓库中没有可用的新格式判定器与净化器，也没有任何带 `lc-lesson v1` 标记的讲义；二、仓库既有的全部课程都是自包含 HTML，`lib/scan.mjs`、`scripts/export.mjs` 与门户阅读器都按这个形态工作，新课程照现有形态产出才能被直接扫描、导出、离线打开；三、`teach` 技能（`C:\Users\admin\.agents\skills\teach\`）当前约定就是「自包含 HTML 讲义 + 共享 `assets/`」，内容由技能流程产出是仓库硬约束；四、`openspec/changes/add-short-drama-course/proposal.md` 已写明协调条款——新格式若先落地则按新格式，否则按现有格式产出并纳入 `reflow-reader` 的存量迁移批次。因此本课是**存量课程**，迁移责任不在本课程。
+**格式基线（2026-12-11 确认）：本课程采用「现有 teach 讲义格式」产出，即自包含 HTML + `../assets/style.css` 共享样式 + 内联 SVG、零 JavaScript，不采用 `reflow-reader` 计划的「内容与版式分离」新格式。** 理由有四条：一、`openspec/changes/reflow-reader/` 仍未完成（`tasks.md` 的第 7、22 项未勾选），仓库中没有可用的新格式判定器与净化器，也没有任何带 `lc-lesson v1` 标记的讲义；二、仓库既有的全部课程都是自包含 HTML，`lib/scan.mjs`、`scripts/export.mjs` 与门户阅读器都按这个形态工作，新课程照现有形态产出才能被直接扫描、导出、离线打开；三、`teach` 技能（`~/.agents/skills/teach/`）当前约定就是「自包含 HTML 讲义 + 共享 `assets/`」，内容由技能流程产出是仓库硬约束；四、`openspec/changes/add-short-drama-course/proposal.md` 已写明协调条款——新格式若先落地则按新格式，否则按现有格式产出并纳入 `reflow-reader` 的存量迁移批次。因此本课是**存量课程**，迁移责任不在本课程。
 
 ## 术语约定
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-见 `proposal.md`。现状要点（实测，file:line 见 `C:\Users\admin\AppData\Local\Temp\opencode\reader-audit\findings.md`）：
+见 `proposal.md`。现状要点（实测，file:line 见 `%TEMP%\opencode\reader-audit\findings.md`）：
 
 - 路由只有三种：`#/c/<id>`（课程页）、`#/read/<id>/<kind>/<file>`（阅读页，由 `public/route-logic.js` 的 `readerHash()` 生成）、`#/search`。书架卡写死 `#/c/<id>`（`app.js:936-938`）。
 - 服务器课程列表只输出 `lastLesson`，没有 `firstLesson`，也没有 `lessons`（`lib/scan.mjs:630-653`）；静态首页列表带 `lessons`（文件名数组）。
@@ -48,7 +48,7 @@
 - 阅读器新增「课程信息」按钮 → `#/c/<id>`。
 - 课程页的「返回阅读」与相关课程点击 → `resumeFile()` 生成的阅读 hash，位置由 `lc:last-read.y` 恢复。
 
-- 理由：用户明确「目录页没价值」，返回不该再落到目录；但目录页的 mission/参考/学习记录必须还有入口，所以降级为按钮。
+- 理由：目录页价值有限，返回不该再落到目录；但目录页的 mission/参考/学习记录必须还有入口，所以降级为按钮。
 - 备选：把课程信息做成阅读器抽屉——要搬 mission/参考/学习记录三块渲染逻辑，超出本轮范围。
 
 ### 4. chrome 只按滚动方向显隐

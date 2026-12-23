@@ -2,7 +2,7 @@
 
 ## Context
 
-第一版单门 `mao-selected-works` 12 讲已通过全量审计与测试，但用户指出「12 讲完全不够，这是五本书」。现有 portal 的课程组与系列机制（`course-groups`、`series[]`、跨册连续阅读）正好支持把五卷做成五门课。本次只重排内容与元数据，不改代码路径。
+第一版单门 `mao-selected-works` 12 讲已通过全量审计与测试，但 12 讲的体量被判断为完全不够覆盖五本书。现有 portal 的课程组与系列机制（`course-groups`、`series[]`、跨册连续阅读）正好支持把五卷做成五门课。本次只重排内容与元数据，不改代码路径。
 
 ## Goals / Non-Goals
 

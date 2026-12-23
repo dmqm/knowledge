@@ -5,7 +5,7 @@
 - **结论：本课按当前「自包含 HTML + 共享 `../assets/style.css`」旧格式产出。**
 - 依据：
   - `openspec status --change reflow-reader --json` 显示该变更仍在实施中：Phase 0 契约与重排引擎已完成，Phase 1 试点（photography 迁移）与 `teach` 新约定（`LESSON-CONTENT-FORMAT.md`）均未完成，批量迁移未开始。
-  - `C:\Users\admin\.agents\skills\teach\SKILL.md` 仍是旧约定（2026-10-15，SHA256 `D9480A84…`），没有「内容与版式分离」的讲义格式文档。
+  - `~/.agents/skills/teach/SKILL.md` 仍是旧约定（2026-10-15，SHA256 `D9480A84…`），没有「内容与版式分离」的讲义格式文档。
 - 因此本课先按旧格式交付；待 `reflow-reader` 批量迁移时把 `courses/ai-novel-writing/` 纳入批次，不代做格式迁移。
 
 ## 写作与验收口径
@@ -22,7 +22,7 @@
 
 ## 提示词实跑记录（2026-12-11）
 
-- 用 DeepSeek V4.1 Flash 与 GLM-5.3 两个模型，以同一份《末班地铁》素材实跑第 5、7、10 讲模板，输出存 `C:\Users\admin\AppData\Local\Temp\opencode\prompt-smoke-*`。结论：3/3 模板可执行，均产出了可用结构。
+- 用 DeepSeek V4.1 Flash 与 GLM-5.3 两个模型，以同一份《末班地铁》素材实跑第 5、7、10 讲模板，输出存 `%TEMP%\opencode\prompt-smoke-*`。结论：3/3 模板可执行，均产出了可用结构。
 - 失败点与写回：
   - 0005 大纲：硬约束容易被固定列格式淹没，且没说清第一层从哪来 → 改为先补三行节拍作先决条件，并加「输出前逐章写主角的一个决定」自检。
   - 0007 场景：字数与量化约束靠模型自估 → 改为按汉字计并自报字数，末尾自检短句数/比喻数/总结句；「出」允许写主、副两项。
