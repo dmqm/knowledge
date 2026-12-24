@@ -7,7 +7,7 @@
 ## What Changes
 
 - 对全仓库 tracked 文本执行脱敏扫描与替换：
-  - `C:\Users\admin\...`、`AppData\Local\Temp\opencode\...` → `~/...`、`%TEMP%\opencode\...`
+  - 带 OS 用户名的本机路径、本机临时目录路径 → `~/...`、`%TEMP%\opencode\...`
   - 个人 GitHub 账号与站点 URL → `<你的用户名>` 占位符
   - `ses_*` 会话 ID 与直接用户原话 → 「会话 A–F」等中性标签与间接描述
   - 课程 `MISSION.md`、`NOTES.md`、`learning-records/` 与 `openspec/` 中的个人关系状态、职业、自托管环境、年龄家庭等背景事实 → 面向读者的中性课程定位
