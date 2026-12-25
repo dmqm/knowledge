@@ -1,0 +1,17 @@
+{
+  "name": "shiye",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local, mobile-friendly reader that aggregates `teach` workspaces for fast, visual reading.",
+  "scripts": {
+    "start": "node server.mjs",
+    "export": "node scripts/export.mjs",
+    "test": "node --test",
+    "audit": "node scripts/audit-standard.mjs && node scripts/audit-visuals.mjs && node scripts/audit-covers.mjs",
+    "check": "node --test && npm run audit"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

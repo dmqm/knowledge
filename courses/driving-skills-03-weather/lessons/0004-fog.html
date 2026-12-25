@@ -1,0 +1,111 @@
+<!-- lc-lesson v1 -->
+<h1>雾天：灯光、车速与车距</h1>
+<p class="lc-lede">雾天最危险的不是「看不见」，而是「以为看得见」。能见度决定你能开多快，而不是限速牌决定；灯光的作用是让别人看见你，不是照亮雾。</p>
+
+<h2>一、团雾里的连环追尾</h2>
+
+<p>脱敏合成案例：一位司机在高速上遇到团雾，前方能见度从几百米骤降到几十米。他松开油门，但没有立刻减速，想着「前面车应该也慢」。几秒后，前车尾灯突然出现在很近的位置，他急刹，后面的车又追了上来。最后是四车追尾，所幸人没有大碍。</p>
+
+<p>团雾的特点是<strong>局部、突发、边界清晰</strong>：你可能在几秒内从清晰视野进入浓雾，又在几百米后驶出。这种突变会让驾驶员来不及调整车速和车距。雾天事故往往不是单车，而是连环追尾，因为后车看不到前车急刹，等看到时已经来不及。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-fog-visibility">
+    <title id="fig-fog-visibility">能见度、车速与停车距离的关系</title>
+    <line x1="70" y1="230" x2="620" y2="230" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <line x1="70" y1="230" x2="70" y2="40" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <text x="345" y="262" text-anchor="middle" font-size="12" fill="currentColor">能见度（米）</text>
+    <text x="34" y="140" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 34 140)">停车距离</text>
+
+    <path d="M100 80 C 200 90 300 140 420 190 C 500 218 560 226 600 228" stroke="currentColor" stroke-opacity="0.55" stroke-width="3" fill="none"></path>
+    <line x1="100" y1="80" x2="600" y2="228" stroke="currentColor" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="7 6"></line>
+
+    <circle cx="300" cy="140" r="5" fill="currentColor"></circle>
+    <text x="310" y="134" font-size="12" fill="currentColor">车速过高：停不住</text>
+    <circle cx="480" cy="210" r="5" fill="currentColor"></circle>
+    <text x="490" y="204" font-size="12" fill="currentColor">车速匹配：留有余量</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是能见度，纵轴是停车距离。实线是停车距离随能见度变化的趋势，虚线是「能见度 = 停车距离」的临界线；曲线在虚线上方，说明停不住。<b>结论：</b>雾天车速要让「停车距离小于能见度」，而不是贴着限速开。图中曲线是示意，不是精确计算。</figcaption>
+</figure>
+
+<h2>二、雾天灯光怎么用</h2>
+
+<p>雾天开<strong>近光灯</strong>和<strong>前雾灯</strong>，必要时开后雾灯。近光灯让对向和前方车辆看到你；前雾灯位置低、光型宽，能照亮车头近处的地面；后雾灯亮度高，让后车更早发现你。不要开远光灯：远光会被雾中的水滴反射回来，在车前形成一片白幕，反而看不清。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 280" role="img" aria-labelledby="fig-fog-lights">
+    <title id="fig-fog-lights">雾天近光、雾灯与远光的照明效果对比</title>
+    <rect x="50" y="60" width="170" height="150" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <rect x="255" y="60" width="170" height="150" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <rect x="460" y="60" width="170" height="150" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.3"></rect>
+
+    <path d="M70 190 L120 150 L190 170" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none"></path>
+    <text x="135" y="238" text-anchor="middle" font-size="12" fill="currentColor">近光：照近处</text>
+
+    <path d="M275 190 L300 175 L360 180 L405 170" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" fill="none"></path>
+    <text x="340" y="238" text-anchor="middle" font-size="12" fill="currentColor">近光 + 雾灯：宽而低</text>
+
+    <path d="M480 190 L520 130 L560 110 L610 80" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" fill="none" stroke-dasharray="6 5"></path>
+    <path d="M500 190 L540 160 L580 150" stroke="currentColor" stroke-opacity="0.2" stroke-width="6" fill="none"></path>
+    <text x="545" y="238" text-anchor="middle" font-size="12" fill="currentColor">远光：反光成白幕</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三格分别是近光、近光加雾灯、远光在雾中的效果。近光和雾灯把光打在车头近处，远光被雾滴反射，在车前形成白幕。<b>结论：</b>雾天用近光和雾灯，不要用远光。误读是「雾大就开远光看得更远」，实际正好相反。</figcaption>
+</figure>
+
+<p>双闪的使用要谨慎。双闪能让后车更早发现你，但正常行驶时开双闪会让转向灯失效，变道时后车不知道你的意图。多数地区的规则是：能见度极低、车辆故障或临时停车时使用双闪；正常行驶时优先用雾灯和近光。具体以当地法规为准，不要因为「大家都开」就跟着开。</p>
+
+<h2>三、车速、车距与「看不见就停」</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">能见度（示意）</th>
+      <th scope="col">建议</th>
+      <th scope="col">灯光</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>200 米以上</td><td>按限速，适当降速</td><td>近光</td></tr>
+    <tr><td>100–200 米</td><td>明显降速，车距加大</td><td>近光 + 前雾灯</td></tr>
+    <tr><td>50–100 米</td><td>低速，随时准备停</td><td>近光 + 前后雾灯</td></tr>
+    <tr><td>50 米以下</td><td>尽快驶离道路，不要硬开</td><td>雾灯 + 双闪（按法规）</td></tr>
+  </tbody>
+</table>
+
+<p>雾天车速的判断标准是「停车距离小于能见度」。如果你看不清前方 50 米，你的车速就应该让车在 50 米内停住；如果看不清 30 米，就更慢。限速牌是上限，不是雾天的目标。很多雾天事故是因为驾驶员按晴天的习惯开车，等看到前车时已经没有制动距离。</p>
+
+<p>如果你已经在高速上遇到浓雾，最安全的做法不是继续开，而是<strong>尽快驶离高速</strong>。从最近的出口下去，或者在服务区停靠，等雾散或变薄。如果无法驶离，减速、开雾灯、加大车距，不要停在行车道上；确需停车时，停到应急车道或路肩，开双闪，人员撤到护栏外。停在车道里等雾散，是最危险的选择。</p>
+
+<p>进入团雾的那几秒最危险，因为车速还没降下来，能见度已经骤降。正确反应是立即松油、轻踩刹车、打开雾灯，不要急刹，也不要猛打方向变道。急刹会让后车来不及反应，猛打方向可能撞上侧方车辆。如果后方有车紧跟，可以轻点几下刹车让尾灯闪烁提醒，但不要一脚踩死。等车速降下来、看清前方，再决定继续还是驶离。</p>
+
+<p>雾天跟车要拉大距离，但也不要完全依赖前车尾灯。前车可能突然减速或变道，尾灯在雾中会显得比实际更远。更可靠的做法是看路面的车道线和护栏，用它们判断自己的位置和前方走向。如果连车道线都看不清，说明能见度已经低于安全下限，应该驶离道路，而不是继续跟车。</p>
+
+<p>雾天经过路口、人行横道和村庄时，要额外减速。行人可能在雾中横穿，骑车人可能没有灯，路口信号灯在雾中也不容易辨认。接近路口时松油、备刹，必要时轻按喇叭提醒；听到喇叭声或看到模糊的人影，立即减速到能停住。雾天的低速不是浪费时间，它买的是「看到就能停」的余量。出发前也值得花一分钟查路况：高速是否因雾封闭、常走的桥段有没有团雾预警，能绕开就绕开，比进了雾再想办法更省事。</p>
+
+<h2>四、雾天不要做的事</h2>
+
+<p>雾天不要超车。超车需要变道、加速、再回到原车道，每一个动作都需要清晰的视野和后车信息；雾天这两样都不具备。即使前车很慢，也不要借对向车道超车，对向来车可能直到很近才出现在你的视野里。跟着前车慢慢走，或者找机会驶离道路，比冒险超车划算得多。</p>
+
+<p>不要紧跟着大车。大车车身高、尾灯位置高，雾天里它的尾灯容易被车厢挡住；它卷起的水雾还会进一步降低你的能见度。跟在大车后面，你看不到它前方的路况，它急刹时你也看不到前方的连锁反应。要么拉开更大的距离，要么在安全的时候换到另一条车道。</p>
+
+<p>不要在雾中停在行车道上等雾散。这是雾天最致命的错误。后车在雾中看到你的距离很短，等你停稳，它可能已经没有制动距离。如果必须停车，驶入服务区、停车场或应急车道；在应急车道停车时，开双闪，在车后按规定距离放置警告三角牌，人员撤到护栏外，不要留在车里或车旁。</p>
+
+<p>如果已经发生追尾或故障，第一动作是<strong>让人撤离</strong>，而不是下车争论。雾天二次事故的风险极高，人员留在车道里，等于把自己放在后车的盲区里。撤到护栏外、报警、报保险，再处理车损。车能移动时，先移到应急车道；不能移动时，开双闪、放三角牌、人撤离，这三步的顺序不能颠倒。</p>
+
+<aside class="lc-note"><b>一句话：</b>雾天开近光和雾灯，不开远光；车速让停车距离小于能见度；不超车、不跟大车、不停在车道里；看不清就驶离道路。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>雾天为什么不能开远光？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>远光会消耗更多电</li>
+      <li><b>远光被雾滴反射，形成白幕</b></li>
+      <li>远光会触发对向车远光</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>雾中的水滴会把远光反射回驾驶员眼睛，在车前形成一片白幕，反而降低能见度。近光和雾灯的光型更低、更宽，更适合雾天。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Driving in adverse weather conditions（226–237）关于雾天灯光与车速的规则：<a href="https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237">gov.uk — Driving in adverse weather conditions</a>；雾的形成与能见度可参考 <a href="https://www.metoffice.gov.uk/weather/learn-about/weather/types-of-weather/fog">Met Office — Fog</a>。</p>
+
+<p>下一讲进入雪地：起步为什么容易打滑、为什么要顺着车辙走、雪地里哪些动作必须比平时更柔。有不清楚的地方，回到对话里问你的老师。</p>

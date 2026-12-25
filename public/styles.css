@@ -1,0 +1,2375 @@
+/* Shiye — UI. Mobile-first: this portal is mostly read on a phone. */
+
+:root {
+  --bg: #14130f;
+  --panel: #1c1a15;
+  --panel-2: #24211a;
+  --border: #332f26;
+  --border-soft: #2a271f;
+  --text: #e9e4d8;
+  --muted: #a79f90;
+  --faint: #8e877b;
+  --accent: #6f9fd8;
+  --accent-soft: rgba(111, 159, 216, 0.16);
+  --good: #77c294;
+  /* Text/icon colour drawn on a --good fill. Both themes need their own: the
+     dark fill is light enough that white would land at 2.1:1. */
+  --on-good: #14130f;
+  --danger: #e2907f;
+  /* Category palette: tile/hero colour is driven by the course's group, not a
+     hash of its id. White ink on every one of these lands ≥4.76:1 (WCAG AA).
+     Light-theme values live in the two light blocks below. */
+  --cat-wealth: #356f8f;
+  --cat-economy: #9a6836;
+  --cat-mind: #5b56a3;
+  --cat-body: #377a5a;
+  --cat-aesthetic: #8a4a71;
+  --cat-media: #9a4b4b;
+  --cat-net: #26707f;
+  --cat-other: #625e54;
+  --tile-ink: #ffffff;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  /* Only when the reader hasn't explicitly picked the night theme. */
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f4ec;
+    --panel: #fffdf7;
+    --panel-2: #efeade;
+    --border: #e1dacb;
+    --border-soft: #ebe5d8;
+    --text: #201d16;
+    --muted: #635c4f;
+    --faint: #736c60;
+    --accent: #2f63a3;
+    --accent-soft: rgba(47, 99, 163, 0.12);
+    --good: #2f7d54;
+    --on-good: #ffffff;
+    --danger: #a4442f;
+    --cat-wealth: #2f5f7a;
+    --cat-economy: #8a5a2b;
+    --cat-mind: #4f4a8f;
+    --cat-body: #2f6b4f;
+    --cat-aesthetic: #7a3f63;
+    --cat-media: #8a4141;
+    --cat-net: #1f5f6f;
+    --cat-other: #55524a;
+    --tile-ink: #ffffff;
+    --shadow: 0 6px 20px rgba(60, 50, 30, 0.09);
+    color-scheme: light;
+  }
+}
+
+/* Explicit choice from the day/night switch (wins over system settings).
+   Keep these values in sync with the light block above. */
+:root[data-theme="light"] {
+  --bg: #f7f4ec;
+  --panel: #fffdf7;
+  --panel-2: #efeade;
+  --border: #e1dacb;
+  --border-soft: #ebe5d8;
+  --text: #201d16;
+  --muted: #635c4f;
+  --faint: #736c60;
+  --accent: #2f63a3;
+  --accent-soft: rgba(47, 99, 163, 0.12);
+  --good: #2f7d54;
+  --on-good: #ffffff;
+  --danger: #a4442f;
+  --cat-wealth: #2f5f7a;
+  --cat-economy: #8a5a2b;
+  --cat-mind: #4f4a8f;
+  --cat-body: #2f6b4f;
+  --cat-aesthetic: #7a3f63;
+  --cat-media: #8a4141;
+  --cat-net: #1f5f6f;
+  --cat-other: #55524a;
+  --tile-ink: #ffffff;
+  --shadow: 0 6px 20px rgba(60, 50, 30, 0.09);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html { background: var(--bg); }
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  min-height: 100dvh;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Safari 26 (iOS 26) ignores theme-color and samples a fixed/sticky element
+   within 4px of the top edge instead. This thin strip is that element: it
+   gives the status bar the exact theme surface immediately, without waiting
+   for the body background fallback to be re-sampled. It sits above the bars
+   but only covers 4px, so it never touches content. */
+#lc-status-tint {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 60;
+  pointer-events: none;
+  background-color: var(--bg);
+}
+
+/* Full-screen reader takes over; stop the page behind it from scrolling. */
+body.reader-open { overflow: hidden; }
+
+a { color: var(--accent); text-decoration: none; }
+
+/* Interactive things: kill the 300ms double-tap-zoom delay on older mobile
+   browsers and the accidental text-select on long-press. */
+button, .row, .card, .reading-card, .tabs button, .tab,
+.rbar .back, .rbar .iconbtn, .rbar a {
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* ------------------------------------------------------------------ topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px 12px;
+  min-height: 52px;
+}
+
+/* iOS 26 tints the status bar from the page/body background. A sticky element
+   with its own translucent background confuses that sampling, so keep the bar
+   itself transparent and paint the glass on an absolute child, which Safari
+   ignores when reading the top edge. */
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.topbar .brand {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.topbar .brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+.topbar .spacer { flex: 1; }
+
+.iconbtn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-family: inherit;
+}
+
+button.iconbtn { -moz-appearance: none; -webkit-appearance: none; }
+.iconbtn svg { display: block; pointer-events: none; }
+.iconbtn:active { transform: scale(0.94); }
+.iconbtn:disabled { opacity: 0.3; cursor: default; }
+.iconbtn:disabled:active { transform: none; }
+
+.back {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 12px 8px 0;
+  margin-left: -6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+}
+.back:active { opacity: 0.6; }
+
+/* ------------------------------------------------------------------ layout */
+.app {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 16px 16px calc(env(safe-area-inset-bottom) + 40px);
+}
+
+/* The home page is a library: full window width, with a filter rail and a
+   cover wall. Course and reader pages keep a comfortable reading measure. */
+.app:has(#courselist) { max-width: 1240px; }
+.app:has(#courselist) .search { max-width: 560px; }
+/* The 继续阅读 strip leads the page; on a wide screen it shares the search
+   box's measure so the two don't look like unrelated widths. */
+.app:has(#courselist) #resume { max-width: 560px; }
+
+/* --- library shell -------------------------------------------------------
+   Phone: everything stacks in reading order (resume → search → stats →
+   filters → grid). Desktop: the top band puts 继续阅读 beside search, and
+   the filter rail sits left of the cover wall. One DOM, two shapes. */
+.lib-top { display: block; }
+.lib-top-side { display: grid; gap: 10px; align-content: start; }
+.lib-top .search { margin-top: 0; }
+.lib-top-side .readstats { margin: 0; }
+.library { display: block; margin-top: 12px; }
+.lib-rail { min-width: 0; }
+.lib-main { min-width: 0; }
+.rail-label { display: none; }
+.lib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 2px 10px;
+  font-size: 12px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.lib-head .linkbtn { margin-left: 6px; }
+
+/* A live search takes over the shelf instead of appending results below 49
+   covers (where nobody scrolled to find them). */
+#liveres:not([hidden]) ~ .lib-head,
+#liveres:not([hidden]) ~ #courselist { display: none; }
+#liveres .rows { max-width: 780px; }
+
+/* The cover wall: 3 columns on a phone, 5–6 on a desktop. */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 14px 10px;
+  align-items: start;
+}
+.book-grid .series-strip { grid-column: 1 / -1; }
+@media (min-width: 700px) {
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 20px 16px;
+  }
+}
+
+/* The course-group wall: 3 compact columns on a phone, 6 on a desktop. Each
+   group is one book, so the home page is a shelf rather than a poster wall. */
+.book-grid.group-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+@media (min-width: 700px) {
+  .book-grid.group-grid {
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    gap: 20px 16px;
+  }
+}
+@media (min-width: 1100px) {
+  .book-grid.group-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .lib-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .lib-top:has(#resume:empty) { display: block; }
+  /* No continue-reading card: put the stats strip beside the search box
+     instead of leaving half the band blank. */
+  .lib-top:has(#resume:empty) .lib-top-side {
+    max-width: none;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .lib-top:has(#resume:empty) .readstats { max-width: none; }
+  .lib-top #resume:not(:empty) { margin-bottom: 0; }
+  .library {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+    margin-top: 16px;
+  }
+  .lib-rail {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+  }
+  .rail-label {
+    display: block;
+    margin: 14px 2px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .rail-label:first-child { margin-top: 0; }
+  .rail-label[hidden] { display: none; }
+  .lib-rail .tabs { flex-direction: column; margin: 0; }
+  .lib-rail .tabs button { display: flex; justify-content: space-between; text-align: left; }
+  .lib-rail .chips {
+    flex-direction: column;
+    overflow: visible;
+    padding: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .lib-rail .chip { width: 100%; justify-content: space-between; }
+  /* 150+ tags: a wrapped, height-capped block stays scannable instead of
+     turning the rail into a five-thousand-pixel column. */
+  .lib-rail #tagbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px;
+    max-height: 40vh;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .lib-rail #tagbar .chip { width: auto; }
+  .lib-rail .cat-desc { margin-top: 8px; }
+}
+
+.section-title {
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  margin: 14px 2px 6px;
+  font-weight: 600;
+}
+
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: 13px; }
+.dirpath { font-size: 12px; color: var(--faint); }
+
+/* ------------------------------------------------------------------ rows */
+/* Row typography lives here (away from the .row base rule further down) so
+   both lesson rows and search-result rows share it. */
+.row .body .t { font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.row .body .s {
+  font-size: 12px;
+  color: var(--faint);
+  margin-top: 1px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row.done .body .t { color: var(--muted); }
+/* First not-done lesson: the "pick up here" row gets a quiet accent. */
+.row.next-up { border-color: color-mix(in srgb, var(--accent) 40%, var(--border)); }
+.row.next-up .s { color: var(--accent); }
+
+@media (max-width: 600px) {
+  .dirpath { display: none; } /* dev trivia; not useful on a phone */
+  /* Keep the word count (a real hint about reading length), drop the
+     internal file name. */
+  .row .s .dev { display: none; }
+}
+
+/* ------------------------------------------------------------------ search */
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0 12px;
+  margin-top: 4px;
+}
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 13px 0; // ≥44px tall with borders → no iOS focus zoom
+  outline: none;
+}
+.search .glass { color: var(--faint); flex: 0 0 auto; }
+
+/* ------------------------------------------------------- continue reading */
+/* The highest-frequency action on this portal is "pick up where I left off",
+   so it owns the first slot on home — above the search box. The wrapper is
+   what the renderer fills in; when there is no history it stays empty and
+   takes no space, so the search box keeps its usual top margin. The card
+   itself (a cover + progress + resume link) is styled with the generated
+   covers further down, because it shares their paper colour and variant. */
+#resume:not(:empty) { margin-bottom: 12px; }
+
+/* --------------------------------------------------------------- read stats */
+/* One compact line: read lessons, finished courses, current streak. Sits
+   between search and the shelf tabs, so the shelf's totals read before the
+   filter row does. */
+.readstats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.readstats:empty { display: none; }
+.readstat { display: inline-flex; align-items: baseline; gap: 4px; font-variant-numeric: tabular-nums; }
+.readstat b { font-size: 14px; color: var(--text); font-weight: 600; }
+/* Folded tag filter: the control lives on this line, so opening it costs no
+   extra chrome above the first shelf. */
+.readstats .tag-toggle {
+  margin-left: auto;
+  align-self: center;
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.readstats .tag-toggle[hidden] { display: none; }
+.app:has(#courselist) .readstats { max-width: 560px; }
+
+/* ------------------------------------------------------------- categories */
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 2px 3px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  /* Narrow screens hide most chips behind a single scroll line; fade both
+     edges so the cutoff reads as "more off-screen" instead of a hard slice.
+     Alpha-only mask: theme-agnostic (the #000 is just the alpha carrier), no
+     layout impact, chips stay aligned with the card grid below. */
+  --fade: 18px;
+  --fade-l: var(--fade);
+  --fade-r: var(--fade);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent 100%);
+}
+/* Scrolled to (or short of) an end: drop that side's fade so the end chip is
+   fully visible. Toggled from app.js on scroll/resize. */
+.chips.at-start { --fade-l: 0px; }
+.chips.at-end { --fade-r: 0px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.chip span { color: var(--faint); font-variant-numeric: tabular-nums; }
+.chip.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  color: var(--text);
+}
+.chip.active span { color: var(--accent); }
+.chip:active { transform: scale(0.97); }
+
+/* Selected group's description (catalogue `groups[].description`). Hidden
+   whenever "全部" or an undescribed/synthetic group is selected, so it never
+   adds an empty band under the chips. */
+.cat-desc {
+  margin: 8px 2px 0;
+  padding: 9px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------------ cards */
+/* As many compact tiles as the width allows: 2 on a phone, up to ~7 on a wide
+   desktop. auto-fit lets a short list (like today's five topics) fill the row
+   instead of hugging the left edge. */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 6px; }
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 7px 8px 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.05s ease;
+  color: var(--text);
+  overflow: hidden;
+}
+.card:active { transform: scale(0.99); }
+@media (hover: hover) { .card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); } }
+
+/* Category → accent colour. The key is set from app.js via data-cat-key
+   (the course's group; unknown groups fall back to "other"). Kept separate
+   from the chips' data-cat attribute, which carries the group *name* for
+   filtering — two different consumers, two different attributes. */
+/* Default must share specificity with the key rules below it (attr-only
+   selectors), otherwise it would out-rank them and everything falls to grey. */
+[data-cat-key] { --cat: var(--cat-other); }
+[data-cat-key="wealth"] { --cat: var(--cat-wealth); }
+[data-cat-key="economy"] { --cat: var(--cat-economy); }
+[data-cat-key="mind"] { --cat: var(--cat-mind); }
+[data-cat-key="body"] { --cat: var(--cat-body); }
+[data-cat-key="aesthetic"] { --cat: var(--cat-aesthetic); }
+[data-cat-key="media"] { --cat: var(--cat-media); }
+[data-cat-key="net"] { --cat: var(--cat-net); }
+
+.card .tile {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--tile-ink);
+  background: var(--cat);
+}
+
+.card .tile-txt { min-width: 0; flex: 1; }
+.card h3 { margin: 0; font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.card .meta { display: flex; gap: 3px; color: var(--muted); font-size: 11px; margin-top: 1px; align-items: center; line-height: 1.4; white-space: nowrap; }
+.card .stat { font-variant-numeric: tabular-nums; }
+.card .stat.good { color: var(--good); }
+
+/* Two columns even on a 320px phone; shrink the tile a touch to keep the title. */
+@media (max-width: 359px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { gap: 6px; padding: 6px 6px 8px; }
+  .card .tile { width: 23px; height: 23px; font-size: 11px; }
+  /* The title column is only ~98px here, i.e. 8 CJK glyphs. One nowrap line
+     would ellipsis anything longer ("C++ 现代编程与系统思维"), so the base rule
+     wraps to two clamped lines instead. Grid rows stretch, so every card in a
+     row keeps the same height. */
+  .card h3 { font-size: 12px; }
+  .card .meta { font-size: 10px; }
+}
+
+/* ------------------------------------------------------- generated covers */
+/* A cover is type and colour only: group kicker, the title in a face that
+   steps down with its length, up to two tag badges, the series corner badge
+   and the group colour as paper and spine. Nothing here is an image, and no
+   colour constant is added to app.js — --cat comes from [data-cat-key] above,
+   the palette from :root, and both themes share these rules.
+   The variant is picked from a hash of the course id (app.js coverVariant), so
+   a cover never changes between reloads or between server and static mode.
+   Keep .cv-v0/.cv-v1/.cv-v2 in step with COVER_VARIANTS in app.js. */
+.cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 11px 9px 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 5px 9px 9px 5px;
+  background: var(--panel);
+  color: var(--text);
+  overflow: hidden;
+  isolation: isolate;
+}
+.card.cover { aspect-ratio: 5 / 7; }
+
+/* Variant 0 — tinted paper, coloured spine down the binding edge. */
+.cover.cv-v0 { background: color-mix(in srgb, var(--cat) 9%, var(--panel)); }
+.cover.cv-v0::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  background: var(--cat);
+}
+.cover.cv-v0 .cv-kicker { color: var(--cat); font-weight: 700; }
+
+/* Variant 1 — deeper paper, coloured band across the head. */
+.cover.cv-v1 {
+  background: color-mix(in srgb, var(--cat) 15%, var(--panel));
+  border-color: color-mix(in srgb, var(--cat) 35%, var(--border));
+  padding-top: 19px;
+}
+.cover.cv-v1::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--cat);
+}
+
+/* Variant 2 — plain paper inside a double rule, centred. */
+.cover.cv-v2 { padding-left: 12px; padding-right: 12px; text-align: center; }
+.cover.cv-v2::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid color-mix(in srgb, var(--cat) 55%, transparent);
+  box-shadow:
+    inset 0 0 0 3px var(--panel),
+    inset 0 0 0 4px color-mix(in srgb, var(--cat) 30%, transparent);
+  border-radius: 2px 6px 6px 2px;
+  pointer-events: none;
+}
+.cover.cv-v2 .cv-kicker,
+.cover.cv-v2 .cv-title { text-align: center; }
+.cover.cv-v2 .cv-kicker { justify-content: center; }
+.cover.cv-v2 .cv-kicker .cv-group { flex: 0 1 auto; }
+.cover.cv-v2 .cv-badge { align-self: center; }
+.cover.cv-v2 .cv-tags { justify-content: center; }
+
+/* Cover type. The badge sits in the flow (not over the kicker) so a long
+   series label can never collide with the group name. Everything here is
+   `flex: none`: a flex item shrinks by default, and a shrunken clamped title
+   cuts a line in half instead of ellipsising it. Whatever still does not fit
+   is clipped by the cover's own overflow. */
+.cv-badge {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  margin-bottom: 6px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--cat);
+  color: var(--tile-ink);
+  font-size: 8.5px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+/* Group name on the left, done/total on the right: one row, no wasted height. */
+.cv-kicker {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.cv-kicker .cv-group {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cv-kicker .stat {
+  flex: 0 0 auto;
+  letter-spacing: 0;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.cv-kicker .stat.good { color: var(--good); }
+.cv-title {
+  flex: 0 0 auto;
+  margin-top: 6px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+  line-height: 1.24;
+}
+.cv-t-xl { font-size: 20px; -webkit-line-clamp: 2; line-clamp: 2; }
+.cv-t-l { font-size: 17px; -webkit-line-clamp: 3; line-clamp: 3; }
+.cv-t-m { font-size: 15px; -webkit-line-clamp: 4; line-clamp: 4; }
+.cv-t-s { font-size: 13px; -webkit-line-clamp: 4; line-clamp: 4; }
+/* The catalogue's one-line summary fills the middle of a cover that a short
+   title would leave blank, and gives the reader something to choose by. */
+.cv-summary {
+  flex: 0 1 auto;
+  margin-top: 5px;
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+/* Narrow covers (three across a phone) only fit a kicker, title and tags;
+   a shrink-clipped summary line reads as broken text, so drop it there. */
+@media (max-width: 699px) {
+  .cv-summary { display: none; }
+}
+@media (min-width: 700px) {
+  .cv-summary { font-size: 10.5px; -webkit-line-clamp: 4; line-clamp: 4; }
+}
+.strip-row .cv-summary { display: none; }
+.cv-tags {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 3px;
+  margin-top: auto;
+  padding-top: 7px;
+  overflow: hidden;
+}
+.cv-tag {
+  font-size: 8.5px;
+  line-height: 1;
+  padding: 3px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: color-mix(in srgb, var(--cat) 10%, transparent);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------- cover illustrations ---- */
+/* Each course ships one `cover.svg` mask: white paint only, so the plate can be
+   painted with the course's group colour (`--cat`) and both themes share one
+   asset. The plate is a flex child above the type; without a cover (or without
+   mask support) the original typographic cover is untouched. */
+.cover.has-art { aspect-ratio: 5 / 7.9; }
+/* Three-across phone covers are narrow, and the plate already costs ~70px of
+   the height; give the type row a little more depth so a long title plus tags
+   is never clipped by the card's own overflow. */
+@media (max-width: 699px) {
+  .cover.has-art { aspect-ratio: 5 / 9; }
+}
+.cover.has-art.cv-v0,
+.cover.has-art.cv-v1 { padding-top: 0; }
+.cv-art {
+  flex: 0 0 auto;
+  display: block;
+  aspect-ratio: 1.55;
+  margin: 0 -9px 8px -13px;
+  padding: 6px 9px;
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel));
+  border-bottom: 1px solid color-mix(in srgb, var(--cat) 24%, var(--border-soft));
+  overflow: hidden;
+}
+.cv-art-ink,
+.hero-art-ink,
+.gv-art-ink {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cat);
+  -webkit-mask-image: var(--art);
+  mask-image: var(--art);
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+/* v2 is the framed, centred variant: a round bookplate instead of a band. */
+.cover.cv-v2.has-art .cv-art {
+  width: 62%;
+  aspect-ratio: 1;
+  margin: 0 auto 8px;
+  padding: 5px;
+  border: 1px solid color-mix(in srgb, var(--cat) 35%, var(--border-soft));
+  border-radius: 50%;
+}
+/* The resume card's cover is fixed-size: drop the kicker and clamp the title
+   so the plate cannot push the type out of the book. */
+.rc-cover.has-art { padding-top: 0; }
+.rc-cover.has-art .cv-art {
+  width: auto;
+  aspect-ratio: 1.8;
+  margin: 0 -8px 7px -11px;
+  padding: 5px 7px;
+  border-radius: 3px;
+}
+.rc-cover.has-art .cv-kicker { display: none; }
+.rc-cover.has-art .cv-title { -webkit-line-clamp: 2; line-clamp: 2; }
+/* Expanded series covers are narrow; a squatter plate leaves room for tags. */
+.strip-row .cover.has-art { aspect-ratio: 5 / 9.3; }
+.strip-row .cover.has-art .cv-art {
+  aspect-ratio: 2 / 1;
+  margin: 0 -8px 6px -10px;
+  padding: 4px 7px;
+}
+.strip-row .cover.has-art .cv-tags { display: none; }
+
+/* Course page hero: a bookplate beside the title. */
+.hero-head { display: flex; align-items: center; gap: 12px; }
+.hero-head h1 { flex: 1; min-width: 0; }
+.hero-art {
+  display: block;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--cat) 30%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel));
+}
+@media (max-width: 420px) {
+  .hero-art { width: 58px; height: 58px; padding: 5px; }
+}
+@media (max-width: 359px) {
+  .rc-cover.has-art .cv-art { margin: 0 -6px 6px -8px; }
+}
+/* No mask support: hide the plate and let the typographic cover use its old
+   proportions, rather than showing a solid colour block. */
+@supports not (mask-image: url(x)) and not (-webkit-mask-image: url(x)) {
+  .cv-art,
+  .hero-art,
+  .gv-art { display: none; }
+  .cover.has-art { aspect-ratio: 5 / 7; }
+  .cover.has-art.cv-v0 { padding-top: 11px; }
+  .cover.has-art.cv-v1 { padding-top: 19px; }
+  .rc-cover.has-art .cv-kicker { display: flex; }
+  .rc-cover.has-art .cv-title { -webkit-line-clamp: 3; line-clamp: 3; }
+}
+
+/* A series is one book with several volumes: the first volume in front, the
+   rest peeking out as rims at the head and fore-edge. The rims are painted
+   largest first so each later layer leaves a thin ring visible. */
+.pile { position: relative; }
+.pile-edge {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid var(--border);
+  border-radius: 4px 8px 8px 4px;
+  background: var(--panel-2);
+}
+.pile-edge.e3 { top: -7px; bottom: 7px; left: 6px; right: -6px; }
+.pile-edge.e2 { top: -4px; bottom: 4px; left: 3px; right: -3px; }
+.pile-edge.e1 { top: -1px; bottom: 1px; left: 0; right: 0; }
+.pile .card.cover { position: relative; z-index: 2; }
+/* The expand button owns the bottom-right corner of the lead cover, so the
+   lead trades its tag badges for it — the same tags are on every volume once
+   the strip is open. */
+.pile .cv-tags { display: none; }
+.pile-more {
+  position: absolute;
+  z-index: 3;
+  right: 7px;
+  bottom: 9px;
+  min-width: 24px;
+  height: 21px;
+  padding: 0 6px;
+  border: 1px solid color-mix(in srgb, var(--cat) 55%, var(--border));
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.pile-more:active { transform: scale(0.94); }
+.pile-more[aria-expanded="true"] {
+  background: var(--cat);
+  border-color: var(--cat);
+  color: var(--tile-ink);
+}
+
+/* Expanded series: every volume as its own cover, beside the row so it can use
+   the shelf's full width. */
+.series-strip {
+  margin: 6px 0 2px;
+  padding: 10px 12px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+.series-strip[hidden] { display: none; }
+.strip-head { margin-bottom: 8px; font-size: 11px; color: var(--muted); }
+.strip-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 82px;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.strip-row::-webkit-scrollbar { display: none; }
+/* Strip covers are narrower than shelf covers: step the title down one notch
+   so a six-glyph title still lands in two lines instead of three. */
+.strip-row .cv-title { font-size: 12.5px; }
+.strip-row .cv-t-xl { font-size: 15px; }
+.strip-row .cv-t-l { font-size: 13px; }
+.strip-row .cv-t-m { font-size: 12px; }
+
+/* --- in-progress card: the one book left open, leading the shelf ---------- */
+.reading-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--cat) 38%, var(--border));
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--cat) 14%, transparent), transparent 62%),
+    var(--panel);
+  color: var(--text);
+  cursor: pointer;
+}
+.reading-card:active { transform: scale(0.995); }
+.rc-cover {
+  flex: 0 0 auto;
+  width: 96px;
+  height: 134px;
+  padding: 11px 8px 11px 11px;
+}
+.rc-cover .cv-badge { font-size: 8px; }
+.rc-cover .cv-title { font-size: 14px; }
+.rc-cover .cv-t-xl { font-size: 17px; }
+.rc-cover .cv-t-l { font-size: 14px; }
+.rc-body { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.rc-kicker { font-size: 11px; font-weight: 700; color: var(--cat); }
+.rc-title { font-size: 16px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.rc-lesson {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rc-prog { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
+.rc-prog .bar { flex: 1; height: 5px; margin: 0; }
+.rc-num {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.rc-num b { color: var(--text); }
+.rc-cta { margin-top: auto; padding-top: 4px; font-size: 12px; font-weight: 600; color: var(--cat); }
+
+@media (max-width: 359px) {
+  /* 320px: the reading card's cover shrinks so the title keeps a usable
+     column; the grid reflows to narrower covers without pushing the document
+     wider. */
+  .rc-cover { width: 70px; height: 94px; padding: 7px 6px 7px 8px; }
+  .rc-cover .cv-title { font-size: 12px; }
+  .rc-title { font-size: 15px; }
+}
+
+/* --- course-group cards -------------------------------------------------- */
+.group-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.group-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.group-card-main:active { transform: scale(0.995); }
+.group-covers {
+  position: relative;
+  min-width: 0;
+  margin: 7px 7px 0 0;
+}
+.group-card .group-covers .cover { width: 100%; }
+.group-card .group-covers .cv-badge { font-size: 8px; }
+.group-card .group-covers .cv-title { font-size: 15px; }
+.group-card .group-covers .cv-t-xl { font-size: 19px; }
+.group-card .group-covers .cv-t-l { font-size: 16px; }
+.group-card .group-covers .cv-t-m { font-size: 14px; }
+.group-card .group-covers .cv-t-s { font-size: 12.5px; }
+.group-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 2px;
+}
+.group-card-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.group-card-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.group-card-state { overflow: hidden; text-overflow: ellipsis; }
+.group-card-state.reading { color: var(--accent); }
+.group-card-state.done { color: var(--good); }
+.group-card-info .bar { height: 4px; margin-top: 3px; }
+.group-card-open {
+  align-self: flex-start;
+  padding: 1px 2px;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.group-card-open:active { opacity: 0.7; }
+@media (max-width: 699px) {
+  .group-card { gap: 4px; }
+  .group-card-main { gap: 5px; }
+  .group-covers { margin: 4px 4px 0 0; }
+  .group-card .group-covers .cover { padding: 7px 6px 7px 8px; }
+  .group-card .group-covers .cover.has-art { aspect-ratio: 5 / 7.6; }
+  .group-card .group-covers .cv-art {
+    aspect-ratio: 1.7;
+    margin: 0 -6px 5px -8px;
+    padding: 4px 6px;
+  }
+  .group-card .group-covers .cv-badge { margin-bottom: 4px; padding: 2px 4px; font-size: 7px; }
+  .group-card .group-covers .cv-kicker { gap: 3px; font-size: 8px; }
+  .group-card .group-covers .cv-title { margin-top: 4px; font-size: 11.5px; line-height: 1.28; }
+  .group-card .group-covers .cv-t-xl { font-size: 13.5px; }
+  .group-card .group-covers .cv-t-l { font-size: 12px; }
+  .group-card .group-covers .cv-t-m { font-size: 11px; }
+  .group-card .group-covers .cv-t-s { font-size: 10px; }
+  .group-card .group-covers .bar { display: none; }
+  .group-card-desc { display: none; }
+  .group-card-info { gap: 2px; padding: 0; }
+  .group-card-meta { gap: 3px; font-size: 9.5px; }
+  .group-card-info .bar { height: 3px; margin-top: 2px; }
+  .group-card-open { padding: 0; font-size: 10px; }
+}
+@media (hover: hover) {
+  .group-card-main:hover .cover {
+    border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
+  }
+}
+
+.bar { height: 6px; border-radius: 999px; background: var(--panel-2); overflow: hidden; margin-top: 12px; }
+.bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--good)); border-radius: inherit; }
+
+/* Progress sits on the card's bottom edge instead of taking its own row.
+   Absolute, so 4px adds no card height; the extra padding above keeps ≥4px
+   clearance between .meta and the bar. */
+.card > .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; margin: 0; border-radius: 0; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pill.good { color: var(--good); border-color: color-mix(in srgb, var(--good) 30%, var(--border)); }
+
+/* ------------------------------------------------------------------ empty */
+.empty {
+  text-align: center;
+  padding: 56px 20px;
+  color: var(--muted);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty .big { font-size: 40px; margin-bottom: 8px; }
+
+/* --------------------------------------------------------------- warning */
+.warn-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+  border-left: 3px solid var(--danger);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.warn-banner > span { flex: 1; min-width: 0; }
+.warn-banner .iconbtn { flex: 0 0 auto; }
+
+/* ------------------------------------------------------------------ tabs */
+.tabs {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  padding: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  margin: 10px 0 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  min-height: 32px;
+  font-family: inherit;
+}
+.tabs button.active { background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
+/* Shelf tabs carry counts; course tabs do not. */
+.tabs button span { margin-left: 5px; font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tabs button.active span { color: var(--accent); }
+
+/* ------------------------------------------------------------------ list rows */
+.rows { display: grid; gap: 5px; margin-top: 8px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  cursor: pointer;
+  color: var(--text);
+}
+a.row:active { transform: none; opacity: 0.75; }
+.row .idx {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.row .body { flex: 1; min-width: 0; }
+.row .body .t { font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.row .body .s {
+  font-size: 11px;
+  color: var(--faint);
+  margin-top: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.row.done .body .t { color: var(--muted); }
+
+.check {
+  position: relative;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: transparent;
+  font-size: 14px;
+  font-family: inherit;
+}
+.check::before { content: ''; position: absolute; inset: -8px; }
+.check.on { background: var(--good); border-color: var(--good); color: var(--on-good); }
+.check:active { transform: scale(0.9); }
+
+/* ------------------------------------------------------------------ buttons */
+.btn {
+  appearance: none;
+  font: inherit;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 44px;
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, var(--border)); }
+.btn.small { padding: 8px 12px; min-height: 36px; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; }
+
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+/* ------------------------------------------------------------------ prose */
+.prose { font-size: 16px; line-height: 1.75; overflow-wrap: anywhere; }
+.prose h1 { font-size: 22px; line-height: 1.4; margin: 8px 0 10px; }
+.prose h2 { font-size: 18px; line-height: 1.4; margin: 24px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border-soft); }
+.prose h3 { font-size: 16px; line-height: 1.4; margin: 18px 0 6px; }
+.prose p { margin: 10px 0; }
+.prose ul, .prose ol { margin: 10px 0; padding-left: 22px; }
+.prose li { margin: 5px 0; }
+.prose li p { margin: 4px 0; }
+.prose code {
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 12px 14px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  color: var(--text);
+}
+.prose pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.6; }
+.prose blockquote { margin: 10px 0; padding: 6px 14px; border-left: 3px solid var(--accent); color: var(--muted); }
+.prose img { max-width: 100%; height: auto; border-radius: 10px; }
+.prose table { border-collapse: collapse; display: block; overflow-x: auto; font-size: 14px; }
+.prose th, .prose td { border: 1px solid var(--border); padding: 6px 10px; }
+.prose a { word-break: break-word; }
+
+.hero {
+  background:
+    linear-gradient(155deg,
+      color-mix(in srgb, var(--cat, var(--accent)) 22%, transparent),
+      transparent 55%),
+    var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+
+.hero h1 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; color: var(--muted); font-size: 12px; align-items: center; }
+.hero .hero-len { color: var(--muted); font-variant-numeric: tabular-nums; }
+.hero .bar { margin-top: 8px; }
+
+/* The one thing a course page is for: opening the next lesson. A full-width
+   two-line button beats a text link once the page also carries associations,
+   related courses and a ten-row lesson list. */
+.hero-cta {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--cat, var(--accent)) 45%, var(--border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cat, var(--accent)) 14%, var(--panel));
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.hero-cta .cta-k { font-size: 12px; font-weight: 700; color: var(--text); }
+.hero-cta .cta-t {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-cta:active { transform: scale(0.995); }
+
+/* --- course-group overview ---------------------------------------------- */
+.group-hero-top { display: flex; align-items: flex-start; gap: 14px; }
+.group-hero .group-covers {
+  flex: 0 0 96px;
+  width: 96px;
+  margin: 7px 7px 0 0;
+}
+.group-hero .group-covers .cv-badge { font-size: 8px; }
+.group-hero .group-covers .cv-title { font-size: 14px; }
+.group-hero .group-covers .cv-t-xl { font-size: 17px; }
+.group-hero .group-covers .cv-t-l { font-size: 14px; }
+.group-hero .group-covers .cv-t-m { font-size: 13px; }
+.group-hero-main { flex: 1; min-width: 0; }
+.group-hero-kicker {
+  margin-bottom: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--cat, var(--accent));
+}
+.group-hero h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; overflow-wrap: anywhere; }
+.group-hero-desc { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); overflow-wrap: anywhere; }
+.group-hero-meta { margin-top: 12px; }
+.group-hero .bar { margin-top: 8px; }
+.group-toc-title { margin-top: 18px; }
+.group-toc { display: grid; gap: 12px; margin-top: 2px; }
+.group-volume {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+.group-volume-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+/* One bookplate per volume. The home shelf folds a group into a single book,
+   so this row is the only place each member's own art stays visible; it sits
+   before the index and follows the group colour through --cat. */
+.group-volume-head.has-art { padding: 8px 12px; }
+.gv-art {
+  display: block;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--cat) 24%, var(--border-soft));
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel-2));
+}
+.group-volume-idx {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cat, var(--accent));
+  font-variant-numeric: tabular-nums;
+}
+.group-volume-title {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.group-volume-title:hover { text-decoration: underline; }
+.group-volume-meta {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.group-volume-summary {
+  padding: 7px 12px 8px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border-soft);
+}
+.group-volume-lessons { margin: 0; padding: 8px; gap: 4px; }
+.group-volume-lessons .row {
+  background: var(--panel-2);
+  border-color: var(--border-soft);
+  text-decoration: none;
+}
+.group-volume-lessons .row.done .idx { color: var(--good); }
+.group-row-state { flex: 0 0 auto; font-size: 12px; }
+.group-empty { margin-top: 14px; }
+@media (max-width: 420px) {
+  .group-hero-top { gap: 10px; }
+  .group-hero .group-covers { flex-basis: 82px; width: 82px; margin-top: 6px; }
+  .group-hero h1 { font-size: 20px; }
+}
+
+/* ------------------------------------------------------- course associations */
+/* Catalogue metadata under the hero: group + tags + summary, series nav, and
+   related courses. Every child is optional and the whole section is omitted
+   when the payload has none of it (old configs). */
+.course-extra { display: grid; gap: 9px; margin-top: 12px; }
+.course-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1.2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  background: var(--panel-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.group-pill {
+  color: var(--text);
+  background: color-mix(in srgb, var(--cat, var(--accent)) 16%, var(--panel-2));
+  border-color: color-mix(in srgb, var(--cat, var(--accent)) 35%, var(--border));
+}
+.group-link { text-decoration: none; }
+.group-link:active { opacity: 0.75; }
+.course-summary { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+.series-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--panel);
+  border-radius: 10px;
+}
+.series-name { font-size: 12px; font-weight: 600; color: var(--muted); }
+.series-link {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 0;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+.series-link .sl-dir { flex: 0 0 auto; font-size: 11px; color: var(--accent); }
+.series-link .sl-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.series-link:active { opacity: 0.75; }
+
+.related .section-title { margin-top: 0; }
+.related-cards { margin-top: 2px; }
+/* Related cards have no counts/progress; keep them a touch lighter. */
+.card.relcard .tile-txt .meta { white-space: normal; }
+
+.linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ reader */
+.reader { position: fixed; inset: 0; z-index: 40; background: var(--bg); color: var(--text); display: flex; flex-direction: column; }
+.reader .rbar {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: calc(env(safe-area-inset-top) + 10px) 12px 10px;
+}
+.reader .rbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.reader .rbar .rt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 2px;
+}
+.reader .rbar .rt .rt-t {
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* "3 / 10": where this lesson sits in the course (lessons only). */
+.reader .rbar .rt .rt-pos {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* Scroll-through share of this lesson, painted on scroll. Hidden on narrow
+   phones where the title already truncates against the icon row. */
+.reader .rbar .rt .rt-pct {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 430px) {
+  .reader .rbar .rt .rt-pct { display: none; }
+}
+.reader .rbar .back { flex: 0 0 auto; }
+.reader .rbar .iconbtn { width: 38px; height: 38px; }
+.reader .rbar .iconbtn.nav { font-size: 18px; line-height: 1; }
+.reader iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
+
+/* Thin per-lesson scroll indicator, right under the reading bar. */
+.rprog {
+  height: 2px;
+  background: var(--panel-2);
+  position: relative;
+  z-index: 1;
+}
+.rprog span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+}
+
+.reader-load { position: fixed; inset: 0; z-index: 41; display: grid; place-items: center; background: var(--bg); transition: opacity 0.2s ease; }
+.reader-load::after {
+  content: "";
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+.reader-load[hidden] { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* A lesson that could not be loaded. It sits in the content slot, under the
+   bars, so 返回 / 课程信息 / 重试 stay reachable — the failure is explicit
+   instead of a blank page behind a hidden mask. */
+.reader-error {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 32px 24px;
+  text-align: center;
+  overflow: auto;
+}
+.reader-error .big { font-size: 34px; line-height: 1; color: var(--muted); }
+.reader-error p { margin: 0; font-size: 14px; overflow-wrap: anywhere; }
+.reader-error .btn { margin-top: 6px; }
+
+/* Reader overlays: the course catalogue and the typography sheet. They float
+   above the iframe as a scrim + bottom sheet, so the lesson stays readable
+   behind them and no lesson file has to change. */
+.reader .rpanel {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.45);
+}
+.reader .rpanel[hidden] { display: none; }
+.reader .rpanel-sheet {
+  width: 100%;
+  max-height: 72vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  padding: 12px 14px calc(env(safe-area-inset-bottom) + 14px);
+  box-shadow: var(--shadow);
+}
+.reader .rpanel-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.reader .rpanel-head b { font-size: 15px; }
+.reader .rpanel-head .faint { font-size: 12px; }
+.reader .rpanel-head .iconbtn { width: 34px; height: 34px; margin-left: auto; border-radius: 10px; }
+
+/* Catalogue rows: padded index + title, current lesson tinted and scrolled into
+   view when the drawer opens (long courses overflow the sheet). */
+.reader .rlist { display: grid; gap: 4px; }
+.reader .rrow {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  text-align: left;
+  font: inherit;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.reader .rrow .idx {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--panel-2);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.reader .rrow .t { flex: 1; min-width: 0; line-height: 1.4; overflow-wrap: anywhere; }
+.reader .rrow.on {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.reader .rrow.on .idx { background: var(--accent); color: #fff; }
+
+/* Multi-volume catalogue: each volume is a native <details> so the current
+   volume opens by default and another volume expands in place. */
+.reader .rpanel-head .rpanel-link {
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.reader .rpanel-head .rpanel-link + .iconbtn { margin-left: 4px; }
+.reader .rbook-list { display: grid; gap: 6px; }
+.reader .rbook {
+  overflow: hidden;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+.reader .rbook > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+}
+.reader .rbook > summary::-webkit-details-marker { display: none; }
+.reader .rbook-caret {
+  flex: 0 0 auto;
+  width: 12px;
+  color: var(--faint);
+  transition: transform 0.15s ease;
+}
+.reader .rbook[open] > summary .rbook-caret { transform: rotate(90deg); }
+.reader .rbook-idx {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.reader .rbook-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader .rbook-count { flex: 0 0 auto; font-size: 11px; color: var(--faint); }
+.reader .rbook-lessons { display: grid; gap: 2px; padding: 0 4px 4px; }
+.reader .rbook-lessons .rrow { padding: 8px; }
+.reader .rbook-empty { padding: 8px 10px 4px; font-size: 12px; }
+@media (max-width: 360px) {
+  .reader .rpanel-head .faint { display: none; }
+}
+
+/* Typography tiers: one labelled row of segmented buttons each. */
+.reader .rprefs-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.reader .rprefs-label { flex: 0 0 40px; font-size: 13px; color: var(--muted); }
+.reader .rprefs-opts { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; }
+.reader .rseg {
+  appearance: none;
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+.reader .rseg.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.reader .rseg:active { transform: scale(0.96); }
+.reader .rprefs-reset { width: 100%; margin-top: 10px; }
+
+/* ------------------------------------------------------- reflow engine ----
+   The engine lays a validated fragment out here. Every rule is scoped to the
+   engine container (`#lc-content` / `.lc-scroll`) or the frozen `lc-` vocabulary
+   from the content contract, so portal styles never leak into a lesson.
+
+   Paper palettes: `data-paper` lives on `.reader`; `auto` has no block of its
+   own and falls back to the global theme tokens. SVG paints with currentColor /
+   these variables only — lessons carry no colours. */
+.reader[data-paper="warm"] {
+  --paper-bg: #fbf6ea;
+  --paper-text: #2a251c;
+  --paper-muted: #6c6252;
+  --paper-line: #d8cdb6;
+  --paper-soft: #f3ecdd;
+  --paper-accent: #8a5a2b;
+  --paper-danger: #9c3b28;
+}
+.reader[data-paper="sepia"] {
+  --paper-bg: #f3e7cf;
+  --paper-text: #3a2e1c;
+  --paper-muted: #7a6a4f;
+  --paper-line: #d8c49c;
+  --paper-soft: #ecdcbd;
+  --paper-accent: #8d5a2a;
+  --paper-danger: #8f3a24;
+}
+.reader[data-paper="dark"] {
+  --paper-bg: #14130f;
+  --paper-text: #e9e4d8;
+  --paper-muted: #a79f90;
+  --paper-line: #332f26;
+  --paper-soft: #1c1a15;
+  --paper-accent: #6f9fd8;
+  --paper-danger: #e0795f;
+}
+
+/* Reader chrome (bar, foot, drawers) reads the same tokens as the page, so a
+   paper choice repaints the whole screen instead of leaving cream bars around
+   a night-paper lesson. `auto` keeps the global theme: it defines no paper
+   tokens, and the mapping below explicitly excludes it. No literal colours —
+   every slot points at an existing pair of theme variables. */
+.reader[data-paper]:not([data-paper="auto"]) {
+  --bg: var(--paper-bg);
+  --panel: var(--paper-soft);
+  --panel-2: var(--paper-soft);
+  --border: var(--paper-line);
+  --border-soft: var(--paper-line);
+  --text: var(--paper-text);
+  --muted: var(--paper-muted);
+  --accent: var(--paper-accent);
+  --danger: var(--paper-danger);
+}
+
+.lc-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 24px 20px calc(env(safe-area-inset-bottom) + 48px);
+  container-type: inline-size;
+  background: var(--paper-bg, var(--bg));
+  color: var(--paper-text, var(--text));
+  scroll-padding-left: 20px;
+}
+
+/* Typography baseline (frozen in design Decision 6): 18px / 1.8 / 720px. The
+   values arrive as custom properties from applyEnginePrefs(). */
+.lc-content {
+  --lc-font-size: 18px;
+  --lc-line-height: 1.8;
+  --lc-measure: 720px;
+  width: 100%;
+  max-width: var(--lc-measure);
+  margin: 0 auto;
+  color: var(--paper-text, var(--text));
+  font-size: var(--lc-font-size);
+  line-height: var(--lc-line-height);
+  overflow-wrap: break-word;
+}
+.lc-content > :first-child { margin-top: 0; }
+.lc-content h1,
+.lc-content h2,
+.lc-content h3,
+.lc-content h4 {
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  margin: 1.6em 0 0.6em;
+}
+.lc-content h1 { font-size: 1.7em; margin-top: 0; }
+.lc-content h2 { font-size: 1.3em; }
+.lc-content h3 { font-size: 1.12em; }
+.lc-content h4 { font-size: 1em; }
+/* 段距 = 字号的 1 倍 */
+.lc-content p { margin: 0 0 1em; }
+.lc-content a {
+  color: var(--paper-accent, var(--accent));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.lc-content strong, .lc-content b { font-weight: 700; }
+.lc-content mark { background: var(--paper-soft, var(--panel)); color: inherit; padding: 0 0.15em; }
+.lc-content ul, .lc-content ol { margin: 0 0 1em; padding-left: 1.5em; }
+.lc-content li { margin: 0.3em 0; }
+.lc-content blockquote {
+  margin: 1.2em 0;
+  padding: 0.1em 0 0.1em 1em;
+  border-left: 3px solid var(--paper-line, var(--border));
+  color: var(--paper-muted, var(--muted));
+}
+.lc-content hr {
+  border: 0;
+  border-top: 1px solid var(--paper-line, var(--border));
+  width: 40%;
+  margin: 2em auto;
+}
+.lc-content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--paper-soft, var(--panel));
+  padding: 0.12em 0.35em;
+  border-radius: 5px;
+}
+.lc-content pre {
+  margin: 1.2em 0;
+  padding: 12px 14px;
+  background: var(--paper-soft, var(--panel));
+  border: 1px solid var(--paper-line, var(--border));
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.95em;
+  line-height: 1.65;
+}
+/* Code inside a block keeps the block's size: stacking both 0.88em steps
+   shrank it to ~0.77em (≈14px at the 18px base), which was the reported
+   "too small" case for SDP-style listings. */
+.lc-content pre code { background: none; padding: 0; font-size: 1em; }
+
+/* Definition lists: term bold, gloss muted and indented. */
+.lc-content dl { margin: 1.2em 0; }
+.lc-content dt { font-weight: 600; margin-top: 0.9em; }
+.lc-content dd { margin: 0.2em 0 0 1.3em; color: var(--paper-muted, var(--muted)); }
+
+/* Tables scroll inside their own box in scroll mode (a wide table never pushes
+   the page sideways); in paged mode it falls back to scroll per lesson.
+   `width: max-content` makes the anonymous table size itself by content, so
+   columns keep their natural widths instead of being squeezed; `min-width`
+   keeps a short table filling the measure. Edge columns get a floor so a
+   "题组"-style one-word column can no longer collapse to one glyph per line
+   when the middle columns are wide. */
+.lc-content table {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.3em 0;
+  font-size: 0.92em;
+}
+.lc-content th,
+.lc-content td {
+  padding: 0.5em 0.6em;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--paper-line, var(--border));
+}
+
+/* Phone-width tables: shave the horizontal padding so a three-column table of
+   identifiers (`a=fingerprint`, `group:BUNDLE`) fits the measure whole. Without
+   this the widest webrtc table sat ~19px past the right edge — and the only
+   CSS-only alternatives were clipping it or breaking those identifiers. */
+@media (max-width: 480px) {
+  .lc-content table { font-size: 0.9em; }
+  .lc-content th,
+  .lc-content td { padding: 0.5em 0.42em; }
+}
+.lc-content th:first-child,
+.lc-content td:first-child,
+.lc-content th:last-child,
+.lc-content td:last-child { min-width: 4.5em; }
+.lc-content th { font-weight: 600; background: var(--paper-soft, var(--panel)); }
+
+/* Figures stay inside the text column; inline SVG never exceeds 60vh. */
+.lc-content figure,
+.lc-content .lc-fig { margin: 1.5em 0; max-width: 100%; }
+.lc-content .lc-fig { overflow-x: auto; }
+.lc-content figure img,
+.lc-content picture img,
+.lc-content figure svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+/* 图示的窄屏下限由 JS 按 viewBox 与最小字号写到 svg 的 min-width（见
+   figure-scale.js）：需要放大的图由 figure 自己横向滚动，图注末尾提示。
+   这里不再按 viewBox 前缀写死宽度。 */
+.lc-content .lc-fig.is-scrollable figcaption::after {
+  content: " 图较宽，可左右滑动查看。";
+  color: var(--paper-accent, var(--accent));
+}
+.lc-content figcaption {
+  margin-top: 0.7em;
+  max-width: 62ch;
+  font-size: 0.84em;
+  line-height: 1.6;
+  color: var(--paper-muted, var(--muted));
+}
+.lc-content svg {
+  max-width: 100%;
+  max-height: 60vh;
+  height: auto;
+  color: var(--paper-text, var(--text));
+}
+/* Authored <text> has no fill of its own; give it the paper ink. */
+.lc-content svg text { fill: currentColor; }
+
+/* SVG vocabulary (content contract): the classes are the only hooks a fragment
+   may use, and they set *colour only*. Migrated fragments paint with
+   presentation attributes (fill="currentColor", stroke="currentColor",
+   stroke-width, *-opacity), and any fill/stroke declaration here would
+   override those attributes — CSS beats attributes. So each class just points
+   `color` at a theme slot and the drawing's own attributes do the rest.
+   Extension point: add a class to SVG_CLASSES in content-contract.js and one
+   rule here with the same `.lc-content .lc-svg-<name>` shape. There is no
+   catch-all wildcard on purpose — an unknown class must stay inert. */
+.lc-content .lc-svg-line { color: var(--paper-line, var(--border)); }
+.lc-content .lc-svg-fill { color: var(--paper-soft, var(--panel-2)); }
+.lc-content .lc-svg-muted { color: var(--paper-muted, var(--muted)); }
+.lc-content .lc-svg-accent { color: var(--paper-accent, var(--accent)); }
+.lc-content .lc-svg-danger { color: var(--paper-danger, var(--danger)); }
+
+/* Fixed grey tones for schematic diagrams that depict luminance itself
+   (a bright patch must stay bright and a dark patch dark on every paper).
+   These are the one exception to "colour only": they set `fill` directly and
+   the fragment keeps `fill="currentColor"` as the no-CSS fallback. */
+.lc-content .lc-svg-tone-dark { fill: #24282c; }
+.lc-content .lc-svg-tone-mid { fill: #7d858c; }
+.lc-content .lc-svg-tone-light { fill: #cfd6da; }
+
+/* Role classes (design Decision 1 vocabulary). */
+.lc-content .lc-lede {
+  font-size: 1.1em;
+  line-height: 1.7;
+  color: var(--paper-muted, var(--muted));
+  margin-bottom: 1.2em;
+}
+.lc-content .lc-note {
+  margin: 1.4em 0;
+  padding: 0.9em 1em;
+  border-left: 3px solid var(--paper-accent, var(--accent));
+  background: var(--paper-soft, var(--panel));
+  border-radius: 0 10px 10px 0;
+  font-size: 0.95em;
+}
+.lc-content .lc-note > :last-child { margin-bottom: 0; }
+.lc-content .lc-card {
+  margin: 1.4em 0;
+  padding: 1em 1.1em;
+  background: var(--paper-soft, var(--panel));
+  border: 1px solid var(--paper-line, var(--border));
+  border-radius: 12px;
+}
+.lc-content .lc-card > :last-child { margin-bottom: 0; }
+.lc-content .lc-pill {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  border: 1px solid var(--paper-line, var(--border));
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  /* Migrated fragments put this class on <mark>, whose UA style is black on
+     yellow. Both must go, or a term badge reads as a highlighter smear. */
+  background: transparent;
+  color: inherit;
+}
+.lc-content aside:not(.lc-note) {
+  margin: 1.4em 0;
+  padding: 0.2em 0 0.2em 1em;
+  border-left: 3px solid var(--paper-line, var(--border));
+  color: var(--paper-muted, var(--muted));
+}
+
+/* Paged mode: pure CSS multicol. The scroll container is exactly the height
+   flex leaves between the bars; each column is one page wide and snap dots
+   (built in JS) make `scroll-snap-type: x mandatory` land on column edges.
+   One page is the reading measure, not the whole desktop window: without the
+   cap a 1440px screen produced 1400px lines and the width preference did
+   nothing in paged mode. Phones are narrower than the cap, so they stay
+   full-width. */
+.reader[data-page-mode="paged"] .lc-scroll {
+  width: min(100%, calc(var(--lc-measure, 720px) + 40px));
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 20px;
+}
+.reader[data-page-mode="paged"] .lc-content {
+  height: 100%;
+  max-width: none;
+  column-width: var(--lc-column, 100cqw);
+  column-gap: 32px;
+  column-fill: auto;
+}
+.reader[data-page-mode="paged"] .lc-content figure,
+.reader[data-page-mode="paged"] .lc-content table,
+.reader[data-page-mode="paged"] .lc-content pre,
+.reader[data-page-mode="paged"] .lc-content svg,
+.reader[data-page-mode="paged"] .lc-content dl,
+.reader[data-page-mode="paged"] .lc-content blockquote {
+  break-inside: avoid;
+}
+.reader[data-page-mode="paged"] .lc-content h1,
+.reader[data-page-mode="paged"] .lc-content h2,
+.reader[data-page-mode="paged"] .lc-content h3,
+.reader[data-page-mode="paged"] .lc-content h4 {
+  break-after: avoid;
+}
+.lc-snap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.lc-snap-dot {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+
+/* Chrome auto-hide: bars fade down/up instead of unmounting, so nothing jumps
+   while scrolling. Only the bars go inert — the lesson underneath keeps every
+   tap. Scrolling folds them away and never brings them back; a tap on
+   non-interactive content toggles them (see wireReaderChrome). */
+.reader .rbar,
+.reader .rprog { transition: opacity 0.22s ease, transform 0.22s ease; }
+.reader.chrome-hidden .rbar { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+.reader.chrome-hidden .rprog { opacity: 0; }
+/* An invisible bar must not keep its strip. Fading alone left ~60px of blank
+   background at the top (the scroll area stayed inset), which read as the
+   lesson stopping short. Hidden bars leave the flow so the content owns the
+   full height; wireReaderChrome shifts scrollTop by the reclaimed amount, so
+   the line under the thumb does not jump when they toggle via tap. */
+.reader.chrome-hidden .rbar,
+.reader.chrome-hidden .rprog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+.reader.chrome-hidden .rbar { top: 0; }
+.reader.chrome-hidden .rprog { top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .reader .rbar,
+  .reader .rprog { transition: none; }
+}
+
+/* Narrow phones: the bar carries 返回 + title + 课程信息 + 目录 + Aa + 主题.
+   Squeeze the chrome so the lesson title keeps enough room to stay
+   recognisable, and keep the whole row inside 320px. */
+@media (max-width: 400px) {
+  .reader .rbar { gap: 3px; padding-left: 6px; padding-right: 6px; }
+  .reader .rbar .iconbtn { width: 32px; height: 32px; }
+  .reader .rbar .rt .rt-t { font-size: 13px; }
+  .reader .rbar .rt .rt-pos { font-size: 11px; }
+}
+
+/* ------------------------------------------------------------------ toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 24px);
+  transform: translateX(-50%);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast[hidden] { display: none; }
+/* In the reader the bottom bar owns the bottom edge; lift the toast above it. */
+body.reader-open .toast {
+  bottom: calc(env(safe-area-inset-bottom) + 80px);
+}
+
+.spinner { text-align: center; color: var(--faint); padding: 48px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  .card:active, .iconbtn:active, .btn:active, .check:active { transform: none; }
+}
+
+
+/* ------------------------------------------------- single-book shelf (v2) -- */
+/* 单本 / 合订本 switch in the library header. */
+.view-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+}
+.view-toggle button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-family: inherit;
+  font-size: 11.5px;
+  line-height: 1;
+  padding: 6px 11px;
+  min-height: 28px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.view-toggle button.active {
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+/* The book wall is grouped into sections, one per catalogue group. */
+.shelf-section { margin-top: 16px; }
+.shelf-section:first-child { margin-top: 0; }
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 2px 8px;
+}
+.shelf-head h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.shelf-count {
+  font-size: 11px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.shelf-more {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.shelf-more:active { opacity: 0.7; }
+.load-more { display: block; margin: 18px auto 4px; min-width: 180px; }
+
+/* Group overview: one card per volume instead of every lesson inlined. */
+.group-volume-card {
+  display: flex;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+}
+.gv-cover {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--cat) 30%, var(--border-soft));
+  background: color-mix(in srgb, var(--cat) 13%, var(--panel-2));
+}
+.gv-cover .gv-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.gv-cover-fallback { font-size: 26px; font-weight: 700; color: var(--cat); }
+.gv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.gv-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.gv-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.gv-title:hover { text-decoration: underline; }
+.gv-summary {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.gv-body .bar { margin-top: 4px; height: 4px; }
+.gv-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.gv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.gv-btn.primary {
+  border-color: color-mix(in srgb, var(--cat) 45%, var(--border));
+  background: color-mix(in srgb, var(--cat) 16%, var(--panel));
+  font-weight: 600;
+}
+.gv-btn:active { opacity: 0.75; }
+@media (max-width: 420px) {
+  .group-volume-card { gap: 10px; padding: 10px; }
+  .gv-cover { width: 54px; height: 74px; }
+  .gv-cover .gv-art { padding: 8px; }
+}
+
+/* Book-page siblings: highlight the book currently open. */
+.card.relcard.sibling.current {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+}
+
+/* Reader drawer: 本书 / 合订本 tabs. */
+.reader .rcat-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+  margin-bottom: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+.reader .rcat-tab {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-family: inherit;
+  font-size: 12.5px;
+  padding: 7px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.reader .rcat-tab.on { background: var(--panel); color: var(--text); box-shadow: var(--shadow); }
+.reader .rcat-pane[hidden] { display: none; }
+.reader .rcat-book-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px 8px;
+  font-size: 13px;
+}
+.reader .rcat-book-head b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reader .rcat-book-head .faint { flex: 0 0 auto; font-size: 11px; }

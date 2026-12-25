@@ -1,0 +1,127 @@
+<!-- lc-lesson v1 -->
+<h1>相对估值：PE、PB、PS、EV/EBITDA 与可比公司</h1>
+<p class="lc-lede">倍数是把价格换算成「每一块钱基本面要付多少钱」的翻译器。它最大的优点是快，最大的陷阱是让你以为快就是准：同一个 20 倍 PE，可能是便宜，也可能是危险，取决于分母是什么、和谁比、比的是什么阶段。</p>
+
+<p>本讲是教育信息，不构成投资建议。本讲不引用任何公司当前股价或当前倍数；所有估值算式均为<strong>示例假设</strong>，假设条件逐条列明，可自行复算验证。</p>
+
+<h2>机制：四个倍数，四种提问方式</h2>
+
+<p>四个常用倍数，其实是四个不同的问题：</p>
+
+<dl>
+  <dt>市盈率 PE = 市值 ÷ 净利润</dt>
+  <dd>问的是「每一块钱利润我付了多少钱」。倒数（净利润 ÷ 市值）就是盈利收益率，可以直接和债券收益率比较。PE 的失效场景很清楚：利润为负（无意义）、利润含大量一次性项目（分母失真）、利润处于周期高点或低点（分母不可持续）、公司杠杆差异大（同样生意，借钱多的 PE 更低，但风险更高）。</dd>
+  <dt>市净率 PB = 市值 ÷ 净资产</dt>
+  <dd>问的是「每一块钱账面净资产我付了多少钱」。它适用于资产决定盈利能力的行业：银行、保险、重资产制造、地产。它与 ROE 有一层恒等关系：<strong>PB = PE × ROE</strong>。所以一家 ROE 20%、PE 15 倍的公司，PB 应该是 3 倍；如果它的 PB 是 1.5 倍，要么市场认为 ROE 会腰斩，要么 PE 被低估了。这个恒等式是检查「三个倍数是否自相矛盾」最快的工具。</dd>
+  <dt>市销率 PS = 市值 ÷ 营业收入</dt>
+  <dd>问的是「每一块钱收入我付了多少钱」。它适用于亏损但有收入的成长公司，或者毛利率高度稳定的行业。缺陷是彻底忽略成本结构：两家同样收入的公司，一家毛利 60%、一家毛利 15%，用同一个 PS 去比毫无意义。所以用 PS 必须配毛利率。</dd>
+  <dt>EV/EBITDA = 企业价值 ÷ 息税折旧摊销前利润</dt>
+  <dd>问的是「整个企业（股权 + 债权）值多少倍于它的经营现金流近似值」。企业价值 EV = 市值 + 有息负债 − 现金及等价物。EBITDA 的好处是抹平了资本结构（利息）、税率、以及折旧政策差异，适合跨国、跨资本结构比较；坏处是它把资本开支完全忽略了——对重资产行业，一家 EBITDA 很高但每年要把一半拿去换设备的公司，用 EV/EBITDA 会显得非常便宜。</dd>
+</dl>
+
+<table>
+  <thead>
+    <tr><th scope="col">口径</th><th scope="col">最适合</th><th scope="col">最典型的失真</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PE</td><td>盈利稳定的成熟公司</td><td>周期高点利润、一次性收益、杠杆差异</td></tr>
+    <tr><td>PB</td><td>金融、重资产、资产驱动型</td><td>轻资产公司（净资产很小，PB 天然极高）</td></tr>
+    <tr><td>PS</td><td>亏损期成长公司、毛利率稳定行业</td><td>忽略成本结构，毛利差十倍也能同 PS</td></tr>
+    <tr><td>EV/EBITDA</td><td>跨国、跨资本结构比较</td><td>忽略资本开支与营运资本占用</td></tr>
+  </tbody>
+</table>
+
+<h2>机制：可比公司怎么选，比倍数怎么算更重要</h2>
+
+<p>相对估值的全部精度都来自「可比」二字。真正的可比需要五条同时接近：<strong>同行业、同商业模式、同增长阶段、同资本结构、同会计口径</strong>。五条全中几乎不可能，所以要按影响大小排序取舍：会计口径不同（比如研发资本化比例、租赁是否入表）会让倍数直接失真，必须优先统一；资本结构不同可以用 EV/EBITDA 解决；增长阶段不同则要通过「PE ÷ 预期增速」（PEG）之类的方式调整，但这类调整本身很粗糙，只能当辅助。</p>
+
+<p>选好样本后，用<strong>中位数</strong>而不是均值：只要有一家异常值（亏损转盈、被并购预期），均值就会被拉偏。样本少于五家时，中位数的意义也有限，应回到绝对估值。</p>
+
+<p>最后一步是<strong>给倍数一个理由</strong>。同样 25 倍 PE，一家 ROIC 25%、增长 15% 的公司是合理的，一家 ROIC 8%、增长 3% 的公司就是贵的。所以每次给出倍数区间，都要写一句话解释「为什么它该享受比同业高/低 20% 的倍数」，这句话就是第 14 讲备忘录里最难写、也最值钱的一段。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 250" role="img" aria-labelledby="l10-multiples-title">
+    <title id="l10-multiples-title">四个倍数各自的分母与失真方向：从净利润到收入，分母越靠上越受资本结构与会计政策影响</title>
+    <line x1="46" y1="200" x2="430" y2="200" stroke="currentColor" stroke-opacity="0.4" class="lc-svg-line"></line>
+    <rect x="60" y="60" width="70" height="140" fill="currentColor" fill-opacity="0.22"></rect>
+    <text x="95" y="52" text-anchor="middle" fill="currentColor" font-size="11">PE</text>
+    <rect x="160" y="88" width="70" height="112" fill="currentColor" fill-opacity="0.16"></rect>
+    <text x="195" y="80" text-anchor="middle" fill="currentColor" font-size="11">PB</text>
+    <rect x="260" y="110" width="70" height="90" fill="currentColor" fill-opacity="0.12"></rect>
+    <text x="295" y="102" text-anchor="middle" fill="currentColor" font-size="11">EV/EBITDA</text>
+    <rect x="360" y="132" width="70" height="68" fill="currentColor" fill-opacity="0.08"></rect>
+    <text x="395" y="124" text-anchor="middle" fill="currentColor" font-size="11">PS</text>
+    <text x="95" y="218" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">分母最敏感</text>
+    <text x="195" y="218" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">看资产与 ROE</text>
+    <text x="295" y="218" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">抹平资本结构</text>
+    <text x="395" y="218" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">分母最稳最粗</text>
+    <text x="230" y="238" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">从左到右：分母越来越「靠上」，失真越来越粗，可比性越来越高</text>
+  </svg>
+  <figcaption><b>怎么读：</b>柱高表示该口径对分子（价格）变化的敏感度。PE 对利润变化最敏感，所以周期股在利润高点时会显得异常便宜；PS 最钝，但也最容易把不同生意混为一谈。</figcaption>
+</figure>
+
+<h2>示例：同一家公司的四个倍数</h2>
+
+<p><strong>示例假设</strong>（不对应任何真实公司，仅为演示算法）：甲公司总市值 500 亿元，有息负债 80 亿元，现金及等价物 30 亿元，当年净利润 20 亿元，净资产 200 亿元，营业收入 250 亿元，EBITDA 45 亿元。逐条复算：</p>
+
+<ul>
+  <li>PE = 500 ÷ 20 = 25 倍；盈利收益率 = 20 ÷ 500 = 4.0%</li>
+  <li>PB = 500 ÷ 200 = 2.5 倍；ROE = 20 ÷ 200 = 10%；验算 PB = PE × ROE = 25 × 10% = 2.5 ✓</li>
+  <li>PS = 500 ÷ 250 = 2.0 倍；净利率 = 20 ÷ 250 = 8%；验算 PS = PE × 净利率 = 25 × 8% = 2.0 ✓</li>
+  <li>EV = 500 + 80 − 30 = 550 亿元；EV/EBITDA = 550 ÷ 45 = 12.2 倍</li>
+</ul>
+
+<p>四个数出来之后，真正的工作才开始。假设同业中位数是 PE 18 倍、PB 2.2 倍、EV/EBITDA 9 倍、PS 1.5 倍，那么甲公司每一个口径都更贵。此时不能直接说「高估 39%」，而要回答三个问题：</p>
+
+<ol>
+  <li><strong>它的增长是否更快？</strong>如果同业增速 5%、它 15%，PE 高 39% 可能刚好补偿。这就是 PEG 的逻辑，但 PEG 只在增速可预测时有效。</li>
+  <li><strong>它的 ROE 是否更高？</strong>用 PB = PE × ROE 检查：它的 ROE 10%，同业中位数 PB 2.2、PE 18 隐含 ROE = 2.2 ÷ 18 = 12.2%。<strong>它的 ROE 更低却 PB 更高</strong>，这是估值与质量不匹配的信号，必须解释清楚，否则就说明贵。</li>
+  <li><strong>它的资本结构是否不同？</strong>用 EV/EBITDA 复核：它 12.2 倍对同业 9 倍，差距与 PE 的差距一致，说明差异不是杠杆造成的，而是市场对它的盈利质量或成长给了溢价。</li>
+</ol>
+
+<p>再做一个敏感性检查：如果净利润下滑 30%（从 20 亿到 14 亿）而市值不变，PE 会变成 500 ÷ 14 = 35.7 倍。这就是 PE 最危险的地方——<strong>它在盈利恶化时被动抬高</strong>，让一家变差的公司「看起来更贵」，从而阻止你及时修正判断。周期股在利润高点时 PE 极低、在利润低点时 PE 极高，用 PE 做周期股决策几乎必然反向。</p>
+
+<h2>决策链：五步做一次相对估值</h2>
+
+<ol>
+  <li><strong>先确定这门生意该用哪个口径。</strong>盈利稳定 → PE；资产驱动 → PB；亏损成长 → PS 配毛利率；跨资本结构比较 → EV/EBITDA。至少用两个口径交叉验证。</li>
+  <li><strong>统一分母口径。</strong>净利润用扣非（第 5 讲）；净资产用归母权益；收入确认政策、研发资本化比例、租赁是否入表，都要先对齐。</li>
+  <li><strong>选 5–10 家真正的可比公司，取中位数。</strong>把每家公司的增长、ROE、资本结构列在旁边，看你的标的处在什么位置。</li>
+  <li><strong>用恒等式做一致性检查。</strong>PB = PE × ROE 是否成立；EV/EBITDA 与 PE 的差异能否由杠杆与税率解释。矛盾之处就是你的论证漏洞。</li>
+  <li><strong>给出区间而不是点，并写明溢价的理由。</strong>例如「合理区间 20–24 倍 PE，因为它比同业高 3 个百分点的 ROIC 与更低的资本开支强度」。</li>
+</ol>
+
+<h2>三个常见误判</h2>
+
+<p><strong>误判一：PE 低就是便宜。</strong>低 PE 可能反映的是利润不可持续（周期高点）、治理折价（大股东占款）、或者生意正在被替代。市场给低倍数，通常是在为某件你还没看见的事定价。要把「为什么低」写出来，写不出来就不要买。</p>
+
+<p><strong>误判二：不同行业的倍数可以横向比。</strong>银行 6 倍 PE 与软件 40 倍 PE 都是合理的，因为它们的 ROE、增长、资本强度完全不同。跨行业比倍数是最常见的错误，正确的做法是只在同商业模式内部比，跨行业比要用绝对估值（第 11 讲）。</p>
+
+<p><strong>误判三：EV/EBITDA 不会被操纵。</strong>EBITDA 加回了折旧摊销，也加回了减值与部分非现金项目。一家公司如果把大量成本资本化（延长折旧年限、把费用挂到在建工程），EBITDA 会显得特别好。所以用这个口径必须同时看「资本开支 ÷ 折旧」与「经营现金流 ÷ EBITDA」两个比率。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>两家公司同行业、同规模。甲 PE 15 倍、ROE 20%；乙 PE 15 倍、ROE 8%。按 PB = PE × ROE，下列哪个判断最站得住？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>两家估值相同，性价比一样</li>
+      <li>乙更便宜，因为资产更重</li>
+      <li><b>甲 PB 3 倍、乙 1.2 倍，甲的质量更高</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>15 × 20% = 3.0 倍，15 × 8% = 1.2 倍。同样的 PE，市场为甲的每一块钱净资产付了 2.5 倍于乙的价格，因为甲用更少的净资产赚到同样的利润。这说明「PE 相同即等价」是错的：PE 只约束利润，不约束创造利润所需的资本。第一个选项忽略了这个恒等式；第二个选项把「资产重」当成便宜，实际上重资产往往意味着更低的 ROE。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（三十分钟）：</b></p>
+  <ol>
+    <li>选一家公司，用最新年报数据算出它的 PE、PB、PS、EV/EBITDA（市值与股价可以用任意一天的公开收盘价，注明日期）。</li>
+    <li>用 PB = PE × ROE 验算一致性；若不一致，找出是哪个口径用错了（归母 vs 全部、期末 vs 平均）。</li>
+    <li>找 5 家同业，列出它们的四个倍数与 ROE、收入增速，取中位数。</li>
+    <li>写三句话：它比同业贵/便宜多少；这个差异能否由 ROE 或增速解释；如果不能，你认为市场在担心什么。</li>
+  </ol>
+</aside>
+
+<p>相对估值只能告诉你「比同行贵还是便宜」，回答不了「它到底值多少钱」。下一讲用现金流折现给出一个绝对的数字。<a href="./0011-absolute-valuation-dcf.html">第 11 讲：绝对估值</a>。</p>
+
+<p><strong>推荐一手资料：</strong>Damodaran 的数据页（<a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html" target="_blank" rel="noopener">pages.stern.nyu.edu/~adamodar</a>）提供按行业汇总的 PE、PB、EV/EBITDA、ROE、资本成本等面板数据，每年初更新（页面注明最近一次更新为 2026 年 1 月 9 日）。它的价值在于给你一个「行业常态」的参照：先知道一个行业的中位数是多少，再判断某家公司的高或低是不是异常。国内公司的倍数与财务数据可以在巨潮资讯网（<a href="http://www.cninfo.com.cn/new/index" target="_blank" rel="noopener">cninfo.com.cn</a>）的个股资料页与年报里自行复算，别直接抄第三方软件的数字——口径往往不一致。</p>

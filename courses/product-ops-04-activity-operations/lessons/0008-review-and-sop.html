@@ -1,0 +1,185 @@
+<!-- lc-lesson v1 -->
+<h1>复盘与 SOP：把一次活动变成可复用的判断</h1>
+<p class="lc-lede">复盘不是写一份「活动圆满结束」的总结。它是三件事：把账算准、把原因说清、把下次能直接用的东西留下来。这一讲给一页纸模板和一份资产清单。</p>
+
+<p>大部分复盘会长这样：运营讲一遍数据，设计讲一遍视觉，开发讲一遍上线过程，最后领导说「总体不错，下次继续」。两个小时过去，没有人能回答三个问题：<strong>这场活动到底赚了还是亏了？如果重来一次，哪三个决定会改？下次做同类活动，第一步该做什么？</strong></p>
+
+<p>回答不了这三个问题，复盘就只是庆功会或者批斗会。而真正有价值的复盘，产出的不是情绪，是<strong>可执行的改动</strong>和<strong>可复用的资产</strong>。</p>
+
+<h2>第一问：账算准了吗</h2>
+
+<p>复盘的第一页永远是「目标 vs 实际」，但这一页最容易造假——不是故意造假，是口径没对齐。三个必须写清的东西：</p>
+
+<ol>
+  <li><strong>目标达成率</strong>：实际 ÷ 目标。分子分母都要用同一口径，且和 brief 里写的一致。活动后改口径，等于赛后改规则。</li>
+  <li><strong>增量与 ROI</strong>：用第 1 讲的算式重算一遍，包括增量口径、毛利口径、成本边界、退款观察期。活动期数据会被活动本身污染，不能直接拿「活动前一周」当基线。</li>
+  <li><strong>护栏指标</strong>：毛利、退款、客诉、履约时效。这四项如果跌破 brief 里写的阈值，活动就算主指标达标，也要在复盘里标红。</li>
+</ol>
+
+<pre>目标达成率 = 实际值 ÷ 目标值
+增量 = (实验组人均值 − 对照组人均值) × 实验组人数
+活动 ROI = (增量毛利 − 活动总成本) ÷ 活动总成本
+护栏通过 = 四项护栏全部在阈值内</pre>
+
+<p>第二行那个公式，是增量评估里最干净的做法：<strong>有对照组就用对照组</strong>。没有对照组怎么办？退而求其次，用「同期对比」（去年同期、同城市、同品类）或「断点回归」，并在结论里明确标注「非实验口径，置信度较低」。<strong>不要用「活动前 vs 活动后」直接相减</strong>——中间夹着季节性、竞品动作、版本更新，你分不清是谁的功劳。</p>
+
+<h2>第二问：原因说清了吗</h2>
+
+<p>「说清原因」不是写一段「因为预热充分、力度到位」。那种解释无法证伪，也就无法指导下一次。可用的原因分析要满足两个条件：<strong>能指向一个具体环节，且能对应一个可验证的证据</strong>。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">现象</th><th scope="col">不可用的解释</th><th scope="col">可用的解释</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>成交未达标</td><td>「用户对活动不感兴趣」</td><td>「到达率 61%，其中安卓端深链失败率 18%，损失约 2400 次曝光」</td></tr>
+    <tr><td>拉新成本高</td><td>「渠道质量差」</td><td>「邀请奖励在注册时发放，导致 62% 的新增未完成激活，有效 CAC 是名义值的 2.6 倍」</td></tr>
+    <tr><td>活动后回落</td><td>「活动就是这样」</td><td>「活动期正价订单占比从 71% 降到 34%，活动后两周仍停在 45%，说明价格锚已下移」</td></tr>
+  </tbody>
+</table>
+
+<p>这张表的方法叫「把形容词换成数字和环节」。形容词无法被验证，也无法被改进；数字和环节可以被追到责任人、追到代码、追到某一条规则。</p>
+
+<h3>四个常见的归因陷阱</h3>
+
+<dl>
+  <dt>把自然增长算成活动效果</dt>
+  <dd>活动期恰好赶上发薪日、节假日、版本更新、竞品故障。不做对照，就会把这些都记在自己头上。</dd>
+  <dt>渠道重叠重复计数</dt>
+  <dd>同一笔订单既走了活动券，又走了返利链接，还被算进「达人带货」。三个渠道各自报功，加起来超过总量。</dd>
+  <dt>幸存者偏差</dt>
+  <dd>只访谈了「参与且满意」的用户，得出「用户很喜欢」的结论。没参与的人、领了没用的人、退款的人，才是信息量最大的样本。</dd>
+  <dt>口径漂移</dt>
+  <dd>活动中途改了统计口径（比如把「支付」改成「下单」），前后数字不可比，但没人记录这次改动。</dd>
+</dl>
+
+<h2>第三问：下次怎么做</h2>
+
+<p>这是复盘里唯一真正产生价值的一段，也是最容易被写成空话的一段。「加强跨部门沟通」「提升活动创意」都不是行动项，因为它们没有负责人、没有完成标准、没有截止时间。</p>
+
+<p>合格的行动项长这样：<strong>「在 7 月 15 日前，把活动 brief 模板加入『叠加规则』与『退款追回』两个必填字段，由运营负责人维护，下一场活动必须使用。」</strong> 它有动作、有对象、有日期、有验收方式。</p>
+
+<p>行动项按「改动成本」分三类，优先级从低到高：</p>
+
+<ol>
+  <li><strong>改文档</strong>：模板加字段、检查清单加一条、规则库补一条。成本最低，最容易落地，也最容易被忽略。</li>
+  <li><strong>改流程</strong>：加一道评审、加一次灰度、加一个止损演练。成本中等，收益最大。</li>
+  <li><strong>改系统</strong>：改发放时点、加限额、加埋点。成本最高，但一旦做了就长期有效。</li>
+</ol>
+
+<p>经验是：<strong>每场活动至少产出一条「改文档」和一条「改流程」的行动项</strong>，系统改动按季度排。只改系统不改文档，下一次换个人做，同样的坑还会踩。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 260" role="img" aria-labelledby="fig-loop">
+    <title id="fig-loop">从目标到复盘再到资产复用的闭环</title>
+    <rect x="30" y="30" width="110" height="44" rx="8" fill="currentColor" fill-opacity="0.08" class="lc-svg-accent"></rect>
+    <text x="44" y="57" fill="currentColor" font-size="11">目标与口径</text>
+
+    <rect x="170" y="30" width="110" height="44" rx="8" fill="currentColor" fill-opacity="0.08" class="lc-svg-accent"></rect>
+    <text x="184" y="57" fill="currentColor" font-size="11">执行与监控</text>
+
+    <rect x="310" y="30" width="100" height="44" rx="8" fill="currentColor" fill-opacity="0.08" class="lc-svg-accent"></rect>
+    <text x="324" y="57" fill="currentColor" font-size="11">复盘</text>
+
+    <rect x="310" y="150" width="100" height="44" rx="8" fill="currentColor" fill-opacity="0.08" class="lc-svg-accent"></rect>
+    <text x="324" y="177" fill="currentColor" font-size="11">行动项</text>
+
+    <rect x="170" y="150" width="110" height="44" rx="8" fill="currentColor" fill-opacity="0.10" class="lc-svg-danger"></rect>
+    <text x="184" y="177" fill="currentColor" font-size="11">资产库</text>
+
+    <rect x="30" y="150" width="110" height="44" rx="8" fill="currentColor" fill-opacity="0.10" class="lc-svg-danger"></rect>
+    <text x="44" y="177" fill="currentColor" font-size="11">下一场活动</text>
+
+    <path d="M140 52 L170 52" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#loop-arrow)"></path>
+    <path d="M280 52 L310 52" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#loop-arrow)"></path>
+    <path d="M360 74 L360 150" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#loop-arrow)"></path>
+    <path d="M310 172 L280 172" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#loop-arrow)"></path>
+    <path d="M170 172 L140 172" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#loop-arrow)"></path>
+    <path d="M85 150 L85 74" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="4 3" marker-end="url(#loop-arrow)"></path>
+
+    <text x="30" y="228" fill="currentColor" font-size="9" class="lc-svg-muted">虚线是真正的复利：资产被下一场活动直接调用，</text>
+    <text x="30" y="244" fill="currentColor" font-size="9" class="lc-svg-muted">而不是每次从零开始。</text>
+
+    <defs>
+      <marker id="loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>上半圈是「做一场活动」，下半圈是「把这场活动的经验变成资产」。大多数人只走完上半圈，所以第二场活动的起点和第一场一样。</figcaption>
+</figure>
+
+<h2>一页纸复盘模板</h2>
+
+<p>复盘文档不要超过一页。超过一页，就没人看第二遍。七个字段，按顺序填：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">字段</th><th scope="col">写什么</th><th scope="col">不超过</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>目标与口径</td><td>一句话目标 + 主指标 + 护栏 + 口径说明</td><td>5 行</td></tr>
+    <tr><td>结果表</td><td>目标、实际、达成率、增量、ROI、护栏四项</td><td>1 张表</td></tr>
+    <tr><td>漏斗</td><td>五层人数与单步转化率，标出最大机会损失</td><td>1 张图</td></tr>
+    <tr><td>增量说明</td><td>对照组/基线怎么来的，置信度如何</td><td>3 行</td></tr>
+    <tr><td>副作用</td><td>退款、客诉、正价转化、复购</td><td>4 行</td></tr>
+    <tr><td>归因</td><td>三条「现象—证据—原因」，不写形容词</td><td>3 条</td></tr>
+    <tr><td>行动项</td><td>做什么、谁、何时、怎么验收</td><td>3 条</td></tr>
+  </tbody>
+</table>
+
+<p>这张表有个隐藏用途：<strong>它逼你在活动开始前就把口径想清楚</strong>。因为如果 brief 里没写「增量怎么算」，复盘时这一格就填不出来，你会在复盘会上当场发现这个问题——那时候已经晚了。所以成熟团队会把复盘模板反过来当立项检查表用。</p>
+
+<h2>SOP 沉淀：六类可复用资产</h2>
+
+<p>「SOP」不是一份很长的文档，而是一组<strong>下次能直接打开就用的东西</strong>。按复用频率排序，值得沉淀的有六类：</p>
+
+<ol>
+  <li><strong>Brief 模板</strong>：六段结构 + 必填字段（叠加规则、退款追回、止损条件）。这是复用率最高的资产。</li>
+  <li><strong>规则库</strong>：常见玩法的规则写法、边界条件、法务已审过的表述。避免每次都从零写，也避免每次都踩同一个歧义。</li>
+  <li><strong>埋点事件表</strong>：活动通用的五层事件与属性，新活动直接引用，只加活动特有字段。</li>
+  <li><strong>风控规则集</strong>：限额、发放时点、黑名单口径、申诉流程。</li>
+  <li><strong>检查清单</strong>：上线前 20 项检查（深链、登录态、库存扣减、券叠加、退款、客服话术、降级页、监控告警）。</li>
+  <li><strong>复盘模板与案例库</strong>：一页纸模板 + 三到五个典型失败案例。案例库比模板更有用，因为人是从事故里学习的。</li>
+</ol>
+
+<p>资产要有人维护。<strong>没有 owner 的 SOP 会在三个月内变成过期文档</strong>，然后没人再打开它。建议的做法是：每类资产挂一个 owner，每次活动复盘时检查一遍相关资产是否需要更新，更新记录写在文末。</p>
+
+<h3>复用的边界：参数必须重算</h3>
+
+<p>资产可以复用，参数不能。下面这些数字，每次活动都要重新算：核销率、领取率、客单价分布、退款率、参与率、CAC、补贴率。<strong>它们依赖人群、品类、季节、竞品动作，去年的数字今年不一定成立。</strong> 照搬参数是「有 SOP 的团队」最常犯的错——因为文档看起来很完整，反而没人质疑。</p>
+
+<h2>公开资料：复盘会的形式</h2>
+
+<p>Atlassian 的团队手册里对回顾会（retrospective）给了一个很实用的框架：先回顾事实与数据，再讨论哪些做得好、哪些可以改进，最后落到具体的行动项，并明确 owner 与跟进时间（公开资料：<a href="https://www.atlassian.com/team-playbook/plays/retrospective" target="_blank" rel="noopener">Atlassian 的回顾会指南</a>；核实记录见 RESOURCES）。它强调的一点值得借用：<strong>回顾会的主角是「下次怎么做」，不是「这次谁错了」</strong>。一旦复盘变成追责会，之后所有人都会开始修饰数据。</p>
+
+<h2>脱敏合成案例：照搬参数的第二场活动</h2>
+
+<p>某母婴品牌在 3 月做了一场「满 299 减 50」的活动，ROI 不错：核销率 46%，客单价 340 元，增量毛利覆盖成本后还有盈余。6 月做第二场，团队直接照搬参数，结果：</p>
+
+<ul>
+  <li>核销率只有 29%，因为 6 月客单价分布下移（夏季品类单价低），很多人凑不到 299；</li>
+  <li>补贴率反而上升，因为凑到门槛的人多是「差一点就到」的订单，增量客单很小；</li>
+  <li>活动后退款率上升，因为部分用户为了凑单买了不需要的东西。</li>
+</ul>
+
+<p>问题不在「满减」这个玩法，在于<strong>把 3 月的客单价分布当成了常量</strong>。修正做法：每次活动前重跑一次客单价分布，把门槛定在「上四分位」而不是固定金额；同时把「凑单退款率」加入护栏指标。第二场重做后，核销率回到 41%，补贴率下降。</p>
+
+<p>这个案例对应前面那条原则：<strong>SOP 沉淀的是「怎么想」，不是「用哪个数」</strong>。模板和清单可以照抄，参数和结论必须重算。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>下面哪一条是合格的复盘行动项？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>下次加强预热，提升用户期待</li>
+      <li><b>在 7 月 10 日前，把「深链在安卓端的失败率」加入上线前检查清单第 6 项，由客户端负责人验收</b></li>
+      <li>本次活动整体表现良好，建议继续保持</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>第二项有动作（加检查项）、有对象（安卓深链）、有日期、有验收人，可以被执行也可以被检查是否完成。第一项是方向，不是动作；第三项是评价，不是行动。判据：<strong>这条写完之后，三个月后换一个人来接手，能不能照着做</strong>。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>方法论讲完了。最后一讲把前面八讲装进一个完整案例：从目标、人群、机制、路径、预算、风控，到节奏、复盘、资产，走一遍全流程，并指出哪三个决策点最容易出错。</p>

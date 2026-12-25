@@ -1,0 +1,15 @@
+<!-- thinking-fast-and-slow: 左右半脑与快慢天平 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 16C38 11 26 13 22 23C13 26 12 38 18 43C17 49 25 53 33 51C38 54 44 52 46 48Z"/>
+    <path d="M54 16C62 11 74 13 78 23C87 26 88 38 82 43C83 49 75 53 67 51C62 54 56 52 54 48Z"/>
+    <line x1="50" y1="58" x2="50" y2="84"/>
+    <line x1="40" y1="84" x2="60" y2="84"/>
+    <line x1="27" y1="55" x2="73" y2="63"/>
+    <circle cx="50" cy="59" r="3"/>
+    <line x1="27" y1="55" x2="27" y2="68"/>
+    <path d="M19 68Q27 80 35 68"/>
+    <line x1="73" y1="63" x2="73" y2="74"/>
+    <path d="M65 74Q73 86 81 74"/>
+  </g>
+</svg>

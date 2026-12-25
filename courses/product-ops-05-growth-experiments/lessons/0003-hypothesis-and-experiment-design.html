@@ -1,0 +1,277 @@
+<!-- lc-lesson v1 -->
+<h1>假设驱动：把「我觉得」变成一次能失败的实验</h1>
+<p class="lc-lede">「我觉得这个按钮改成红色会更好」不是假设，是偏好。假设的判据只有一条：你能预先说出，什么结果会让你放弃它。</p>
+
+<p>运营和产品每天产生大量「我觉得」。它们不是没价值——直觉常常指向真问题——但它们不能被验证，所以也没法被积累。团队于是陷入一种循环：改一版、看数据涨了、归功于改动、下次再改、又跌回去、归因于「用户疲劳」。三年过去，没有人知道到底什么有效。</p>
+
+<p>实验（A/B 测试）打断这个循环的方式很朴素：<strong>让同一批人里的一部分看到改动、另一部分看不到，然后比较。</strong> 听起来简单，但大部分团队做出来的实验并不能回答他们想问的问题。这一讲解决的就是「怎么设计一次能得出结论的实验」。</p>
+
+<h2>先看一个真实的规模感</h2>
+
+<p>公开案例（附链接）：Kohavi 与 Thomke 在《哈佛商业评论》2017 年 9–10 月号的文章里给了一组行业数据——在 Microsoft 整体，约三分之一的实验有效、三分之一无差异、三分之一让指标变差；在 Google 和 Bing 这类已被高度优化的产品上，只有约 10%–20% 的实验产生正向结果。文章同时提到，这些公司每年运行的受控实验数以万计。</p>
+
+<p>这组数字的含义不是「实验很难成功」，而是反过来：<strong>专家对「哪个想法会有效」的判断力很差，差到必须用实验来替代判断。</strong> 如果连每天做这件事的人都只有三分之一命中率，那么「我觉得」的正确率不会更高。承认这一点，是设计实验的心理前提——实验的目的不是证明自己对了，而是尽快知道自己错了。</p>
+
+<h2>可证伪假设的写法</h2>
+
+<p>一个能拿去做实验的假设，至少包含五个部件。少一个，实验做完你都会面临「这算成功还是失败」的争论。</p>
+
+<pre>如果【改动】作用于【人群】，
+那么【主指标】会在【观测窗口】内【上升/下降】【幅度】，
+因为【机制】；
+若【相反结果或护栏恶化】，则放弃这个改动。
+
+示例（脱敏合成）：
+如果 把结算页的「优惠券」入口从折叠改为默认展开，作用于首次下单的新用户，
+那么 首单转化率会在 7 天内相对提升 5% 以上，
+因为 新用户不知道自己有券，折叠入口让优惠不可见；
+若 客单价下降超过 3%（用户只买凑单商品），或退款率上升，则放弃。</pre>
+
+<p>五个部件里，最容易被跳过的是最后两个：<strong>幅度</strong>和<strong>放弃条件</strong>。没有幅度，实验做完只能看「有没有显著」，而显著性只回答「有没有差异」，不回答「差异够不够大」（第 4 讲细讲）；没有放弃条件，任何结果都能被解释成成功。</p>
+
+<p>反过来，一个假设是否合格，可以用一句话自检：<strong>「什么结果会让我承认自己想错了？」</strong> 如果答不上来，那不是假设，是信念。</p>
+
+<h3>三个不合格的「假设」</h3>
+
+<table>
+  <thead>
+    <tr><th scope="col">写法</th><th scope="col">问题</th><th scope="col">改法</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>「优化首页，提升用户体验」</td><td>没有具体改动、没有指标、没有方向</td><td>换成「把首屏加载从 2.8 秒降到 1.5 秒，看次日留存是否提升」</td></tr>
+    <tr><td>「红色按钮比蓝色转化高」</td><td>没有人群、没有机制、没有幅度，且不可解释</td><td>补上「对价格敏感人群」「因为红色更醒目」与预期幅度；机制说不清就先做定性观察</td></tr>
+    <tr><td>「发券能提升复购」</td><td>太宽：券的面额、门槛、人群都没定，实验组不唯一</td><td>把变量收窄成一个可执行的版本，一次只验一个</td></tr>
+  </tbody>
+</table>
+
+<h2>三个要件：随机、对照、单变量</h2>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 320" role="img" aria-labelledby="fig-exp-design-t">
+    <title id="fig-exp-design-t">从可证伪假设到随机、对照、单变量实验，再到主指标与护栏</title>
+    <rect x="24" y="52" width="150" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="99" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">可证伪假设</text>
+    <text x="99" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">如果 X，则 Y 会变</text>
+    <text x="99" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">并给出阈值</text>
+
+    <rect x="206" y="52" width="150" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="281" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">随机分组</text>
+    <text x="281" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">同质人群</text>
+    <text x="281" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">同时开始</text>
+
+    <rect x="388" y="52" width="150" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="463" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor" class="lc-svg-accent">对照 + 单变量</text>
+    <text x="463" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">只改一个东西</text>
+    <text x="463" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">其余保持一致</text>
+
+    <rect x="570" y="52" width="126" height="86" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="633" y="80" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">判定</text>
+    <text x="633" y="104" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">主指标</text>
+    <text x="633" y="124" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">+ 护栏</text>
+
+    <line x1="176" y1="95" x2="202" y2="95" stroke="currentColor" stroke-width="1.6" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+    <line x1="358" y1="95" x2="384" y2="95" stroke="currentColor" stroke-width="1.6" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+    <line x1="540" y1="95" x2="566" y2="95" stroke="currentColor" stroke-width="1.6" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+
+    <rect x="206" y="180" width="480" height="42" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <text x="446" y="207" text-anchor="middle" font-size="13" fill="currentColor">护栏：不能变差的指标（留存、投诉、退款、时延）</text>
+    <path d="M446 138 L446 176" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 3" class="lc-svg-muted" marker-end="url(#fig-exp-arrow)" />
+
+    <text x="360" y="264" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">实验不是证明自己对，而是给自己一次「可失败」的机会</text>
+    <text x="360" y="292" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-muted">缺随机会混入选择偏差；缺对照会把季节变化当成效果；多变量同时改则无法归因</text>
+    <defs>
+      <marker id="fig-exp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+  </svg>
+  <figcaption>读法：四个方框是一条设计链，少了任何一环都不能叫实验。对照与单变量是核心：只改一个东西，才能把变化归给它；主指标告诉你有没有效果，护栏告诉你有没有副作用。</figcaption>
+</figure>
+
+<h3>一、随机分配，而不是「先到先得」</h3>
+
+<p>随机化的作用是把「两组人本来就不一样」这个可能性压到最小。常见的分配方式有三种，各有代价：</p>
+
+<dl>
+  <dt>按用户随机</dt>
+  <dd>同一用户始终在同一组，体验一致，最适合留存类指标。代价是需要账号或稳定的设备 ID。</dd>
+  <dt>按设备随机</dt>
+  <dd>没有账号体系时的替代方案。代价是同一人多设备会被分到两组，产生污染。</dd>
+  <dt>按时间或地域随机</dt>
+  <dd>实现最简单（这周改、下周不改；A 城改、B 城不改）。代价最大：时间上会混入季节性与版本变更，地域上会混入城市差异，基本不能支撑因果结论。</dd>
+</dl>
+
+<p><strong>随机化的单位必须和指标的单位一致。</strong> 指标按用户算留存，分流却按会话做，同一个人会在两组之间跳来跳去，两组的差异被自己抹平——这是运营实验最常见的隐性失效。</p>
+
+<h3>二、对照组：没有它，你测的是时间不是改动</h3>
+
+<p>对照组的本质是回答「如果什么都不做，会发生什么」。这件事在数据上并不显然：周末、发薪日、竞品促销、平台流量波动，都会让指标自己动。<strong>只有同时刻的对照组，才能把这些共同因素抵消掉。</strong></p>
+
+<p>两种常用的对照形式：</p>
+
+<ul>
+  <li><strong>A/A 测试</strong>：两组看到完全一样的版本，理论上指标应该没有差异。它的用途不是得出结论，而是<strong>体检</strong>——如果 A/A 都跑出了「显著差异」，说明分流、埋点或指标计算有问题，此时任何 A/B 结果都不可信。</li>
+  <li><strong>Holdout（保留组）</strong>：长期留一小部分用户完全不接触新策略，用来回答「整体上这套改动到底有没有价值」。它比单次实验贵，但对连续迭代的产品是必要的。</li>
+</ul>
+
+<h3>三、单变量：一次只改一件事</h3>
+
+<p>如果一次同时改文案、配色和价格，结果变好你也不知道该保留哪个，结果变差你也不知道该回滚哪个。<strong>单变量的价值不是严谨，是可复用</strong>：每次实验的结论都能变成一个可以带走的判断。</p>
+
+<p>确实需要同时验证多个因素时，可以用析因设计（同时测几个因素的组合），但它对样本量、分析能力和团队协作的要求都更高。对 0–2 年的运营，纪律应该是：<strong>一次一个变量，把实验做小、做多、做快。</strong></p>
+
+<h2>指标：一个主指标，一组护栏</h2>
+
+<p>实验的指标结构通常分三层，缺一层就会出问题。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">层级</th><th scope="col">作用</th><th scope="col">数量</th><th scope="col">例子</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>主指标（OEC / 成功指标）</td><td>判断实验成败的那一个数</td><td>1 个</td><td>首单转化率、7 日留存</td></tr>
+    <tr><td>护栏指标（guardrail）</td><td>证明你没有用坏处换好处</td><td>2–4 个</td><td>退款率、客单价、崩溃率、投诉率、加载时长</td></tr>
+    <tr><td>解释指标（diagnostic）</td><td>解释「为什么」，不参与判定</td><td>若干</td><td>点击率、停留时长、各步骤转化</td></tr>
+  </tbody>
+</table>
+
+<p>护栏指标是运营最该坚持的一条。<strong>任何只看单一指标的激励机制，都会被优化到它的反面</strong>：只看转化率，就做虚假紧迫感；只看 GMV，就放松退货；只看拉新数，就买低质流量。护栏的作用是把这些代价提前写进判定规则。</p>
+
+<p>还有一个必须提前定的规则：<strong>主指标只能有一个，且必须在开实验前定。</strong> 如果实验跑完再挑一个「涨得最好看」的指标当主指标，那这个实验的结论基本没有信息量——这叫事后选指标，是数据粉饰里最常见的一种（本课不教怎么做，只教你识别）。</p>
+
+<h2>运行前的四项体检</h2>
+
+<p>实验上线不等于实验开始。下面四项检查，任何一项不过，跑出来的结果都不能用。</p>
+
+<ol>
+  <li><strong>分流比例是否正确</strong>：计划 50/50，实际两组人数差了多少？如果差异明显超出随机波动（经验上，几十万样本时差 2% 以上就该查），说明分流逻辑有问题，这个叫样本比例失衡（SRM），先修分流，别看指标。</li>
+  <li><strong>埋点是否对齐</strong>：实验组和对照组的关键事件是否都能正常上报？改版经常顺手改掉埋点，导致「实验组转化率下降」其实是「实验组没上报」。</li>
+  <li><strong>样本是否被污染</strong>：有没有同一用户跨组、内部账号混入、爬虫流量、活动页导流？污染会让两组差异失真，方向不确定。</li>
+  <li><strong>观察期是否覆盖完整周期</strong>：你的业务有周内规律吗？如果周五上线、周一就看结果，你测到的主要是周末效应。观察期至少覆盖一个完整周。</li>
+</ol>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 240" role="img" aria-labelledby="fig-experiment-flow">
+    <title id="fig-experiment-flow">实验设计流程：假设、分流单位、对照、指标、判定规则五步</title>
+    <rect x="8" y="16" width="82" height="46" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="49" y="36" text-anchor="middle" fill="currentColor" font-size="11">假设</text>
+    <text x="49" y="52" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">含放弃条件</text>
+
+    <rect x="102" y="16" width="82" height="46" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="143" y="36" text-anchor="middle" fill="currentColor" font-size="11">分流单位</text>
+    <text x="143" y="52" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">用户 / 设备</text>
+
+    <rect x="196" y="16" width="82" height="46" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="237" y="36" text-anchor="middle" fill="currentColor" font-size="11">对照</text>
+    <text x="237" y="52" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">A/A 体检</text>
+
+    <rect x="290" y="16" width="82" height="46" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="331" y="36" text-anchor="middle" fill="currentColor" font-size="11">指标</text>
+    <text x="331" y="52" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">1 主 + 护栏</text>
+
+    <rect x="384" y="16" width="78" height="46" rx="6" fill="currentColor" class="lc-svg-accent" fill-opacity="0.12" stroke="currentColor"></rect>
+    <text x="423" y="36" text-anchor="middle" fill="currentColor" font-size="11">判定规则</text>
+    <text x="423" y="52" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">上线 / 放弃</text>
+
+    <path d="M90 39 L100 39" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M184 39 L194 39" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M278 39 L288 39" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M372 39 L382 39" stroke="currentColor" stroke-opacity="0.5"></path>
+
+    <line x1="8" y1="86" x2="462" y2="86" stroke="currentColor" stroke-opacity="0.25"></line>
+
+    <text x="8" y="108" fill="currentColor" font-size="11">运行前体检</text>
+    <rect x="8" y="118" width="110" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="63" y="138" text-anchor="middle" fill="currentColor" font-size="10">分流比例</text>
+    <text x="63" y="156" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">SRM 检查</text>
+
+    <rect x="128" y="118" width="110" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="183" y="138" text-anchor="middle" fill="currentColor" font-size="10">埋点对齐</text>
+    <text x="183" y="156" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">两组都能上报</text>
+
+    <rect x="248" y="118" width="110" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="303" y="138" text-anchor="middle" fill="currentColor" font-size="10">样本纯净</text>
+    <text x="303" y="156" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">剔除内部 / 爬虫</text>
+
+    <rect x="368" y="118" width="94" height="56" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="415" y="138" text-anchor="middle" fill="currentColor" font-size="10">完整周期</text>
+    <text x="415" y="156" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">至少一周</text>
+
+    <text x="8" y="204" fill="currentColor" font-size="11" class="lc-svg-accent">逻辑链：假设决定指标，指标决定样本量，样本量决定实验能跑多久（下一讲）</text>
+    <text x="8" y="224" fill="currentColor" font-size="10" class="lc-svg-muted">任何一环缺失，结论都会退化成「看起来涨了」</text>
+  </svg>
+  <figcaption><b>怎么读：</b>上面五个方框是设计顺序，下面四项是上线门槛。顺序不能乱——先有假设再定指标，而不是先看哪个指标能涨再编一个假设。</figcaption>
+</figure>
+
+<h2>为什么「观察性结论」不能替代实验</h2>
+
+<p>公开资料（附链接）：Experiment Guide 维护了一份「被实验推翻的观察性因果结论」清单，其核心论点很直接：<strong>发现 A 与 B 相关，然后断言 A 导致 B，是常见的错误；相关性是假设的好来源，但因果断言的可信度应低于随机对照实验，即使研究者已经控制了多个因素。</strong></p>
+
+<p>这份清单对运营的意义在于：它把「控制变量」这个听起来很严谨的做法也放进了怀疑范围。你在 Excel 里控制住渠道、设备、新老，看起来已经「排除干扰」了，但你没控制住的变量（用户本来的购买意愿、当天的竞品动作、销售的话术差异）依然在起作用。<strong>只有随机分配，才能让已知和未知的干扰同时被平摊到两组。</strong></p>
+
+<h2>一页实验设计单</h2>
+
+<p>把上面所有内容压成一页，八个字段，写完才能上线：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">字段</th><th scope="col">内容</th><th scope="col">判定标准</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>实验 ID 与名称</td><td>可检索的唯一编号</td><td>台账里能查到</td></tr>
+    <tr><td>假设</td><td>五部件完整句</td><td>能说出放弃条件</td></tr>
+    <tr><td>人群与分流</td><td>谁进来、按什么分流、比例</td><td>与指标单位一致</td></tr>
+    <tr><td>改动</td><td>唯一变量，附截图或配置</td><td>可回滚</td></tr>
+    <tr><td>主指标</td><td>一个，含口径卡链接</td><td>开跑前锁定</td></tr>
+    <tr><td>护栏指标</td><td>2–4 个，含阈值</td><td>恶化即停</td></tr>
+    <tr><td>样本量与时长</td><td>粗算样本、预计天数</td><td>覆盖完整周</td></tr>
+    <tr><td>判定规则</td><td>成功 / 失败 / 不确定三种结局的动作</td><td>提前写死</td></tr>
+  </tbody>
+</table>
+
+<p>最后一行值得单独说：「不确定」必须是合法结局。很多团队只准备了两条路——成功就全量、失败就下线——于是「样本不够、结果模糊」被迫被归进成功或失败，结论因此系统性偏乐观。<strong>允许说「这次没测出来」，才有下一次设计得更好的可能。</strong></p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>下面哪个是合格的假设？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>新版结算页体验更好，应该能提升转化</li>
+      <li><b>折叠优惠券入口会让新客首单转化下降 5% 以上，若客单价同时下降则不算</b></li>
+      <li>红色按钮一定比蓝色按钮点击率高</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>第二句给出了人群（新客）、方向与幅度（5% 以上）、放弃条件（客单价下降），可被证伪。第一句没有可测的改动与判定；第三句没有人群、窗口和机制，只是偏好。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>实验计划 50/50 分流，上线一天后发现实验组比对照组少 6% 的人，最该做什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>先看主指标，差异不大就继续</li>
+      <li><b>先停实验，排查分流与埋点，再重跑</b></li>
+      <li>把少的人补进去，凑成 50/50</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>分流比例明显失衡（SRM）说明分组机制有问题，此时两组的差异可能来自「谁被分到哪组」而不是改动本身。事后补齐人数不能消除偏差，因为偏差发生在分配环节。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>为什么护栏指标必须在开跑前定？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>因为护栏指标比主指标更重要</li>
+      <li><b>因为事后才看，会倾向于挑一个没变差的指标来自我安慰</b></li>
+      <li>因为护栏指标不需要统计检验</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>护栏的作用是提前写下「哪些代价不可接受」。如果等结果出来再选，人会本能地寻找支持自己的证据，这正是实验要防的偏差。另外护栏同样需要看统计不确定性，不是「没超阈值就没事」。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>设计单写完了，还有一个绕不过去的问题：「这个实验要跑多少人、跑多久？」这也是「为什么小样本的显著不可信」的答案所在。</p>
+
+<p><strong>推荐资料：</strong><a href="https://hbr.org/2017/09/the-surprising-power-of-online-experiments" target="_blank" rel="noopener">Kohavi &amp; Thomke, “The Surprising Power of Online Experiments”, HBR, 2017-09</a>（公开案例：Microsoft 约三分之一实验有效，Google/Bing 仅 10%–20% 正向）；<a href="https://experimentguide.com/refuted_observational_studies/" target="_blank" rel="noopener">Experiment Guide · Refuted Causal Claims from Observational Studies</a>（观察性因果被随机实验推翻的清单与判据）。相关：<a href="../lessons/0002-four-basic-analyses.html">第 2 讲 · 四类基本分析</a> · <a href="../lessons/0004-sample-size-and-significance.html">第 4 讲 · 样本量与显著性</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>

@@ -1,0 +1,191 @@
+<!-- lc-lesson v1 -->
+<h1>代表性启发：像不像，不等于概率大</h1>
+<p class="lc-lede">从汤姆 W.、琳达到小医院——系统 1 如何用"像不像原型"替换"到底有多少"。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：引子：一眼归类的那一瞬间 → 核心机制 → 三个真实研究 → 为什么重要，以及三个常见误解 → 用起来：给基础比率留一个位置 → 回顾</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">引子：一眼归类的那一瞬间</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">核心机制</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">三个真实研究</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">为什么重要，以及三个常见误解</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">用起来：给基础比率留一个位置</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">回顾</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
+<h2>引子：一眼归类的那一瞬间</h2>
+<p>你见到一个新同事，他穿得很整齐，说话慢，喜欢纠正细节。十秒钟之内，你心里已经有了一个标签，甚至顺手推断出他大概是做什么的、有没有结婚、会不会较真。你并没有查任何数据，你只是觉得"他像那种人"。</p>
+<p>再看几个更小的瞬间：有人给你连抛六次硬币，得到"正正正反反反"，你会本能地认为"这不太像随机"；球场上一个球员连进三球，你立刻觉得"他手烫了"；朋友告诉你某个创业者的故事——退学、车库、三句话拿到投资——你会觉得"这故事太真了，肯定能成"。</p>
+<p>这三个瞬间背后是系统 1 的同一个省事诀窍：判断某件事"属于哪一类、概率有多大"，它靠的往往是<strong>"像不像一个原型"</strong>，而不是"实际上有多少"。Kahneman 与 Tversky 把这种策略叫作<strong>代表性启发</strong>（representativeness heuristic）。它的副产品，就是这一讲要拆的四样东西：<strong>基础比率忽视、合取谬误、小数定律，以及合取或然性上的种种错觉</strong>。</p>
+
+<h2>核心机制</h2>
+
+<h3>一、代表性：用一个"像"回答一个"多少"</h3>
+<p>代表性回答的问题是："A 有多像 B 的原型？"它<strong>不是一个坏问题</strong>。在原型的相似度与真实概率相关的时候，它给出的是不错的近似。麻烦在于两者只<strong>部分</strong>相关，而系统 1 会把已知的相似度当成全部答案，然后停下来。</p>
+<p>于是发生了一次静默的替换：你被问的是"汤姆更可能是哪一类人"，系统 1 回答的是"汤姆有多像某一类人的典型样子"。这两道题的答案，在统计上可以差得很远。</p>
+
+<h3>二、基础比率忽视：生动的"像"盖过枯燥的"有多少"</h3>
+<p>任何"他属于哪一类"的问题，都至少有两个输入：<strong>该类事物在总体里占多少</strong>（基础比率，base rate），以及<strong>你手里的这条具体线索有多典型</strong>。理性上，线索越模糊、越常见，你就越该往基础比率上靠。</p>
+<p>实际上，人几乎只看后者。描述越生动、越具体、越像某个原型，基础比率就越会被挤出去——不是被有意识地否决，而是根本不会浮上心头。这就是<strong>基础比率忽视</strong>。它也是代表性启发最主要的副产品。</p>
+
+<h3>三、合取谬误：越详细，越像真的——也就越不可能</h3>
+<p>代表性的力量在"故事"上最明显。如果一个说法<strong>加上更多细节</strong>，它会变得更有画面、更连贯、更像真的；但与此同时，它要求的事件变得<strong>更多</strong>，概率只会<strong>更小</strong>。这就是<strong>合取谬误</strong>（conjunction fallacy）：人们判断"A 且 B"比单独的 "A" 更可能。</p>
+<aside class="lc-card">
+  <p><strong>规则一句话：</strong>"A 且 B"是 "A" 的子集。"要同时满足两个条件"，不可能比"只满足其中一个条件"更容易发生。</p>
+  <p>可系统 1 不做集合运算，它只问："哪个版本更像我脑子里的那个人？"</p>
+</aside>
+
+<p>上面两条捷径——基础比率与合取——各自可以用一张图看清（如下图）。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 600" role="img" aria-labelledby="fig-repr-t">
+    <title id="fig-repr-t">基础比率忽视：两种基准比例下同一段描述都偏向工程师；琳达问题：合取项是被包含的子集</title>
+
+    <text x="24" y="28" font-size="14" fill="currentColor">（a）基础比率忽视：同一描述，两种基准</text>
+
+    <text x="20" y="58" font-size="13" fill="currentColor">告知：工程师占 70%</text>
+    <rect stroke-width="1.5" x="20" y="68" width="280" height="34" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <rect stroke-width="1.5" x="300" y="68" width="120" height="34" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-muted" />
+    <text x="160" y="90" text-anchor="middle" font-size="13" fill="currentColor">工程师 70%</text>
+    <text x="360" y="90" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">律师 30%</text>
+
+    <text x="20" y="140" font-size="13" fill="currentColor">告知：工程师占 30%</text>
+    <rect stroke-width="1.5" x="20" y="150" width="120" height="34" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+    <rect stroke-width="1.5" x="140" y="150" width="280" height="34" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-muted" />
+    <text x="80" y="172" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">工程师 30%</text>
+    <text x="280" y="172" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">律师 70%</text>
+
+    <text x="220" y="212" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">基准比例刚好翻了个面</text>
+    <text x="220" y="238" text-anchor="middle" font-size="13" fill="currentColor">同一段「很像工程师」的描述</text>
+    <text x="220" y="262" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">→ 两组的判断却都偏向「工程师」</text>
+
+    <text x="20" y="306" font-size="14" fill="currentColor">（b）琳达问题：更详细，集合反而更小</text>
+
+    <ellipse stroke-width="1.5" cx="200" cy="430" rx="150" ry="92" stroke="currentColor" fill="currentColor" fill-opacity="0.03" />
+    <ellipse stroke-width="1.5" cx="215" cy="440" rx="82" ry="48" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+
+    <text x="128" y="392" text-anchor="middle" font-size="13" fill="currentColor">琳达是银行出纳</text>
+    <text x="215" y="448" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-accent">且积极参与女权</text>
+    <text x="332" y="430" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">更小</text>
+
+    <text x="220" y="556" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">P(银行出纳且女权) ≤ P(银行出纳)</text>
+    <text x="220" y="584" text-anchor="middle" font-size="13" fill="currentColor" class="lc-svg-muted">约 85% 的人选了更小的那一个</text>
+  </svg>
+  <figcaption><b>（a）</b>两组的基准比例恰好翻了个面（工程师 70%→30%），可只要给同一段"很像工程师"的描述，判断几乎不再跟着基准走。<b>（b）</b>"琳达是银行出纳且积极女权"整块都被"琳达是银行出纳"包住——它是子集，面积（概率）只可能更小，绝不可能更大。</figcaption>
+</figure>
+
+<h3>四、小数定律：小样本也应该"像"总体</h3>
+<p>代表性还会反过来作用于随机性。我们以为随机样本应该<strong>忠实反映</strong>总体，于是觉得一百次抛硬币里出现一段"连正"，就已经"不像随机"。Kahneman 与 Tversky 把这个错误叫作<strong>小数定律</strong>（信得过头的那条其实是大数定律）：<strong>样本量越小，随机波动越大</strong>，小样本本来就<strong>不该</strong>那么像总体。</p>
+<p>这一条对现实后果最直接：它让你把偶然波动当成信号——一次面试后的裁员、连续两月的好业绩、几场连胜——然后为此编出因果解释。</p>
+
+<h2>三个真实研究</h2>
+
+<h3>案例一：汤姆 W. 的专业（Kahneman &amp; Tversky, 1973）</h3>
+<p>这是书中反复出现的经典。研究者虚构了一个研究生"汤姆 W."，并给出这样一段人格描述：智力很高，但缺乏真正的创造力；需要秩序与条理，喜欢把每一个细节放在"恰当的位置"；文笔枯燥机械，偶尔冒出一点冷幽默和一些科幻式的想象；有强烈的胜任欲；对他人缺乏感觉和同情，不太享受与人打交道；以自我为中心，但道德感很深。</p>
+<p>研究者把被试分组。一组只被告知"汤姆 W. 是这个州主要大学的研究生"，请他们把九个专业（工商管理、计算机科学、工程、人文与教育、法律、图书馆学、医学、自然科学与生命科学、社会科学与社会工作）按"汤姆在读这个专业的可能性"排序。另一组先看那段描述，再排同样的序。第三组则只被要求估出这九个专业各占多少研究生——也就是估<strong>基础比率</strong>。</p>
+<p>结果非常干净：<strong>只看过描述的人，排出来的顺序几乎完全由"像不像"决定。</strong>描述很符合我们对计算机科学家、工程师的刻板印象，于是这两个专业被大幅推高——而它们在真实的研究生人群里其实人数很少；反倒是工商管理这种<strong>基数最大</strong>的专业被压了下去。Kahneman 自己在书里承认，他第一遍答这道题时也答错了。</p>
+<p>书里还给了一个可量化的提醒：如果计算机科学占研究生约 <strong>3%</strong>（基础比率），那么即使你认为汤姆是计算机科学学生的可能性是"别的专业"的四倍，他仍然是计算机科学学生的概率也只有大约 <strong>11%</strong>。这个 11% 不是"不算高"——它比很多人事后心里那个数字低得多。</p>
+<p>同一类错误还有一个更小的例子，来自书的后半部分：<strong>"史蒂夫"</strong>——非常害羞、内向，乐于助人，对人却兴趣不大；整洁、有秩序感、热爱细节。问题是：他更可能是<strong>图书馆员</strong>还是<strong>农民</strong>？多数人答图书馆员，因为太"像"了。但事实上<strong>男性农民的数量远多于男性图书馆员</strong>。这一题的价值在于：它连"技术含量"都没有，纯粹靠一个生动描述，就能把基础比率踩在脚下。</p>
+
+<h3>案例二：工程师还是律师（Kahneman &amp; Tversky, 1973）</h3>
+<p>与汤姆 W. 同一时期的另一项研究，把基础比率的作用机制说得更清楚。研究者告诉被试：有一群人在某个房间里，其中<strong>工程师占 70%、律师占 30%</strong>（另一组被试则听到反过来：工程师 30%、律师 70%）。然后被试会拿到一段关于某人的性格描述，判断"这个人是工程师的概率有多大"。</p>
+<p>结果分成两种情况，对比极其鲜明：</p>
+<ul>
+  <li>当<strong>不提供</strong>描述时——只告诉基础比率——被试会老老实实地用 70% 对 30% 做出判断。</li>
+  <li>当提供的描述<strong>符合工程师的刻板印象</strong>时（比如"对数学有兴趣、不太在意政治和社会问题"），<strong>基础比率的高低几乎不再影响判断</strong>。描述像工程师，就说是工程师，是 70% 还是 30% 影响甚微。</li>
+</ul>
+<p>这个对比说明的关键点是：<strong>人不是不会用基础比率</strong>——只要没有故事，他们用得很顺——而是<strong>一条生动的描述一出现，基础比率就被挤出画面了</strong>。这一点很重要，它把"基础比率忽视"从"人不懂概率"，精确地改成了"故事盖过了统计"。</p>
+
+<h3>案例三：琳达问题（Tversky &amp; Kahneman, 1983）</h3>
+<p>合取谬误最著名的实验，就是"琳达问题"。研究者这样描述琳达：31 岁，单身，直率，非常聪明；学生时代主修哲学，<strong>关心歧视与社会公正</strong>，还参加过反核游行。然后请被试排列几种说法哪一种最有可能，其中两条是：</p>
+<ul>
+  <li>琳达是银行出纳。</li>
+  <li>琳达是银行出纳，并且积极参与女权运动。</li>
+</ul>
+<p>结果在书中被反复引用：<strong>约 85% 的被试（一项统计里是 142 人中的 121 人）认为第二条更可能。</strong>可第二条是第一条的<strong>真子集</strong>——一个人不可能"是银行出纳且是女权活动者"却不是银行出纳。概率上，第二条至多等于、不可能大于第一条。</p>
+<p>系统 1 仍然选了它，因为在直觉里第二条"更像琳达"：两个细节拼出了一个连贯的人。Kahneman 特别指出一个扎实的观察：<strong>就算把道理讲明白，人们口头认账，心里仍然觉得那个"更丰富"的说法更像真的。</strong>谬误不是算错，而是判断的来源错了——它来自相似度，而不是概率。</p>
+
+<h3>案例四：小医院与"热手"（Tversky &amp; Kahneman, 1971/1974；Gilovich, Vallone &amp; Tversky, 1985）</h3>
+<p><strong>小医院问题</strong>：研究者问，一年中"新生男婴比例超过 60%"的日子，是大医院更多、小医院更多，还是差不多？多数人答"差不多"。正确答案是<strong>小医院</strong>——每天只有十几个新生儿的小医院，样本小、波动大，更容易出现极端的比例。（书里另有一例：连续六次抛硬币出现"正正正反反反"会被认为"不像随机"，但任何指定序列的概率都一样。）</p>
+<p><strong>热手</strong>：篮球迷普遍相信"手感发烫"，即投中之后下一球更可能命中。Gilovich、Vallone 与 Tversky（1985）分析了大量真实投篮数据（包括 76 人的系列赛罚球），发现<strong>投中之后下一球的命中率并不比平时更高</strong>——于是他们认为"热手"是我们在随机序列里看出的一种图案。</p>
+<p>这个结论后来遇到了重要的挑战。Miller 与 Sanjurjo（2018，发表于 <em>Econometrica</em>）指出，原始研究所用的统计方法里藏着一个<strong>选择偏差</strong>，会系统性地低估连胜球员的后续表现；把偏差校正之后，数据里反而出现了<strong>小的、真实的"热手"效应</strong>，并在其他数据集上也能看到。这个反转本身很有教育意义：<strong>并不是所有"看图说话"都是幻觉——你怀疑一个图案时，也要检查自己的怀疑方法有没有偏差。</strong></p>
+
+<h2>为什么重要，以及三个常见误解</h2>
+<p>代表性启发决定了很多"一眼定终身"的判断：招人时的第一印象、投资时对一个商业故事的信任、对某个群体的刻板印象、以及把偶然波动当成趋势。它是全书里最贴近"日常偏见"的一章。</p>
+<p><mark class="lc-pill">误解 1</mark> <strong>"基础比率忽视证明人不会用统计。"</strong>工程师/律师实验已经说明：没有描述时，人用基础比率用得很好。真正的问题是<strong>生动的个案会把它挤出画面</strong>。后续研究还发现，当基础比率以"频率"而非"概率"的形式呈现、并且有清楚的抽样与因果结构时，人们会明显更多地使用它（Gigerenzer &amp; Hoffrage, 1995）。所以对策不是"教人算术"，而是<strong>把比率和故事并排放</strong>。</p>
+<p><mark class="lc-pill">误解 2</mark> <strong>"琳达问题只是文字游戏。"</strong>合取谬误的效应非常稳健，几十年后重复仍能拿到 80% 上下的比例。但它确实对<strong>对话含义</strong>敏感：Hertwig 与 Gigerenzer（1999）指出，人们可能在把第二个选项理解成"琳达是银行出纳，<em>并且</em>关心女权（而不是别的事）"——这是语用层面的解读，未必是纯粹的概率错误。而且，当问题改成频率格式、或者在有激励的条件下，谬误率会大幅下降（有研究报告降到三成左右）。<strong>所以它既不是纯口头陷阱，也不是"人完全不懂概率"。</strong></p>
+<p><mark class="lc-pill">误解 3</mark> <strong>"看到规律就是幻觉，随机一定看起来乱。"</strong>反过来才对：真正的随机序列<strong>常常</strong>包含成串的重复和明显的聚集。把每一段"聚集"都判为幻觉，是另一种过度矫正——热手研究的反转就是提醒。更稳的说法是：<strong>看到一个图案时，先问"这段数据有多少个观测？"</strong>样本越小，图案越可能是波动。</p>
+
+<h2>用起来：给基础比率留一个位置</h2>
+<p>下一次你对某人、某事"一眼归类"时——觉得某同事更像销售、某消息更像真的、某个风险更像会发生在自己身上——先把这个直觉<strong>写下来</strong>，然后补一行：</p>
+<aside class="lc-card">
+  <p><strong>"这类人/这件事，在总体里大概占多少？"</strong>（一个粗略但真实的数：行业人数、成功率、事故率都行。）</p>
+</aside>
+<p>你不必让比率推翻直觉，只要让两者<strong>并排出现</strong>。当基础比率有了位置，判断就已经不一样了。</p>
+<p>另外两个小动作，专门对付另外两条：</p>
+<ul>
+  <li><strong>合取检查。</strong>当有人给你一个"更详细因此更可信"的版本时，问一句："这个详细版本，是不是前一个的子集？"一句就能把琳达问题问回原形。</li>
+  <li><strong>样本量检查。</strong>看到一段"趋势"或"手感"或"连赢"时，先数一数：它背后有几个观测？三个月、三场比赛、三个人，都不足以证明什么。</li>
+</ul>
+
+<h2>回顾</h2>
+
+  <h3>三道小题 · 先自己回答，再展开核对</h3>
+
+  <p>1. 汤姆 W. 实验中，人们实际在回答什么问题？后果是什么？</p>
+  <details><summary>看答案</summary>
+    <p>他们被问的是概率（"汤姆更可能读哪个专业"），实际回答的是相似度（"汤姆像哪个专业的典型学生"）。后果是计算机科学、工程等"很像"的小专业被大幅推高，而人数最多的工商管理被压低——书里给的算法例：即便基础比率只约 3%，即使你认为可能性是别的专业的四倍，概率也只有约 11%。</p>
+  </details>
+
+  <p>2. 琳达问题为什么违反概率，却仍然有约 85% 的人选第二条？</p>
+  <details><summary>看答案</summary>
+    <p>因为"银行出纳兼女权"是"银行出纳"的子集，概率至多相等，不可能更大。但系统 1 判断的不是集合关系，而是哪个说法更像琳达——两个细节拼出了更连贯的人，相似度盖过了概率规则。</p>
+  </details>
+
+  <p>3. 什么是小数定律？它和"热手"争议有什么关系？</p>
+  <details><summary>看答案</summary>
+    <p>小数定律是指误以为小样本也应该忠实代表总体，忽略了样本越小波动越大。它让人把偶然波动当成信号（小医院更容易出现 60% 男婴的日子）。热手正是这类判断：Gilovich 等（1985）认为热手是幻觉，但 Miller 与 Sanjurjo（2018）发现原分析存在选择偏差，校正后出现了小的真实效应——提醒我们在"看清图案"之前，先看清自己的方法。</p>
+  </details>
+
+<p>这一讲哪里没说清，或者想拿你自己的例子（一次招聘、一次投资、一个"太像真的"的故事）再练一次？回到 OpenCode 直接问你的老师（那个正在运行 <code>teach</code> 的 agent）——它可以为你换一批更贴近你的题目，陪你练到看清为止。</p>
+
+<p>
+  <strong>推荐一手资料：</strong>
+  <a href="https://faculty.econ.ucdavis.edu/faculty/nehring/teaching/econ106/readings/Extensional%20Versus%20Intuitive.pdf" target="_blank" rel="noopener">
+  A. Tversky &amp; D. Kahneman, "Extensional versus Intuitive Reasoning: The Conjunction Fallacy in Probability Judgment"（<em>Psychological Review</em>, 1983）</a> ——
+  琳达问题与合取谬误的原始论文。
+   回顾：<a href="0007-availability-and-emotion.html">第 7 讲 · 可得性与情感</a> ·
+  下一讲：<a href="0009-regression-to-the-mean.html">第 9 讲 · 均值回归</a> ·
+  速查：<a href="../reference/0001-core-concepts.html">认知偏误速查表</a>
+</p>

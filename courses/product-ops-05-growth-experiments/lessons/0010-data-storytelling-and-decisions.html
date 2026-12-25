@@ -1,0 +1,209 @@
+<!-- lc-lesson v1 -->
+<h1>用数据汇报：让对方做一个决定</h1>
+<p class="lc-lede">汇报的目的不是证明你做了很多事，而是让听的人做一个具体的决定。这一讲给一套结构：结论先行、证据分层、反例预案、请求明确。</p>
+
+<p>先看一个<strong>脱敏合成案例</strong>。你花了两周分析新用户流失，做了 28 页 PPT，从行业背景讲到埋点方案，图表精致。讲完，老板问了一句：「所以你要我做什么？」你愣住，说「就是想让大家了解一下情况」。会议结束，没有任何决定发生，两周的工作变成了一份存档。</p>
+
+<p>这不是表达能力的失败，是<strong>汇报前没有想清楚「决策点」</strong>。数据汇报的本质是一次说服：你要么在争取资源，要么在阻止一个错误决定，要么在为一个已经发生的结果定性。三者都需要同一个东西——一个明确的、可被同意或否决的主张。</p>
+
+<h2>一、结论先行：金字塔，不是时间线</h2>
+
+<p>公开资料：Barbara Minto 的「金字塔原理」给出的核心主张很直接——<strong>把想法组织成一个金字塔，置于一个单一论点之下，读者就更容易抓住你的意思</strong>。她还提出 SCQ 框架（情境 Situation、冲突 Complication、问题 Question），用来找到读者心里真正在问的那个问题。</p>
+
+<p>这个结构之所以有效，是因为它顺应了听者的注意力：<strong>人想知道「所以呢」，然后才愿意听「为什么」。</strong> 而大多数汇报是按「我做了什么 → 发现了什么 → 所以怎样」的时间线组织的，把答案放在最后，等于逼听众先陪你走一遍你的探索过程。</p>
+
+<pre>推荐结构（一页纸，从上到下）：
+1. 结论：一句话，含方向、幅度、时间，可被同意或否决
+2. 三条证据：每条一个数 + 一个对照 + 一个来源
+3. 边界：这个结论在什么条件下成立、哪里还不确定
+4. 请求：要对方做的具体动作（批预算 / 定优先级 / 同意上线 / 只要知情）
+5. 附录：口径、SQL、明细，供追问时翻</pre>
+
+<p>注意第 1 条里的「可被同意或否决」。合格的结论句长这样：<strong>「建议把渠道 B 的预算从 20% 提到 40%，预计每月多带来 800 个付费用户，回本周期 5.3 个月。」</strong> 不合格的结论句是：「渠道 B 表现不错。」前者是一个决定，后者是一个感受。</p>
+
+<h2>二、数字的三层：结论、证据、边界</h2>
+
+<p>汇报里的每一个数字都应该带着三层信息。少一层，就会被追问到答不上来；多一层，又会淹没重点。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">层</th><th scope="col">写什么</th><th scope="col">例子</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>结论</td><td>方向 + 幅度 + 时间窗</td><td>7 日留存相对提升 8%</td></tr>
+    <tr><td>证据</td><td>对照 + 样本 + 区间</td><td>实验组 41.2% vs 对照组 38.1%，各 1.8 万人，95% 区间 +1.4 到 +4.8 个百分点</td></tr>
+    <tr><td>边界</td><td>人群、版本、有效期、已知偏差</td><td>仅安卓新客；观察 4 周；iOS 未验证；含首周新奇效应</td></tr>
+  </tbody>
+</table>
+
+<p>这张表解决了一个高频翻车场景：老板追问「这个数可靠吗」，你只能回答「挺可靠的」。有了区间与边界，你可以说「区间下限是 +1.4 个点，仍然为正；但只在安卓新客上成立」。<strong>可信度不是说出来的，是给出来的。</strong></p>
+
+<p>还有一个细节：<strong>百分比要配基数</strong>。「转化率提升 25%」在基数是 4% 时是 1 个百分点，在基数是 40% 时是 10 个百分点，两者的业务含义差十倍。汇报时把「从 4% 到 5%」写出来，比任何形容词都清楚。</p>
+
+<h2>三、反例预案：先替对方想好怎么反驳你</h2>
+
+<p>任何数据结论都有薄弱处。专业与不专业的差别，不在于有没有薄弱处，而在于<strong>你是不是比听众更早发现它</strong>。</p>
+
+<p>做法叫「事前验尸」（pre-mortem）：假设这个结论六个月后被证明是错的，最可能的原因是什么？把它写下来，逐条准备回答。运营汇报里高频出现的五条：</p>
+
+<ol>
+  <li><strong>样本</strong>：够不够？有没有中途停？分流是否失衡（SRM）？</li>
+  <li><strong>口径</strong>：分子分母是什么？和上次汇报的是同一个口径吗？</li>
+  <li><strong>外部因素</strong>：同期有没有大促、竞品动作、平台规则变化、版本发布？</li>
+  <li><strong>切片</strong>：这个结论是不是从很多切片里挑出来的？其他人群是否也成立？</li>
+  <li><strong>可持续</strong>：新奇效应退去后还在吗？会不会透支未来需求？</li>
+</ol>
+
+<p>把每条准备好的答案写进附录，一页就够。它的作用不是让你背稿，而是<strong>让你在被打断时能立刻给出有依据的回应，而不是「我再回去看看」</strong>。后者的代价很高：一次「回去看看」，会让整个结论在会议室里贬值一半。</p>
+
+<blockquote>
+  <p>反例预案的更高形态，是<strong>主动把最强的反例讲出来</strong>。「这个结论有一个风险：iOS 上没有验证，而 iOS 用户占付费的 60%。我的建议是先上安卓，两周后看 iOS 小流量。」——主动暴露弱点，反而增加可信度。</p>
+</blockquote>
+
+<h2>四、把请求包成选项</h2>
+
+<p>「要不要做」是一个坏问题，因为它把对方逼进二元选择，而多数决策的真实形态是「先做哪个、做多大」。把请求改写成选项，决策会快很多：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">选项</th><th scope="col">动作</th><th scope="col">成本</th><th scope="col">预期收益</th><th scope="col">风险</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A（推荐）</td><td>渠道 B 预算 20% → 40%，其余不变</td><td>每月 +8 万</td><td>+800 付费用户 / 月</td><td>回本 5.3 个月，若留存下滑则延长</td></tr>
+    <tr><td>B</td><td>先做两周小流量 +20%，验证后再加</td><td>+2 万</td><td>+200 用户 / 月</td><td>慢，但可逆</td></tr>
+    <tr><td>C</td><td>维持现状，先优化渠道 A 的留存</td><td>0</td><td>不确定</td><td>错过窗口</td></tr>
+  </tbody>
+</table>
+
+<p>三个选项的价值在于<strong>把「同意/不同意」变成「选哪个」</strong>，同时暴露了你的判断依据：你推荐 A，理由是什么；你担心什么，所以保留了 B。这比一句「我建议加预算」专业得多，也更容易被批准——因为对方不需要从零开始评估。</p>
+
+<p>推荐项要明确。给三个选项但不给推荐，等于把决策成本又推回给对方；给推荐但不给备选，又显得没有退路。<strong>推荐一个，保留一个可逆的备选，说明不做的代价</strong>——这是最容易被接受的组合。</p>
+
+<h2>五、向上沟通的四个礼仪</h2>
+
+<dl>
+  <dt>先给结论，再给过程</dt>
+  <dd>第一句话就是主张。对方如果有时间，会自己往下问；如果没有，也已经拿到了最重要的信息。</dd>
+  <dt>控制时长，把细节放附录</dt>
+  <dd>十分钟的汇报讲三件事，每件三分钟，留一分钟缓冲。超过这个密度，听众只会记住最后一页。</dd>
+  <dt>明确决策点与截止时间</dt>
+  <dd>「需要你在周五前确认是否批这 8 万预算」比「请领导批示」有效。没有截止时间的请求，通常不会被处理。</dd>
+  <dt>坏消息主动说，不要夹带</dt>
+  <dd>口径改过、实验失败、指标没达标，都要在汇报里主动写明。被动发现的坏消息，会连带否定你所有的好消息。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 270" role="img" aria-labelledby="fig-report-pyramid">
+    <title id="fig-report-pyramid">汇报金字塔：一个结论在上，三条证据在下，边界与请求并列呈现</title>
+    <rect x="140" y="14" width="160" height="42" rx="6" fill="currentColor" class="lc-svg-accent" fill-opacity="0.15" stroke="currentColor"></rect>
+    <text x="220" y="34" text-anchor="middle" fill="currentColor" font-size="11">结论：一句话，可被否决</text>
+    <text x="220" y="49" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">方向 + 幅度 + 时间</text>
+
+    <path d="M220 56 L100 96" stroke="currentColor" stroke-opacity="0.4"></path>
+    <path d="M220 56 L220 96" stroke="currentColor" stroke-opacity="0.4"></path>
+    <path d="M220 56 L340 96" stroke="currentColor" stroke-opacity="0.4"></path>
+
+    <rect x="30" y="96" width="140" height="52" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="100" y="118" text-anchor="middle" fill="currentColor" font-size="10">证据 1</text>
+    <text x="100" y="135" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">一个数 + 一个对照</text>
+
+    <rect x="150" y="96" width="140" height="52" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="220" y="118" text-anchor="middle" fill="currentColor" font-size="10">证据 2</text>
+    <text x="220" y="135" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">区间与样本量</text>
+
+    <rect x="270" y="96" width="140" height="52" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="340" y="118" text-anchor="middle" fill="currentColor" font-size="10">证据 3</text>
+    <text x="340" y="135" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">来源与可复现</text>
+
+    <rect x="30" y="168" width="180" height="44" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="120" y="188" text-anchor="middle" fill="currentColor" font-size="10">边界</text>
+    <text x="120" y="203" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">人群 / 版本 / 风险</text>
+
+    <rect x="230" y="168" width="180" height="44" rx="6" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="320" y="188" text-anchor="middle" fill="currentColor" font-size="10">请求</text>
+    <text x="320" y="203" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">动作 + 决策人 + 截止</text>
+
+    <text x="220" y="244" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">详细口径、SQL、明细 → 附录，不占正文</text>
+  </svg>
+  <figcaption><b>怎么读：</b>顶端只有一个主张，中间三条支撑，底下是边界与请求。汇报时按这个顺序讲，遇到追问再翻附录。不要把金字塔倒过来讲——先讲三十分钟背景，最后才给结论。</figcaption>
+</figure>
+
+<h2>六、坏消息怎么报</h2>
+
+<p>数据岗位最难的时刻不是分析，是报坏消息：实验失败、指标没达标、口径错了导致上季度数字要修订。常见的错误反应有三种——藏起来、拖到周末发邮件、夹在一堆好消息中间。三种都会让问题变大。</p>
+
+<p>一个可用的五段式：</p>
+
+<pre>1 事实：发生了什么，什么时候发现的（不带形容词）
+2 影响：影响哪个指标、多大范围、是否已扩散到决策
+3 原因：目前的判断，以及还没查清的部分
+4 处置：已经做了什么、还在做什么、谁负责
+5 请求：需要对方决定或提供的支持（含截止时间）</pre>
+
+<p>关键是第 1 段不带形容词、第 3 段区分「已确认」与「待查」。<strong>坏消息本身不会摧毁信任，模糊与拖延才会。</strong> 反过来，主动、结构化地报坏消息，是建立可信度最快的方式——因为它证明你不会为了好看而调整口径。</p>
+
+<h2>七、一次汇报的改写前后</h2>
+
+<p>把开头的 28 页 PPT 改写成一段话，大概是这样的：</p>
+
+<blockquote>
+  <p>「新用户首周流失的主因是新手引导第 3 步的强制绑定手机号：这一步流失 41%，是其余步骤的两倍。建议把绑定改为可跳过、在首次下单前再要求。预计首周留存提升 5–8 个百分点，代价是绑定率下降，需要接受 15% 左右的下单转化损失作为交换。需要你在周四前决定是否排期，以及是否接受这个交换。」</p>
+</blockquote>
+
+<p>这段话包含了结论、证据（41%、两倍）、边界（预计、交换代价）、请求（周四前决定）。它只有一百多字，但比 28 页更容易推动一个决定。<strong>汇报的功夫不在做 PPT，在把「我发现了什么」压缩成「你要决定什么」。</strong></p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>下面哪一句是合格的汇报结论？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>新版本表现良好，用户反馈积极</li>
+      <li><b>建议本周全量新结算页，预计首单转化相对提升 6%，区间 +2 到 +10 个百分点</b></li>
+      <li>经过两周分析，我们发现了很多有意思的现象</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>第二句有动作（全量）、有幅度（6%）、有不确定性（区间），可被同意或否决。第一句是感受，第三句是过程汇报，都无法推动决定。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>老板追问「这个结论可靠吗」，最好的回答方式是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>「挺可靠的，数据我核过好几遍」</li>
+      <li><b>「样本 1.8 万/组，跑满四周，区间下限仍为正；但只在安卓新客上验证过」</b></li>
+      <li>「这是行业通行做法，大家都这么看」</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>可信度要用样本、时长、区间、适用边界这些可核对的信息来支撑，而不是用「我核过」「大家都这样」来担保。主动说出未验证的部分，反而增加可信度。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>发现上季度报表的口径错了，正确做法是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>先不改，等没人注意时再悄悄修</li>
+      <li><b>主动说明事实、影响范围、修订方案与时间，并更新口径卡</b></li>
+      <li>把新旧两版都放着，让别人自己选</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>口径错误会污染基于它的所有决策，拖延只会扩大影响。正确动作是结构化披露：哪里错了、影响哪些结论、怎么修、什么时候修完，并把变更记进口径卡，防止再次发生。</p>
+  </details>
+</aside>
+
+<h2>收尾：把十讲连起来</h2>
+
+<p>回到最初的问题：数据怎么变成证据，证据怎么变成决策。这十讲其实是一条链——</p>
+
+<ol>
+  <li><strong>口径</strong>（第 1 讲）：先确保两个数说的是同一件事。</li>
+  <li><strong>分析</strong>（第 2 讲）：对比、分群、漏斗、留存，按问题选工具。</li>
+  <li><strong>假设与实验</strong>（第 3–5 讲）：把判断变成可证伪的实验，并且知道结果可能怎么骗你。</li>
+  <li><strong>模型与账本</strong>（第 6–7 讲）：用对增长模型，算清每个用户的钱。</li>
+  <li><strong>流水线与看板</strong>（第 8–9 讲）：让实验持续跑、让异常被看见。</li>
+  <li><strong>汇报</strong>（第 10 讲）：把以上所有东西压缩成一个可被决定的主张。</li>
+</ol>
+
+<p>如果只能带走一句话：<strong>数据不会自己说话，是你在替它说话；而替它说话的人，要对说错负责。</strong></p>
+
+<p><strong>推荐资料：</strong><a href="https://www.barbaraminto.com/" target="_blank" rel="noopener">Barbara Minto · The Minto Pyramid Principle</a>（金字塔结构与 SCQ 框架的原始出处）；<a href="https://www.storytellingwithdata.com/" target="_blank" rel="noopener">storytelling with data</a>（数据可视化和汇报表达的实践资源）。相关：<a href="../lessons/0009-dashboards-and-reporting.html">第 9 讲 · 看板</a> · <a href="../lessons/0003-hypothesis-and-experiment-design.html">第 3 讲 · 实验设计</a> · <a href="../reference/0001-glossary.html">术语速查</a> · <a href="../MISSION.md">使命</a></p>

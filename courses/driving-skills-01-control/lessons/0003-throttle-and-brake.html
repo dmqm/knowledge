@@ -1,0 +1,117 @@
+<!-- lc-lesson v1 -->
+<h1>油门与刹车：线性控制与「一脚准」</h1>
+<p class="lc-lede">同一辆车，有人停车像电梯到层，有人每次都点头；有人跟车忽快忽慢，有人能保持一条平稳的间距。差别不在脚劲大小，而在你知不知道踏板前三分之一的行程该用来做什么。</p>
+
+<h2>一、两个最常见的乘客抱怨</h2>
+
+<p>脱敏合成案例：一位司机载家人出门，起步时后排总往后仰，停车时全车点头，走山路时乘客更容易晕。他自己觉得开得很稳，因为速度不快。问题出在踏板的使用方式：起步时油门一脚下去，停车时最后一刻才把刹车踩重，减速度在极短时间里从零跳到很大，车身自然前后晃。</p>
+
+<p>另一类问题相反：跟车时不敢踩刹车，靠油门一收一放控制距离，结果车速像呼吸一样起伏，后车也跟着一脚油一脚刹。这两种都不是「脚法」问题，而是没有建立<strong>踏板行程与减速度之间的对应关系</strong>。</p>
+
+<p>还要理解一个看不见的过程：<strong>重量转移</strong>。减速时车身重量向前轮转移，前悬挂压缩、车头下沉；加速时重量向后轮转移，车头抬起。乘客感受到的「点头」和「后仰」，本质是重量转移的速度太快。渐进建立制动力，就是让重量慢慢压到前轮，悬挂有时间消化；一脚闷下去，重量在瞬间全部砸向前轮，悬挂压到底再弹回来，人就跟着晃。所以「开得稳」不是开得慢，而是让重量转移尽可能平滑。</p>
+
+<h2>二、刹车踏板的前三分之一</h2>
+
+<p>家用车的刹车踏板通常有一段自由行程或空行程，之后制动力才开始建立。真正决定乘坐舒适与停车精度的，是<strong>建立制动力的速度</strong>：同样是刹停，把减速度在 0.5 秒内拉满，和用 1.5 秒渐进建立，停下来的距离可能差不多，但车身俯仰和乘客感受完全不同。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-brake-curve">
+    <title id="fig-brake-curve">一脚闷与渐进刹车在踏板行程上的差别</title>
+    <line x1="70" y1="240" x2="620" y2="240" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <line x1="70" y1="240" x2="70" y2="40" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <text x="330" y="278" text-anchor="middle" font-size="12" fill="currentColor">踏板行程 →</text>
+    <text x="34" y="150" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 34 150)">减速度 →</text>
+
+    <path d="M70 240 L200 236 C 235 220 250 120 290 92 L600 84" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" fill="none" stroke-dasharray="7 6"></path>
+    <path d="M70 240 L180 236 C 260 228 330 214 410 200 L600 186" stroke="currentColor" stroke-width="3" fill="none"></path>
+
+    <text x="300" y="78" font-size="12" fill="currentColor">一脚闷：减速度陡增</text>
+    <text x="420" y="176" font-size="12" fill="currentColor">渐进：先轻后重</text>
+    <text x="120" y="222" font-size="12" fill="currentColor">空行程</text>
+    <line x1="70" y1="222" x2="190" y2="222" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 5"></line>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是踏板踩下的行程，纵轴是减速度。虚线在前段几乎垂直上升，代表一脚闷；实线在前段缓慢建立，代表渐进刹车。<b>结论：</b>两种方式最终都能停住，但虚线让车身俯仰集中在瞬间，乘客会点头。误读是「踩得越早越安全」，真正该早的是建立制动，而不是把制动力一次拉满。</figcaption>
+</figure>
+
+<p>日常驾驶的正确做法是<strong>先轻后重、停前回收</strong>：发现需要减速，先把刹车踩到能感觉到制动力建立的位置，让车身重量前移；接近停止点时稍微松一点，把最后的点头化解掉，再轻轻压住停稳。这个「松一点」不是玄学，它让减速度在停止前有一个缓冲，悬挂不会被突然压缩。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 260" role="img" aria-labelledby="fig-stop-smooth">
+    <title id="fig-stop-smooth">停车前回收刹车以减少点头的速度曲线</title>
+    <line x1="70" y1="200" x2="620" y2="200" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <line x1="70" y1="200" x2="70" y2="30" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <text x="330" y="236" text-anchor="middle" font-size="12" fill="currentColor">时间 →</text>
+    <text x="34" y="120" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 34 120)">车速 →</text>
+
+    <path d="M80 56 L300 56 C 420 58 500 92 560 170 L575 196" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="7 6"></path>
+    <path d="M80 56 L300 56 C 400 58 480 100 520 150 C 540 172 546 186 560 194 L575 198" stroke="currentColor" stroke-width="3" fill="none"></path>
+
+    <circle cx="520" cy="150" r="5" fill="currentColor"></circle>
+    <text x="470" y="132" font-size="12" fill="currentColor">松一点，缓冲</text>
+    <text x="586" y="188" font-size="12" fill="currentColor">停稳</text>
+    <text x="150" y="44" font-size="12" fill="currentColor">匀速接近</text>
+  </svg>
+  <figcaption><b>怎么读：</b>虚线是一直压住刹车直到停止，速度曲线在末端直接落零；实线在接近停止前松开一点，速度先放缓再落零。<b>结论：</b>末端那一小段回收，换来的是车身不点头、乘客不前冲。误读是「最后一刻再松」，松得太晚已经来不及化解俯仰。</figcaption>
+</figure>
+
+<h2>三、油门：把「给油」拆成两段</h2>
+
+<p>油门的问题通常不在踩不踩，而在<strong>踩下去的速率</strong>。电控油门把踏板开度映射成扭矩请求，很多家用车在前段调得比较灵敏，轻轻一点就有推背感；涡轮增压车型还有涡轮建立压力的延迟。起步时一脚下去，车会先窜一下再等涡轮，乘客的感受就是「被推了一下又顿住」。</p>
+
+<p>更稳的做法是把油门分成两段：第一段踩到车刚开始动、能感觉到动力接合，停住；等车真正走起来，再根据需要的加速度补第二段。这样起步的加速度是一条缓坡，而不是一个台阶。坡道起步、地库出口、拥堵跟车都适用。</p>
+
+<p>电动车和混动车还要多一层理解：松开油门时，动能回收会主动减速，强度因车和挡位而异。开惯燃油车的人第一次开电车，容易在松油时被拖拽感吓到，或者误以为刹车在自动介入。正确的做法是先在一段空旷路上试几次不同回收强度，记住「松油 = 轻刹车」的感觉，再上路跟车。单踏板模式不是不能用，但它改变的是你右脚在油门与刹车之间的分工，紧急情况下仍要能把脚移到刹车并踩到底。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">场景</th>
+      <th scope="col">踏板动作</th>
+      <th scope="col">目标</th>
+      <th scope="col">常见错误</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>红灯前停车</td><td>先轻后重，停前回收</td><td>不点头、停位准</td><td>最后一刻重踩</td></tr>
+    <tr><td>拥堵跟车</td><td>小油门、早收油</td><td>少用刹车、间距稳</td><td>一脚油一脚刹</td></tr>
+    <tr><td>坡道起步</td><td>两段给油，配合手刹</td><td>不溜车、不窜车</td><td>大油门硬顶</td></tr>
+    <tr><td>雨雪路面</td><td>更柔、更早、更长</td><td>避免突破附着</td><td>按干路习惯操作</td></tr>
+    <tr><td>紧急制动</td><td>一次踩到底并保持</td><td>最短距离</td><td>反复点刹</td></tr>
+  </tbody>
+</table>
+
+<h2>四、脚位：脚跟做支点</h2>
+
+<p>自动挡车用右脚同时管油门和刹车，正确脚位是<strong>脚跟落在刹车踏板正前方</strong>，以脚跟为支点，脚掌在刹车与油门之间转动，而不是整只脚抬起来换踏板。这样紧急情况下脚已经在刹车附近，不需要先找踏板；也不会出现「想踩刹车却踩到油门」的换脚失误。</p>
+
+<p>手动挡车的刹车与油门位置更适合「正踩刹车、斜踩油门」：刹车用脚掌正面踩，油门用脚掌外侧斜着点。无论哪种，都不要用左脚去踩刹车——左脚没有经过右脚的行程训练，力度控制更差，而且容易在紧急时两脚同时踩下。</p>
+
+<p>鞋也会影响脚感。厚底鞋、松糕鞋、拖鞋会让踏板行程的反馈变钝，雨雪天鞋底带水还会打滑。开车时穿鞋底薄、包裹稳的鞋，或者至少在车上备一双。这不是形式主义：踏板的前三分之一很浅，脚底少一层缓冲，你对「制动力有没有建立」的判断就会晚半拍。</p>
+
+<h2>五、把「一脚准」练出来</h2>
+
+<ol>
+  <li>找一段空旷直路，以 30 km/h 匀速行驶，选一个固定参照物，练习在该点停稳，车头不越过参照物半米。</li>
+  <li>每次停车后回看：是停早了还是停晚了？下一次只调整开始踩刹车的点，不调整踩的力度。</li>
+  <li>停稳后不要让车「点头回弹」，如果回弹明显，说明停前回收不够。</li>
+  <li>连续做十次，记录有几脚让乘客明显前冲；目标是十次里不超过一次。</li>
+</ol>
+
+<aside class="lc-note"><b>一句话：</b>刹车的关键不是踩多重，而是减速度建立得多快；油门的关键不是踩多深，而是踩下去的速率。把这两件事分开练，脚感才会稳定。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>想让车停稳又不点头，最后一刻应该怎么做？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>把刹车踩得更死</li>
+      <li><b>稍微松一点再压住</b></li>
+      <li>立刻挂入空挡</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>停前回收让减速度有一个缓冲，悬挂不会被突然压缩，车身就不点头。踩得更死会让点头更明显；挂空挡不改变减速度，反而失去发动机制动。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》General rules（103–158）关于车速与制动距离的规则，配合 RoSPA 的停车距离说明：<a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158">gov.uk — The Highway Code: General rules</a>、<a href="https://www.rospa.com/road-safety/advice/drivers/stopping-distances">RoSPA — Stopping distances</a>。具体制动距离因车况、轮胎与路面而异，以实际测试为准。</p>
+
+<p>下一讲把踏板控制放到车流里：为什么「保持一个车身」不是跟车距离，以及两秒法则在什么情况下必须加长。有不清楚的地方，回到对话里问你的老师。</p>

@@ -1,0 +1,111 @@
+<!-- lc-lesson v1 -->
+<h1>轮胎附着极限：刹车与转向为什么不能都要满</h1>
+<p class="lc-lede">轮胎和地面之间只有一份抓地力。你把它用来刹车，能用来转弯的就变少；你把它用来转弯，能用来刹车的就变少。理解这份「预算」，雨雪天的一切操作才有依据。</p>
+
+<h2>一、雨天弯道里的那脚刹车</h2>
+
+<p>脱敏合成案例：一位司机在雨天进入匝道，车速比平时快了一点。进弯后他发现弯比想象中急，于是边打方向边踩刹车。车头没有按预期转过去，而是继续向弯外推，轮胎发出轻微的打滑声。他赶紧松刹车，车头才慢慢恢复转向，但已经压到了外侧车道线。</p>
+
+<p>这不是刹车失灵，也不是方向不够，而是<strong>轮胎的抓地力被同时要了两份</strong>。轮胎与地面之间的附着力有一个上限，纵向（加速、刹车）和横向（转向）共用这份预算。你踩刹车用掉一部分，转向能用的就少了；当两者之和超过上限，轮胎就开始滑动，车不再按你的输入走。</p>
+
+<p>为什么会有上限？轮胎并不是「粘」在地上，而是靠橡胶与路面的微观咬合、以及橡胶变形时的能量损耗产生抓地力。路面越粗糙、橡胶越软、温度越合适，抓地力越大；路面有水膜、冰雪、沙粒，或者橡胶老化变硬，抓地力就下降。这个上限不是固定的，它随路面、温度、胎压、胎纹和载荷变化。你脚下感觉到的「刹车变软」，很多时候是附着上限下降了，而不是刹车系统坏了。</p>
+
+<p>重量转移也会改变四个轮子的附着分配。刹车时重量向前轮转移，前轮附着增加、后轮附着减少；加速时相反。这就是为什么急刹时车头下沉、后轮更容易抱死，也是为什么在弯中刹车容易让车尾变得不稳定。理解这一点，你就不会在弯中一边重刹一边指望车头乖乖转过去。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 320" role="img" aria-labelledby="fig-friction-circle">
+    <title id="fig-friction-circle">附着椭圆：纵向制动力与横向转向力共用抓地力</title>
+    <circle cx="330" cy="160" r="110" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"></circle>
+    <line x1="330" y1="160" x2="330" y2="40" stroke="currentColor" stroke-opacity="0.55" stroke-width="3" marker-end="url(#grip-arrow)"></line>
+    <line x1="330" y1="160" x2="440" y2="160" stroke="currentColor" stroke-opacity="0.55" stroke-width="3" marker-end="url(#grip-arrow)"></line>
+    <line x1="330" y1="160" x2="408" y2="82" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5"></line>
+
+    <text x="342" y="52" font-size="12" fill="currentColor">制动力</text>
+    <text x="398" y="150" font-size="12" fill="currentColor">转向力</text>
+    <text x="420" y="78" font-size="12" fill="currentColor">合力上限</text>
+
+    <text x="330" y="292" text-anchor="middle" font-size="12" fill="currentColor">圆内：轮胎仍受控；圆外：开始滑动</text>
+
+    <defs>
+      <marker id="grip-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>圆代表轮胎当前能提供的最大附着力。向上的箭头是制动力，向右的箭头是转向力；两者合成后如果超出圆，轮胎就滑动。<b>结论：</b>刹车踩得越重，能用的转向力越小；转弯越急，能用的制动力越小。误读是「刹车和转向各踩各的，互不影响」。</figcaption>
+</figure>
+
+<h2>二、附着系数：不同路面差多少</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">路面（示意）</th>
+      <th scope="col">附着系数大致范围</th>
+      <th scope="col">相对干燥沥青的制动距离</th>
+      <th scope="col">驾驶含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>干燥沥青</td><td>约 0.7–0.9</td><td>基准</td><td>常规操作</td></tr>
+    <tr><td>湿沥青</td><td>约 0.4–0.6</td><td>约 1.5–2 倍</td><td>减速、加大车距</td></tr>
+    <tr><td>压实雪</td><td>约 0.2–0.3</td><td>约 3–4 倍</td><td>极柔操作、低速</td></tr>
+    <tr><td>结冰</td><td>约 0.1–0.2</td><td>约 5–8 倍</td><td>能不开就不开</td></tr>
+    <tr><td>积水（滑水）</td><td>接近 0</td><td>可能完全失控</td><td>避免高速涉水</td></tr>
+  </tbody>
+</table>
+
+<p>表中的附着系数是常见范围的示意值，实际取决于轮胎、温度、路面材质和磨损程度，不同来源差异很大。它想说明的是数量级：湿路面的制动距离可能是干路面的两倍，冰面可能是五到八倍。你平时在干路上留的两秒车距，在冰面上可能只够反应，不够停住。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 280" role="img" aria-labelledby="fig-grip-levels">
+    <title id="fig-grip-levels">干燥、湿滑、雪地与冰面的相对附着水平</title>
+    <line x1="90" y1="220" x2="620" y2="220" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <rect x="130" y="70" width="80" height="150" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <rect x="250" y="110" width="80" height="110" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <rect x="370" y="168" width="80" height="52" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <rect x="490" y="194" width="80" height="26" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.5"></rect>
+
+    <text x="170" y="248" text-anchor="middle" font-size="12" fill="currentColor">干燥</text>
+    <text x="290" y="248" text-anchor="middle" font-size="12" fill="currentColor">湿滑</text>
+    <text x="410" y="248" text-anchor="middle" font-size="12" fill="currentColor">压实雪</text>
+    <text x="530" y="248" text-anchor="middle" font-size="12" fill="currentColor">结冰</text>
+    <text x="80" y="150" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 80 150)">附着水平</text>
+  </svg>
+  <figcaption><b>怎么读：</b>柱高表示可用附着力的相对水平，不是精确系数。从干燥到结冰，柱子高度快速下降，说明同样一脚刹车能产生的减速度越来越小。<b>结论：</b>低附着路面上，速度与车距要比平时保守得多。误读是「我开慢一点就行」，慢是必要的，但操作柔和不抢方向同样必要。</figcaption>
+</figure>
+
+<h2>三、ABS 与 ESP 能帮到哪一步</h2>
+
+<p>ABS（防抱死制动系统）的作用是刹车时防止车轮完全抱死，让你在急刹时仍能转向。它不能增加轮胎的附着力，也不能缩短所有路面上的制动距离；在松软路面（如厚雪、沙地）上，ABS 甚至可能让制动距离略长。ABS 工作时踏板会震动、发出咔哒声，这是正常的，正确做法是<strong>踩住不放</strong>，不要因为震动而松开。</p>
+
+<p>ESP（电子稳定程序）的作用是检测车辆转向不足或转向过度，通过单独制动某个车轮、调整发动机扭矩来帮助车身回到预期轨迹。它能帮你在湿滑路面救回一部分姿态，但它的能力受限于轮胎附着力：当四个轮子都接近滑动时，ESP 也无能为力。ESP 不是让你可以开得更快的许可，而是一层在你犯错时兜底的保险。</p>
+
+<p>两套系统都不能突破物理极限。真正的安全来自<strong>一次只做一个动作</strong>：要减速就先把速度降下来，再转弯；要转弯就先把速度降到能转过去，再打方向。把刹车和转向分开，轮胎的附着力预算才够用。雨雪天的「慢」不只是速度慢，更是动作之间的分离。</p>
+
+<p>轮胎本身的状态决定了预算的起点。胎纹深度不足，排水能力下降，湿地上更容易滑水；胎压过高或过低，接地印形状不对，抓地力都会下降；橡胶老化变硬，低温下尤其明显。很多「雨天刹车变差」的抱怨，根源是轮胎已经接近磨损极限。出发前看一眼胎纹和胎压，比在雨里多留半秒更有用。</p>
+
+<p>温度也是一个常被忽略的变量。夏季胎在低温下橡胶变硬，抓地力下降；冬季胎在低温下更软，但在高温下磨损很快。所谓「四季胎」是一个折中，在极端条件下不如专用胎。如果你常年在低温或冰雪地区开车，换一套合适的轮胎，比任何驾驶技巧都更能提升安全边际。</p>
+
+<p>最后是一个操作原则：<strong>慢进快出</strong>。进弯前把速度降到能从容转向的水平，弯中保持稳定的油门或轻微收油，出弯后再加速。这个原则在干路上让你开得顺，在湿滑路面上让你有余量。不要在弯中才想起减速，那时轮胎的附着预算已经被转向占用了一半。</p>
+
+<p>还有一个数量关系值得记住：制动距离大致与车速的平方成正比。车速翻倍，制动距离大约变成四倍；在附着系数只有干路一半的湿滑路面上，同样的初速度又会让制动距离再翻一倍。两个因素叠加，湿滑路面上的高速制动距离可能是干路低速时的数倍。这就是为什么雨天「只快了一点」会带来完全不成比例的后果。</p>
+
+<aside class="lc-note"><b>一句话：</b>轮胎只有一份抓地力，刹车和转向共用；ABS 防抱死、ESP 帮回正，但都不能突破附着极限。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>雨天进弯时发现车速偏快，最合理的操作顺序是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>边打方向边重踩刹车</li>
+      <li><b>先直线减速，再打方向进弯</b></li>
+      <li>松油门并猛打方向</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>先减速再转向，能把附着力预算分开使用，轮胎不容易同时超出纵向和横向极限。边打方向边重刹会同时占用两份预算；猛打方向会让横向需求突然增大，更容易推头。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Driving in adverse weather conditions（226–237）：<a href="https://www.gov.uk/guidance/the-highway-code/driving-in-adverse-weather-conditions-226-to-237">gov.uk — Driving in adverse weather conditions</a>；附着与制动距离的科普可参考 <a href="https://www.rospa.com/road-safety/advice/drivers/stopping-distances">RoSPA — Stopping distances</a>。具体附着系数因轮胎与路面而异，以实测为准。</p>
+
+<p>下一讲进入雨天：水膜什么时候形成、滑水为什么会让车完全失去转向，以及雨天该怎么看路。有不清楚的地方，回到对话里问你的老师。</p>

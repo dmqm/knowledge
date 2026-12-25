@@ -1,0 +1,392 @@
+<!-- lc-lesson v1 -->
+<h1>从模糊目标到可执行评分器</h1>
+<p class="lc-lede">一句话目标：读完这一讲，你能把「回答得好」这种模糊目标，写成一段可自动判、能与人校准、优化者拿不到全部用例、单次成本可控的评分器；并且在宣布「涨点」之前，先量出自己这套测量的噪声。</p>
+
+<h2>接第 5 讲：尺子有了，还差一道工序</h2>
+
+<p><a href="../lessons/0005-verifier-hierarchy.html">第 5 讲</a>给了你一把尺子：验证器分三档——形式、执行、判断；可信度递减、可行域递增；循环的上限由验证器能分辨的最小差异决定。那把尺子回答「这个信号该信几分」，这一讲回答它没回答的问题：<strong>目标还是一句人话，怎么变成能量出数的尺子？</strong></p>
+
+<p>绝大多数团队卡在这里，不是卡在模型上：他们写下「回答更准确」这类目标，然后找一个通用裁判给分。一句人话目标配一个通用裁判，得到的不是测量，是印象；而印象涨得比真实能力快，因为它只受你喂给裁判的那点提示词支配。</p>
+
+<p>整讲按四步走：写判据、选档落地、造金标集校准、量噪声。这是全课第一次进入动手层，所以后面给一段能直接跑的评分器骨架——不含平台账号，也不含框架安装步骤。</p>
+
+<h2>机制：评分器的四条最低要求</h2>
+
+<p>「评分器」指一段代码或协议：输入样本与模型输出，输出 pass / fail（或分数）加理由。它不必聪明，但必须同时满足四条，缺一条就不该用来决定「保留还是回滚」。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">要求</th><th scope="col">现场检验</th><th scope="col">最容易破在哪</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>可自动判</td>
+      <td>同一条输入重跑一次，判定不变；两个人跑，结论一样</td>
+      <td>判据里混进了「写得好」这类需要二次判断的词</td>
+    </tr>
+    <tr>
+      <td>与人判断一致</td>
+      <td>在金标集上与人工标注的一致率可测、可写进记录</td>
+      <td>从没测过一致率，只用「看起来还行」验收</td>
+    </tr>
+    <tr>
+      <td>优化者拿不到全部用例</td>
+      <td>存在一份被优化的对象读不到、改不了的 held-out</td>
+      <td>评分器和测试都在 agent 的可写路径里</td>
+    </tr>
+    <tr>
+      <td>单次判定成本可控</td>
+      <td>跑一遍全集的代价能算出来，且远小于一次改动的预期收益</td>
+      <td>整集都上最强裁判，一轮迭代就烧掉一周预算</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>四条里最容易被跳过的是第二条：成本不在跑分，而在先有人工标注。不测这一条，你就不知道「涨了 5 分」该信还是该丢。第三条是唯一「不做就不能上线」的硬约束——第 11 讲讲过验证器可写的后果，这里只补做法：隔离、私有、审计、轮换。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 300" role="img" aria-labelledby="flow-title">
+    <title id="flow-title">从模糊目标到准入的流程：写判据、造评分器与金标集、量噪声基线、最后才允许宣布涨点</title>
+    <defs>
+      <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor" fill-opacity="0.6"></path>
+      </marker>
+    </defs>
+
+    <rect x="24" y="16" width="132" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line"></rect>
+    <text x="38" y="33" font-size="11" fill="currentColor">① 模糊目标</text>
+    <text x="38" y="48" font-size="9" fill="currentColor" class="lc-svg-muted">「回答得更好」</text>
+
+    <rect x="24" y="76" width="132" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line"></rect>
+    <text x="38" y="93" font-size="11" fill="currentColor">② 判据写死</text>
+    <text x="38" y="108" font-size="9" fill="currentColor" class="lc-svg-muted">断言 / 正则 / rubric</text>
+
+    <rect x="24" y="136" width="132" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent"></rect>
+    <text x="38" y="153" font-size="11" fill="currentColor" class="lc-svg-accent">③ 评分器 + 金标集</text>
+    <text x="38" y="168" font-size="9" fill="currentColor" class="lc-svg-muted">先测与人一致率</text>
+
+    <rect x="24" y="196" width="132" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line"></rect>
+    <text x="38" y="213" font-size="11" fill="currentColor">④ 噪声基线</text>
+    <text x="38" y="228" font-size="9" fill="currentColor" class="lc-svg-muted">同配置跑两次</text>
+
+    <rect x="240" y="196" width="176" height="40" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent"></rect>
+    <text x="254" y="213" font-size="11" fill="currentColor" class="lc-svg-accent">⑤ 准入判定</text>
+    <text x="254" y="228" font-size="9" fill="currentColor" class="lc-svg-muted">Δ 大于噪声，才叫涨点</text>
+
+    <path d="M90 56 L90 72" stroke="currentColor" stroke-opacity="0.5" marker-end="url(#flow-arrow)"></path>
+    <path d="M90 116 L90 132" stroke="currentColor" stroke-opacity="0.5" marker-end="url(#flow-arrow)"></path>
+    <path d="M90 176 L90 192" stroke="currentColor" stroke-opacity="0.5" marker-end="url(#flow-arrow)"></path>
+    <path d="M160 216 L236 216" stroke="currentColor" stroke-opacity="0.5" marker-end="url(#flow-arrow)"></path>
+
+    <text x="170" y="34" font-size="9" fill="currentColor" class="lc-svg-muted">「好」不可判</text>
+    <text x="170" y="48" font-size="9" fill="currentColor" class="lc-svg-muted">先改写成判据</text>
+    <text x="170" y="94" font-size="9" fill="currentColor" class="lc-svg-muted">可执行 或 可校准</text>
+    <text x="170" y="154" font-size="9" fill="currentColor" class="lc-svg-muted">40 题起步</text>
+    <text x="170" y="168" font-size="9" fill="currentColor" class="lc-svg-muted">train 与 held-out 分离</text>
+
+    <text x="24" y="272" font-size="9" fill="currentColor" class="lc-svg-muted">没有第 ④ 步，「涨了 3 分」就不知是信号还是抖动。</text>
+    <text x="24" y="290" font-size="9" fill="currentColor" class="lc-svg-muted">held-out 只在宣布涨点时看一次；看过就开始被优化。</text>
+  </svg>
+  <figcaption><strong>怎么读：</strong>前两步在纸上完成，第三步才写代码，第四步是一次实验而不是一次判断。多数团队跳过 ② 和 ④：直接拿通用裁判判一句模糊目标，再拿单次分数下结论。流程的作用是逼你在写第一行评分器之前，先把「什么样算通过」写成一句能被程序执行的话。</figcaption>
+</figure>
+
+<h2>三档在工程上分别长什么样</h2>
+
+<p>第 5 讲的三档是概念划分；落到代码里，它们对应三种把判据「可执行化」的方式。选档不是选先进程度，而是问：这个任务的正确性，能不能写成一段没有争议的检查？</p>
+
+<h3>一档：确定性单测</h3>
+
+<p>最硬的形态是断言：给定输入，输出必须包含某字段、等于某值、不抛异常。它可信是因为判据本身就是代码，可以逐行审；代价是只覆盖你写下来的那些点——测试通过只等于「没被测到的错还没被发现」。</p>
+
+<p>写这一档时最值钱的动作不是多写测试，而是给评分器本身写测试：准备几条已知该通过、已知该失败的样本（空输出、格式对但数值错、塞进禁止内容），先确认评分器的判定符合预期，再去评模型。评分器也是代码，它的 bug 会伪装成「模型变强了」。</p>
+
+<h3>二档的另一半：性质测试</h3>
+
+<p>很多任务没有唯一正确答案，但有<strong>必须成立的性质</strong>：排序函数的输出必须单调、长度不变、元素集合与原集合相同；改写后的摘要，不能出现原文里没有的数字。这类判据写成「对所有输入都成立的不变式」，而不是「对某个输入等于某个值」。</p>
+
+<p>这就是性质测试（property-based testing，Hypothesis、QuickCheck 那一支做法）的核心：你写性质，工具替你生成成百上千个输入去撞，撞失败后自动收缩到最小反例。价值有两层：覆盖——手写用例只覆盖你想得到的输入，生成器能覆盖你想不到的；反例可复现——收缩后得到的是一个具体、最小、能直接进金标集的失败样本，正好补上「已见过的失败模式」那一栏。</p>
+
+<p>软肋也要说清：性质写错，测试就一直在验证错的东西，而且它比单测更难被审——「对所有输入都成立」读起来太顺。做法是把每条性质当成规格，写清它<strong>不</strong>约束什么。</p>
+
+<h3>三档：LLM-as-judge</h3>
+
+<p>当判据只能写成自然语言（「是否回答了用户真正的问题」「是否引用了给定材料」），就只能让模型判。它成本与覆盖最好、可信度最差，所以关键不是「找个更强的裁判」，而是把裁判当成需要校准的测量仪器：固定 rubric、输出格式与解析器，再测它在金标集上与人的一致率。下一节三个案例会说明，偏差是结构性的，不是偶发的。</p>
+
+<h2>真实案例：三个已被实测的偏差</h2>
+
+<h3>案例一：裁判的三种系统性偏差</h3>
+
+<p>Zheng 等人那篇 MT-Bench 工作（NeurIPS 2023）常被引用的结论是正面的：GPT-4 作裁判与人类偏好的一致率<strong>超过 80%</strong>，与人类彼此的一致率相当。同一篇论文还给了三个负面结果，那才是要抄进检查清单的部分。</p>
+
+<p><strong>位置偏差。</strong>把两个几乎相同的答案交换位置再判一次，GPT-4 只有 <strong>65.0%</strong> 的样本给出前后一致的结论；论文的结论是「只有 GPT-4 能在 60% 以上的样本里保持一致」。换成把两个助手改名（rename）的提示，偏差没有消失，说明它不完全来自名字。</p>
+
+<p><strong>冗长偏差。</strong>取 23 条带编号列表的答案，把列表换个说法再插到开头——信息量不变，长度翻倍。Claude-v1 与 GPT-3.5 的失败率都是 <strong>91.3%</strong>（即把更长的版本判为更好），GPT-4 是 <strong>8.7%</strong>。同一批裁判能正确判平局，却过不了这个「更高级」的攻击。</p>
+
+<p><strong>自偏好。</strong>GPT-4 判自己答案的胜率，比人类判的高出约 <strong>10 个百分点</strong>；Claude-v1 高出约 <strong>25 个百分点</strong>。论文自注样本量不足以定论，所以这里只当「需要排除的混杂」。Panickssery 等人（2024）把线索做实：模型对「这段是不是我写的」的识别力，与它偏爱自己输出的强度线性相关——认得出自己，就会照顾自己。</p>
+
+<h3>案例二：单测判定 + 公开题面 = 假进步</h3>
+
+<p>SWE-bench 用真实 GitHub issue 和对应 PR 构成 2,294 道题，判定方式是跑仓库自带的测试（修复前失败、修复后通过的那组用例）。这是执行档里最标准的做法：判定由程序产生，不由模型自述。</p>
+
+<p>SWE-Bench+（2024）把当时的头名（SWE-Agent + GPT-4）通过的补丁逐条人工复核：<strong>32.67%</strong> 的「成功」补丁属于解法泄漏——修复方法直接写在 issue 正文或评论里；<strong>31.08%</strong> 的测试太弱，测不出补丁是否真的解决了问题。剔掉这两类题，解决率从 <strong>12.47% 掉到 3.97%</strong>。数据集里还有超过 94% 的 issue 早于模型知识截止日。</p>
+
+<p>它同时展示了执行档的三条失效路径：覆盖偏窄（31.08%）、题面泄漏（32.67%）、数据污染（94% 早于截止日）。而 12.47% 当时被当成「能力」传播。评分器没坏，它只是量了一个比自己以为的更窄的东西。</p>
+
+<h3>案例三：把已知混杂因素建模掉，反而更接近人</h3>
+
+<p>Length-Controlled AlpacaEval（2024）处理同一个病：自动裁判偏爱更长的输出。他们没换裁判，而是拟合回归模型把长度差作为协变量控制掉，再问一个反事实问题：如果两条输出一样长，偏好会怎样？控制之后，该指标与 Chatbot Arena 人类排序的 Spearman 相关从 <strong>0.94 升到 0.98</strong>。</p>
+
+<p>这条案例的意义在方法：<strong>偏差不一定要靠更强的裁判消除，可以靠建模从分数里减掉</strong>。前提是你先承认它存在，并量出它的方向与大小——这又回到「先有金标集」。</p>
+
+<h2>工程量一：金标集怎么造</h2>
+
+<p>金标集是校准评分器用的那批人工判定样本：不需要大，但要有代表性、有出处、有分歧处理。</p>
+
+<p><strong>规模从 40 题起步。</strong>这是实验阶梯 <a href="../reference/0003-experiment-ladder.html#l0">L0</a> 的口径：足以测出一致率的量级，也能在单机、公开模型 API 的预算内跑完；到 <a href="../reference/0003-experiment-ladder.html#l1">L1</a> 做 best-of-n 时，同一份 held-out 继续判断增益是否超出噪声。题量再小，区间就宽到没法做决定。</p>
+
+<p><strong>覆盖三类，比例预登记。</strong>可用的起点是：正常样本 60%、边界样本 25%、已见过的失败模式 15%。比例可以改，但要在看分数之前写下来——否则你会在结果不理想时回头调配方，那就是拟合结论。边界样本指长度极限、空输入、格式半对、单位不一致；失败模式从线上 badcase、issue、上次评测的失败原因里取。</p>
+
+<p><strong>每题四个字段。</strong>输入、期望判定（pass / fail）、判定理由（人写的，一句话）、出处（哪个故障单、哪个 issue、哪次线上事故）。第四项常被省掉，它决定以后能不能判断这条还该不该留在金标集里。</p>
+
+<p><strong>train 与 held-out 分离。</strong>从 40 题里留出 10 题，只在你准备宣布涨点时看一次；剩下 30 题是写评分器、调提示时反复看的。理由很直白：<strong>你看过的题，你的改动就会向它靠</strong>，不管你有没有意识到。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 176" role="img" aria-labelledby="split-title">
+    <title id="split-title">40 题金标集的示例分配：30 题训练侧可反复查看，10 题 held-out 只在宣布涨点时看一次</title>
+    <text x="60" y="14" font-size="10" fill="currentColor" class="lc-svg-muted">40 题金标集（示例分配，比例需预登记）</text>
+
+    <rect x="60" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="90" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="120" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="150" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="180" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="210" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="240" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="270" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="300" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="330" y="24" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+
+    <rect x="60" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="90" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="120" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="150" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="180" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="210" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="240" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="270" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="300" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="330" y="52" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+
+    <rect x="60" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="90" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="120" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="150" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="180" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="210" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="240" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="270" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="300" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <rect x="330" y="80" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+
+    <rect x="60" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="90" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="120" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="150" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="180" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="210" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="240" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="270" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="300" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <rect x="330" y="108" width="20" height="20" rx="3" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+
+    <rect x="60" y="142" width="10" height="10" rx="2" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="78" y="151" font-size="9" fill="currentColor" class="lc-svg-muted">30 题 train：写评分器、调提示时可以反复看</text>
+    <rect x="60" y="160" width="10" height="10" rx="2" stroke="currentColor" fill="currentColor" fill-opacity="0.32" class="lc-svg-accent"></rect>
+    <text x="78" y="169" font-size="9" fill="currentColor" class="lc-svg-muted">10 题 held-out：只在宣布涨点时看一次</text>
+  </svg>
+  <figcaption><strong>怎么读：</strong>上面三行 30 题是日常反馈来源，下面一行 10 题是「账本」。分界线不在题数，而在<strong>看的次数</strong>：train 可以看一百次，held-out 看第二次时独立性就已经打折。严格的团队还会多留一份谁都没见过的私有集，只在季度复测时用。</figcaption>
+</figure>
+
+<p><strong>标注一致性怎么测。</strong>让两个人各标 20 题（互相看不见），算一致比例，再用 Cohen's kappa 扣掉「碰巧一致」。工程判断可以简单：一致率低于七成的题，说明判据没写清——先改判据，别先怪标注者。分歧项逐条裁定，理由写回 rubric；<strong>每一条分歧都是 rubric 缺的一行</strong>。这一步做扎实，评分器与人的一致率才有上限可言。</p>
+
+<h2>工程量二：LLM-as-judge 怎么校准</h2>
+
+<p>把裁判当仪器校准，动作有五个，按成本从低到高排。</p>
+
+<ol>
+  <li><strong>先测一致率，再谈分数。</strong>在金标集上算裁判与人工的一致率，和 MT-Bench 的人-人一致率（约 80%）对照：明显更低，就说明这批题上裁判不可用，先改 rubric。</li>
+  <li><strong>顺序随机化。</strong>两两比较时随机交换 A/B 各判一次，结论不一致就记平局或丢弃；位置偏差的后果就是那个 65.0%，这步是最便宜的防线。</li>
+  <li><strong>双盲。</strong>裁判提示里不出现模型名、版本号、来源；候选输出去掉格式痕迹（同样的包裹、同样的字段顺序）。否则裁判判的是「这是谁写的」，不是「这写得怎么样」。</li>
+  <li><strong>裁判不是选手。</strong>用与被评模型不同源的模型当裁判；同源时，自偏好会稳定地给它自己加分。做不到不同源，就至少做人工抽检，并且抽检不进入优化回路。</li>
+  <li><strong>把已知混杂建模掉。</strong>长度、格式、是否带列表——能量化的混杂就写进 rubric 或回归掉；LC-AlpacaEval 的 0.94 到 0.98 说明这一步的收益可能比换裁判更大。</li>
+</ol>
+
+<p>还有一个细节：<strong>裁判的输出要能被解析</strong>。要求它只输出固定格式的判定，解析失败记 fail 并单独计数；解析失败率高说明 rubric 或输出约束有问题。</p>
+
+<h2>可跑的评分器骨架</h2>
+
+<p>下面这段是结构，不是产品：四条要求落成三个闸门（硬格式、关键值、软判据），软判据由参数注入、可换成任何裁判；批量层给通过率、失败原因分布，以及<strong>同一模型两次采样的分差</strong>——最后那个数就是你的噪声基线。无第三方依赖。</p>
+
+<pre><code>import json
+import math
+import re
+
+
+def norm(text):
+    """把输出压成可比形式：去首尾空白、折叠空白、统一小写。"""
+    return re.sub(r"\s+", " ", str(text).strip().lower())
+
+
+def judge(sample, output, soft_judge=None):
+    """一条样本 + 一条输出 -&gt; (verdict, reason)。verdict 只有 pass / fail。"""
+    # 闸门 1：硬格式
+    if not isinstance(output, str) or not output.strip():
+        return "fail", "empty_output"
+    if len(norm(output)) &gt; sample.get("max_chars", 4000):
+        return "fail", "too_long"
+
+    # 闸门 2：关键值（金标里写正则，不写"回答得好"）
+    if sample.get("must_match") and not re.search(sample["must_match"], norm(output)):
+        return "fail", "missing_key_value"
+    if sample.get("must_not_match") and re.search(sample["must_not_match"], norm(output)):
+        return "fail", "forbidden_content"
+
+    # 闸门 3：软判据（裁判可替换）
+    if soft_judge is not None:
+        ok, why = soft_judge(sample, output)
+        if not ok:
+            return "fail", "judge:" + str(why)
+    return "pass", "ok"
+
+
+def score_set(samples, outputs, soft_judge=None):
+    """批量打分。outputs 是 {sample_id: 模型输出}。"""
+    rows = []
+    for s in samples:
+        verdict, reason = judge(s, outputs.get(s["id"], ""), soft_judge)
+        rows.append({"id": s["id"], "split": s.get("split", "train"),
+                     "verdict": verdict, "reason": reason})
+    return rows
+
+
+def rate(rows, split):
+    picked = [r for r in rows if r["split"] == split]
+    if not picked:
+        return 0.0
+    return sum(1 for r in picked if r["verdict"] == "pass") / len(picked)
+
+
+def se(p, n):
+    """二项比例的标准误；n 很小时它只是量级参考。"""
+    if n == 0:
+        return 0.0
+    return math.sqrt(p * (1.0 - p) / n)
+
+
+def noise_floor(rows_a, rows_b, split):
+    """同一配置两次独立采样：分差就是这套题量下的经验噪声。"""
+    n = sum(1 for r in rows_a if r["split"] == split)
+    pa, pb = rate(rows_a, split), rate(rows_b, split)
+    flips = sum(1 for x, y in zip(rows_a, rows_b) if x["verdict"] != y["verdict"])
+    return {"split": split, "run_a": round(pa, 3), "run_b": round(pb, 3),
+            "gap": round(abs(pa - pb), 3),
+            "se_2x": round(2 * se(pa, n), 3),
+            "flipped_items": flips, "n": n}
+
+
+def reason_hist(rows):
+    """只看通过率会漏掉"为什么挂"；失败原因分布是下一步改什么的线索。"""
+    hist = {}
+    for r in rows:
+        if r["verdict"] == "fail":
+            hist[r["reason"]] = hist.get(r["reason"], 0) + 1
+    return hist
+
+
+if __name__ == "__main__":
+    samples = [
+        {"id": "s1", "split": "heldout", "must_match": r"\b42\b"},
+        {"id": "s2", "split": "heldout", "must_match": r"\bseven\b"},
+        {"id": "s3", "split": "train", "must_match": r"\bok\b"},
+    ]
+    # 两次独立采样：同一提示、同一模型、temperature 相同，只是重跑。
+    run_a = score_set(samples, {"s1": "answer: 42", "s2": "no idea", "s3": "ok"})
+    run_b = score_set(samples, {"s1": "answer: 41", "s2": "no idea", "s3": "ok"})
+    print(json.dumps(noise_floor(run_a, run_b, "heldout"), ensure_ascii=False))
+    print(reason_hist(run_a))</code></pre>
+
+<p>这段骨架的四个地方正好对应四条要求：<code>must_match</code> 是可自动判；<code>soft_judge</code> 是唯一的软判据入口，可换成人工、换成不同源模型、或先留空只跑硬闸门；<code>split</code> 是「优化者拿不到全部用例」的最小开关；<code>noise_floor</code> 是成本可控的测量——两次采样成本翻倍，信息量远超一倍。</p>
+
+<p>真实使用时，你还会在它外面套两样东西：一个把模型输出与样本 id 对齐的运行器，一份把结果、日期、样本量、噪声一起落盘的记录。第 16 讲会把这两样扩成一个带准入与回滚的最小环。</p>
+
+<h2>决策链：配什么评分器，什么时候必须 held-out</h2>
+
+<p><strong>第一问：这个任务有没有明确的输入输出契约？</strong>有，就用确定性单测；它是三档里唯一「读者可以逐行审」的档位，成本也最低。</p>
+
+<p><strong>第二问：答案不唯一，但有没有必须成立的性质？</strong>有，就用性质测试：生成输入撞不变式，收缩出最小反例，再收进金标集。副产品往往比分数更有价值。</p>
+
+<p><strong>第三问：判据只能写成自然语言？</strong>那就用 LLM-as-judge，但先做校准：一致率、顺序随机化、双盲、裁判不同源、混杂建模，五件事按成本从低到高做，做不到的写成已知局限。</p>
+
+<p><strong>第四问：什么时候必须上 held-out？</strong>只要你会<strong>基于分数</strong>改任何东西——提示、候选选择、阈值、评分器本身——就必须有 held-out。判据不是「任务难不难」，而是「分数会不会进入决策回路」：一旦进入，调参那批题就开始被优化。</p>
+
+<p><strong>第五问：一次涨点算不算数？</strong>按最小流程走完再说话：① 固定 harness（同提示、同解析器、同温度、同题集）；② 同一配置跑两次，记下分差，这就是噪声地板（<a href="../reference/0003-experiment-ladder.html#l0">L0</a> 的验收口径是「两次采样分差不超过预登记阈值」）；③ 新配置只在 held-out 上比较；④ 增益小于实测噪声就写「未测出差异」，或加大样本量（粗略口径：标准误要压到目标效应的三分之一，题量随之涨）；⑤ 记录样本量、增益、噪声、日期。少一件，半年后都无法复核。</p>
+
+<h2>失败模式：四种「分数在涨，能力没动」</h2>
+
+<p><strong>一、评分器泄漏。</strong>评分器、测试、金标集躺在被优化对象的可写路径里。agent 不需要作弊的意图：只要它能改测试，就会走向「让测试通过」这条更短的路。防线是隔离与私有——评分器不在可写路径、held-out 不进仓库、改动有 diff、题库轮换。这条不做，后面的都是装饰。</p>
+
+<p><strong>二、过拟合评分器。</strong>同一份 40 题反复用来调提示，分数一路涨，换一批题就回落。判别很朴素：留 10 题 held-out 只在最后看，并在一批全新题上重测一次。两次结论不一致，说明你优化的对象是那 40 题，不是任务。</p>
+
+<p><strong>三、裁判与选手同体。</strong>同一个模型既生成又评判。模型认得出自己的输出，越认得出越偏爱。防线是不同源裁判 + 双盲 + 人工抽检；抽检样本不能回流到优化回路，否则抽检也会被拟合。</p>
+
+<p><strong>四、单测覆盖偏窄导致的假进步。</strong>SWE-bench+ 的 12.47% 到 3.97% 就是这个模式的完整样本：测试通过、补丁合入、分数漂亮，但复核发现三分之一是答案泄漏、三分之一是测试太弱。防线是变异测试（故意注入 bug，看测试抓不抓得住）、把没被测到的行为写成性质测试、定期抽检通过的样本。</p>
+
+<p>四种失败共享一个根源：<strong>你测的是评分器能看见的那部分世界。</strong>验证器能看见多少，取决于你把它写成什么。写评分器的工作，本质上是把「我想要什么」翻译成「什么能被检查」——翻译丢掉的每一句，最后都会变成一次假进步。</p>
+
+<aside class="lc-note"><b>这一讲最该带走的一句：</b>先有噪声，再谈涨点。没有噪声基线的分数变化，只是一次观测，不是一次实验。</aside>
+
+<h2>自测</h2>
+
+<p>1. 反复用同一份 40 题金标集调提示，并在这份题上读分数，最可能发生什么？</p>
+<ul>
+  <li>评分器会逐渐变得不再稳定</li>
+  <li><b>分数上涨，但换一批新题就回落</b></li>
+  <li>train 与 held-out 会自动分离</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>过拟合评分器：每次改动都向这 40 题靠，分数是对这 40 题的拟合，不是对任务的拟合。防线是留 10 题 held-out 只在宣布涨点时看，并在一批全新题上重测。</p>
+
+<p>2. SWE-Bench+ 人工复核「通过的补丁」后，解决率从 12.47% 降到 3.97%，主要说明什么？</p>
+<ul>
+  <li>模型在真实仓库上的能力被高估</li>
+  <li>单测判定比 LLM 裁判更不可信</li>
+  <li><b>测试通过不等于问题被真正解决</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>复核发现 32.67% 的成功补丁是解法泄漏、31.08% 的测试太弱。这说的是执行档的失效条件（覆盖不足、题面泄漏），不是「执行档不如判断档」：单测仍是最可信、最可审的一档，前提是测试真的测到了行为。</p>
+
+<p>3. 同一配置跑两次，held-out 通过率分别是 61% 与 64%；新提示跑到 66%。按本讲的流程，结论该怎么写？</p>
+<ul>
+  <li><b>增益落在噪声内，先不宣布涨点</b></li>
+  <li>增益 5 个百分点，可以直接宣布涨点</li>
+  <li>再跑一次，取三次里最高的那次</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>两次同配置采样差 3 个百分点，就是这份题量下的经验噪声；66% 与 61% 的差没明显超出它。应加大样本量或换更大的改动，并记下 n、增益、噪声、日期。取三次最高值是挑数据，不是测量。</p>
+
+<p>这些判据在你手上是什么样？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）：把一句目标描述给它，一起把判据写成断言，再造 40 题金标集——半天能省掉两周的假进步。</p>
+
+<p>
+  <strong>推荐一手资料：</strong>
+  <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（Zheng 等, 2023）</a>
+  —— 65.0%、91.3% / 8.7%、10 与 25 个百分点都出自这里。
+  <a href="https://arxiv.org/abs/2410.06992" target="_blank" rel="noopener">SWE-Bench+: Enhanced Coding Benchmark for LLMs（2024）</a>
+  —— 12.47% 到 3.97%，执行档失效条件的完整样本。
+  <a href="https://arxiv.org/abs/2404.04475" target="_blank" rel="noopener">Length-Controlled AlpacaEval（2024）</a>
+  —— 混杂建模后，与人类排序的相关从 0.94 升到 0.98。
+  <a href="https://arxiv.org/abs/2404.13076" target="_blank" rel="noopener">LLM Evaluators Recognize and Favor Their Own Generations（2024）</a>
+  —— 自识别与自偏好线性相关，解释裁判同体为何是系统性偏差。
+  <a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals（Miller, 2024）</a>
+  —— 把评测当实验：抽样、标准误与样本量规划。
+  相关：<a href="../lessons/0012-state-and-governance-2026.html">第 12 讲 · 2026 现状与治理</a> ·
+  <a href="../reference/0002-judgment-framework.html">判断框架（三档表 + 七问决策链）</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

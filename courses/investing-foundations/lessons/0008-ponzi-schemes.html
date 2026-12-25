@@ -1,0 +1,162 @@
+<!-- lc-lesson v1 -->
+<h1>骗局识别（一）：庞氏结构与资金盘</h1>
+<p class="lc-lede">庞氏骗局不是「投资失败」，它在设计的第一天就注定崩塌。理解它的现金流结构，你就不需要等到崩盘才知道自己在里面——因为那个结构，在赚钱的时候就已经露出来了。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：机制：钱从哪来，决定了它是不是庞氏 → 真实案例：麦道夫，二十年，六百五十亿美元 → 判据：七个问题，一个就够警惕 → 为什么聪明人也会进去 → 决策链：四个动作，按顺序做 → 两个常见误区</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">机制：钱从哪来，决定了它是不是庞氏</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">真实案例：麦道夫，二十年，六百五十亿美元</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">判据：七个问题，一个就够警惕</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">为什么聪明人也会进去</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">决策链：四个动作，按顺序做</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">两个常见误区</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
+<p>本讲是教育信息，不构成投资建议，也不针对任何具体机构。如果你已经投入资金并怀疑被骗，请立即停止追加、保留全部转账与聊天记录，并向公安机关报案；涉及证券期货的，可向中国证监会 12386 热线或中国投资者网反映。</p>
+
+<h2>机制：钱从哪来，决定了它是不是庞氏</h2>
+
+<p>所有投资都有资金流入，区别在于流入的来源。正常的投资，钱来自<strong>资产本身的产出</strong>：企业卖产品赚的利润、借款人付的利息、房子收到的租金。庞氏结构的钱，来自<strong>后来者的本金</strong>。早期参与者的「收益」，是后期参与者的钱。</p>
+
+<p>这个区别在会计上很隐蔽，但在现金流上极其清楚。设想一个最简单的模型：承诺每月 2% 的回报，没有真实资产。第一个月，收 100 万，付出 2 万利息，账面还有 98 万；第二个月，靠新增 100 万再付利息。只要新增资金持续，这个结构可以运转很多年，账面上从未违约，参与者口碑极好。</p>
+
+<p>但它有一个数学上的死穴：<strong>要维持同样的「收益率」，新增资金必须持续增长</strong>。因为存量本金每个月都要付息，而利息本身不产生收入。当参与者数量接近饱和、新增资金增速放缓时，现金流立刻转负；一旦有人集中赎回，池子见底，崩盘在一周内完成。这就是为什么庞氏骗局的结局总是「突然」——它不是慢慢亏光的，是资金链在某一天断掉的。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 260" role="img" aria-labelledby="l8-ponzi-title">
+    <title id="l8-ponzi-title">庞氏结构的资金流向：新参与者的本金进入中央资金池，再以「收益」名义支付给早期参与者，缺口随规模扩大</title>
+    <rect x="170" y="96" width="130" height="60" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.4" class="lc-svg-line"></rect>
+    <text x="235" y="122" text-anchor="middle" font-size="11" fill="currentColor">中央资金池</text>
+    <text x="235" y="140" text-anchor="middle" font-size="9" fill="currentColor" class="lc-svg-muted">没有真实资产</text>
+    <path d="M60 60 L168 108" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#l8-arrow)" class="lc-svg-accent"></path>
+    <text x="20" y="52" font-size="10" fill="currentColor">新参与者本金</text>
+    <path d="M170 150 L66 200" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#l8-arrow)"></path>
+    <text x="18" y="218" font-size="10" fill="currentColor">早期参与者的「收益」</text>
+    <path d="M300 110 C360 100 396 84 420 62" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#l8-arrow)" class="lc-svg-danger"></path>
+    <text x="326" y="46" font-size="9" fill="currentColor" class="lc-svg-danger">组织者抽走</text>
+    <text x="20" y="240" font-size="9" fill="currentColor" class="lc-svg-muted">当左侧流入 < 左下流出，池子见底，崩盘在一个赎回高峰内完成</text>
+    <defs>
+      <marker id="l8-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>左上是流入，左下是承诺的支出，右上是组织者拿走的钱。三者恒等于一个封闭的循环——池子里没有一分钱来自经营。看任何产品时，先在图里找「真实资产」这一格；找不到，剩下的只是时间问题。</figcaption>
+</figure>
+
+<h2>真实案例：麦道夫，二十年，六百五十亿美元</h2>
+
+<p>伯纳德·麦道夫（Bernard Madoff）案是规模最大的庞氏骗局之一。他运营的资产管理业务声称采用「拆分转换」策略，长期提供稳定、几乎不回撤的年化回报。2008 年 12 月金融危机中，大量客户集中要求赎回，资金链断裂，他在当月向家人承认这是一场骗局，随后被美国证券交易委员会（SEC）起诉。案件账面涉及的账户金额约 650 亿美元（美国 SEC 与法院指定接管人的公开文件口径，本课只作量级参考，核实日期 2026-12-13）。</p>
+
+<p>这个案子之所以值得反复研究，不是因为金额，而是因为<strong>它的四个信号，在崩盘前十几年就全部亮着</strong>：</p>
+
+<ol>
+  <li><strong>回报太稳定。</strong>在任何市场环境下都取得接近两位数、几乎没有亏损月份的回报。真实的投资一定会有难看的年份（回顾第 3 讲：标普 500 在 98 年里有 26 年为负），稳定本身就是异常信号。</li>
+  <li><strong>策略不可解释。</strong>以「专有模型」「不便披露」为由拒绝说明。真实的策略可以被大致说清——它不需要精确，但必须有逻辑。</li>
+  <li><strong>核验渠道被切断。</strong>托管与交易由同一方控制，审计由一家规模极小、外部无法查证的会计师事务所完成。核验链条上只要有一个环节由利益相关方自己把关，其余环节就形同虚设。</li>
+  <li><strong>准入被包装成稀缺。</strong>「不对外开放」「只接受熟人推荐」，用稀缺性替代尽调，用社交压力替代证据。</li>
+</ol>
+
+<p>中国境内也有大量同类结构，表现形式不同：P2P 网贷在 2020 年前后经监管推动整体退出，此前大量平台以「出借人资金池 + 期限错配」运转，本质是同一套结构；此外还有以「消费返利」「养老项目」「原始股」「购物全返」为名的资金盘。它们的共同点不是名字，而是<strong>收益来源不可核验</strong>。</p>
+
+<h2>判据：七个问题，一个就够警惕</h2>
+
+<p>下面七个问题不需要专业知识，任何一个回答「是」，都应该停下来：</p>
+
+<ul>
+  <li>承诺的收益是否<strong>固定或高度稳定</strong>，且明显高于同期国债与存款？</li>
+  <li>能否说清<strong>这笔钱投向了什么具体资产</strong>，以及该资产如何产生现金流？</li>
+  <li>收益是否依赖<strong>拉新人加入</strong>（推荐奖、层级返佣、团队计酬）？</li>
+  <li>资金是否打进<strong>个人账户或非持牌机构的账户</strong>，而不是托管账户？</li>
+  <li>赎回是否<strong>有条件、有额度、有排队</strong>，且条件在收紧？</li>
+  <li>是否<strong>拒绝提供独立第三方</strong>的审计、托管或登记信息？</li>
+  <li>宣传是否<strong>强调「名额有限」「今天截止」「领导特批」</strong>等时间压力？</li>
+</ul>
+
+<p>这七条里，第三条与第四条最硬。前者对应《禁止传销条例》所规制的层级返利结构，后者意味着你的钱离开了受监管的托管体系。任何一条成立，都不需要再讨论收益率是否合理——因为讨论收益率的前提，是本金还存在。</p>
+
+<h2>为什么聪明人也会进去</h2>
+
+<p>一个常见的误解是「被骗的人贪心又无知」。麦道夫的客户里不乏专业投资人、基金会与家族办公室。他们不是不懂金融，而是被三件事说服了：</p>
+
+<p><strong>第一，社会证明。</strong>熟人赚了钱、俱乐部里都在讨论、某知名机构也在里面。人会把「很多人相信」当成证据，而在投资里，这恰恰是最不可靠的证据类型。</p>
+
+<p><strong>第二，小额提现成功。</strong>先投 10 万，一个月后顺利提现 10.2 万。这个体验的说服力远超任何尽职调查，因为它提供了「真的能拿到钱」的直接经验。但它证明的只是「资金池此刻还有钱」，不是「收益是真的」。</p>
+
+<p><strong>第三，损失厌恶的反向利用。</strong>当你想退出时，对方会说「现在走就损失了未来的复利」，或者「再投一期就能解锁更高的档位」。这句话把「退出」重新定义成「损失」，正好击中人最怕的东西（<a href="./0010-behavioral-traps.html">第 10 讲</a>会展开）。</p>
+
+<h2>决策链：四个动作，按顺序做</h2>
+
+<ol>
+  <li><strong>查登记。</strong>公募基金可在中国证监会基金电子披露网站与基金管理人官网核对；理财产品可在全国银行业理财信息登记系统的公开渠道核验产品登记编码；私募基金管理人可在基金业协会信息公示平台查询。查不到，就是不存在的产品。</li>
+  <li><strong>查托管。</strong>问清楚资金托管在哪家持牌机构，能否拿到托管方出具的确认。钱打到个人账户、或者「公司统一代收」，直接结束。</li>
+  <li><strong>查主体。</strong>用国家企业信用信息公示系统查公司主体、股东、行政处罚与经营异常记录。名字里带「财富」「资本」「金服」不构成任何资质。</li>
+  <li><strong>写下来。</strong>把「收益来源」「谁托管」「怎么核验」「什么情况下我退出」四句话写在一张纸上。写不出来的部分，就是你正在承担却不知道的风险。</li>
+</ol>
+
+<p>这四个动作的共同点是：<strong>它们都不需要你判断收益率是否合理，只需要你确认本金是否在受监管的框架内</strong>。骗局可以被设计得很聪明，但它在「登记、托管、主体」这三件事上很难同时过关，因为过关意味着留下可追查的痕迹。</p>
+
+<h2>两个常见误区</h2>
+
+<p><strong>误区一：高收益就一定是骗局。</strong>错在把「高风险」与「欺诈」混为一谈。高收益可能对应真实的高风险（新兴行业、困境资产、高杠杆），这类投资会真的亏损，但不构成欺诈。区分的标准不是收益率高低，而是<strong>收益来源是否可解释、可核验、可持续</strong>。</p>
+
+<p><strong>误区二：只要还没崩，就说明不是骗局。</strong>错在把「尚未暴露」当成「不存在」。庞氏结构在运转期间，所有指标都很好看：按时付息、口碑良好、规模增长。它的性质由结构决定，不由结果决定。等到崩盘才承认，你的角色已经从「投资者」变成「受害者」。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一个平台宣称「年化 18%，按月付息，随时可提现，已稳健运行五年」，并展示大量按时付息的截图。最关键的判断依据是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>运行五年没有违约，说明风控可靠</li>
+      <li><b>这 18% 的现金流，来自哪一项可核验的真实资产</b></li>
+      <li>提现速度快，说明流动性充足</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>「按时付息」在任何庞氏结构里都成立，它是结构正常运转的表现，不是真实性的证据；「随时可提现」在小额时成立、在大额时失效，恰恰是资金盘的典型特征。唯一能区分真假的问题是现金流来源：如果是借贷，借款人是谁、利率多少、违约怎么办；如果是经营，收入从哪来。答不上来，其余指标都没有意义。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（十分钟）：</b></p>
+  <ol>
+    <li>翻出你或家人最近被推荐过的任何一个「理财」产品（微信群里、亲戚口中、短视频里都算）。</li>
+    <li>用上面七个判据逐条打勾，记录命中几条。</li>
+    <li>对命中的每一条，写出「我原本会怎么解释它」——这一步是在训练自己识别自我说服。</li>
+    <li>把这份记录发给家里最容易冲动投资的那位家人。防骗最有效的传播方式，是具体的清单，不是抽象的提醒。</li>
+  </ol>
+</aside>
+
+<p>下一讲处理更贴近日常的一类：不是「项目」，而是「人」——荐股群、带单老师、杀猪盘，以及杠杆如何在其中扮演加速器。<a href="./0009-stock-tips-groups-and-scams.html">第 9 讲：荐股群、杀猪盘与杠杆诱惑</a>。</p>
+
+<p><strong>推荐一手资料：</strong>中国投资者网（<a href="https://www.investor.org.cn/" target="_blank" rel="noopener">investor.org.cn</a>），由中国证监会系统的投资者保护机构运营，设有「风险提示」「维权路径与机构」「纠纷调解」等栏目。它的价值在于给出官方口径的维权流程与真实案例，而不是营销内容；遇到不确定的产品或已经受损，先在这里找对应栏目，比自己搜索可靠得多。</p>

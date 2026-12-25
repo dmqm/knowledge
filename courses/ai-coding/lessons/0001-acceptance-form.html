@@ -1,0 +1,160 @@
+<!-- lc-lesson v1 -->
+<h1>验收单：让 AI 交出的代码可被检查</h1>
+<p class="lc-lede">AI 让「写出来」变便宜了，但它没有让「做对了」变便宜。这篇教程只练一个动作：开工之前，先写下那张能逐条勾选的验收单。</p>
+
+<h2>「跑通了」是个不可信的信号</h2>
+<p>让 AI 给课程列表加一个搜索。它十分钟交出四十行代码，本地跑通，你在输入框里敲一个词，结果确实出来了。你合了。三天后有人输入一个左括号，页面直接报错；清空关键词，列表变成空的；标题写了两百个字，接口 500。这三件事，AI 一件都没提，你一件都没测。</p>
+<p>这不是模型偷懒。它优化的目标是「看起来完成了」——生成代码的成本降下来了，读代码、测边界、承担后果的成本一点没降，反而因为你更不了解这段代码而变高了。模型的输出还有一个稳定的偏向：训练数据里出现最多的路径写得最顺，罕见路径（空输入、超长、并发、权限、编码、乱码）几乎不会主动冒出来。你越不懂这块代码，这个偏向越像陷阱。</p>
+
+<h2>四道闸门，只有一道能外包</h2>
+<figure class="lc-fig">
+  <svg viewBox="0 0 480 150" role="img" aria-labelledby="fig-gates">
+    <title id="fig-gates">需求、规格、实现、验收四道闸门，其中实现可以交给 AI</title>
+    <defs>
+      <marker id="gate-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <rect x="16" y="26" width="88" height="44" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="60" y="46" text-anchor="middle" fill="currentColor" font-size="13">需求</text>
+    <text x="60" y="61" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.6">你要什么</text>
+    <line x1="106" y1="48" x2="130" y2="48" stroke="currentColor" stroke-opacity="0.45" marker-end="url(#gate-arrow)"></line>
+    <rect class="lc-svg-accent" x="136" y="26" width="88" height="44" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.6"></rect>
+    <text x="180" y="46" text-anchor="middle" fill="currentColor" font-size="13">规格</text>
+    <text x="180" y="61" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.6">你写验收单</text>
+    <line x1="226" y1="48" x2="250" y2="48" stroke="currentColor" stroke-opacity="0.45" marker-end="url(#gate-arrow)"></line>
+    <rect x="256" y="26" width="88" height="44" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="300" y="46" text-anchor="middle" fill="currentColor" font-size="13">实现</text>
+    <text x="300" y="61" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.6">AI 的活</text>
+    <line x1="346" y1="48" x2="370" y2="48" stroke="currentColor" stroke-opacity="0.45" marker-end="url(#gate-arrow)"></line>
+    <rect class="lc-svg-accent" x="376" y="26" width="88" height="44" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.6"></rect>
+    <text x="420" y="46" text-anchor="middle" fill="currentColor" font-size="13">验收</text>
+    <text x="420" y="61" text-anchor="middle" fill="currentColor" font-size="10" fill-opacity="0.6">你逐条勾</text>
+    <line x1="20" y1="100" x2="460" y2="100" stroke="currentColor" stroke-opacity="0.2" stroke-dasharray="4 6"></line>
+    <text x="240" y="126" text-anchor="middle" fill="currentColor" font-size="12">实现可以外包，规格与验收不行</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从左到右四道闸门。只有第三格属于 AI；第二格和第四格决定了这次改动到底是「完成了」还是「看起来完成了」。</figcaption>
+</figure>
+
+<h2>一次只写一张验收单：四格</h2>
+<p>验收单不是需求文档。它短到能贴在一条 issue 里，又长到每条都能勾。四个格子固定不变：</p>
+<dl>
+  <dt>输入</dt>
+  <dd>接口或函数真正接收的东西：类型、单位、空值、编码、来源可信不可信。</dd>
+  <dt>输出</dt>
+  <dd>可观察的结果：返回形状、顺序、文案、状态码、页面上的可见变化。</dd>
+  <dt>边界</dt>
+  <dd>极值附近的行为：没有、一个、很多、超长、重复、乱序、混合语言。</dd>
+  <dt>失败态</dt>
+  <dd>做不成时怎么办：拒绝、降级、报错文案、是否留痕、谁被告知。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 330" role="img" aria-labelledby="fig-card-t">
+    <title id="fig-card-t">验收单四格：输入、输出、边界、失败态</title>
+    <rect x="28" y="46" width="320" height="104" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="48" y="76" font-size="18" font-weight="600" fill="currentColor">输入</text>
+    <text x="48" y="104" font-size="13" fill="currentColor" class="lc-svg-muted">类型 · 单位 · 空值 · 编码 · 来源</text>
+    <text x="48" y="128" font-size="13" fill="currentColor" class="lc-svg-muted">例：kw 可能为空、含空格或正则元字符</text>
+
+    <rect x="372" y="46" width="320" height="104" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="392" y="76" font-size="18" font-weight="600" fill="currentColor">输出</text>
+    <text x="392" y="104" font-size="13" fill="currentColor" class="lc-svg-muted">返回形状 · 顺序 · 文案 · 状态码</text>
+    <text x="392" y="128" font-size="13" fill="currentColor" class="lc-svg-muted">例：匹配项数组，保持原顺序</text>
+
+    <rect x="28" y="168" width="320" height="104" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.04" class="lc-svg-line" />
+    <text x="48" y="198" font-size="18" font-weight="600" fill="currentColor">边界</text>
+    <text x="48" y="226" font-size="13" fill="currentColor" class="lc-svg-muted">没有 · 一个 · 很多 · 超长 · 重复 · 乱序</text>
+    <text x="48" y="250" font-size="13" fill="currentColor" class="lc-svg-muted">例：空串返回全部，元字符按字面量匹配</text>
+
+    <rect x="372" y="168" width="320" height="104" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="392" y="198" font-size="18" font-weight="600" fill="currentColor" class="lc-svg-accent">失败态 · 最值钱</text>
+    <text x="392" y="226" font-size="13" fill="currentColor" class="lc-svg-muted">拒绝 · 降级 · 报错文案 · 留痕 · 通知谁</text>
+    <text x="392" y="250" font-size="13" fill="currentColor" class="lc-svg-muted">例：kw &gt; 64 字符 → 截断并提示，不抛异常</text>
+
+    <text x="360" y="306" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">四格写不全，就不要把任务交给 AI</text>
+  </svg>
+  <figcaption>读法：四格固定不变，先写输入与输出，再逼自己写边界；右上角失败态单独标出，因为它决定系统出错时是「可恢复」还是「悄悄坏掉」。四格都能勾选，验收单才算写完。</figcaption>
+</figure>
+
+<p>把它写成能直接粘给 agent 的块，比写一段散文管用：</p>
+<pre><code>需求：课程列表页加关键词搜索（前端过滤，不改接口）
+输入：kw（字符串，可能为空、含空格或正则元字符）、courses（数组）
+输出：匹配项数组，保持原有顺序；大小写不敏感
+边界：kw 为空 → 返回全部；kw 含正则元字符 → 按字面量匹配
+失败态：kw 长度 &gt; 64 → 截断到 64 字符并提示，不抛异常
+验收：
+  1. 新增用例覆盖上面 5 条，且每条先失败、再通过
+  2. 现有 49 个用例仍全绿
+  3. 手测：左括号、空串、65 字符关键词各一次
+</code></pre>
+
+<h2>失败态那一格最难写，也最值钱</h2>
+<p>前两格 AI 往往会自己补，第三格你说一句「考虑边界」它也能列几条，第四格几乎永远得你给。原因很直接：失败态是产品决策，不是代码问题——超长是截断还是拒绝，出错是静默还是提示，留不留痕迹，取决于谁在用、代价谁承担。这些上下文不在模型手里。</p>
+<p>所以顺序要倒过来写：你先写第四格，再让 AI 填实现。它一旦知道「超长必须截断且不抛异常」，就不会自作主张随手切开完事；它一旦知道「失败要让人看见」，就不会把异常吞进日志深处然后返回一个空数组。</p>
+<aside class="lc-note"><b>三条追问，每次都用：</b>空的时候返回什么？最坏的输入长什么样？它错了以后，谁能发现、多久能发现？</aside>
+
+<h2>同一句话，两种命运</h2>
+<p>拿一句真实的需求试试：「帮我把课程列表加个搜索」。只有这句话时，AI 通常会给你一个 <code>trim()</code> 之后 <code>includes()</code> 的过滤函数、一个输入框、直接改页面上的数组。边界与失败态全靠运气——空关键词它可能当成「不过滤」（对），也可能当成「返回空」（错），取决于那天它生成了哪一版。</p>
+<p>带上验收单时，同一句话要交出的东西变了：一个纯函数、五条覆盖边界的用例、明确的空串与元字符策略、攒到 65 个字符时的截断提示。前者你要花一个下午排查，后者你花十分钟逐条勾选。</p>
+<p>差别不在模型强弱，在于你有没有把那四格从脑子里搬到纸上。纸上那四格，是 AI 唯一能看见的「你的判断」。</p>
+
+<h2>三个让验收单失效的写法</h2>
+<ul>
+  <li><b>用形容词当验收：</b>「搜索要快」「提示要友好」。不可判，AI 只能各写各的，改十轮也收敛不了。</li>
+  <li><b>把实现写进验收：</b>「用缓存包一层」是手段不是结果。手段可以建议，验收只认行为。</li>
+  <li><b>一条里塞两件事：</b>「空输入返回全部且不报错」拆成两条；否则挂了你也定位不到是哪条没过。</li>
+</ul>
+
+<h2>验收要能被勾选，不能只是「看着还行」</h2>
+<table>
+  <thead>
+    <tr><th scope="col">验收形态</th><th scope="col">谁来判定</th><th scope="col">适合验什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>自动化用例</td><td>机器</td><td>输入输出、边界、回归不坏</td></tr>
+    <tr><td>可复现脚本</td><td>机器 + 你读日志</td><td>端到端链路、导出产物、性能阈值</td></tr>
+    <tr><td>人工清单</td><td>你</td><td>文案语气、视觉、权限感受、失败时是否看得懂</td></tr>
+  </tbody>
+</table>
+<p>一张验收单里三种都可以有，但每条后面要写清「谁来判」。写不出判定人的那一条，通常只是愿望，不是验收。</p>
+
+<h2>把单子变成一条能跑的用例</h2>
+<p>验收单落到代码里，就是一组用例。最小骨架长这样——先写断言，再让实现去满足它：</p>
+<pre><code>// 验收单第 3、4 条的可执行版
+test('空关键词返回全部', () =&gt; {
+  assert.equal(search(courses, '').length, courses.length);
+});
+
+test('正则元字符按字面量匹配', () =&gt; {
+  assert.deepEqual(search(courses, '('), []);
+});
+
+test('超长关键词被截断且不抛异常', () =&gt; {
+  const kw = 'a'.repeat(200);
+  assert.doesNotThrow(() =&gt; search(courses, kw));
+  assert.equal(search(courses, kw), search(courses, 'a'.repeat(64)));
+});
+</code></pre>
+<p>三段用例对应单子里的三条边界，一条都不多写。它们的作用不是「证明代码正确」，而是把「什么算对」固化下来：下次 AI 再动这块，它得先让这三条继续绿。</p>
+
+<h2>什么时候可以不写单子</h2>
+<p>不是所有改动都值得填四格。判断标准只有一条：错了以后，发现成本有多高。一次性脚本、用完即弃的查询、改一行文案——直接做，别给流程上税。会写进别人依赖的路径、会碰数据、会在半夜被调用——单子必须写，而且第四格优先写。</p>
+<p>这条线画在哪，是你的判断；把它写下来，下次就不必重新纠结一遍。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>下面哪一条最该由你先写下、而不是让 AI 补？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>超级管理员可以看到全部课程</li>
+      <li>搜索框最长接受六十四个字符</li>
+      <li>列表按最近更新时间倒序排列</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>第二项是失败态：超长时是拒绝、截断还是报错，牵涉产品取舍与用户感受，模型没有这个上下文。第一项是权限规则，第三项是排序规则，都属于「输入 / 输出」格——写清约束后 AI 能直接实现。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+<p>把四格抄进 <a href="../reference/acceptance-template.html">验收单速查页</a>，下次开需求先填它，再让 AI 动手。想读原始材料，主源是 GitHub 的 <a href="https://github.com/github/spec-kit">spec-kit</a>（规格驱动开发的一套最小实践）；「完成」的定义可对照 Scrum Guide 里的 <a href="https://scrumguides.org/scrum-guide.html">Definition of Done</a>；评审该松到什么程度，看 Google 的 <a href="https://google.github.io/eng-practices/review/reviewer/standard.html">The Standard of Code Review</a>。</p>
+<p>有不清楚的地方，回到对话里问你的老师：把一段真实需求丢过来，我们一起把它拆成验收单，再让 AI 在单子里干活。</p>

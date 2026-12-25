@@ -1,0 +1,218 @@
+<!-- lc-lesson v1 -->
+<h1>渠道账本：CAC、LTV 与回本周期</h1>
+<p class="lc-lede">CAC 最低的渠道，往往是最贵的渠道。这一讲把「一个用户值多少钱、花多少钱买他、多久回本」算成一本能对账的账，并说清归因报表为什么不能直接当 ROI 用。</p>
+
+<p>先看一个<strong>脱敏合成案例</strong>。两条渠道，同一款月度订阅产品：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">指标</th><th scope="col">渠道 A</th><th scope="col">渠道 B</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>CAC（获客成本）</td><td>20 元</td><td>80 元</td></tr>
+    <tr><td>月毛利 / 付费用户</td><td>4 元</td><td>15 元</td></tr>
+    <tr><td>月流失率</td><td>约 33%</td><td>5%</td></tr>
+    <tr><td>平均生命周期</td><td>约 3 个月</td><td>约 20 个月</td></tr>
+    <tr><td>LTV（毛利口径）</td><td>约 12 元</td><td>约 300 元</td></tr>
+    <tr><td>LTV ÷ CAC</td><td>0.6</td><td>3.75</td></tr>
+    <tr><td>回本周期</td><td>约 5 个月</td><td>约 5.3 个月</td></tr>
+  </tbody>
+</table>
+
+<p>A 的 CAC 只有 B 的四分之一，回本周期还更短，看起来 A 完胜。但它平均只活 3 个月，而回本要 5 个月——<strong>回本周期超过平均生命周期，意味着这个渠道在结构上永远收不回钱</strong>，每买一个用户净亏 8 元。B 贵四倍，却每个用户净赚 220 元。</p>
+
+<p>这张表就是这一讲的全部要点：<strong>CAC 只是一个分子分母都充满选择的比值，脱离 LTV 与生命周期谈 CAC，等于只看进货价不看售价。</strong></p>
+
+<h2>一、CAC：分母里藏着最大的自由度</h2>
+
+<pre>CAC = 渠道总成本 ÷ 该渠道带来的新增有效用户数
+
+成本边界（必须写明含哪些）：
+· 媒体投放费（含平台服务费）
+· 代理 / 服务商费用
+· 赠品、补贴、优惠券的实际核销成本
+· 人力与创意制作（可按工时分摊，也可只算外部支出，但要声明）
+· 退款与坏账（补贴型渠道尤其要算）</pre>
+
+<p>CAC 的分子（成本）容易被低算，分母（有效用户）容易被高算。两个方向都让 CAC 看起来更漂亮。</p>
+
+<h3>分子：只算媒体费，等于自欺</h3>
+
+<p>很多报表里的 CAC 只含「广告消耗」。但一个渠道的真实成本还包括代理费、素材制作、落地页开发、客服承接、补贴核销。<strong>如果一个渠道需要额外的客服人力才能承接，那部分成本必须摊进去</strong>，否则你是在用别人的预算补贴自己的 CAC。</p>
+
+<h3>分母：「有效」必须绑定一个能预测留存的行为</h3>
+
+<p>用「注册数」当分母，CAC 永远好看，因为注册几乎零门槛；用「首单」当分母，CAC 会上升，但它更接近「真正获得了一个用户」。两种都能用，前提是写清楚，并且全公司统一。<strong>最危险的是同一张表里混用</strong>：A 渠道用注册数、B 渠道用首单数，然后比较 CAC 高低。</p>
+
+<h3>混合 CAC 与付费 CAC</h3>
+
+<dl>
+  <dt>混合 CAC（blended）</dt>
+  <dd>全部获客成本 ÷ 全部新增用户，分母含自然增长。它反映整体效率，适合给管理层看。</dd>
+  <dt>付费 CAC（paid）</dt>
+  <dd>某渠道花费 ÷ 该渠道新增，分母不含自然量。它反映单渠道效率，适合做投放决策。</dd>
+</dl>
+
+<p>两个数会差很多：自然增长占比高时，混合 CAC 会显著低于付费 CAC。用混合 CAC 去评估投放，会得出「投放很划算」的错误结论——因为自然来的用户被算进了投放的功劳里。这是渠道账本里最常见的一种「把别人的贡献记在自己头上」。</p>
+
+<h2>二、LTV：用毛利，不用营收</h2>
+
+<p>LTV（用户生命周期价值）是一个用户在生命周期内为你贡献的<strong>毛利</strong>总和。注意是毛利，不是营收，更不是 GMV。计算式按业务形态不同，但核心结构一致：</p>
+
+<pre>订阅型：
+LTV = ARPA × 毛利率 ÷ 月流失率
+    （ARPA = 每付费用户月均收入；1 ÷ 月流失率 = 平均生命周期月数）
+
+交易型：
+LTV = 客单价 × 毛利率 × 年均购买次数 × 平均留存年数
+
+通用近似：
+LTV = 月均贡献毛利 × 平均生命周期（月）</pre>
+
+<p>用开头的渠道 B 验算：ARPA 假设为 25 元、毛利率 60%，则月毛利 15 元；月流失 5%，平均生命周期 20 个月；LTV = 15 ÷ 0.05 = 300 元，与表里一致。</p>
+
+<p>四个必须写明的边界：</p>
+
+<ul>
+  <li><strong>毛利口径</strong>：含不含履约、支付通道费、客服成本？用营收算 LTV，会把「卖得越多亏得越多」的业务算成好生意。</li>
+  <li><strong>时间窗</strong>：算 12 个月、24 个月还是全生命周期？新业务没有长期数据，用 12 个月并标注「截断」，比硬编一个 5 年假设诚实。</li>
+  <li><strong>队列差异</strong>：不同渠道、不同首单商品的 LTV 可以差几倍，用全站平均 LTV 去评估单渠道，是另一种「平均值骗人」（回链第 2 讲）。</li>
+  <li><strong>折现与退款</strong>：长期 LTV 要不要折现、退款与坏账是否剔除，都要写明；至少保证同一张表里口径一致。</li>
+</ul>
+
+<h2>三、回本周期：现金流的真实约束</h2>
+
+<pre>回本周期（月）= CAC ÷（ARPA × 毛利率）
+
+判断：回本周期 &gt; 平均生命周期 → 结构上收不回成本
+      回本周期 &lt; 生命周期，但差距很小 → 抗风险能力弱（退款、流失、竞争一变就亏）</pre>
+
+<p>公开资料：Geckoboard 的 KPI 条目给出的算法与上式一致——<strong>用 CAC 除以「每账户平均收入 × 毛利率」，得到收回获客成本所需的月数</strong>；它同时提醒这个指标要放在 LTV/CAC 的语境里看。该页面还引用了一条行业经验（创业公司通常希望 12 个月内回本），但这是经验区间而非定律，不同毛利结构、不同融资阶段的公司差别很大，本课不把它当作标准。</p>
+
+<p>为什么回本周期比 LTV/CAC 更贴近现实？因为<strong>LTV 是未来现金流的折现想象，回本周期是现金什么时候回来</strong>。一个 LTV/CAC = 3 但回本要 24 个月的渠道，会把公司现金流拖死；一个 LTV/CAC = 1.5 但 3 个月回本的渠道，可以自我滚动。评估渠道时，两个都要看。</p>
+
+<h2>四、渠道 ROI：增量，而不是平台报表</h2>
+
+<pre>渠道 ROI =（该渠道带来的增量毛利 − 渠道总成本）÷ 渠道总成本 × 100%
+
+增量毛利 = 增量成交额 × 毛利率
+增量成交额 = 有投放时的成交额 − 无投放时的成交额（对照测算）</pre>
+
+<p>这个式子里最难的是分母之外的「无投放时会怎样」。平台后台给你的「转化数」是<strong>归因结果</strong>，不是增量：一个本来就会买的人，恰好点过你的广告，这笔订单就记在广告头上。要测真正的增量，常见做法有三种：</p>
+
+<ol>
+  <li><strong>对照组 / holdout</strong>：留一小部分人不投放，比较两组成交差异。最可靠，但需要平台支持或自建分流。</li>
+  <li><strong>地域实验（geo test）</strong>：选若干城市停投、若干城市照投，比较整体差异。适合线下或本地业务，代价是城市间差异会混入。</li>
+  <li><strong>时间断点</strong>：停投一段时间看回落幅度。最便宜，也最容易被季节性与竞品动作干扰，只能作为粗略参考。</li>
+</ol>
+
+<p>没有增量测算时，至少要把「归因成交」与「增量成交」在报表上分开写，并注明前者不可直接用于 ROI 计算。<strong>用归因数算 ROI，几乎必然高估</strong>，尤其是品牌词、老客复购与站内推荐位。</p>
+
+<h2>五、归因：分功劳，不是测因果</h2>
+
+<p>公开资料：AppsFlyer 的归因模型条目把常见模型分成几类——单触点（首次触点、末次触点、末次非直接点击）、规则型多触点（线性、时间衰减、位置型 / U 型 / W 型）、算法型（数据驱动）。每类模型对「谁该拿功劳」的回答不同，也各有偏误：末次点击会把功劳全给「最后关单」的渠道，系统性低估品牌种草与内容；首次点击则相反。</p>
+
+<p>三条运营层面的结论：</p>
+
+<ul>
+  <li><strong>归因模型是政策，不是真理。</strong> 换一个模型，渠道排名就会变。所以模型一旦选定，要写进报表说明，并保持稳定；换模型时要标注「不可与旧数据直接比较」。</li>
+  <li><strong>归因窗口决定谁被记功。</strong> 7 天窗口与 30 天窗口，会让长决策周期渠道（如内容、搜索）的效果差出一大截。跨渠道比较前先统一窗口。</li>
+  <li><strong>归因回答「这笔订单算谁的」，不回答「没有这个渠道会不会买」。</strong> 后者只能靠增量实验。两者混用，是渠道预算争论最常见的死结。</li>
+</ul>
+
+<h2>六、渠道质量：四象限，不是排行榜</h2>
+
+<p>把 CAC 和「留存 / LTV」放在两个轴上，渠道会自然分成四类。这比一张按 CAC 排序的排行榜有用得多，因为排行榜只回答「谁便宜」，四象限回答「谁值得加预算」。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 300" role="img" aria-labelledby="fig-channel-quadrant">
+    <title id="fig-channel-quadrant">渠道质量四象限：横轴 CAC，纵轴 LTV 或留存，四个象限对应不同动作</title>
+    <line x1="70" y1="260" x2="420" y2="260" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="70" y1="260" x2="70" y2="20" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="245" y1="20" x2="245" y2="260" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"></line>
+    <line x1="70" y1="140" x2="420" y2="140" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"></line>
+
+    <text x="245" y="284" text-anchor="middle" fill="currentColor" font-size="10">CAC（低 → 高）</text>
+    <text x="26" y="140" fill="currentColor" font-size="10" transform="rotate(-90 26 140)">LTV / 留存（低 → 高）</text>
+
+    <text x="150" y="70" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-accent">加预算</text>
+    <text x="150" y="90" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">便宜且留得住</text>
+
+    <text x="340" y="70" text-anchor="middle" fill="currentColor" font-size="11">优化后再投</text>
+    <text x="340" y="90" text-anchor="middle" fill="currentColor" font-size="9">贵但质量高</text>
+
+    <text x="150" y="190" text-anchor="middle" fill="currentColor" font-size="11">谨慎放量</text>
+    <text x="150" y="210" text-anchor="middle" fill="currentColor" font-size="9">便宜但留不住</text>
+
+    <text x="340" y="190" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-danger">停投</text>
+    <text x="340" y="210" text-anchor="middle" fill="currentColor" font-size="9">贵且留不住</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴越往右越贵，纵轴越往上质量越高。只按 CAC 排序，会把左上角（便宜且好）和左下角（便宜但差）混在一起；只看 LTV，又会忽略现金压力。两个轴一起看，动作才明确。</figcaption>
+</figure>
+
+<p>四个象限的动作不一样，关键是<strong>左下角</strong>：便宜但留存差，最容易被误判为「性价比高」。它的正确动作是「谨慎放量」——先小规模验证留存，再决定是否加预算；不加验证地放量，就是开头渠道 A 的剧本。</p>
+
+<h2>一张渠道账本</h2>
+
+<p>把上面所有东西压成一张表，每月更新一次，跨部门争议会少一大半：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">字段</th><th scope="col">怎么填</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>渠道与时间段</td><td>渠道名 + 起止日期 + 归因窗口</td></tr>
+    <tr><td>总成本</td><td>媒体费 + 代理 + 补贴核销 + 分摊人力，逐项列出</td></tr>
+    <tr><td>新增有效用户</td><td>绑定「有效」定义（注册 / 激活 / 首单），与全公司一致</td></tr>
+    <tr><td>付费 CAC 与混合 CAC</td><td>两个都算，分开写</td></tr>
+    <tr><td>同队列 LTV</td><td>该渠道用户的 90 天 / 12 个月毛利，标注截断</td></tr>
+    <tr><td>回本周期</td><td>CAC ÷ 月毛利，对照平均生命周期</td></tr>
+    <tr><td>增量测算</td><td>是否有 holdout / geo test；没有则标「归因口径，非增量」</td></tr>
+    <tr><td>结论与动作</td><td>加预算 / 维持 / 优化 / 停投，附责任人</td></tr>
+  </tbody>
+</table>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>CAC 20 元、月毛利 4 元、平均生命周期 3 个月。这个渠道的问题是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>CAC 太高，应该压到 10 元以下</li>
+      <li><b>回本周期 5 个月，超过 3 个月的生命周期，结构上收不回成本</b></li>
+      <li>没有利润，但可以靠规模摊薄</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>回本周期 = 20 ÷ 4 = 5 个月，而用户平均只活 3 个月，LTV = 12 元 &lt; CAC 20 元。靠规模摊薄的是固定成本，不是单位经济；每多买一个用户就多亏一份，放量只会放大亏损。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>平台报表显示某渠道 ROI 400%，最该先确认什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>是不是素材做得特别好</li>
+      <li><b>这个「转化」是归因结果还是增量结果</b></li>
+      <li>要不要立刻把预算翻倍</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>平台报表给的是归因成交，包含本来就会买的人（尤其是品牌词与老客），因此 ROI 会被系统性高估。先确认是否有 holdout 或地域对照；没有的话，这个 400% 只能当上限参考，不能当决策依据。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>为什么不能用「混合 CAC」评估单个投放渠道？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>因为混合 CAC 算不准</li>
+      <li><b>因为分母含自然增长，会把非投放用户算成投放的成果</b></li>
+      <li>因为混合 CAC 只适合上市公司披露</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>混合 CAC 的分母是全部新增，包括自然流量与口碑带来的用户，这些用户成本极低，会拉低整体 CAC。用它评估投放，等于把自然增长的功劳记在投放账上，得出「投放很划算」的错误结论。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>账算清了，还要让实验持续跑起来：同时开五个实验会不会互相打架？失败的实验要不要记？下一讲讲实验运营与台账。</p>
+
+<p><strong>推荐资料：</strong><a href="https://www.geckoboard.com/best-practice/kpi-examples/ltv-cac-ratio/" target="_blank" rel="noopener">Geckoboard · LTV:CAC Ratio</a>（LTV 含毛利率的算法与比值读法）；<a href="https://www.geckoboard.com/best-practice/kpi-examples/cac-payback-period/" target="_blank" rel="noopener">Geckoboard · CAC Payback Period</a>（CAC ÷（ARPA × 毛利率）= 回本月数）；<a href="https://www.appsflyer.com/glossary/attribution-modeling/" target="_blank" rel="noopener">AppsFlyer · Attribution Modeling</a>（单触点、多触点、数据驱动模型的分类与偏误）。相关：<a href="../lessons/0002-four-basic-analyses.html">第 2 讲 · 分群</a> · <a href="../lessons/0008-experiment-operations-and-ledger.html">第 8 讲 · 实验台账</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>

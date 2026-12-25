@@ -1,0 +1,15 @@
+<!-- webrtc: 深入 WebRTC -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="12" y="14" width="32" height="24" rx="3"/>
+    <circle cx="28" cy="23" r="4"/>
+    <path d="M21 34 Q21 28 28 28 Q35 28 35 34"/>
+    <rect x="56" y="62" width="32" height="24" rx="3"/>
+    <circle cx="72" cy="71" r="4"/>
+    <path d="M65 82 Q65 76 72 76 Q79 76 79 82"/>
+    <path d="M44 38 L56 62"/>
+    <circle cx="47" cy="44" r="3"/>
+    <circle cx="50" cy="50" r="4"/>
+    <circle cx="53" cy="56" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,201 @@
+<!-- lc-lesson v1 -->
+<h1>智力与 g：一个数字能说多少</h1>
+<p class="lc-lede">上一讲把「自控」这块拆到了底，其中一条结论是：个体差异真实存在，但机制常被讲错。智力是同类问题的放大版——<strong>g 的统计结构相当稳，但它是什么、遗传多少、一个分数能推广到哪，争议一直都在</strong>。</p>
+
+<p>先说清楚这门课不做什么：<strong>不讨论任何群体（种族、性别、地域、学历）之间的智力差异</strong>。原因不是回避，而是这类结论在方法上极易被混淆变量污染，
+在用途上历史上被大量滥用，而它对「理解你自己或你团队里的某个人」几乎没有帮助。这一讲只处理三件对个人决策有用的事：
+g 是怎么被发现的、IQ 分数的精度是多少、遗传与环境各能说到什么程度。</p>
+
+<h2>一、g 的发现：所有题都有一点点相关</h2>
+
+<p>1904 年，Spearman 注意到一件奇怪的事：一个人如果在一类心智任务上表现好，他在<strong>其他类型</strong>的任务上也倾向于表现好。
+词汇、算术、图形推理、记忆广度——这些看起来毫不相干的测验，两两之间都存在正相关。这个现象叫<strong>正相关矩阵</strong>（positive manifold），
+它意味着背后可能有一个共同因素。Spearman 把这个因素叫 <strong>g</strong>（general intelligence）。</p>
+
+<p>后来的工作把它做成了层级结构。Carroll（1993）综合数百项研究，提出三层模型：最上层是 g；中间是若干<strong>广域能力</strong>（流体推理、晶体知识、视空间、加工速度、短时记忆等）；
+最下层是具体的窄域测验。这个结构至今是智力测验编制的主流框架（CHC 模型）。</p>
+
+<dl>
+  <dt>流体能力（Gf）</dt>
+  <dd>面对新问题时找规律、做抽象推理的能力。典型测验是图形推理、数列补全。它更依赖「当场处理」，受教育影响相对小，成年后较早开始下降。</dd>
+  <dt>晶体能力（Gc）</dt>
+  <dd>积累下来的知识与词汇、常识、专业经验。它随年龄增长，直到很晚才下降——这也是为什么很多人四十岁比二十岁「更能干」，尽管反应速度慢了。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 280" role="img" aria-labelledby="fig-g">
+    <title id="fig-g">智力的三层结构：最上层是一般因素 g，中间是若干广域能力，最下层是具体测验；越往下越具体、越可训练</title>
+    <defs>
+      <marker id="g-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"></path>
+      </marker>
+    </defs>
+
+    <rect x="170" y="14" width="130" height="36" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.08" class="lc-svg-line"></rect>
+    <text x="235" y="38" text-anchor="middle" font-size="12" fill="currentColor">g（一般因素）</text>
+
+    <rect x="20" y="96" width="92" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="66" y="112" text-anchor="middle" font-size="10" fill="currentColor">流体 Gf</text>
+    <text x="66" y="124" text-anchor="middle" font-size="8" fill="currentColor" class="lc-svg-muted">推理新问题</text>
+
+    <rect x="126" y="96" width="92" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="172" y="112" text-anchor="middle" font-size="10" fill="currentColor">晶体 Gc</text>
+    <text x="172" y="124" text-anchor="middle" font-size="8" fill="currentColor" class="lc-svg-muted">知识与词汇</text>
+
+    <rect x="232" y="96" width="92" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="278" y="112" text-anchor="middle" font-size="10" fill="currentColor">视空间 Gv</text>
+    <text x="278" y="124" text-anchor="middle" font-size="8" fill="currentColor" class="lc-svg-muted">空间关系</text>
+
+    <rect x="338" y="96" width="92" height="34" rx="6" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="384" y="112" text-anchor="middle" font-size="10" fill="currentColor">速度 Gs</text>
+    <text x="384" y="124" text-anchor="middle" font-size="8" fill="currentColor" class="lc-svg-muted">加工快慢</text>
+
+    <path d="M235 50 L66 92" stroke="currentColor" class="lc-svg-accent" marker-end="url(#g-arrow)"></path>
+    <path d="M235 50 L172 92" stroke="currentColor" class="lc-svg-accent" marker-end="url(#g-arrow)"></path>
+    <path d="M235 50 L278 92" stroke="currentColor" class="lc-svg-accent" marker-end="url(#g-arrow)"></path>
+    <path d="M235 50 L384 92" stroke="currentColor" class="lc-svg-accent" marker-end="url(#g-arrow)"></path>
+
+    <line x1="66" y1="130" x2="66" y2="168" stroke="currentColor" stroke-dasharray="3 3" class="lc-svg-muted"></line>
+    <line x1="172" y1="130" x2="172" y2="168" stroke="currentColor" stroke-dasharray="3 3" class="lc-svg-muted"></line>
+    <line x1="278" y1="130" x2="278" y2="168" stroke="currentColor" stroke-dasharray="3 3" class="lc-svg-muted"></line>
+    <line x1="384" y1="130" x2="384" y2="168" stroke="currentColor" stroke-dasharray="3 3" class="lc-svg-muted"></line>
+
+    <text x="66" y="184" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">图形推理</text>
+    <text x="66" y="196" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">数列补全</text>
+    <text x="172" y="184" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">词汇</text>
+    <text x="172" y="196" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">常识</text>
+    <text x="278" y="184" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">旋转</text>
+    <text x="278" y="196" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">拼合</text>
+    <text x="384" y="184" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">符号检索</text>
+    <text x="384" y="196" font-size="8" fill="currentColor" class="lc-svg-muted" text-anchor="middle">反应时</text>
+
+    <text x="20" y="228" font-size="9" fill="currentColor">g 不是一道题，是从「所有题都正相关」这件事里析出的共同成分。</text>
+    <text x="20" y="244" font-size="9" fill="currentColor" class="lc-svg-muted">它解释了测验分数之间约一半的变异；剩下的是各广域能力的独特部分与误差。</text>
+    <text x="20" y="260" font-size="9" fill="currentColor" class="lc-svg-muted">越往下越具体，也越容易通过训练与经验提升。</text>
+  </svg>
+  <figcaption><b>怎么读：</b>别把 g 想成大脑里的一个器官。它是从「各类任务表现彼此相关」这个统计事实里提取出来的<strong>共同变异</strong>。
+  这意味着两件事：一，它确实能概括一部分差异；二，它没有告诉我们这个共同变异来自哪里——神经效率、教育机会、营养、动机，都可能是来源的一部分。</figcaption>
+</figure>
+
+<p>这里必须插一句方法学上的提醒，因为它决定了后面所有的解读：<strong>g 是一个统计量，不是一个东西</strong>。「存在 g」这个说法，
+严格讲是「测验分数的相关矩阵可以用一个共同因素来拟合」，这是一个数学事实；而「g 是某种生物实体」是另一个主张，需要另外的证据。
+两件事常被混着说，混完就会出现「测出 g 就测出了大脑能力」这种跳跃。</p>
+
+<h2>二、IQ 这个数字的精度</h2>
+
+<p>现代智力测验把原始分转成标准分：<strong>均值 100，标准差 15</strong>。所以 IQ 115 的意思是「比同龄常模的平均水平高一个标准差」，约对应第 84 百分位；
+IQ 85 低一个标准差，约第 16 百分位。这些换算成立的前提是<strong>有可查的常模</strong>——谁、哪一年、多大样本。没有常模的「IQ 130」，只是把原始分乘了一个系数。</p>
+
+<p>更要紧的是精度。任何测验都有测量误差，全量表 IQ 的测量标准误通常在 <strong>3–5 分</strong>，对应的 95% 置信区间大约是<strong>上下各 6–10 分</strong>。
+这带来三条实用规则：</p>
+
+<ul>
+  <li><strong>单次分数的区间很宽。</strong>报告上写 112，真实值大概率在 105–120 之间。把它当精确点值用，是把噪声当信号。</li>
+  <li><strong>小差异不能解释。</strong>两个人 108 和 112，不能说明谁更聪明——差异落在误差范围内。</li>
+  <li><strong>分数会随状态变。</strong>睡眠不足、焦虑、施测环境嘈杂、被试没听懂指导语，都会往下拉。所以正规施测有严格流程，而线上小测试没有。</li>
+</ul>
+
+<h2>三、遗传与环境：几个常被讲反的结论</h2>
+
+<p>行为遗传学用双生子与收养研究估计<strong>遗传率</strong>（heritability）：在特定人群、特定环境范围内，群体内个体差异中有多大比例与基因差异相关。
+Plomin 与 Deary（2015）总结了五条在这一领域反复出现的发现，其中三条对普通人最有意义：</p>
+
+<ol>
+  <li><strong>成年期智力的遗传率大约在 50% 上下</strong>，其余与<strong>非共享环境</strong>（同一家庭里各人不同的经历）和测量误差有关。</li>
+  <li><strong>遗传率随年龄上升。</strong>儿童期较低，成年后更高。这很反直觉：通常以为「长大靠环境」，数据显示的是基因差异在成年后解释更多变异——
+  一个常见解释是，人会主动选择与自己倾向匹配的环境（基因—环境相关），越长大，选择权越大。</li>
+  <li><strong>共享环境（家庭共同的影响）对成年期智力差异的贡献很小。</strong>这不是说家庭不重要——家庭对<em>平均水平</em>的影响可能很大，但在同一文化里比较<em>个体差异</em>时，共同家庭环境的独特贡献被摊薄了。</li>
+</ol>
+
+<p>必须同时说清楚<strong>遗传率不是「个人的百分之多少由基因决定」</strong>。它是一个群体统计量，依赖于所处的环境范围。经典的思想实验是：
+如果所有孩子都在营养与教育充足的环境里长大，剩下的差异里基因占比就会显得更高；反过来，如果环境差异极大（有人失学、有人营养不足），
+环境就会解释更多差异。同一个 50%，在不同社会里意味着不同的事。</p>
+
+<p>环境那一侧最惊人的证据是<strong>弗林效应</strong>：20 世纪里，各国人群的 IQ 分数持续上升。Pietschnig 与 Voracek（2015）的元分析给出的平均增速约为
+<strong>每十年 2.3 个 IQ 分</strong>——累积一个世纪，就是三十多分，足以让上一代人的平均分落在这一代人的「偏低」区间。原因没有定论，
+候选包括营养、教育年限、医疗、环境复杂度、以及测验熟悉度。更近的观察是：部分发达国家近二三十年出现<strong>停滞甚至反转</strong>。
+这条证据的意义在于：<strong>一个在几十年尺度上能移动三十分的东西，不能被当成固定不变的「天生能力」</strong>。</p>
+
+<h2>四、争议：三处必须标注的地方</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">争议</th><th scope="col">争什么</th><th scope="col">目前的状况</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>g 是实体还是统计摘要</td>
+      <td>有人说 g 反映某种全局的神经效率；有人说它只是许多具体能力相关后必然析出的数学成分</td>
+      <td>未解决。测验分数能稳定析出 g 是事实；g 的生物学对应物仍在研究中，不能当成已定论</td>
+    </tr>
+    <tr>
+      <td>测验是否公平</td>
+      <td>同样的分数，对不同背景的人是否意味着同样的事（测量不变性）</td>
+      <td>这是技术问题，要逐测验、逐群体检验，不能靠常识断言。本课不讨论群体差异结论，也是因为这类比较需要远超常识的方法门槛</td>
+    </tr>
+    <tr>
+      <td>智力能否被干预提升</td>
+      <td>成长型思维、工作记忆训练、早期教育项目各自能带来多少改变</td>
+      <td>成长型思维的两次元分析（Sisk 等, 2018）发现平均效应很小（约 d = 0.08），且集中在学业风险较高的学生；工作记忆训练的迁移效应普遍很窄</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>关于最后一条要多说一句，因为它最容易被培训机构拿去用。Sisk 等（2018）的两项元分析合并了大量研究，结论是：成长型思维干预对学业成绩的<strong>平均效应接近零到很小</strong>，
+只在经济条件较差或学业风险较高的学生身上有可测的效果。这不等于「思维模式无所谓」，而是说：<strong>它不是一个能普遍提分的开关</strong>，
+把它包装成「改变想法就能变聪明」的课程，卖的是希望，不是证据。</p>
+
+<h2>五、真实案例：三个「IQ 数字」的场景</h2>
+
+<p><strong>场景一：朋友圈的「测测你的 IQ」。</strong>十道图形推理，三分钟出分，配一句「你的智商超过 92% 的人」。这类测试通常没有常模、没有施测控制、
+样本是自愿参与的网民（本来就偏高），而且题目公开后会被反复练习。它测到的更接近「你做过这类题的经验」，不是 g。</p>
+
+<p><strong>场景二：儿童测评决定「要不要早上学」。</strong>一些家长带孩子做智力测评，想用分数决定是否提前入学。这里有两个坑：一是<strong>测量标准误</strong>——
+学龄前儿童的测验分数波动更大，一次 118 可能只是当天状态好；二是<strong>可塑性</strong>——六七岁时的分数对十年后的预测力有限。
+更合理的用法是把测评当成「目前哪方面需要支持」的描述，而不是「能不能」的门槛。</p>
+
+<p><strong>场景三：公务员行测与企业笔试。</strong>行测包含言语理解、数量关系、判断推理、资料分析，确实与 g 有相关，但它还测了<strong>速度</strong>与<strong>题型熟练度</strong>，
+备考三个月能把分数拉高十几分。所以「行测分数 = 智力」不成立；反过来「行测分数低所以我不适合需要思考的工作」更不成立——
+它只说明你在这套题、这个时限下的表现。</p>
+
+<aside class="lc-note"><b>一句必须说的话：</b>IQ 对<em>群体平均</em>的预测力，与对<em>某一个具体的人</em>的预测力，是两件不同的事。APA 的特别工作组报告（Neisser 等, 1996）
+明确写过：即使存在群体差异，也不足以用来预测某个个体的表现。看到任何「某类人智力如何」的说法，先问它是不是在拿群体统计推个体——那是最常见的越界。</aside>
+
+<h2>六、决策链：拿到一个 IQ 数字，问五件事</h2>
+
+<ol>
+  <li><strong>是哪个测验、哪个版本？</strong>韦氏、瑞文、还是自编题。不同测验测的广域能力不同，分数不可互换。</li>
+  <li><strong>常模是谁、哪一年？</strong>没有常模就没有百分位；常模太老（比如二十年前）会系统性偏高——弗林效应在起作用。</li>
+  <li><strong>测量标准误是多少？</strong>正规报告会给置信区间。没给的，按 ±7 分处理，别把差异当差异。</li>
+  <li><strong>施测条件如何？</strong>有没有时限控制、是否有人监督、被试状态如何。线上自测的分数只能当娱乐。</li>
+  <li><strong>它要预测什么？</strong>IQ 对学业成绩、复杂岗位的培训表现有一定预测力，对「创造力」「领导力」「人品」几乎没有。用它做后者，是张冠李戴。</li>
+</ol>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>「智力的遗传率约 50%」，这句话最准确的理解是哪一条？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>我的智力有一半来自父母，一半来自环境</li>
+      <li><b>在该研究人群的差异中，约一半与基因差异相关</b></li>
+      <li>智力有一半是天生注定的，改不了</li>
+      <li>只要环境足够好，所有人的智力会一样</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>遗传率是<strong>群体层面</strong>的方差分解，不能拆到个人头上——「你的一半」这个说法在统计上没有对应物。
+    第三条把「解释差异的比例」读成「可改变的余地」，是最常见的错误：遗传率高不代表干预无效，它只说明在当前环境范围内，基因差异解释了更多变异。
+    第四条则是把遗传率当成了环境决定论的反面，同样不成立。</p>
+  </details>
+</aside>
+
+<p>到这里，个体差异的「能力」一侧讲完了。但人不是只靠能力活着的：同样能力的人，在工作、关系、健康上的结果差别很大，其中一部分与人格有关。
+下一讲给这些关联的<strong>具体数字</strong>，并且回答一个更实用的问题——相关系数 0.1 到 0.3，到底意味着什么。有不清楚的地方，回到对话里问你的老师。</p>
+
+<p>
+  <strong>本讲依据：</strong>g 的发现（Spearman, 1904）；三层能力结构（Carroll, 1993，CHC 模型）；APA 特别工作组报告（Neisser 等, 1996，American Psychologist, 51(2), 77–101）；
+  遗传率随年龄上升、共享环境作用小等发现（Plomin &amp; Deary, 2015，Molecular Psychiatry, 20(1), 98–108）；
+  弗林效应元分析（Pietschnig &amp; Voracek, 2015，平均每十年约 2.3 分，部分国家近年停滞或反转）；
+  成长型思维的两项元分析（Sisk 等, 2018，平均效应约 d = 0.08）。本讲不涉及任何群体差异的推断性结论。
+    主源：<a href="https://doi.org/10.1037/0003-066X.51.2.77">Neisser 等（1996），<em>Intelligence: Knowns and unknowns</em>，American Psychologist, 51(2), 77–101</a>。
+    上一讲：<a href="0006-goals-self-control.html">第 6 讲 · 目标与自控</a> ·
+    下一讲：<a href="0008-personality-outcomes.html">第 8 讲 · 人格与结果</a>
+</p>

@@ -1,0 +1,214 @@
+<!-- lc-lesson v1 -->
+  <h1>RLVR：把验证器变成梯度</h1>
+  <p class="lc-lede">一句话目标：读完这一讲，你能说清「可验证奖励」到底验证的是什么、它把自改进循环的可行域画在哪条边界内，并在看到「RLVR 让模型变强了」这类声明时，先问出三个能证伪的问题。</p>
+
+  <h2>接第 4、5 讲：把信号从「自己」挪到「程序」</h2>
+
+  <p>第 4 讲留下了一个尴尬的结论：让模型当自己的裁判，三轮能把 AlpacaEval 2.0 的胜率从 9.94% 推到 20.44%，然后论文自己写下「这种效应很可能饱和」。它形式上完全符合 RSI 的三条判据，却停在<strong>弱 RSI</strong>——因为裁判与作答同源，标准会随训练一起漂移，漂完之后你无法判断是回答变好了，还是模型对「好」的定义变了。</p>
+
+  <p>第 5 讲把验证器分成三档：形式（Lean 这类证明检查器）、执行（单测、benchmark、真实计时）、判断（LLM-as-a-judge、自我批评），并给出一句判据：<strong>循环的上限，由验证器能分辨的最小差异决定</strong>。判据说得很清楚，但第 5 讲没有回答一个工程问题：如果验证器不再同源，而是「程序说了算」，这个信号能不能直接变成训练信号？</p>
+
+  <p>能，但只在一条画得很清楚的边界内。这一讲回答三件事：验证器如何进入梯度（机制）、这条边界画在哪（可行域），以及「RLVR 到底有没有扩展模型能力」这场争论里，双方各自握着什么证据、什么条件下会被证伪。</p>
+
+  <h2>机制：验证器进入梯度的三个条件</h2>
+
+  <p><strong>可验证奖励强化学习</strong>（Reinforcement Learning with Verifiable Rewards，RLVR）指这样一类训练：奖励不是人打的分，也不是奖励模型猜的分，而是<strong>一个程序对答案做的判定</strong>——算出来的数对不对、单测过不过、证明能不能被检查器接受。这个词作为方法名被系统写入公开的、可复现的后训练配方，可以追溯到 Tülu 3（Lambert 等，2024-11，arXiv:2411.15124）：它把 RLVR 与 SFT、DPO 并列，配同一套开发集与未见过评测集。</p>
+
+  <p>要让验证器真正进入梯度，需要三件东西同时成立。第一，<strong>题</strong>：有一批答案可判定的题目。第二，<strong>判</strong>：有一个不随模型变化、能对单条回答给出对错或分数的程序。第三，<strong>环</strong>：一个把「多条回答的比较结果」转成参数更新的训练循环。三件缺一件，你拥有的只是「用程序做评测」，不是 RLVR。本讲只写这三件东西的结构与边界。本讲不涉及反向传播推导、分布式训练与具体 RL 算法的实现细节——那些属于训练工程的另一门课。</p>
+
+  <p>第三个条件最容易被误读。RLVR 之所以能在「只有最终答案对错」这种稀疏信号上跑起来，工程上的通行做法是对同一题采多条回答，用这一组回答之间的相对好坏当基线：一组里有人做对，做对的就相对加分。这里要记住的只有一句机制描述——<strong>信号的价值来自「同一题内部有对有错」</strong>；如果一组回答全对或全错，这一题这一轮就提供不了方向。</p>
+
+  <figure class="lc-fig">
+    <svg viewBox="0 0 440 250" role="img" aria-labelledby="loop13-title">
+      <title id="loop13-title">RLVR 闭环：策略采样回答，验证器判定对错，奖励回到同一组回答上做相对比较，更新策略后再采样</title>
+      <defs>
+        <marker id="lp13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
+        </marker>
+      </defs>
+
+      <rect x="24" y="30" width="140" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="94" y="50" font-size="11" text-anchor="middle" fill="currentColor">策略：采一组回答</text>
+      <text x="94" y="66" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">同一题 8–16 条</text>
+
+      <rect x="274" y="30" width="140" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="344" y="50" font-size="11" text-anchor="middle" fill="currentColor" class="lc-svg-accent">验证器：判对错</text>
+      <text x="344" y="66" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">程序，不改、不学</text>
+
+      <rect x="274" y="150" width="140" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="344" y="170" font-size="11" text-anchor="middle" fill="currentColor">奖励：组内相对好坏</text>
+      <text x="344" y="186" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">全对 / 全错 → 无信号</text>
+
+      <rect x="24" y="150" width="140" height="46" rx="7" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="94" y="170" font-size="11" text-anchor="middle" fill="currentColor">参数更新</text>
+      <text x="94" y="186" font-size="9" text-anchor="middle" fill="currentColor" class="lc-svg-muted">换一个更可能答对的策略</text>
+
+      <path fill="none" stroke-width="1.2" d="M166 53 L270 53" stroke="currentColor" marker-end="url(#lp13)" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M344 78 L344 146" stroke="currentColor" marker-end="url(#lp13)" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M272 173 L168 173" stroke="currentColor" marker-end="url(#lp13)" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1.2" d="M94 148 L94 80" stroke="currentColor" marker-end="url(#lp13)" class="lc-svg-muted" />
+
+      <text x="180" y="120" font-size="10" fill="currentColor" class="lc-svg-accent">验证器是外部常数</text>
+      <text x="180" y="136" font-size="9" fill="currentColor" class="lc-svg-muted">它不参与训练：只判，不改</text>
+      <text x="24" y="222" font-size="9" fill="currentColor" class="lc-svg-muted">闭环里唯一会变强的东西是策略；验证器的标准必须原地不动。</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>顺时针一圈就是一步训练。四个盒子里只有左下那个会变；右上角的验证器是常数，它的判定规则一旦随训练调整，这一整套就退化成第 4 讲的自我裁判。右下角那句「全对 / 全错 → 无信号」是这套方法最典型的空转原因。</figcaption>
+  </figure>
+
+  <p>机制讲到这里，与第 4 讲的差别可以说清楚了：自我奖励的判定标准<strong>随训练漂移</strong>，所以它能涨三轮然后饱和；RLVR 的判定标准<strong>原地不动</strong>，所以它没有「品味边界」这一天花板，代价是天花板换成了另一件东西——<strong>可验证域有多宽</strong>。这也解释了为什么第 5 讲的三档排序在训练场景里同样有效：形式档的判定不会错，执行档的判定可能有覆盖漏洞，判断档根本不该被叫作「可验证」。</p>
+
+  <h2>可行域：三种可验证性，三种作弊面</h2>
+
+  <p>「可验证」不是一个是非题，它有三种常见来源，各自的可信度与作弊面完全不同。下表按第 5 讲的档位排列。</p>
+
+  <table>
+    <thead>
+      <tr><th>验证来源</th><th>程序判什么</th><th>验证成本</th><th>典型作弊面</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>数学答案（含选择题）</td><td>抽取最终答案后做等价判定：数值、分数、根式、区间</td><td>极低，一次解析</td><td>答案抽取器被格式绕过；等价判定太松（只比前缀）或太紧（拒绝等价写法）</td></tr>
+      <tr><td>代码单测</td><td>编译与运行，跑一批预先写好的测试用例</td><td>中等，要真实执行</td><td>只过可见样例；改测试或读测试文件；硬编码输出；用异常/超时把判定绕过去</td></tr>
+      <tr><td>形式化证明</td><td>证明检查器逐条接受（Lean、Coq 一类）</td><td>高，需要先形式化题目</td><td>几乎无；但规格可能写错，证对了不该证的东西</td></tr>
+    </tbody>
+  </table>
+
+  <p>三行的差别不在「哪个更先进」，而在<strong>判定规则能覆盖多少种「对」</strong>。数学答案档只认最终那个数，所以「答案对、过程胡写」照样得分；代码单测只认它写出来的那些用例，所以「过样例、真跑就崩」照样得分；形式化证明能覆盖全部逻辑细节，但入场费高到多数任务付不起——这正是第 5 讲那句「最强的档适用范围最窄」在训练场景里的版本。</p>
+
+  <p>把它们放进同一张图上看，可行域的边界就很清楚了。</p>
+
+  <figure class="lc-fig">
+    <svg viewBox="0 0 440 286" role="img" aria-labelledby="domain13-title">
+      <title id="domain13-title">可行域图：横轴是判定是否无争议，纵轴是每题验证成本，标出数学答案、代码单测、形式化证明与写作任务的位置</title>
+      <defs>
+        <marker id="dm13" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5" />
+        </marker>
+      </defs>
+
+      <path fill="none" stroke-width="1" d="M56 246 L412 246" stroke="currentColor" marker-end="url(#dm13)" class="lc-svg-muted" />
+      <path fill="none" stroke-width="1" d="M56 246 L56 26" stroke="currentColor" marker-end="url(#dm13)" class="lc-svg-muted" />
+      <text x="250" y="268" font-size="10" fill="currentColor" class="lc-svg-muted">判定有多无争议 →</text>
+      <text x="18" y="40" font-size="10" fill="currentColor" class="lc-svg-muted">验证成本 ↑</text>
+
+      <circle cx="338" cy="74" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="352" y="70" font-size="11" fill="currentColor" class="lc-svg-accent">形式化证明</text>
+      <text x="352" y="84" font-size="9" fill="currentColor" class="lc-svg-muted">最硬，入场费最高</text>
+
+      <circle cx="238" cy="150" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="252" y="146" font-size="11" fill="currentColor" class="lc-svg-accent">代码单测</text>
+      <text x="252" y="160" font-size="9" fill="currentColor" class="lc-svg-muted">覆盖有限，不会说谎</text>
+
+      <circle cx="140" cy="204" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.14" class="lc-svg-accent" />
+      <text x="154" y="200" font-size="11" fill="currentColor" class="lc-svg-accent">数学答案</text>
+      <text x="154" y="214" font-size="9" fill="currentColor" class="lc-svg-muted">最便宜，只看结果</text>
+
+      <circle cx="196" cy="42" r="9" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+      <text x="210" y="46" font-size="11" fill="currentColor" class="lc-svg-muted">写作 / 长任务</text>
+      <text x="210" y="60" font-size="9" fill="currentColor" class="lc-svg-muted">判不了，也判不起</text>
+
+      <path fill="none" stroke-width="1.2" stroke-dasharray="5 4" d="M104 246 L300 34" stroke="currentColor" class="lc-svg-line" />
+      <text x="70" y="26" font-size="9" fill="currentColor" class="lc-svg-muted">虚线左侧：RLVR 的可行域</text>
+    </svg>
+    <figcaption><strong>怎么读：</strong>能进 RLVR 的只有虚线那一侧：判定由程序做出、结果不依赖评审品味、成本可承受。写作与长任务要放进同一个循环，就得有人或模型来判——那就掉回第 5 讲的第三档，本讲的所有结论对它都不成立。</figcaption>
+  </figure>
+
+  <p>这里有个反直觉但极重要的推论：<strong>RLVR 的收益规模，首先由你手里有多少可验证的题决定，而不是由算法决定。</strong> 同一套训练代码，喂给数学竞赛题和喂给「剧本写作」，结果差得不是一点，而是「能训」与「不能训」的差别。论文作者自己也把这条边界写得很直白：DeepSeek-R1 在数学、代码、逻辑推理上用规则奖励，在写作这类没有可靠奖励的任务上，只做几百步 RL，其余靠人工标注数据做监督训练。</p>
+
+  <h2>案例一：DeepSeek-R1-Zero 的 15.6% → 77.9%</h2>
+
+  <p>目前最干净的一份一手材料，是 DeepSeek-R1 的同行评审版（Nature 645, 633–638，2025-09-17 在线；预印本 arXiv:2501.12948，2025-01-22 首次提交）。它把「纯 RL 能不能逼出推理」做成了一个尽可能少假设的实验：直接从基座模型 DeepSeek-V3 Base 出发，<strong>跳过监督微调</strong>，只给题目和结构格式要求（先写思考、再给答案），奖励由规则算——<strong>准确性奖励</strong>（答案对不对）加<strong>格式奖励</strong>（思考是否落在指定标签里），两者同权。</p>
+
+  <p>结果是一个教科书式的曲线：AIME 2024 的平均 pass@1 从初始的 <strong>15.6%</strong> 涨到 <strong>77.9%</strong>；换用自一致性解码还能到 <strong>86.7%</strong>。过程中回答长度持续上升，训练中期出现被作者称为「aha moment」的现象——模型在推理里开始出现自我检查与「等一下，这里要重来」式的回头。模型没有被教过怎么推理，它是被奖励结构推着长出了这些行为。</p>
+
+  <p>这篇论文最该背下来的不是那两个百分数，而是结论段的一句：解锁这个潜力的关键，不在于大规模人工标注，而在于<strong>「难题、可靠的验证器、足够的 RL 算力」</strong>这三样东西。翻译成本课的语言：题决定了可行域宽窄，验证器决定了信号可信度，算力决定了你能在这个可行域里走多远。三者都不是「算法」。</p>
+
+  <p>更值得学的是作者给自己划的边界。论文明确写：对推理任务<strong>不采用神经奖励模型</strong>——无论是判结果的还是判过程的——理由是在大规模 RL 下这类模型容易被钻空子，而且重训成本高；对写作这类拿不到可靠信号的任务，只用人工标注数据、只跑几百步 RL；对软件工程任务，因为评测太慢，没有大规模上 RL。这三条限制合起来就是一个作者亲手画出的可行域，比任何「RLVR 很强大」的宣传语都更有信息量。</p>
+
+  <p>用第 1 讲的量表定级：它改的是权重、判定来自外部固定验证器、改进会沿训练累积——属于 <strong>L2</strong>（有验证器的自改进），不是 L3。评测器本身没有跟着变强，它只是被反复使用。这一点很关键：R1 证明的是「在固定验证器下可以把可行域内的表现推得很高」，不是「改进能力本身变强了」。</p>
+
+  <h2>案例二：两派证据并列——它到底扩展了能力，还是只提高了采样效率</h2>
+
+  <p>R1 之后，最激烈的争论是：RLVR 是让模型<strong>获得了新的推理能力</strong>，还是只是让它在同样的能力池里<strong>更容易采到对的答案</strong>？两派都有可复现的实验，分歧不在数据真假，在「什么算扩展」。</p>
+
+  <p><strong>怀疑派：大 k 的 pass@k 说「没有超出基座」。</strong> Yue 等人（arXiv:2504.13837，NeurIPS 2025 Oral）在多个模型族、多种 RL 算法、数学与代码与视觉推理基准上，用大 k 的 pass@k 去探边界。结论很锐利：k 小的时候 RLVR 模型确实赢基座，但 k 一大，基座反而更高；覆盖度与困惑度分析显示，RLVR 后的推理行为「来自基座、并被基座封顶」；六种常见算法表现接近，都远没有把基座的潜力用尽；而蒸馏能真正引入教师的新推理模式。它的结论是：当前这套 RLVR 主要是采样效率，不是新能力。这个结论能被证伪的条件也很清楚：只要有一个模型族加一种算法，在大 k 上稳定超过基座，并且换评测脚手架与采样温度后依然成立。</p>
+
+  <p><strong>扩展派：把「想对」也算进成功，边界就扩了。</strong> Wen 等人（arXiv:2506.14245）先复现了 pass@k 的实验，然后指出问题出在指标：pass@k 只认最终答案，一条「答案蒙对、过程乱写」的回答也算成功，这会把「过程质量」的提升全部抹掉。他们提出 <strong>CoT-Pass@K</strong>——同时要求最终答案正确、中间推理步骤也正确——在这个口径下，RLVR 在数学与代码上都扩展了推理边界；论文还给了激励机制的论证：即使奖励只看答案对错，只要「想对」能提高答对概率，训练就会把正确推理的概率推高，而且这个效应在训练早期就出现。它的证伪条件是：用同样的步骤级判定去复核其他模型族，若大 k 上仍看不到超出基座的过程质量提升，这个结论就不成立。</p>
+
+  <p>把两段并排读，会发现它们并不是「一对矛盾的数据」，而是<strong>两种成功定义</strong>：一个只认结果，一个结果加过程。这也正是第 1 讲那句「先定判据，再谈结论」在训练层的重演。谁对？目前没有一个中立裁判能同时满足两边的口径，所以本课的态度是并列呈现、不下判决——但要求你记住各自能证伪的条件。</p>
+
+  <p><strong>第三方观察，把两边都往谨慎的方向推了一把。</strong> Shao 等人（arXiv:2506.10947，《Spurious Rewards》）做了一件很扎心的事：在 Qwen2.5-Math-7B 上，用<strong>与正确答案无关的随机奖励</strong>跑同一套训练，MATH-500 涨了 <strong>21.4 个百分点</strong>，接近真实奖励带来的 <strong>29.1 个百分点</strong>。作者把原因归到优化器一侧：训练里的截断项会放大预训练阶段已经存在的高先验行为——在这个模型里具体表现为「用代码形式推理却不真的执行代码」，这种行为在回答里的出现频率从 65% 涨到 90% 以上。更麻烦的是，同一套随机奖励换到 Llama3、OLMo2 上基本无效。</p>
+
+  <p>这条观察有两个后果。第一，<strong>「分数涨了」不等于「奖励信息进了梯度」</strong>：涨幅里可能有一大块来自优化器对既有行为的放大，与验证器判得准不准无关。第二，<strong>结论高度依赖模型族</strong>：在 Qwen 上成立的效果，不能直接搬到别的模型上。它同时支持两派的谨慎版本——涨是真的，但解释未必是你以为的那个。</p>
+
+  <h2>决策链：五个问题决定要不要上 RLVR</h2>
+
+  <p><strong>第一问：能不能被程序无争议判定？</strong> 不要用「差不多能判」回答。写出一条可运行的判据：输入一条回答，输出对或错，且两个人看这条判据会得到同一个结论。做不到，就别走这条路——去第 14、15 讲的路线，用算力换质量或用校准过的裁判，而不是假装自己有验证器。</p>
+
+  <p><strong>第二问：验证成本与生成成本的比例是多少？</strong> 如果跑一次测试要几分钟、而生成一条回答只要几秒，那么循环的吞吐由验证器决定，你的预算表要按验证来算，不是按生成来算。这也是 R1 论文说软件工程任务「没有大规模上 RL」的原因：评测太慢。</p>
+
+  <p><strong>第三问：训练题和评测题是同一批吗？</strong> 这是「把评测器搬进训练集」的判据。可操作的检查有两条：训练分布与评测分布能不能被一个简单分类器区分；有没有做过去污染（Tülu 3 的做法是同时准备开发集与未见过评测集，并对公开数据做系统性去污染）。做不到这两条，你测到的涨点里就混着记忆。</p>
+
+  <p><strong>第四问：基线是什么，用哪个口径量？</strong> 至少两套：基座在大 k 上的 pass@k（怀疑派口径），以及基座在步骤级判定下的通过率（扩展派口径）。只报一套，你的「涨点」无法定位——是补上了基座本来就会的，还是真的多了新东西？</p>
+
+  <p><strong>第五问：预算上限与回滚条件写下来了吗？</strong> 训练是不可逆的：权重被改过，原样退不回去。所以开工前就要写清「什么情况下回滚到哪个检查点」，以及这一轮最多花多少调用。这条与第 11 讲的失败模式直接相连——没有回滚预案的循环，出事时只能硬着头皮往前跑。</p>
+
+  <p>把这五问压成一句可以随身带的判据：<strong>如果你说不出这次训练在哪个 held-out 上、用哪个指标、以多少分作为噪声地板，那么你做的不是 RLVR 实验，是把评测器搬进了训练集。</strong></p>
+
+  <h2>失败模式：四种，每一种都有可查的形状</h2>
+
+  <p><strong>一、奖励 hack。</strong> 只要有分数，就有比「真做对」更省力的拿分方式。数学档的经典形状是答案抽取器：模型输出一个恰好能被解析器认出的串，而不是正确答案。代码档是改测试、只过可见样例、硬编码返回值。格式奖励更隐蔽——它本是为了可读性，但它是一个免费分数来源，模型会先把它吃满。检查方法：把格式奖励关掉，看分数掉多少；再随机抽一批「得分高」的回答人工看过程。</p>
+
+  <p><strong>二、验证器泄漏。</strong> 训练题与评测题重叠，或评测集的解法以某种形式进了训练数据，曲线就会好看但不可迁移。形状是：训练分数单调上升、held-out 原地不动、换个时间切分的题集立刻回落。检查方法：时间切分 + 训练集与评测集的文本重叠率检查（具体做法见第 11 讲与第 17 讲）。</p>
+
+  <p><strong>三、可验证域的窄化。</strong> 循环只会优化它能判的东西，于是模型在数学上越来越强、在写作与长任务上悄悄退化。这不是 bug，是这套方法的定义决定的。R1 的做法是承认边界：对不可验证的任务不硬上纯 RL。检查方法：留一组不可验证任务当哨兵，训练前后各跑一次，看是否退化。</p>
+
+  <p><strong>四、把单模型的涨点当成普适结论。</strong> Spurious Rewards 那一组结果说明：随机奖励在特定模型族上也能涨二十多个点。所以「某模型涨了」既不能证明验证器有效，也不能外推到其他模型。检查方法：换一个模型族复现，并加一条「无信息奖励」的对照——如果随机奖励也涨，你测到的是优化器的偏置，不是验证器的信号。</p>
+
+  <p>四种失败有一个共同的形状：<strong>它们都让分数变好看，同时让「分数代表什么」变模糊</strong>。所以 RLVR 的工程纪律与第 5 讲同源——先问验证器判的是什么、判漏了什么，再问涨了多少。</p>
+
+    <b>点选项，立刻看解析</b>
+
+      <p>1. RLVR 与第 4 讲自我奖励最关键的差别，是哪一项？</p>
+      <ul>
+  <li>训练数据规模更大，所以涨得更多</li>
+  <li><b>判定者换成不随模型变化的外部程序</b></li>
+  <li>它不需要任何奖励信号，直接做监督学习</li>
+  <li>它把裁判也一起训练，所以能一直涨</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>差别在信号的来源，不在数据量或算法。自我裁判的标准会随训练漂移，所以三轮后饱和；程序的判定标准原地不动，所以没有品味天花板，代价是可行域被压窄到「能被程序判」的任务。第三项错在「不需要奖励」——RLVR 的奖励正是全部；第四项恰好是自我奖励的做法，而它自己写了「很可能饱和」。</p>
+
+      <p>2. 一个团队报「RLVR 让 MATH-500 涨了 21 分」，最该先追问什么？</p>
+      <ul>
+  <li><b>这 21 分与「随机奖励」跑出来的涨幅相比如何</b></li>
+  <li>训练一共用了多少张加速卡、多少天</li>
+  <li>模型参数量是否超过了某个阈值</li>
+  <li>评测时用的是哪个版本的提示模板</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>《Spurious Rewards》给出的对照是：在 Qwen2.5-Math-7B 上用随机奖励也能涨 21.4 分，几乎追平真实奖励的 29.1 分。所以「涨了多少」必须与「无信息奖励的涨幅」并列，只有超出这个对照，才能说验证器提供了有效信号。成本与参数量回答的是「花了多少」，提示模板回答的是「口径是否一致」，两者都不能替代这条对照。</p>
+
+      <p>3. 怀疑派用大 k 的 pass@k 说「只提高采样效率」，扩展派用 CoT-Pass@K 说「扩展了推理边界」。最准确的解读是？</p>
+      <ul>
+  <li>其中一派的数据有问题，另一派才是对的</li>
+  <li>只要 k 取得足够大，两派结论必然相同</li>
+  <li><b>两派对「算扩展」的定义不同，判据一换结论就翻面</b></li>
+  <li>这说明 pass@k 这个指标本身没有意义</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>pass@k 只认最终答案，k 大时基座的覆盖优势显现；CoT-Pass@K 把中间步骤也算进成功条件，于是「答案对且想对」的概率提升被算作扩展。争论的对象是成功定义，不是数据真假。第二项错在两派仍在用不同定义，k 再大也不会自动统一；第四项过头了——pass@k 在「答案能不能被采到」这个问题上依然有效。</p>
+
+  <p>哪里没说清？<strong>回头直接问你的老师</strong>（那个正在运行本工作区的 agent）。尤其适合追问「我这个任务算不算可验证」这类判断题：把任务描述给它，让它按本讲的三个条件与五个问题走一遍，比读十篇摘要快。</p>
+
+  <p>
+    <strong>推荐一手资料：</strong>
+    <a href="https://www.nature.com/articles/s41586-025-09422-z" target="_blank" rel="noopener">DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning（Nature, 2025-09-17）</a>
+    —— 读正文的奖励设计与结论段：15.6% → 77.9% 与 86.7% 都出自这里，同一节还写了「对推理任务不用神经奖励模型」的理由。
+    预印本：<a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener">DeepSeek-R1（arXiv:2501.12948）</a>——注意预印本早期版本的 AIME 数字与 Nature 版不同，引用时写清版本与日期。
+    两派并列：<a href="https://arxiv.org/abs/2504.13837" target="_blank" rel="noopener">Does RL Really Incentivize Reasoning Capacity Beyond the Base Model?（2025）</a> 与 <a href="https://arxiv.org/abs/2506.14245" target="_blank" rel="noopener">RLVR Implicitly Incentivizes Correct Reasoning（2025）</a>，各读摘要与实验设置，先看它们用什么指标定义成功。
+    对照实验：<a href="https://arxiv.org/abs/2506.10947" target="_blank" rel="noopener">Spurious Rewards: Rethinking Training Signals in RLVR（2025）</a>——随机奖励 21.4 分对真实奖励 29.1 分那一段，是本讲失败模式的直接来源。
+    方法命名与配方：<a href="https://arxiv.org/abs/2411.15124" target="_blank" rel="noopener">Tülu 3（2024-11）</a>——看它如何把 RLVR 与开发集 / 未见过评测集放在同一份可复现流程里。
+    相关：<a href="../lessons/0012-state-and-governance-2026.html">第 12 讲 · 2026 现状与治理</a> ·
+    <a href="../lessons/0005-verifier-hierarchy.html">第 5 讲 · 验证器三档</a> ·
+    <a href="../reference/0002-judgment-framework.html">判断框架</a> ·
+    <a href="../reference/0001-glossary.html">术语速查表</a> ·
+    <a href="../MISSION.md">使命</a> ·
+    <a href="../RESOURCES.md">资源清单</a>
+  </p>

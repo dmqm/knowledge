@@ -1,0 +1,163 @@
+<!-- lc-lesson v1 -->
+<h1>央行的几根杠杆，与它管不住的那一端</h1>
+<p class="lc-lede">「央行降息」这四个字背后，是一套有明确边界的工具：它能相当牢地控制隔夜到一年的利率，对十年期只能影响、不能决定。分清这两件事，你就不会再问「降息了为什么我的债基还跌」。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：政策利率是一根锚，不是一根绳子 → 五根杠杆 → 为什么央行管不住长端 → 传导有时滞，也有阻塞 → 一条真实案例：2020 年 3 月 → 决策链：看央行公告时问四个问题</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">政策利率是一根锚，不是一根绳子</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">五根杠杆</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">为什么央行管不住长端</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">传导有时滞，也有阻塞</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">一条真实案例：2020 年 3 月</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">决策链：看央行公告时问四个问题</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
+<p>本讲是教育信息，不构成投资建议。文中涉及的政策工具与制度安排以官方口径为准，标注机构与核实日期；具体操作数值变动频繁，正文只讲机制与查询路径。</p>
+
+<h2>政策利率是一根锚，不是一根绳子</h2>
+
+<p>央行最直接的工具是<strong>政策利率</strong>：它给银行体系里的短期资金定一个价格，然后通过投放或回收流动性，让市场利率贴着这个价格走。</p>
+
+<p><b>中国</b>的利率体系经过多年改革，逐步形成「政策利率 → 货币市场利率 → 贷款利率」的传导链条。2019 年 8 月的贷款市场报价利率（LPR）改革是关键一步：LPR 由报价行报价、全国银行间同业拆借中心计算发布，每月 20 日公布，成为贷款定价的主要参考；此后房贷利率、企业经营贷利率都逐步与 LPR 挂钩。近年来政策框架继续演进，公开表述中越来越强调以短期操作利率作为主要政策利率（这一表述以人民银行最新公告与《货币政策执行报告》为准，本课核实日期 2026-12-13）。</p>
+
+<p><b>美国</b>的做法更早、更简单：联邦公开市场委员会（FOMC）设定<strong>联邦基金利率目标区间</strong>，纽约联储的交易台通过回购与逆回购把实际成交的有效联邦基金利率（EFFR）维持在区间内。区间的上下沿并不是「规定」，而是靠两个常备工具撑起来的：准备金余额利率（IORB）托底，隔夜逆回购（ON RRP）给非银机构一个替代选择。</p>
+
+<h2>五根杠杆</h2>
+
+<dl>
+  <dt>政策利率（价格型）</dt>
+  <dd>直接改变短期资金的价格。中国是 7 天逆回购利率等短期操作利率，美国是联邦基金利率目标区间。这是最常被报道的一根。</dd>
+  <dt>公开市场操作（数量型）</dt>
+  <dd>通过逆回购、MLF、国债买卖等工具投放或回收流动性。价格不变而数量变，同样能改变资金松紧——短期利率偏离政策利率时，操作数量就是纠偏手段。</dd>
+  <dt>存款准备金率</dt>
+  <dd>改变银行可用资金的乘数。降准释放长期低成本资金，但它影响的是「量」与银行成本，不直接等于降息。</dd>
+  <dt>结构性工具</dt>
+  <dd>再贷款、专项支持工具等，把钱定向送到特定领域（小微、绿色、保障房）。定向意味着它不改变全社会的资金价格，只改变某一块的可得性。</dd>
+  <dt>宏观审慎与窗口指导</dt>
+  <dd>首付比例、房贷利率下限、信贷投放节奏指导。这类工具不体现在利率曲线上，却能直接影响某一类资产的价格——房地产尤其如此。</dd>
+</dl>
+
+<p>中国与美国在工具箱上的偏重不同：中国更常用数量与结构性工具（降准、再贷款、定向支持），美国更依赖价格与资产负债表（利率、QE/QT）。这个差异有制度原因，也与两国金融体系的结构有关——中国以银行为主导，信贷投放的「量」比「价」更直接；美国以资本市场为主导，价格信号传导更快。读懂这一点，你才不会拿美国的框架去套中国的政策。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 210" role="img" aria-labelledby="l6-corridor">
+    <title id="l6-corridor">利率走廊：上限、下限与中间波动的短期市场利率</title>
+    <line x1="60" y1="52" x2="440" y2="52" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7"></line>
+    <line x1="60" y1="162" x2="440" y2="162" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7"></line>
+    <text x="374" y="46" font-size="9" fill="currentColor">走廊上限</text>
+    <text x="374" y="178" font-size="9" fill="currentColor">走廊下限</text>
+    <polyline points="70,120 110,104 150,116 190,96 230,108 270,100 310,112 350,102 400,110" fill="none" stroke="currentColor" stroke-width="2" class="lc-svg-accent"></polyline>
+    <line x1="60" y1="107" x2="440" y2="107" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"></line>
+    <text x="66" y="103" font-size="9" fill="currentColor" class="lc-svg-muted">政策利率</text>
+    <text x="66" y="196" font-size="9" fill="currentColor" class="lc-svg-muted">短期资金价格在走廊内波动，央行靠数量操作把偏离纠回来</text>
+    <text x="66" y="72" font-size="9" fill="currentColor" class="lc-svg-muted">上限：常备借贷便利 / 贴现窗口</text>
+    <text x="66" y="150" font-size="9" fill="currentColor" class="lc-svg-muted">下限：超额准备金利率 / 隔夜逆回购</text>
+  </svg>
+  <figcaption><b>怎么读：</b>中间那条锯齿线是每日的市场利率。它会在走廊里来回跑，但很少跑出去——因为跑出去就意味着有套利机会，而央行随时可以按走廊边界无限量对冲。政策利率（虚线）落在走廊内部，是这套机制的「锚点」。</figcaption>
+</figure>
+
+<h2>为什么央行管不住长端</h2>
+
+<p>回到第 4 讲的分解：<code>长端 = 预期短端路径 + 期限溢价</code>。央行对第一项有很强的发言权，对第二项只能影响，且经常影响不了。</p>
+
+<p>期限溢价取决于三件事：政府债的供给量（赤字越大，长债越多，价格越低）、通胀的不确定性（越不确定，补偿要求越高）、以及海外利率水平（资本会往收益高的地方跑）。这些都不在央行的直接控制范围内。于是就会出现两种看似矛盾、实则正常的现象：</p>
+
+<ul>
+  <li><b>央行降息，长端反而上行。</b>如果同期财政供给激增、或通胀预期抬头，期限溢价上升的幅度可能盖过预期短端下行的影响。2023 年下半年美国就出现过类似情形：加息周期接近尾声，10 年期美债收益率却一度上行至 5% 附近——市场把原因归结为「期限溢价回来了」。</li>
+  <li><b>央行不动，长端自己走。</b>2013 年美联储只是暗示要缩减资产购买（并没有真的加息），10 年期美债收益率就在几个月内从约 1.6% 上行到约 3.0% 附近。这就是所谓的「紧缩恐慌」（taper tantrum）：政策还没动，预期先动了，而预期本身就会推动长端。</li>
+</ul>
+
+<p>这两条合起来说明一件事：<strong>长端利率是市场对未来的一次投票，央行是其中一个投票者，不是计票员。</strong></p>
+
+<h2>传导有时滞，也有阻塞</h2>
+
+<p>政策利率到实体经济，要经过「货币市场 → 债券 → 信贷 → 投资与消费」这条链，每一环都有摩擦：</p>
+
+<ol>
+  <li><b>货币市场到债券</b>：几天到几周。短端反应快，长端取决于预期。</li>
+  <li><b>债券到贷款利率</b>：数周到数月。银行要调整定价模型、重定价存量贷款（中国房贷的 LPR 重定价通常按合同约定的重定价日进行）。</li>
+  <li><b>贷款利率到投资与消费</b>：半年到一年半。企业要看需求、要看产能利用率，不是利率一降就立刻借钱扩产。</li>
+  <li><b>实体到通胀与就业</b>：再往后几个月。</li>
+</ol>
+
+<p>「时滞长且不稳定」是货币政策最根本的困难：你今天按现在的数据做决定，效果要到一年半后才出现，而那时数据早就变了。这也是为什么央行反复强调「看趋势不看单月」——不是因为不关心，而是因为单月数据里噪声太大，按噪声操作会制造更大的波动。</p>
+
+<p>阻塞则更麻烦。常见的三种：<b>银行息差被压缩</b>（政策利率降了，但存款成本降不下来，银行不愿放贷）、<b>没有信贷需求</b>（企业不看好前景，利率再低也不借）、<b>汇率约束</b>（降息会带来资本流出压力，见第 8 讲）。这三种情况下，央行可以「宽货币」，却难以「宽信用」——钱在银行体系里打转，进不到实体。这个现象在 2022 年后的中国被反复讨论，理解它的关键在于区分「流动性」与「信贷」。</p>
+
+<h2>一条真实案例：2020 年 3 月</h2>
+
+<p>2020 年 3 月，美联储在两周内两次紧急行动：3 月 3 日降息 50 个基点，3 月 15 日把目标区间降到 0–0.25%，并宣布大规模资产购买。政策利率很快触到零下限——按传统框架，此时已经没有工具了。</p>
+
+<p>真正的故事发生在后面：即便是美国国债这样「最安全」的资产，3 月中下旬也出现了买卖价差急剧扩大、报价稀薄的流动性紧张。原因是「抢现金」：基金赎回、杠杆头寸平仓、企业提取授信额度，所有人同时需要现金，卖资产的人多到做市商接不住。美联储于是把工具从「价格」切换到「资产负债表」——不限量购买国债与 MBS，并重启回购便利。</p>
+
+<p>这件事的教育价值有两层。第一层是制度层面：<strong>零利率之后，央行还有资产负债表这根杠杆</strong>，这就是「非常规货币政策」。第二层是机制层面：<strong>最安全的资产也会在流动性危机里卖不出去</strong>，价格下跌与「卖不出去」是两件不同的事。第二层是第 9 讲的主题。</p>
+
+<aside class="lc-note"><b>一句话：</b>央行控制的是短期资金的价格与银行体系的流动性；长端利率、信用利差、资产价格，它是影响者，不是决定者。</aside>
+
+<h2>决策链：看央行公告时问四个问题</h2>
+
+<ol>
+  <li><b>动的是价格还是数量？</b>降息与降准的含义不同：前者直接压低资金价格，后者先改善银行可用资金，传导更慢。</li>
+  <li><b>是总量还是定向？</b>结构性工具只改变某一块的可得性，不改变全社会的资金成本。看到「再贷款」就别说「大放水」。</li>
+  <li><b>措辞变了吗？</b>「稳健」「灵活适度」「加大逆周期调节」这些词的增减，往往比具体数字更能反映取向变化。读《货币政策执行报告》的措辞变化，是成本最低的功课。</li>
+  <li><b>市场预期跑在前面了吗？</b>如果降息已被完全定价，落地时反而可能「利好出尽」。判断依据是公告前的市场利率与远期定价，不是新闻标题。</li>
+</ol>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>某国央行下调政策利率 25 个基点，但同月 10 年期国债收益率上行 30 个基点。下列解释中最合理的是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>不成立，降息必然带来全曲线下行</li>
+      <li>市场错了，长端迟早会跟随下行</li>
+      <li><b>期限溢价上升，盖过了短端预期下行</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>长端 = 预期短端路径 + 期限溢价。降息压低的是第一项，但如果同期财政供给激增、通胀不确定性上升或海外利率走高，第二项可以上升得更多，于是长端反而上行。第一项错在把「政策利率」当成「全部利率」；这是初学者最常犯的错，也是很多「降息了怎么还跌」的困惑的来源。第二项是一种没有操作意义的自我安慰——市场不需要「错」，它只是在给不同的风险定价；真要说谁错，更可能是你忽略了期限溢价。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（二十分钟，只需浏览器）：</b></p>
+  <ol>
+    <li>打开人民银行「货币政策司」页面（<a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/index.html">pbc.gov.cn</a>），找到最近一次公开市场业务交易公告与最近一次 LPR 报价。</li>
+    <li>抄下三个数：7 天逆回购操作利率、1 年期 LPR、5 年期以上 LPR。</li>
+    <li>再打开中债收益率曲线，抄下 1 年期与 10 年期国债收益率。</li>
+    <li>比较：短期政策利率与 1 年期国债收益率差多少？1 年期与 10 年期差多少？写下你的观察——这两个差值分别对应「政策传导效率」与「期限溢价」。</li>
+  </ol>
+</aside>
+
+<p>下一讲把利率放回时间里：经济为什么会有周期，以及在周期的不同阶段，哪类资产通常更难受、哪类更舒服。<a href="./0007-cycle-and-asset-rotation.html">第 7 讲：经济周期与资产轮动</a>。</p>
+
+<p><strong>推荐一手资料：</strong>中国人民银行货币政策司的公告与《中国货币政策执行报告》（<a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/index.html">入口</a>），以及美联储的 FOMC 声明与会议纪要（<a href="https://www.federalreserve.gov/">federalreserve.gov</a>）。读报告时只看两件事：措辞变了什么、下一段的风险提示换了什么。前者是取向，后者是它自己认为的不确定性来源。</p>

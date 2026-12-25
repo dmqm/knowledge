@@ -1,0 +1,154 @@
+<!-- lc-lesson v1 -->
+<h1>收益率曲线：把期限排成一排</h1>
+<p class="lc-lede">把同一种债券、不同期限的到期收益率画在一张图上，会得到一条曲线。这条曲线的形状，是市场对未来利率、增长与通胀的一次集体下注——而下注是可以被读出来的。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：一个当下的读数 → 曲线在定价三件事 → 三种形态，三种读法 → 倒挂与衰退：一个真实信号，和它的反例 → 曲线上的三个实用读法 → 曲线也是一张「银行利润表」</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">一个当下的读数</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">曲线在定价三件事</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">三种形态，三种读法</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">倒挂与衰退：一个真实信号，和它的反例</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">曲线上的三个实用读法</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">曲线也是一张「银行利润表」</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
+<p>本讲是教育信息，不构成投资建议。文中引用的收益率与利差为公开数据，逐处标注来源与统计时点；曲线形态的判断是分析练习，不是交易信号。</p>
+
+<h2>一个当下的读数</h2>
+
+<p>先看两个真实数字，把抽象概念落地：美国 10 年期国债收益率在 2026 年 12 月 10 日为 <b>4.93%</b>（来源：FRED 序列 DGS10，数据来自美联储 H.15 统计发布，页面更新于 2026-12-11，本课核实于 2026-12-13）。同期的 10 年期减 2 年期利差为 <b>+0.14 个百分点</b>（来源：FRED 序列 T10Y2Y，2026-12-11 读数）。</p>
+
+<p>正号说明什么？说明 10 年期的收益率比 2 年期高一点点——曲线是向上倾斜的，但倾斜得非常浅。这个「几乎平」的状态，比「陡峭向上」或「明显倒挂」都更值得琢磨，因为它意味着市场对未来短端利率的预期，与当前的政策利率水平相差不大。</p>
+
+<h2>曲线在定价三件事</h2>
+
+<p>长端利率不是「央行定的」，它是三个因素的合成。理解这三块，你就能在听到「曲线倒挂」时知道大家在争论什么。</p>
+
+<dl>
+  <dt>预期假说</dt>
+  <dd>长期利率约等于「未来各期短期利率的预期平均值」加上一点期限补偿。如果市场相信未来会降息，长端就会低于当前的短端，曲线倒挂。这一块是可以被逻辑验证的：用两个相邻期限的收益率，可以反算出市场隐含的远期利率。</dd>
+  <dt>期限溢价</dt>
+  <dd>借出去十年和借出去一年，承担的不确定性完全不同：通胀可能失控、财政可能恶化、中途想卖可能卖不掉。这部分额外补偿叫期限溢价。它无法直接观测，只能估计，不同模型的估计差别很大——这是宏观分析里最容易被讲得斩钉截铁、实际最不确定的一块。</dd>
+  <dt>市场分割与偏好</dt>
+  <dd>保险公司与养老金要配长债来匹配负债，货币基金只能持短债，银行的司库部门受流动性监管约束。不同期限各有固定的买家，价格因此不完全由「预期」决定，还由「谁必须买」决定。</dd>
+</dl>
+
+<p>把这三块放在一起，可以得到一个实用的分解：<strong>长端 = 预期短端路径 + 期限溢价</strong>。倒挂可能来自「预期未来降息」（预期那一块变低），也可能来自「长端买家结构变化」（溢价那一块变低），两者的经济含义完全不同，但曲线上看起来一模一样。这是读曲线的第一道门槛。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 220" role="img" aria-labelledby="l4-curves">
+    <title id="l4-curves">收益率曲线的四种形态：正常向上、平坦、倒挂与驼峰</title>
+    <line x1="52" y1="188" x2="440" y2="188" stroke="currentColor" stroke-opacity="0.45"></line>
+    <line x1="52" y1="188" x2="52" y2="26" stroke="currentColor" stroke-opacity="0.45"></line>
+    <polyline points="60,140 130,122 210,104 300,88 420,68" fill="none" stroke="currentColor" stroke-width="2.2" class="lc-svg-accent"></polyline>
+    <polyline points="60,132 130,128 210,124 300,120 420,116" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.75"></polyline>
+    <polyline points="60,96 130,112 210,130 300,146 420,162" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" class="lc-svg-danger"></polyline>
+    <polyline points="60,132 130,104 210,96 300,112 420,132" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.5" stroke-dasharray="3 3"></polyline>
+    <text x="424" y="64" font-size="9" fill="currentColor">正常</text>
+    <text x="424" y="112" font-size="9" fill="currentColor" class="lc-svg-muted">平坦</text>
+    <text x="424" y="166" font-size="9" fill="currentColor" class="lc-svg-danger">倒挂</text>
+    <text x="238" y="88" font-size="9" fill="currentColor" class="lc-svg-muted">驼峰</text>
+    <text x="56" y="204" font-size="9" fill="currentColor" class="lc-svg-muted">1 年</text>
+    <text x="196" y="204" font-size="9" fill="currentColor" class="lc-svg-muted">5 年</text>
+    <text x="400" y="204" font-size="9" fill="currentColor" class="lc-svg-muted">10 年以上</text>
+    <text x="14" y="34" font-size="9" fill="currentColor" class="lc-svg-muted">收益率</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是期限，纵轴是到期收益率。实线向上是常态，虚线向下是倒挂，中间那条几乎水平的就是 2026 年底美债的样子（10 年减 2 年仅 +0.14 个百分点）。驼峰形通常出现在紧缩末期：短端被政策利率顶住，中段最高，长端因增长担忧回落。</figcaption>
+</figure>
+
+<h2>三种形态，三种读法</h2>
+
+<p><strong>向上倾斜（正常）。</strong>多数时候如此。它同时反映了两件事：经济正常运转时，长期借贷的风险更大、要价更高；以及市场预期未来利率不会显著下行。这条曲线的陡峭程度本身是一个变量——陡峭说明市场相信增长与通胀会回来，平坦说明市场将信将疑。</p>
+
+<p><strong>倒挂。</strong>短端高于长端。这通常不是「市场疯了」，而是两股力量同时在起作用：央行把政策利率维持在高位（短端被顶住），而市场认为这种高位维持不下去、未来要降息（长端提前反映）。所以倒挂最常出现在紧缩周期的后段，它说的是「市场认为现在的紧缩过头了」。</p>
+
+<p><strong>平坦或驼峰。</strong>处在过渡区。平坦意味着预期短端路径与期限溢价互相抵消；驼峰则是短端高、中段更高、长端回落，往往出现在「还在加息，但市场已经开始担心增长」的窗口。</p>
+
+<p>还有一个容易被忽略的细节：<strong>曲线的移动方式比形状更重要。</strong>牛陡（短端下行、长端不动，曲线变陡）通常对应宽松预期；熊平（短端上行更快，曲线变平）通常对应紧缩加速。同样一条曲线，从哪个方向变成现在这样，含义完全不同。</p>
+
+<h2>倒挂与衰退：一个真实信号，和它的反例</h2>
+
+<p>美国 2 年期与 10 年期利差倒挂，是过去几十年里被研究得最多的衰退先行指标之一。经验规律是：倒挂出现后，通常在 6 到 24 个月内出现衰退。这个规律在 1955 年以来的多数周期里成立。</p>
+
+<p>但它有三个必须说清的限制。第一，<strong>样本太少</strong>：几十年里只有十几次倒挂，任何统计结论的置信度都有限。第二，<strong>它是信号不是原因</strong>：倒挂本身不导致衰退，两者都是「紧缩传导到实体」的不同表现，把倒挂当原因是逻辑错误。第三，<strong>它给不出时点</strong>：6 到 24 个月这个区间宽到无法用来做任何交易决策。</p>
+
+<p>更关键的是，最近这一轮提供了一个反例：2022 年 7 月起 2s10s 利差转负，倒挂持续到 2024 年，而美国经济在此后并未进入衰退——按 NBER 商业周期定年委员会的口径，最近一次经济活动的峰值是 <b>2020 年 2 月</b>、谷值是 <b>2020 年 4 月</b>，此后没有新的衰退记录（来源：NBER Business Cycle Dating 页面，本课核实于 2026-12-13）。</p>
+
+<p>这个反例的教学价值在于：<strong>一个指标在历史上「经常对」，不等于它这次会对。</strong>期限溢价的结构性变化、财政赤字对长端的推升、以及疫情后供给冲击带来的「高增长 + 高利率」组合，都可能让旧的相关性失效。看到一个历史规律时，先问它背后的机制还在不在，再看数据。</p>
+
+<aside class="lc-note"><b>一句话：</b>曲线是预期的价格，不是未来的预告。它能告诉你市场在担心什么，不能告诉你会发生什么。</aside>
+
+<h2>曲线上的三个实用读法</h2>
+
+<ol>
+  <li><b>骑乘收益（roll-down）。</b>在一条向上倾斜的曲线上，一只 10 年期债券一年后会变成 9 年期，而 9 年期的收益率更低——即使整条曲线一动不动，价格也会上涨。这部分收益不来自利率下行，来自「剩余期限变短」。曲线越陡，骑乘收益越大；曲线平坦或倒挂时，骑乘变成负的。</li>
+  <li><b>曲线形状与久期选择。</b>同样是久期 7 年，你可以选「一只 10 年期」，也可以选「两只 5 年期叠加」。前者暴露在长端，后者暴露在中段。如果曲线是驼峰形，这两种选择的表现会明显不同——「久期一样」不等于「风险一样」。</li>
+  <li><b>信用利差曲线。</b>信用债也有自己的期限结构。经济下行时，短端信用利差往往先走阔（再融资压力先到），长端后走阔。把利率曲线与信用利差曲线叠在一起看，才能判断「跌」是利率造成的还是信用造成的。</li>
+</ol>
+
+<p>中国的曲线还有一个制度性特征：短端受政策利率与流动性投放影响很直接，长端则由配置盘（银行、保险）的需求、政府债供给节奏与增长预期共同决定。所以中债国债收益率曲线的形态，与美国曲线的信息含量不完全可比——直接套用「倒挂必然衰退」的结论，在中国会经常出错。这一点与 `inside-the-system` 讨论的财政与信贷结构有关，本课只作提示。</p>
+
+<h2>曲线也是一张「银行利润表」</h2>
+
+<p>还有一个视角值得知道：银行的核心业务是借短贷长，所以曲线的<strong>陡峭程度</strong>直接决定它的息差空间。曲线越陡，短端吸存、长端放贷的价差越大，银行放贷的意愿越强；曲线平坦甚至倒挂时，息差被压薄，银行的理性选择可能是少放贷、多买债——这时候即使央行降息，信贷也未必扩张。</p>
+
+<p>这就把第 4 讲和第 6 讲接了起来：<strong>曲线的形状不只反映预期，还决定信贷的供给意愿。</strong>这也是为什么「降息但信贷没起来」的现象会反复出现——不是政策没传导，而是传导路径上那个关键的中间人（银行）没有动力。看到「宽货币、紧信用」这类说法时，指的就是这种情形。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>某市场三个期限的收益率分别为：1 年 4.6%、2 年 4.5%、10 年 4.2%。下面哪个描述最准确？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>曲线正常向上，因为长端仍在 4% 以上</li>
+      <li>曲线倒挂，说明即将出现经济衰退</li>
+      <li><b>曲线倒挂，说明市场预期未来降息</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>短端 4.6% 高于长端 4.2%，就是倒挂；倒挂的机制含义是「市场认为当前政策利率维持不住，未来会降息」，因此长端提前下行。第二项把信号说成了预言——倒挂与衰退相关，但既不给时点，也可能像 2022–2024 年那样不兑现。第一项错在只看长端的绝对水平：判断形态要看期限之间的相对关系，不是看数字大小。补一句：真正值得追问的是「倒挂里有多少来自降息预期、多少来自期限溢价压缩」，这两者的区别决定了这个信号有多可信。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（二十五分钟）：</b></p>
+  <ol>
+    <li>打开中债收益率曲线页面（<a href="https://yield.chinabond.com.cn/cbweb-mn/yield_main">yield.chinabond.com.cn</a>）或 FRED 的 DGS 系列，抄下 1 年、2 年、5 年、10 年、30 年五个点。</li>
+    <li>画成一条折线（手画即可），判断它属于正常、平坦、倒挂还是驼峰。</li>
+    <li>写三句话：①这条曲线的形状说明市场在预期什么；②这个预期可能错在哪里；③如果它错了，我持有的哪类资产会受损最大。</li>
+    <li>一周后再抄一次同样的五个点，比较哪一段移动得最多。「哪一段在动」比「整体涨跌」信息量大得多。</li>
+  </ol>
+</aside>
+
+<p>下一讲把曲线里的「收益率」拆成两半：一半是通胀，一半是真实回报。这个拆分是理解一切利率新闻的起点。<a href="./0005-rates-and-inflation.html">第 5 讲：利率与通胀</a>。</p>
+
+<p><strong>推荐一手资料：</strong>美国财政部的国债收益率曲线发布页（<a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve">Daily Treasury Yield Curve</a>）与 FRED 的 T10Y2Y 序列（<a href="https://fred.stlouisfed.org/series/T10Y2Y">10 年减 2 年利差</a>）。前者是一手数据，后者省去了自己相减的步骤，两者对照可以练出「一手、二手」的习惯。</p>

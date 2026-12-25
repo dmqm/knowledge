@@ -1,0 +1,127 @@
+<!-- lc-lesson v1 -->
+<h1>跟车距离：两秒法则与它的失效场景</h1>
+<p class="lc-lede">「保持一个车身」不是跟车距离，它只是一个在 20 km/h 时勉强够用的感觉。真正该守的是时间：前车经过一个固定点，你两秒后才到；雨雪夜要更长。</p>
+
+<h2>一、前车急刹的那一秒</h2>
+
+<p>脱敏合成案例：一位司机在城市快速路上跟车，前车突然急刹。他自认反应不慢，但脚从油门移到刹车、踩下去，再到车真正减速，中间已经过去了一秒多。最后停住时，车头离前车只剩不到一米。他事后反复说「我踩了，就是停不住」——问题不在刹车，而在他跟得太近，反应距离已经把余量吃光了。</p>
+
+<p>停车距离由两段组成：<strong>反应距离</strong>（发现危险到脚踩上刹车，车还在原速前进）和<strong>制动距离</strong>（刹车真正起作用到停住）。反应距离只跟速度和反应时间有关，跟刹车好不好无关。跟车太近，等于把反应距离挤进了前车的车尾。</p>
+
+<p>反应时间不是常数。清醒、专注、脚已经在刹车附近时，简单反应大约零点七到一秒；低头看导航、伸手调空调、疲劳或刚睡醒时，一秒半到两秒都常见。也就是说，同样两秒的间距，在你分心的那一次可能只剩半秒的余量。反应距离无法靠「我反应快」来压缩，只能靠车距和专注来保证。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 280" role="img" aria-labelledby="fig-follow-2s">
+    <title id="fig-follow-2s">用固定参照物测量两秒跟车间距</title>
+    <line x1="40" y1="210" x2="640" y2="210" stroke="currentColor" stroke-opacity="0.4" stroke-width="3"></line>
+    <line x1="330" y1="40" x2="330" y2="220" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6"></line>
+    <text x="330" y="30" text-anchor="middle" font-size="12" fill="currentColor">固定参照物</text>
+
+    <rect x="420" y="170" width="120" height="34" rx="8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="480" y="192" text-anchor="middle" font-size="12" fill="currentColor">前车</text>
+
+    <rect x="110" y="170" width="120" height="34" rx="8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="170" y="192" text-anchor="middle" font-size="12" fill="currentColor">你的车</text>
+
+    <path d="M480 160 C 460 120 420 112 380 118" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" marker-end="url(#follow-arrow)"></path>
+    <path d="M330 130 L170 130" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" marker-end="url(#follow-arrow)"></path>
+    <text x="250" y="118" text-anchor="middle" font-size="12" fill="currentColor">数两秒</text>
+    <text x="500" y="120" font-size="12" fill="currentColor">车尾过参照物开始数</text>
+  </svg>
+  <figcaption><b>怎么读：</b>前车车尾经过参照物时开始数「一千零一、一千零二」，数完你的车才到参照物，就是两秒间距；没数完就到了，说明跟得太近。<b>结论：</b>两秒法则测的是时间，不是车长，所以换任何速度都成立。误读是把它当成「两秒内能停住」，它只是给你留出反应与制动的时间余量。</figcaption>
+</figure>
+
+<h2>二、两秒只是干燥路面的下限</h2>
+
+<p>两秒法则的适用前提是：干燥路面、视线良好、车况正常、前车是普通乘用车。任何一条不成立，就要加时间。原因很直接：路面附着下降，制动距离变长；视线变差，你的反应时间变长；前车更大，你看到它前方路况的时间更晚。</p>
+
+<p>车辆状态也会改变答案。满载、后备箱压重、下坡、拖挂，都会让制动距离变长；刹车片磨损、轮胎气压不足、胎纹过浅，也会让同样的踏板深度产生更小的减速度。这些因素不会在仪表上报警，只会在需要急刹的那一次暴露出来。长途出发前花两分钟看胎压和胎纹，比在路上多留半秒更划算。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">条件</th>
+      <th scope="col">最小时间间距</th>
+      <th scope="col">为什么</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>干燥路面、白天</td><td>2 秒</td><td>基准值，只是下限</td></tr>
+    <tr><td>雨天、湿滑</td><td>3 秒</td><td>水膜降低附着，制动距离变长</td></tr>
+    <tr><td>雪地、结冰</td><td>4 秒以上</td><td>附着大幅下降，转向与制动都变软</td></tr>
+    <tr><td>夜间、雾天</td><td>3–4 秒</td><td>可视距离短，发现危险更晚</td></tr>
+    <tr><td>跟随大车</td><td>4 秒以上</td><td>视线被挡，看不到它前方的路况</td></tr>
+    <tr><td>后车跟得太近</td><td>前方再加 1 秒</td><td>给自己留出被追尾时的缓冲</td></tr>
+  </tbody>
+</table>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 280" role="img" aria-labelledby="fig-stop-segments">
+    <title id="fig-stop-segments">不同速度下反应距离与制动距离的构成</title>
+    <line x1="80" y1="230" x2="620" y2="230" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <line x1="80" y1="230" x2="80" y2="40" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <text x="350" y="262" text-anchor="middle" font-size="12" fill="currentColor">车速（km/h）</text>
+    <text x="30" y="140" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 30 140)">距离（米）</text>
+
+    <rect x="120" y="196" width="52" height="34" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <rect x="172" y="179" width="52" height="51" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.5"></rect>
+
+    <rect x="250" y="182" width="52" height="48" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <rect x="302" y="151" width="52" height="79" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.5"></rect>
+
+    <rect x="380" y="174" width="52" height="56" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <rect x="432" y="132" width="52" height="98" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.5"></rect>
+
+    <rect x="510" y="165" width="52" height="65" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <rect x="562" y="115" width="52" height="115" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-opacity="0.5"></rect>
+
+    <text x="146" y="248" text-anchor="middle" font-size="11" fill="currentColor">50</text>
+    <text x="276" y="248" text-anchor="middle" font-size="11" fill="currentColor">80</text>
+    <text x="406" y="248" text-anchor="middle" font-size="11" fill="currentColor">100</text>
+    <text x="536" y="248" text-anchor="middle" font-size="11" fill="currentColor">120</text>
+
+    <text x="200" y="160" font-size="11" fill="currentColor">制动距离</text>
+    <text x="110" y="186" font-size="11" fill="currentColor">反应距离</text>
+    <line x1="150" y1="168" x2="172" y2="180" stroke="currentColor" stroke-opacity="0.4" stroke-width="1.5"></line>
+  </svg>
+  <figcaption><b>怎么读：</b>每组左边浅色柱是 1 秒反应距离，右边深色柱是制动距离；速度越高，制动距离增长得比反应距离快得多（制动距离大致随速度平方增长）。<b>结论：</b>高速上「多留一点」远远不够，120 km/h 的总停车距离可能是 50 km/h 的两倍以上。图中数值按 1 秒反应、7 m/s² 平均减速度估算，仅用于比较，不代表任何车型实测。</figcaption>
+</figure>
+
+<h2>三、为什么不是「一个车身」</h2>
+
+<p>一个车身大约四到五米。在 20 km/h 时，一个车身勉强能提供一秒左右的时间；在 80 km/h 时，一个车身只有零点二秒，连把脚从油门移到刹车都不够。用车身数跟车的人，往往在低速时觉得「够远」，一上快速路就自动跟得很近，因为车身的视觉大小变了，感觉却没变。</p>
+
+<p>把这三个速度放在一起看更清楚：20 km/h 时一个车身约零点九秒，80 km/h 时约零点二秒，120 km/h 时约零点一四秒。同一个「一个车身」，在低速时像个缓冲，在高速时几乎等于贴着前车。感觉之所以会骗人，是因为它按「看到的车有多大」来判断，而不是按「到达前车需要多久」来判断。</p>
+
+<p>时间间距的好处是跨速度一致：不管开多快，两秒就是两秒。你不需要记「几个车身」，只需要在路边找一个固定物，数两下。高速上还可以用高速虚线段做参照：一段虚线加一段间隔大约十五米，两秒在 100 km/h 时约五十六米，接近四段虚线的长度。数虚线比目测车长可靠。</p>
+
+<p>跟车时还要学会「看穿」前车。不要只盯它的尾灯，把视线抬高，透过它的车窗看更前面那辆车，或者稍微偏左、偏右一点，让视线绕过车身看到前方车流。前车的前车开始刹车，你就能提前半秒收油，而不是等前车尾灯亮起才反应。这是在不增加车距的前提下，额外买到的一点反应时间。</p>
+
+<h2>四、被跟太近时，把余量留给自己</h2>
+
+<p>你能控制自己的跟车距离，控制不了后车。后车贴得很近时，正确做法不是急刹教训对方，而是<strong>把前方的余量加大</strong>：原本两秒，加到三秒甚至更多。这样前车急刹时你可以更早、更轻地减速，给后车留出反应时间，也给自己留出变道或避让的空间。</p>
+
+<p>停车等红灯时也一样。停稳后看一眼车内后视镜，确认后车在减速；如果后车来势很快，可以适当向前挪一点，或者把方向盘稍微偏向逃生方向。这些动作不能保证不被追尾，但能把「被夹在两车之间」的概率降下来。</p>
+
+<p>留足两秒常被抱怨「会被不断加塞」。这确实是代价，但要把账算清楚：被加塞只是慢几秒，跟太近则是在赌前车不急刹。更实际的做法是接受加塞，然后重新拉开两秒，而不是追上去把距离补回来。如果某条路长期加塞严重，可以在条件允许时换到右侧或中间车道，减少出入口和匝道带来的插入。</p>
+
+<p>并线进入车流时也要用同一把尺。打灯之后，等到后视镜里出现完整车头、且它与你的时间间距不小于两秒，再并过去；如果后车明显在加速逼近，就等下一辆。并线不是「挤进去」，而是找到一个双方都不用急刹的空档。</p>
+
+<aside class="lc-note"><b>一句话：</b>跟车距离用时间量，不用车长量；两秒是干燥路面的下限，不是所有场景的标准答案。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>雨天在高速上跟车，最小时间间距应该是多少？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>保持两秒即可</li>
+      <li><b>至少三秒，最好更多</b></li>
+      <li>保持一个车身</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>雨天水膜降低轮胎附着，制动距离变长，同时视线变差、反应更晚，所以要在两秒基础上加时间。一个车身在高速上连零点几秒都不到，是最危险的答案。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Rule 126 关于车速与安全距离的规则，以及 RoSPA 对两秒法则与停车距离的说明：<a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158">gov.uk — The Highway Code: General rules</a>、<a href="https://www.rospa.com/road-safety/advice/drivers/stopping-distances">RoSPA — Stopping distances</a>。</p>
+
+<p>下一讲解决另一个看不见的量：你的车在车道里到底偏左还是偏右。用参照点，而不是感觉。有不清楚的地方，回到对话里问你的老师。</p>

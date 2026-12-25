@@ -1,0 +1,158 @@
+<!-- lc-lesson v1 -->
+<h1>风险与收益速查：先换算口径，再谈赚与亏</h1>
+<p class="lc-lede">这张速查把第 1–7 讲压成几张表：先统一收益率口径，再拆风险、相关性与能力圈。只做提炼与查表，不构成投资建议；所有数字与口径均取自本课程。</p>
+
+<h2>一、收益口径与 72 法则</h2>
+<table>
+  <thead>
+    <tr><th scope="col">项目</th><th scope="col">公式 / 数值</th><th scope="col">怎么用、注意什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>名义收益率</td><td>账面数字的变化</td><td>广告和产品页默认展示的口径；不等于购买力变化</td></tr>
+    <tr><td>实际收益率（近似）</td><td>名义收益率 − 通胀率</td><td>低通胀时够用；通胀高时不能混用</td></tr>
+    <tr><td>实际收益率（精确）</td><td>(1 + 名义收益率) ÷ (1 + 通胀率) − 1</td><td>例：年化 2%、通胀 3% → 1.02 ÷ 1.03 − 1 ≈ −0.97%：账面在赚，购买力在亏</td></tr>
+    <tr><td>72 法则</td><td>翻倍年数 ≈ 72 ÷ 年化收益率（百分数）</td><td>6% → 12 年；8% → 9 年；10% → 7.2 年；3% → 24 年。6%–10% 区间误差最小；超过 20% 或低于 2% 时误差明显变大</td></tr>
+    <tr><td>实际口径目标</td><td>今天的金额 × (1 + 通胀率)<sup>n</sup></td><td>例：3% 通胀下，今天的 100 万在十年后约需 134 万才等价（1.03<sup>10</sup> ≈ 1.344）</td></tr>
+  </tbody>
+</table>
+<p><strong>关键区分：</strong>通胀率是变化率，购买力是存量。同比涨幅小不等于没有贬值；只要指数还在往上走，同样的钱能买的东西就在变少，只是慢一点。</p>
+
+<h2>二、扣减项：从名义到手实际</h2>
+<pre>名义收益率
+  − 通胀          → 实际收益率（购买力口径）
+  − 费用与交易成本  → 净实际收益率
+  − 税            → 到手实际收益率</pre>
+<p>近似可以连减，精确要连除。以名义 10%、通胀 3%、综合费用 1.5%、税负 0.5% 为例：1.10 ÷ 1.03 ≈ 1.068（实际约 6.8%），再扣 2% 的费用与税，到手约 4.8%；宣传页上写的却是“年化 10%”。</p>
+<p>费用是确定的，而收益是不确定的。假设名义 10%、初始 100 万元、持有 30 年，看费用吃掉多少（纯算术示例，非任何产品数据）：</p>
+<table>
+  <thead>
+    <tr><th scope="col">年化净收益</th><th scope="col">30 年后终值（初始 100 万元）</th><th scope="col">相对无费用的比例</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10.0%（零费用）</td><td>约 1,745 万</td><td>100%</td></tr>
+    <tr><td>9.0%（费用 1%）</td><td>约 1,327 万</td><td>约 76%</td></tr>
+    <tr><td>8.0%（费用 2%）</td><td>约 1,006 万</td><td>约 58%</td></tr>
+  </tbody>
+</table>
+<p>每年 1 个百分点，三十年吃掉约四分之一；每年 2 个百分点，三十年吃掉四成以上。亏损对复利同样有效：跌 50% 需要涨 100% 才回本；连续三年各跌 20%，累计跌 48.8%，需要涨 95.3% 才回本。</p>
+
+<h2>三、风险溢价与长期量级</h2>
+<p><strong>风险溢价 = 预期回报 − 同期无风险利率。</strong>无风险利率通常用同期限政府债券收益率近似。看到“预期年化 8%”，按三层拆：① 无风险部分；② 风险补偿部分，对应信用、利率、权益、流动性中的哪一种；③ 摩擦与运气部分，包括费用、税、交易成本与顺风年份。说不出对应哪种风险，就无法判断多出来的几个点值不值得。</p>
+<p>美国市场 1928–2025 年（98 年，按 100 美元期末累计值复算年化；来源：Damodaran《Historical Returns on Stocks, Bonds and Bills: 1928–2025》，2026 年 1 月更新，核实日期 2026-12-13）：</p>
+<table>
+  <thead>
+    <tr><th scope="col">资产</th><th scope="col">长期年化（几何平均）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>3 个月美国国库券（近似现金）</td><td>约 3.4%</td></tr>
+    <tr><td>10 年期美国国债</td><td>约 4.5%</td></tr>
+    <tr><td>Baa 级公司债</td><td>约 6.6%</td></tr>
+    <tr><td>标普 500（含股息再投资）</td><td>约 10.0%</td></tr>
+    <tr><td>美国房地产（该数据集口径）</td><td>约 4.1%</td></tr>
+    <tr><td>黄金</td><td>约 5.5%</td></tr>
+  </tbody>
+</table>
+<p>标普 500 含股息与 10 年期美国国债的历史已实现风险溢价约 5.5 个百分点。注意三个口径：这是已实现而非未来预期、采用几何平均、未扣费税；它只是量级参考，不是保证。同一份数据里，标普 500 有 26 年为负（约 27%，平均每四年就有一年亏）；最差 1931 年 −43.84%，最好 1954 年 +52.56%；10 年期美国国债有 20 年为负，最差 2022 年 −17.83%。</p>
+
+<h2>四、风险三分法：波动、永久损失、被迫退出</h2>
+<figure class="lc-fig">
+  <svg viewBox="0 0 350 252" role="img" aria-labelledby="risk-layers-title">
+    <title id="risk-layers-title">风险的三种形态及其转换：价格波动在被迫退出时转为永久损失</title>
+    <defs>
+      <marker id="rr-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <rect x="12" y="18" width="326" height="46" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.45" class="lc-svg-line"></rect>
+    <text x="175" y="39" text-anchor="middle" font-size="12" fill="currentColor">① 价格波动：可测量、连续、几乎必然</text>
+    <text x="175" y="55" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">未卖出、无杠杆、资产没坏时，只是账面数字</text>
+    <path d="M175 64 L175 86" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#rr-arrow)" class="lc-svg-accent"></path>
+    <text x="188" y="79" font-size="10" fill="currentColor">被迫退出由资金结构造成</text>
+    <rect x="12" y="86" width="326" height="46" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.45" class="lc-svg-line"></rect>
+    <text x="175" y="107" text-anchor="middle" font-size="12" fill="currentColor">② 被迫退出：不想卖但必须卖</text>
+    <text x="175" y="123" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">失业、强平、清盘、期限到了要还债</text>
+    <path d="M175 132 L175 154" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#rr-arrow)" class="lc-svg-danger"></path>
+    <text x="188" y="147" font-size="10" fill="currentColor" class="lc-svg-danger">在低点卖出把浮亏变成实亏</text>
+    <rect x="12" y="154" width="326" height="46" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.55" class="lc-svg-danger"></rect>
+    <text x="175" y="175" text-anchor="middle" font-size="12" fill="currentColor" class="lc-svg-danger">③ 永久损失：本金一去不回</text>
+    <text x="175" y="191" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">基本面被摧毁／买价过高不修复／错误时点卖出</text>
+    <text x="175" y="222" text-anchor="middle" font-size="10" fill="currentColor">波动是免费的，永久损失是收费的，</text>
+    <text x="175" y="238" text-anchor="middle" font-size="10" fill="currentColor">被迫退出是二者的转换器；压力测试先问四步。</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从上往下看：波动只是账面数字；一旦因为失业、杠杆或期限而“被迫退出”，低点卖出就把浮亏变成永久损失。压力测试四问：会因生活需要卖出？借钱了吗？期限几年？跌时看什么？</figcaption>
+</figure>
+<table>
+  <thead>
+    <tr><th scope="col">风险</th><th scope="col">是什么</th><th scope="col">来源 / 应对</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>价格波动</td><td>价格围绕趋势上下摆动，常用标准差衡量；可测量、连续、几乎必然发生</td><td>不卖、无杠杆、资产本身没坏时，只是账面数字；年化约 10% 不等于每年赚 10%</td></tr>
+    <tr><td>永久损失</td><td>本金一去不回，或长期无法恢复</td><td>三个来源：企业基本面被摧毁（技术淘汰、造假、监管禁止）；买价远高于价值且长期不修复；在错误时点被迫卖出，把浮亏变成实亏</td></tr>
+    <tr><td>被迫退出</td><td>不想卖但必须卖</td><td>失业要用钱、杠杆被强平、基金清盘、期限到了要还债；不是市场造成的，是资金结构造成的，杀伤力最大</td></tr>
+  </tbody>
+</table>
+<p><strong>一句话关系：</strong>波动是免费的，永久损失是收费的，被迫退出是二者的转换器。</p>
+<aside class="lc-note"><b>历史刻度：</b>1928–2025 年美国数据里，标普 500 年度收益率的算术平均约 11.9%，标准差约 19.4 个百分点；1929 年末到 1932 年末累计下跌约 61.6%，名义回本用了约十六年。风险管理的核心不是预测，而是确保无论发生什么，你都不必在错误的时间做决定。</aside>
+
+<h2>五、相关性与伪分散</h2>
+<p>组合的波动不是两者波动的平均，而取决于<strong>相关性</strong>。相关系数在 −1 到 +1 之间：+1 表示完全同向，只是把同一个风险复制两份；0 表示没有线性关系，叠加后波动降低；−1 表示完全反向，波动被抹平，但预期收益也被抹平。真实市场多在 0.1–0.9，且会随时间变化；<strong>相关性是状态变量，不是常数</strong>。</p>
+<table>
+  <thead>
+    <tr><th scope="col">资产对（1928–2025 年度收益率）</th><th scope="col">相关系数</th><th scope="col">含义</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>标普 500 与 10 年期美国国债</td><td>约 0.02</td><td>几乎不相关，是“股债搭配”的统计基础</td></tr>
+    <tr><td>标普 500 与黄金</td><td>约 −0.06</td><td>微弱负相关，对冲作用有限且不稳定</td></tr>
+    <tr><td>标普 500 与房地产（该数据集口径）</td><td>约 0.15</td><td>弱正相关，房产不是“与股市无关”的资产</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>年度数据会低估短期相关性：</strong>日内、月内的同步波动被平均掉了；真实“一起跌”比表里更常见。</li>
+  <li><strong>压力下相关性会上升：</strong>恐慌时投资者同时卖出所有能卖的东西。2022 年标普 500 全年 −18.04%，10 年期美国国债 −17.83%，几乎同步下跌。分散能消除个体风险，不能消除系统性风险。</li>
+</ul>
+<p><strong>分散的三个层次：</strong>① 资产类别之间（股、债、现金、实物；最有效）；② 行业与地域之间；③ 时间上分散（分批买入或定投，只降低一次性买在极高点的概率，不能替代前两层）。<strong>品种数是分母，相关性才是分子。</strong></p>
+<p><strong>伪分散三问：</strong>① 这些资产的现金流，最终来自同一批客户吗？② 发生同一件事（例如房价下跌 30%），它们会一起受损吗？③ 它们同时下跌的历史出现过吗？前两问只要有一个“是”，你持有的可能就是同一个风险的多份拷贝。</p>
+<p><strong>持仓-风险矩阵：</strong>行写资产与金额占比；列写四个风险来源：经济增长（企业盈利）、利率、通胀、流动性/信用；格子里标“+ 受益 / − 受损 / 0 无关”。同一列里超过一半是“+”，说明在该方向高度集中。</p>
+
+<h2>六、能力圈：三个测试与一条铁律</h2>
+<p><strong>定义：</strong>能力圈不是“熟悉的行业”，而是你能够对一项资产未来产生的现金流做出有依据的估计，并且能说清自己在什么条件下错了。圈的大小不重要，边界是否清楚才重要。</p>
+<table>
+  <thead>
+    <tr><th scope="col">测试</th><th scope="col">当场要做的动作</th><th scope="col">过关标准</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>① 反向解释</td><td>把看多逻辑完整说一遍，再用同样认真程度把反面说一遍；或讲给完全不懂行的人听</td><td>具体到机制：需求不及预期谁先受伤？对手降价毛利怎么变？外行的问题能让你卡住</td></tr>
+    <tr><td>② 算术</td><td>把判断落到数字：渗透率 × 份额 × 单价 → 收入 → 净利率 → 利润 → 估值倍数 → 市值</td><td>作用不是得出精确结果，而是暴露假设有多脆弱；算不出不丢人，算不出却重仓才丢人</td></tr>
+    <tr><td>③ 证伪条件与时间表</td><td>写下三件事：什么现象出现说明我错了；大概多久能看到；看到后我打算怎么做</td><td>三件事都要具体，例如“连续四个季度毛利率低于 25%，说明成本假设错了，届时重新评估而不是加仓”</td></tr>
+  </tbody>
+</table>
+<p><strong>三栏清单：</strong>左栏“圈内”（通过三个测试，最多写三项，每项写证伪条件）；中栏“边缘”（正在研究、有初步假设但还算不出数，写升级条件；没有升级条件的边缘项实际就是圈外）；右栏“圈外”（剩下的全部）。证伪格式固定为：“如果 ____，在 ____ 时间内出现，我就认定判断错误，并把仓位降到 ____。”</p>
+<p><strong>一条铁律：仓位大小与圈层挂钩。</strong>圈内可以重，边缘只能小，圈外只能是“用指数基金间接持有”。承认无知的正确动作是分散，不是退出。</p>
+<p><strong>三种“以为自己懂”的错觉：</strong>复述型（能背术语不等于理解）、结果型（赚过一次可能只是运气）、信息型（信息量与判断力是两件事）。</p>
+
+<h2>七、常见误区速查</h2>
+<table>
+  <thead>
+    <tr><th scope="col">常见说法</th><th scope="col">错在哪 / 正确口径</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>“通胀低就可以不管”</td><td>涨幅小不等于不涨；0.6% 的同比持续二十年，累计物价上涨约 12.7%，购买力下降超过一成。</td></tr>
+    <tr><td>“名义赚了就是赚了”</td><td>实际收益率要减通胀；资产收益率低于通胀率，账面有利息也在亏购买力。比较工资也要用税后工资和“你自己的通胀率”。</td></tr>
+    <tr><td>“买黄金就一定抗通胀”</td><td>黄金长期年化约 5.5%，但价格由情绪与货币环境驱动，年度波动极大且不产生现金流；把黄金当唯一对冲，是用高波动资产替换低波动问题。</td></tr>
+    <tr><td>“波动小 = 风险小”</td><td>现金波动为零，但长期购买力会被通胀确定性地侵蚀；某些“稳健”产品净值平滑，可能只是投向流动性差、估值不透明的资产。</td></tr>
+    <tr><td>“跌了就会涨回来”</td><td>指数会新陈代谢，个股可以跌 90% 后再也回不来（技术淘汰、财务造假、监管禁止）；历史平均不是个体保证。</td></tr>
+    <tr><td>“长期持有就没有风险”</td><td>长期持有能消除波动，但不能消除估值过高带来的低回报，也不能消除被迫卖出。</td></tr>
+    <tr><td>“买很多只基金就是分散”</td><td>分散看风险来源与相关性，不看品种数量；十只都跟踪同一宽基指数的基金，相关性接近 1，分散度为 0。</td></tr>
+    <tr><td>“分散能消除所有风险”</td><td>分散只能消除个体风险（某家公司倒闭、某个行业崩盘），不能消除系统性风险（市场整体一起跌）。</td></tr>
+    <tr><td>“相关性稳定，可按历史数据设计组合”</td><td>相关性在危机中会趋同；组合设计要留出“所有资产同时下跌”的情形假设。</td></tr>
+    <tr><td>“72 法则说明年化 24% 三年翻倍，所以高收益值得追”</td><td>高收益的波动会破坏复利；复利要求“不中断”，而不是“平均高”；年化 24% 也超过 72 法则误差明显变大的 20% 边界。</td></tr>
+    <tr><td>“高收益必然对应高风险，敢冒险就能赚”</td><td>风险不是可主动选择的旋钮；买价已经极高时，承担波动也不会带来溢价；溢价的前提是价格合理。</td></tr>
+    <tr><td>“历史溢价 5.5%，未来也一定是 5.5%”</td><td>5.5 个百分点是美国 1928–2025 年已实现、几何平均、未扣费税的量级参考；统计平均不是物理常数。</td></tr>
+    <tr><td>“名字带‘稳健’的产品风险就低”</td><td>判断风险只看三件事：底层资产是什么、有没有杠杆、期限与赎回条款怎么定。</td></tr>
+    <tr><td>“能力圈越大越好 / 研究了很久就一定有优势”</td><td>能力圈看边界清晰度，不看面积；投入时间不等于优势，公开市场里有大量专业分析师在看同一份财报。</td></tr>
+    <tr><td>“不懂就不能投资”</td><td>承认看不懂具体公司，可以买宽基指数基金间接持有一篮子；承认无知的正确动作是分散，不是退出。</td></tr>
+  </tbody>
+</table>
+
+<aside class="lc-note"><b>口径提醒：</b>本页数字均取自本课程第 1–7 讲；历史数据为美国市场 1928–2025 年（98 年）已发生事实，不是未来承诺。教育信息，不构成投资建议。</aside>
+<p>继续读：<a href="../lessons/0001-inflation-and-purchasing-power.html">第 1 讲 · 通胀与购买力</a> · <a href="../lessons/0002-asset-classes-overview.html">第 2 讲 · 资产类别全景</a> · <a href="../lessons/0003-risk-and-return-volatility.html">第 3 讲 · 波动不等于永久损失</a> · <a href="../lessons/0004-risk-and-return-premiums.html">第 4 讲 · 风险溢价</a> · <a href="../lessons/0005-compounding-and-time.html">第 5 讲 · 复利与时间</a> · <a href="../lessons/0006-diversification-and-correlation.html">第 6 讲 · 分散化与相关性</a> · <a href="../lessons/0007-circle-of-competence.html">第 7 讲 · 能力圈</a> · <a href="0002-capital-layers-checklist.html">下一页 · 资金分层与清单</a></p>
