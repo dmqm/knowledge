@@ -1,0 +1,184 @@
+<!-- lc-lesson v1 -->
+<h1>激励体系：改的不是态度，是选择结构</h1>
+<p class="lc-lede">积分、等级、权益都不是「让用户更爱我们」的魔法，它们是三根杠杆，撬动的是「做这件事比做那件事更划算」这个判断——包括对羊毛党的判断。</p>
+
+<p>访谈里用户会说「有奖励我会更愿意用」。这句话半真半假：奖励确实能改变行为，但它改变的是<strong>选择结构</strong>，不是偏好。一旦结构变了，所有人都会按新结构行动——包括那些你根本没想激励的人。</p>
+
+<h2>一、三种工具，三种本质</h2>
+
+<p>先分清你手上拿的是哪一种。它们的成本结构、失效方式、审计要求完全不同，混着用是大多数激励方案翻车的起点。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">工具</th><th scope="col">本质</th><th scope="col">最适合</th><th scope="col">典型失效</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>积分 points</td>
+      <td>平台发行的<strong>准货币</strong>，发出去就是负债</td>
+      <td>高频、可拆分的小行为；需要长期引导路径</td>
+      <td>通胀贬值、只换不买、被批量套利</td>
+    </tr>
+    <tr>
+      <td>等级 tier</td>
+      <td><strong>身份与比较</strong>，价值来自稀缺和可见</td>
+      <td>有清晰成长路径、用户在意身份的场景</td>
+      <td>等级膨胀、降级伤人、权益无实质差异</td>
+    </tr>
+    <tr>
+      <td>权益 benefit</td>
+      <td><strong>直接给价值</strong>，成本可精确计算</td>
+      <td>高价值用户的留存与差异化服务</td>
+      <td>成本失控、权益同质化、养出白嫖习惯</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>把三者混在一起的经典错误，是「积分换等级、等级给权益、权益又送积分」。听起来闭环，实际上是一套谁也说不清成本的结构：你既算不清负债，也说不清哪个环节在驱动行为。</p>
+
+<h2>二、有效的三个前提</h2>
+
+<ol>
+  <li><strong>行为可度量</strong>：你要奖励的行为，必须能被准确观测，且不容易被低成本伪造。奖励「下单」比奖励「点击数」安全，因为前者有真实成本。</li>
+  <li><strong>价值可归因</strong>：用户得知道这个奖励是从哪来的。「完成任务 A 得 50 积分」清楚；「随机掉落」短期刺激，长期让人放弃理解规则。</li>
+  <li><strong>成本可预算</strong>：发出去多少、预计兑换多少、单积分成本多少，要能算。算不出来的激励方案，等于给财务埋雷。</li>
+</ol>
+
+<p>还有一个更微妙的机制：<strong>外在奖励可能挤掉内在动机</strong>。用户本来因为有趣、因为身份认同而做的事，一旦开始给钱，他可能把「我喜欢」重新解释成「我为了钱」。等到奖励撤掉，他不但不做了，连原来的喜欢也没了。这不是玄学，是激励设计里必须提前想清楚的一条：<strong>对本来就愿意做的人发奖励，往往是在花钱降低他的动机。</strong></p>
+
+<h2>三、四种失效机制</h2>
+
+<dl>
+  <dt>挤出效应 crowding out</dt>
+  <dd>奖励替代了内在动机，撤奖励即撤行为。</dd>
+
+  <dt>补贴依赖 subsidy dependence</dt>
+  <dd>用户把价格锚定在补贴后的水平，恢复原价就是「涨价」。</dd>
+
+  <dt>指标污染 metric gaming</dt>
+  <dd>当一个指标成为考核目标，它就不再是好的度量。你奖励「发帖数」，就会得到大量水帖。</dd>
+
+  <dt>通胀 inflation</dt>
+  <dd>发放速度长期高于消耗速度，单位积分的实际价值下降，用户对体系的信任随之下降。</dd>
+</dl>
+
+<p>第四条值得单独展开，因为它是唯一能用算术提前发现的。</p>
+
+<h2>四、把积分当货币管：三个算式</h2>
+
+<pre>积分负债 = 未兑换积分总量 × 单积分成本
+单积分成本 = 平均兑换成本 ÷ 平均兑换所需积分
+发行消耗比 = 本期发放积分 ÷ 本期消耗积分
+健康判据：连续两期发行消耗比 &gt; 1，负债在累积，必须调参</pre>
+
+<p>三个参数可以调：<strong>发放速度</strong>（任务给多少）、<strong>兑换价格</strong>（多少积分换一元）、<strong>消耗出口</strong>（能换什么）。新手最常动的只有第一个（发得更多），这恰恰是最危险的方向——发得越多，贬值越快，用户越不把积分当钱。</p>
+
+<p>还要注意两个合规与信任细节：<strong>过期规则必须提前、显著地告知</strong>；<strong>兑换出口不能长期缺货</strong>。用户攒了半年发现什么都换不到，比一开始就没有积分体系更伤。</p>
+
+<h3>预算怎么定：先算最大敞口</h3>
+
+<p>激励方案的风险不在「平均成本」，在「最坏情况的敞口」。上线前必须算三个数：</p>
+
+<pre>最大敞口 = 预计参与人数上限 × 人均可获得奖励上限 × 兑换率假设
+月成本 = 当期发放积分 × 预计兑换率 × 单积分成本
+若最大敞口 &gt; 单月预算，先加人头上限，再谈方案</pre>
+
+<p>三个数里最容易漏的是<strong>参与人数上限</strong>。「预计 1 万人参加」是愿望，不是上限；没有上限的活动，会被分享到足够大的群里。所以任何激励都要有「单人上限 + 总量上限 + 熔断规则」（总发放达到阈值自动停机），这三条是预算的保险丝，和运营技巧无关，是财务纪律。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 240" role="img" aria-labelledby="fig-inflation-loop">
+    <title id="fig-inflation-loop">积分通胀螺旋：发放快于消耗，导致贬值与信任下降</title>
+    <rect x="30" y="34" width="150" height="46" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="105" y="62" text-anchor="middle" fill="currentColor" font-size="12">发放变快</text>
+
+    <rect x="270" y="34" width="170" height="46" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="355" y="62" text-anchor="middle" fill="currentColor" font-size="12">单位积分价值下降</text>
+
+    <rect x="270" y="150" width="170" height="46" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="355" y="178" text-anchor="middle" fill="currentColor" font-size="12">用户不再认真攒</text>
+
+    <rect x="30" y="150" width="150" height="46" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="105" y="178" text-anchor="middle" fill="currentColor" font-size="12">运营再加发放量</text>
+
+    <path d="M180 57 L270 57" stroke="currentColor" stroke-width="1.4" marker-end="url(#inf-arrow)"></path>
+    <path d="M355 80 L355 150" stroke="currentColor" stroke-width="1.4" marker-end="url(#inf-arrow)"></path>
+    <path d="M270 173 L180 173" stroke="currentColor" stroke-width="1.4" marker-end="url(#inf-arrow)"></path>
+    <path d="M105 196 L105 80" stroke="currentColor" stroke-width="1.4" marker-end="url(#inf-arrow)"></path>
+
+    <text x="235" y="122" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">闭环一旦形成，</text>
+    <text x="235" y="138" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">唯一出口是改消耗端</text>
+    <defs>
+      <marker id="inf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>这是一个正反馈环。<strong>「效果不好就多发点」是唯一能让它加速的决定</strong>；要跳出去，只能动消耗端（提高兑换价值、增加出口）或降低发放。判断自己是否在环里，看发行消耗比连续两期是否大于 1。</figcaption>
+</figure>
+
+<h2>五、等级：比较是把双刃剑</h2>
+
+<p>等级的价值来自两件事：<strong>稀缺</strong>和<strong>可见</strong>。一旦人人都是 V5，等级就退化成昵称。设计时至少要定三个数：</p>
+
+<ul>
+  <li><strong>可达性</strong>：最高等级应该是「努力能到」而不是「几乎不可能」。让绝大多数用户永远到不了顶，等于告诉他们这套体系与你无关。</li>
+  <li><strong>权益差</strong>：相邻等级之间要有<strong>实质可感知</strong>的差别。只多一个头像框，用户第二次就不看了。</li>
+  <li><strong>维持成本</strong>：等级要不要保级？保级能维持活跃，但也是最容易招致反感的规则。</li>
+</ul>
+
+<p>关于降级，我的建议是：<strong>能不做就不做</strong>；必须做时，提前告知周期、给缓冲期、且降级只降权益不取消历史身份。用户对「被剥夺」的敏感度远高于对「没得到」的敏感度，这是损失厌恶在运营里最直接的应用。</p>
+
+<h3>上线前的四个自检</h3>
+
+<ul>
+  <li><strong>这条规则能不能一句话说清？</strong> 说不清，用户就不会按它行动，你也就得不到想要的行为。</li>
+  <li><strong>奖励的行为本身有价值吗？</strong> 没有价值的行为被奖励，就是在教用户走捷径。</li>
+  <li><strong>撤掉激励会怎样？</strong> 答不上来，说明你还没算过依赖度，先做一次小流量撤除实验。</li>
+  <li><strong>谁在为这套规则长期付钱？</strong> 积分是负债，权益是支出，等级是承诺。三种都要有人认账，否则它会在某个季度变成一笔说不清的账。</li>
+</ul>
+
+<h2>六、被套利：只讲设计，不讲手法</h2>
+
+<p>任何激励都会被套利，区别只是成本高低。设计上有四个降低空间的杠杆，都不涉及绕过风控的具体做法：</p>
+
+<ol>
+  <li><strong>延迟发放</strong>：奖励在行为确认后一段时间到账，给异常识别留出窗口。</li>
+  <li><strong>要求真实价值</strong>：奖励的行为本身要对用户有价值（比如完成一次真实任务），而不是纯点击。</li>
+  <li><strong>单用户上限</strong>：任何激励都有单人单周期的天花板，避免「一次吃饱」。</li>
+  <li><strong>异常不进激励</strong>：识别出的异常行为不参与积分计算，而不是事后扣回（扣回会引发大量客诉）。</li>
+</ol>
+
+<p>本课不提供任何规避平台风控、刷量或批量注册的具体方法——那既违反平台规则，也违反本课的约束。你要做的是<strong>让套利的成本高于收益</strong>，这属于设计问题。</p>
+
+<h2>七、一个合成案例：签到积分如何养出「只签到」的用户</h2>
+
+<p><strong>（脱敏合成案例，非真实公司数据）</strong>某工具类产品上线「每日签到得积分，积分换会员」。三个月后，签到率很高，积分发放量也很大，但核心功能使用率没动，会员付费反而下降——因为一部分原本会付费的用户，改成每天点一下换会员。</p>
+
+<p>诊断很清楚：<strong>签到是一个零价值行为</strong>，它被奖励，只是因为容易度量。改法是两条：奖励从「签到」移到「完成一次真实任务」，并把兑换上限压到「只够体验，不够替代付费」。改完之后签到率下降（意料之中），但任务完成率和付费转化回升。</p>
+
+<p>这个案例的普适结论只有一句：<strong>你奖励什么，就会得到什么，而且只会得到那个。</strong></p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一个积分方案上线半年，发行消耗比稳定在 1.8，未兑换积分持续增加。团队决定「加大兑换商品的供给」来解决。这个决定对不对？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>不对，应该先降低发放速度，减少负债来源</li>
+      <li><b>方向对，但要同时算成本：加供给是在把负债兑现成真金白银</b></li>
+      <li>不对，发行消耗比大于 1 说明体系健康，不需要处理</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>发行消耗比长期大于 1 意味着负债在累积，加兑换出口确实能把负债消化掉，但每消化一分都要付真金白银，所以必须同时压发放、并重算单积分成本。只加供给不控发放，等于把通胀换成现金支出。第三项把判据搞反了：大于 1 是负债累积，不是健康。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>激励体系是一套面向所有人的规则。下一讲换一个视角：对少数几个人，规则之外还要做什么——谁算高价值、给什么、以及什么时候该停下来别打扰他。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="https://www.nirandfar.com/hooked/" target="_blank" rel="noopener">Nir Eyal · Hooked</a>（触发—行动—可变奖励—投入的循环，其中「可变奖励」解释了很多激励设计为何短期有效、长期失效）；
+  <a href="https://www.behaviormodel.org/" target="_blank" rel="noopener">BJ Fogg · Fogg Behavior Model</a>（第 3 讲已用，这里用来判断「奖励补的是动机还是能力」）。
+  <strong>课程内：</strong><a href="../lessons/0006-user-interviews-and-insight.html">第 6 讲 · 访谈</a> ·
+  <a href="../lessons/0008-high-value-users-and-koc.html">第 8 讲 · 高价值用户与 KOC</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a>
+</p>

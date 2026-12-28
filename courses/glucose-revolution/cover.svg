@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- glucose-revolution: 血糖仪、波动曲线与方糖 -->
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="24" width="34" height="40" rx="5"/>
+    <rect x="20" y="31" width="22" height="13" rx="2"/>
+    <circle cx="23" cy="55" r="3"/>
+    <rect x="27" y="64" width="8" height="14" rx="1"/>
+    <polyline points="56,40 62,26 68,44 74,24 80,42 86,32"/>
+    <polygon points="56,64 64,56 84,56 76,64"/>
+    <polygon points="56,64 76,64 76,84 56,84"/>
+    <polygon points="76,64 84,56 84,76 76,84"/>
+  </g>
+</svg>

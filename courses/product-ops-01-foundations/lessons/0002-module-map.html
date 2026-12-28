@@ -1,0 +1,172 @@
+<!-- lc-lesson v1 -->
+<h1>运营模块地图：五块积木，一份底料</h1>
+<p class="lc-lede">用户、内容、活动、数据、社群不是五个岗位说明书，而是五种杠杆。这一讲让你看清它们各自撬动什么、为什么会互相打架，以及接手时该先画哪两张图。</p>
+
+<h2>一、先纠正一个默认假设</h2>
+
+<p>招聘网站上的岗位名称会让人以为运营被切成五份：用户运营、内容运营、活动运营、数据运营、社群运营。于是新人入职后发现两件事：第一，自己名义上是「活动运营」，实际什么都干；第二，五个模块的人各有一套报表，开会时对同一个数有五种说法。</p>
+
+<p>问题出在把<strong>分工</strong>当成了<strong>分家</strong>。五个模块真正的关系是：它们作用于<strong>同一批用户</strong>的不同状态，共用<strong>同一份用户数据</strong>。一旦这层共用被切断，五个模块就会退化成五个各自冲 KPI 的群——这是第 8 讲「活动冲量」和「伪留存」的温床。</p>
+
+<h2>二、五种杠杆，各撬什么</h2>
+
+<dl>
+  <dt>用户运营</dt>
+  <dd>按状态给用户分层，决定「谁在什么时机收到什么」。杠杆是<strong>分配</strong>：把有限的触达次数、权益和人力分配给最该被影响的人。主指标通常是留存率、活跃率、召回率。</dd>
+
+  <dt>内容运营</dt>
+  <dd>生产与组织用户消费的内容（文章、短视频、商品详情、帮助文档）。杠杆是<strong>供给</strong>：用内容填满用户的「无事可做」时刻，并承接搜索与推荐流量。主指标是内容消费率、内容留存贡献、搜索满足率。</dd>
+
+  <dt>活动运营</dt>
+  <dd>用短周期的激励（补贴、任务、抽奖、节日）集中改变行为。杠杆是<strong>加速度</strong>：它能在几天内把某个动作的转化率拉高，但很难改变长期留存。主指标是活动参与率、活动期增量、活动后留存。</dd>
+
+  <dt>数据运营</dt>
+  <dd>定义口径、维护埋点、产出看板与实验结论。杠杆是<strong>可见性</strong>：让其他四个模块看见自己做的事到底有没有用。主指标不是某个业务数，而是口径一致率、看板使用率、实验结论被采纳数。</dd>
+
+  <dt>社群运营</dt>
+  <dd>把用户组织成可自运转的关系网络（群、圈子、创作者联盟）。杠杆是<strong>关系</strong>：让用户之间互相提供价值，降低一对一的运营成本。主指标是社群活跃度、UGC 产出、社群用户的留存差。</dd>
+</dl>
+
+<p>把这五条放在一起看，会发现它们的「生效速度」完全不同：活动最快（天级），内容次之（周级），社群最慢（月级），用户运营取决于分层质量，数据运营则根本不直接产生业务效果。这意味着<strong>用同一套周度 KPI 考核五个模块，必然逼出短期行为</strong>。</p>
+
+<p>还有一个现实差异：五个模块的「必要性」随公司阶段变化。冷启动期最缺内容（没有可消费的东西，拉来的人也会走）；增长期最缺用户运营（渠道来的量一大，分层与触达就跟不上）；成熟期最缺社群与数据（拉新变贵，只能靠存量口碑与精细化）。所以「五个模块都要有」是错的，正确的是「当前阶段哪一块是瓶颈」。判断方法很土但有效：<strong>看哪一块的指标连续两个季度没动，且没人说得清为什么。</strong></p>
+
+<p>数据运营最容易被当成「做报表的」，这是误配。它的产出不是看板，而是<strong>让其他四块能互相验证</strong>：内容团队说自己拉动了留存，数据运营要能拿出对照；活动团队说活动有效，数据运营要能扣掉基线。没有这一层，五个模块就只能各自讲自己的故事。第 6 讲整讲都在讲这件事的工程侧。</p>
+
+<h2>三、共用底料：一张用户状态表</h2>
+
+<p>五个模块能协作的前提，是所有人对「用户现在处于什么状态」有同一个答案。这张表至少要有四列：用户标识、当前状态、状态进入时间、最近一次核心行为时间。状态不用多，四档就够起步：</p>
+
+<ul>
+  <li><strong>新用户</strong>：注册未满 7 天，或尚未完成关键激活行为。</li>
+  <li><strong>活跃用户</strong>：在一个回访周期内有过核心行为。</li>
+  <li><strong>沉默用户</strong>：超过一个回访周期、未超过三个周期没有核心行为。</li>
+  <li><strong>流失用户</strong>：超过三个回访周期没有核心行为。</li>
+</ul>
+
+<p>注意「回访周期」这个词：它是一个<strong>由数据算出来的数</strong>，不是拍脑袋的 7 天或 30 天。算法是取用户相邻两次核心行为的时间间隔，看中位数落在哪。第 5 讲会给完整算法；这里只需要记住：分层的阈值必须来自这个产品的真实使用节奏，否则召回短信会发给昨天刚来过的人。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 620 340" role="img" aria-labelledby="fig-module-loop">
+    <title id="fig-module-loop">五个运营模块围绕同一张用户状态表循环协作</title>
+
+    <rect x="210" y="132" width="200" height="76" rx="8" fill="currentColor" fill-opacity="0.10"></rect>
+    <text x="310" y="160" text-anchor="middle" font-size="13" fill="currentColor">用户状态表</text>
+    <text x="310" y="182" text-anchor="middle" font-size="11" fill="currentColor">新 / 活跃 / 沉默 / 流失</text>
+    <text x="310" y="198" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">同一口径 · 同一去重键</text>
+
+    <circle cx="310" cy="64" r="34" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></circle>
+    <text x="310" y="60" text-anchor="middle" font-size="12" fill="currentColor">用户运营</text>
+    <text x="310" y="76" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">分配</text>
+
+    <circle cx="104" cy="118" r="34" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></circle>
+    <text x="104" y="114" text-anchor="middle" font-size="12" fill="currentColor">内容运营</text>
+    <text x="104" y="130" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">供给</text>
+
+    <circle cx="516" cy="118" r="34" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></circle>
+    <text x="516" y="114" text-anchor="middle" font-size="12" fill="currentColor">活动运营</text>
+    <text x="516" y="130" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">加速</text>
+
+    <circle cx="140" cy="264" r="34" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></circle>
+    <text x="140" y="260" text-anchor="middle" font-size="12" fill="currentColor">社群运营</text>
+    <text x="140" y="276" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">关系</text>
+
+    <circle cx="480" cy="264" r="34" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></circle>
+    <text x="480" y="260" text-anchor="middle" font-size="12" fill="currentColor">数据运营</text>
+    <text x="480" y="276" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">可见性</text>
+
+    <path d="M282 96 L150 104" fill="none" stroke="currentColor" stroke-opacity="0.4"></path>
+    <path d="M338 96 L470 104" fill="none" stroke="currentColor" stroke-opacity="0.4"></path>
+    <path d="M240 190 L166 232" fill="none" stroke="currentColor" stroke-opacity="0.4"></path>
+    <path d="M380 190 L454 232" fill="none" stroke="currentColor" stroke-opacity="0.4"></path>
+
+    <path d="M120 152 L120 300 L300 300" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4 3"></path>
+    <text x="24" y="322" font-size="10" fill="currentColor" class="lc-svg-muted">虚线：动作结果回流，更新状态</text>
+  </svg>
+  <figcaption><b>怎么读：</b>五个模块都只通过中间那张表协作，谁也不直接改别人的数据。这就是「一份底料」的意思。<strong>如果两个模块对同一个用户的判断不同（一个说沉默、一个说活跃），不是谁错了，而是缺一张共享的状态表。</strong></figcaption>
+</figure>
+
+<h2>四、五个模块同做一件事：一次召回</h2>
+
+<p>下面这个案例是脱敏合成案例，数字为说明结构而设，不对应任何真实公司。</p>
+
+<p>某付费工具，月活约 40 万，其中 12 万处于沉默状态。季度预算 5 万元，目标是「让沉默用户的 7 日回访率从 6% 提到 10%」。如果交给一个「活动运营」单打，他大概率会做一场「回归送券」的促销，发一轮推送，然后汇报参与率。这个做法能出数，但出的是<strong>活动参与数</strong>，不是回访率，而且领完券就走的人会把下一季度的基准拉歪。</p>
+
+<p>五个模块一起做，动作会这样分：数据运营先用回访周期算出沉默阈值，并把 12 万人按「最后一次核心行为」和「历史付费」分成四组；用户运营决定哪两组值得花钱（例如历史付费且离开不超过两个周期的那 3.2 万人），哪两组只发低成本内容；内容运营为这 3.2 万人准备「你离开后新增的三个功能」的说明页，而不是通用促销；活动运营只做一张小额、限时、与核心行为绑定的券（例如完成一次导出才生效），避免「领了就走」；社群运营把其中 800 名高价值用户拉进一个小范围回访群，做一对一询问，换取定性原因。</p>
+
+<p>预算怎么分也由此确定：5 万元里，权益成本 3 万元（约 3.2 万人 × 人均 0.94 元），内容制作 0.8 万元，触达通道 0.7 万元，社群激励 0.5 万元。度量上只看两个数：<strong>7 日回访率</strong>（分子是这批人中 7 日内有核心行为的人数，分母是触达成功人数）和<strong>30 日留存</strong>，活动参与率只作为过程指标，不进汇报首页。</p>
+
+<p>这个分工的关键不是「五个人都干活」，而是<strong>每个人只动自己那根杠杆，且共用同一批用户名单与同一个判定口径</strong>。少了这一条，五个人会各自发一轮触达，同一批用户一天收到四条消息，回访率反而下降——这就是下一节要说的「动作重复」。</p>
+
+<h2>五、协作失败的三种典型症状</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">症状</th>
+      <th scope="col">现场表现</th>
+      <th scope="col">根因</th>
+      <th scope="col">最小修复动作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>口径不一</td>
+      <td>周会上一张表写日活 8 万，另一张写 6 万</td>
+      <td>分子分母或去重键不同</td>
+      <td>指定唯一口径 owner，把定义写进看板标题</td>
+    </tr>
+    <tr>
+      <td>目标冲突</td>
+      <td>活动把注册量冲高，次月留存掉 5 个点</td>
+      <td>各模块只被考核自己那段</td>
+      <td>给活动加「活动后 14 日留存」作为并列指标</td>
+    </tr>
+    <tr>
+      <td>动作重复</td>
+      <td>同一用户一天收到推送、短信、社群 @ 各一条</td>
+      <td>没有统一的触达日历与频控</td>
+      <td>建一张周度触达日历，按用户 ID 去重</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>三种症状里，<strong>目标冲突最难修</strong>，因为它不是流程问题而是激励问题。一个活动运营如果只被考核「活动期 GMV」，他冲量就是理性的；要他兼顾留存，就必须把留存写进他的考核，或者至少写进复盘模板。这一点第 7 讲（方案结构）和第 8 讲（误区）会反复回到。</p>
+
+<h2>六、接手时先画两张图</h2>
+
+<p><strong>第一张：用户状态表。</strong> 谁是新、谁是活跃、谁是沉默，阈值怎么来，谁来维护。这张图决定所有模块是否在同一批人身上使劲。</p>
+
+<p><strong>第二张：触达日历。</strong> 横轴是一周七天，纵轴是渠道（站内信、推送、短信、社群、弹窗），格子里写「哪个人群、什么内容、谁负责」。这张图能立刻暴露两件事：哪些人群一周被触达了五次，哪些人群三个月没人碰过。</p>
+
+<p>画完这两张图，你会得到一个很实际的判断：<strong>当下最缺的不是新玩法，而是协调。</strong> 五个模块各自都有事做，但没人知道别人在什么时候碰了谁。协调的收益往往比再上一个活动大得多，而且几乎不花钱。</p>
+
+<blockquote>
+  <p>五个模块的价值不在「都齐全」，而在「同一份底料、同一套口径、同一张日历」。缺了这三样，模块越多，内耗越大。</p>
+</blockquote>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>某产品把「沉默用户」定义为「30 天未登录」，但数据显示用户平均回访间隔是 45 天。这个分层最可能导致什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>把仍然正常的用户误判为沉默，召回动作打偏</b></li>
+      <li>沉默用户被低估，召回预算花不完</li>
+      <li>活跃用户数被高估，留存率显得更好看</li>
+      <li>回访周期变短，分层自动恢复准确</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>阈值 30 天短于真实回访节奏 45 天，意味着大量「只是还没到下次使用时间」的用户被划进沉默。后果不是预算花不完，而是预算花错人：给本来就会回来的人发券，真正流失的人反而没被识别。分层阈值必须从回访间隔推导，而不是从「一个月」这种日历习惯推导。</p>
+  </details>
+</aside>
+
+<p>
+  <strong>延伸阅读：</strong>
+  <a href="https://www.productplan.com/glossary/aarrr-framework/" target="_blank" rel="noopener">ProductPlan · AARRR Pirate Metrics Framework</a>
+  —— 把五个模块对应到漏斗各段时，容易看清谁在管哪一段。
+  <a href="https://amplitude.com/blog/funnel-analysis" target="_blank" rel="noopener">Amplitude · What Is Funnel Analysis</a>
+  —— 漏斗分析的定义与读法，第 4 讲会在此基础上讲它的局限。
+  相关：<a href="../lessons/0001-what-operations-does.html">第 1 讲 · 运营的定位</a> ·
+  <a href="../lessons/0004-aarrr-and-its-limits.html">第 4 讲 · AARRR 与它的局限</a> ·
+  <a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

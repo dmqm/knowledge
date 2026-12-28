@@ -1,0 +1,18 @@
+<!-- her-portrait: 拍她 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M10 24 V12 H24"/>
+    <path d="M76 12 H90 V24"/>
+    <path d="M90 76 V88 H76"/>
+    <path d="M24 88 H10 V76"/>
+    <path d="M15 36 V28 H23" stroke-opacity="0.55" stroke-width="1.6"/>
+    <path d="M77 28 H85 V36" stroke-opacity="0.55" stroke-width="1.6"/>
+    <path d="M85 64 V72 H77" stroke-opacity="0.55" stroke-width="1.6"/>
+    <path d="M23 72 H15 V64" stroke-opacity="0.55" stroke-width="1.6"/>
+    <circle cx="50" cy="40" r="13" fill="#fff" fill-opacity="0.16"/>
+    <path d="M27 84 C29 66 38 59 50 59 C62 59 71 66 73 84" fill="#fff" fill-opacity="0.18"/>
+    <path d="M45 39 H55" stroke-opacity="0.5" stroke-width="1.4"/>
+    <path d="M50 34 V44" stroke-opacity="0.5" stroke-width="1.4"/>
+    <path d="M68 24 C68 20 73 19 74 23 C75 19 80 20 80 24 C80 29 74 33 74 33 C74 33 68 29 68 24 Z" fill="#fff" fill-opacity="0.75" stroke="none"/>
+  </g>
+</svg>

@@ -1,0 +1,213 @@
+<!-- lc-lesson v1 -->
+<h1>旅程与触点：用户是在两次触点之间走掉的</h1>
+<p class="lc-lede">你在自己的漏斗里看不到流失，因为漏斗只统计「走进来的人做了什么」；而用户是在走出漏斗之后、在下一次触达之前，安静地决定不回来了。</p>
+
+<p>前四讲都是单点动作：分层、激活、留存、召回。单点动作的问题是它们各自都成立，合起来却可能互相打架。这一讲把动作连成一条线，看两件事：<strong>用户在什么阶段、通过哪些触点接触我们；以及这些触点之间有没有互相拆台。</strong></p>
+
+<h2>一、旅程图的三个层次</h2>
+
+<p>一张能用的旅程图只有三层，多出来的都是装饰：</p>
+
+<dl>
+  <dt>阶段 stage</dt>
+  <dd>按<strong>用户要完成的事</strong>划分，不按我们的系统模块划分。线上课的例子：知道这门课 → 决定买 → 等待开课 → 上课 → 交作业 → 决定要不要继续。</dd>
+
+  <dt>触点 touchpoint</dt>
+  <dd>用户与我们发生接触的<strong>任何一次</strong>，包括我们控制不了的：应用商店的评价、朋友的一句话、搜索结果里的旧文章、客服电话的等待音。</dd>
+
+  <dt>关键时刻 moment of truth</dt>
+  <dd>情绪最集中、判断最容易被改写的那几个点。通常只有四五个，但它们决定了这段关系的走向。</dd>
+</dl>
+
+<p>先把最常见的一个错误指出来：<strong>旅程图不是「我们的功能流程图」</strong>。功能流程图的线是「用户点了什么按钮」，旅程图的线是「用户想达成什么、在哪儿卡住、当时心里怎么想」。前者给产研看，后者给跨团队对齐用。</p>
+
+<h2>二、画法：从真实事件流里取，不从会议室里想</h2>
+
+<p>画图最怕变成集体创作小说：大家凭印象写下「用户在这里应该会很开心」。可靠的素材只有三种，都要去拿：</p>
+
+<ul>
+  <li><strong>埋点事件流</strong>：真实用户从进入到离开的路径与停留时长，尤其是「反复返回」和「中途退出」的位置。</li>
+  <li><strong>客服工单与搜索词</strong>：用户主动说出来的困惑，比问卷里的选项真实得多。搜索「怎么退款」的次数，就是一段旅程的体温。</li>
+  <li><strong>失败事件</strong>：报错、超时、审核驳回。这些是断点的直接证据。</li>
+</ul>
+
+<p>把这三样填进一张表，就是最小可用的旅程地图：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">阶段</th><th scope="col">用户目标</th><th scope="col">关键触点</th><th scope="col">常见摩擦</th><th scope="col">该谁改</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>了解</td>
+      <td>判断这东西能不能解决我的问题</td>
+      <td>搜索、朋友推荐、商店页、旧内容</td>
+      <td>承诺太满、证据太少</td>
+      <td>市场 / 内容</td>
+    </tr>
+    <tr>
+      <td>决定</td>
+      <td>确认价格与风险可接受</td>
+      <td>价格页、评价、客服咨询</td>
+      <td>隐藏费用、退订规则不清</td>
+      <td>产品 / 运营</td>
+    </tr>
+    <tr>
+      <td>首次使用</td>
+      <td>尽快拿到第一个结果</td>
+      <td>引导、空状态、首个任务</td>
+      <td>步骤太多、失败没出口</td>
+      <td>产品（对应第 2 讲）</td>
+    </tr>
+    <tr>
+      <td>持续使用</td>
+      <td>把事办成，形成习惯</td>
+      <td>提醒、周报、客服</td>
+      <td>提醒过密、价值感衰减</td>
+      <td>运营（对应第 3 讲）</td>
+    </tr>
+    <tr>
+      <td>出问题</td>
+      <td>快速解决，别耽误我</td>
+      <td>帮助中心、工单、电话</td>
+      <td>找不到人、回答不一致</td>
+      <td>客服 / 产品</td>
+    </tr>
+    <tr>
+      <td>离开 / 续约</td>
+      <td>体面地结束，或确认值得继续</td>
+      <td>退订页、续费提醒、挽留</td>
+      <td>退订藏得深、挽留像纠缠</td>
+      <td>运营 / 合规（对应第 9 讲）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>这张表的价值不在「全」，在「每一行都有一个负责团队」。一行没有人认领的摩擦，会一直存在到你下次画图。</p>
+
+<h3>触点密度：空档要补，但别补成噪音</h3>
+
+<p>画完图，团队最常见的冲动是「每个空档都加一条触达」。这会把旅程变成一条推送流水线。判断某个空档该不该补，问三个问题：<strong>用户此刻有没有一个没被回答的问题？</strong>（有，就补信息）<strong>他下一步动作需要什么条件？</strong>（缺条件，就补能力）<strong>我们此刻要说的话，对他有没有用？</strong>（没有，就别补）。三个都答不上来，这段空档就该留着——<strong>沉默也是一种体验，而且是成本最低的那种。</strong></p>
+
+<h2>三、跨渠道不一致：根因几乎总是状态机</h2>
+
+<p>用户感知到的「不靠谱」，很大一部分不是某个渠道做得差，而是<strong>同一个事实在不同渠道有两套说法</strong>。典型场景：下单后 App 显示「已发货」，短信说「待发货」，客服系统里是「仓库拣货中」。用户不会去研究哪个对，他只会得出一个结论：这家说不清。</p>
+
+<p>根因通常不是沟通问题，是<strong>每个系统各自维护了一份「状态」</strong>。解法在架构层：用户可见状态只在一个主系统里定义，其他渠道只读、不自己推导。运营改不了架构，但能推动一件很具体的事——把所有「同一事实的多种表述」列成清单，逐条对齐口径与文案：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">同一事实</th><th scope="col">渠道 A 的说法</th><th scope="col">渠道 B 的说法</th><th scope="col">对齐后的唯一口径</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>退款进度</td>
+      <td>App：退款中</td>
+      <td>短信：已退款</td>
+      <td>「已受理，预计 X 个工作日到账」+ 可查链接</td>
+    </tr>
+    <tr>
+      <td>会员到期</td>
+      <td>站内：还有 3 天</td>
+      <td>客服：本月内有效</td>
+      <td>以用户本地时区显示到具体日期</td>
+    </tr>
+    <tr>
+      <td>活动资格</td>
+      <td>推送：人人可领</td>
+      <td>页面：仅限新用户</td>
+      <td>触达文案与页面规则使用同一份资格判定</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>第三行值得多说一句：<strong>触达文案里的承诺，必须由和页面同一份规则生成</strong>。运营最容易在这里出事——活动页限制「仅新用户」，push 文案写「人人可领」，用户点进去发现没资格，损失的不是一次点击，是信任。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 250" role="img" aria-labelledby="fig-journey-gap">
+    <title id="fig-journey-gap">旅程时间轴上，真正的流失发生在两次触点之间的空档</title>
+    <line x1="30" y1="130" x2="440" y2="130" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.4"></line>
+    <text x="30" y="156" fill="currentColor" font-size="10" class="lc-svg-muted">时间 →</text>
+
+    <circle cx="70" cy="130" r="7" fill="currentColor" class="lc-svg-accent"></circle>
+    <text x="70" y="112" text-anchor="middle" fill="currentColor" font-size="10">注册</text>
+
+    <circle cx="160" cy="130" r="7" fill="currentColor" class="lc-svg-accent"></circle>
+    <text x="160" y="112" text-anchor="middle" fill="currentColor" font-size="10">首次成功</text>
+
+    <circle cx="330" cy="130" r="7" fill="currentColor" class="lc-svg-accent"></circle>
+    <text x="330" y="112" text-anchor="middle" fill="currentColor" font-size="10">再次使用</text>
+
+    <circle cx="410" cy="130" r="7" fill="currentColor" fill-opacity="0.35" class="lc-svg-danger"></circle>
+    <text x="410" y="112" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">没来</text>
+
+    <path d="M168 138 Q245 196 322 138" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4" class="lc-svg-danger"></path>
+    <text x="245" y="212" text-anchor="middle" fill="currentColor" font-size="11">这段「空档」不在任何漏斗里</text>
+    <text x="245" y="230" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">没有埋点、没有触达、没有责任人</text>
+
+    <line x1="152" y1="70" x2="152" y2="120" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></line>
+    <line x1="322" y1="70" x2="322" y2="120" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></line>
+    <text x="152" y="60" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">我们控制的触点</text>
+    <text x="322" y="60" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">我们控制的触点</text>
+  </svg>
+  <figcaption><b>怎么读：</b>圆点是触点，两个圆点之间的弧线是空档。<strong>漏斗只统计圆点上的行为，空档里发生的事（他去比价了、被同事劝退了、忙忘了）永远不会出现在你的报表里</strong>——但它才是流失真正发生的地方。旅程图的作用，就是把这些空档画出来，逼着团队给每一段空档安排一个接触理由。</figcaption>
+</figure>
+
+<h2>四、四种关键时刻，四种设计重点</h2>
+
+<p>关键时刻不需要多，抓住四类就够用了。它们共同的特征是：<strong>用户此刻的注意力高度集中，任何一点不顺都会被放大记很久。</strong></p>
+
+<ol>
+  <li><strong>第一印象</strong>：他刚进来，正在核对「你承诺的和你说的是不是一回事」。重点不是惊喜，是<strong>不落差</strong>：广告里说的东西，三秒内要能看到。</li>
+  <li><strong>第一次成功</strong>：对应第 2 讲的激活。重点是<strong>让他自己完成，并且看到结果</strong>，别用「已为你自动完成」剥夺成就感。</li>
+  <li><strong>第一次失败</strong>：报错、审核不过、支付失败。这是信任的第一次压力测试。重点不是道歉，是<strong>给出下一步和时限</strong>：「X 小时内处理，进度可在这里看」。</li>
+  <li><strong>付款与求助</strong>：情绪最高点。付款时怕被骗，求助时怕被踢皮球。这两处的体验权重远超日常功能，却常常由最边缘的团队维护。</li>
+</ol>
+
+<h2>五、一个合成案例：首课前的七天</h2>
+
+<p><strong>（脱敏合成案例，非真实公司数据）</strong>某在线课程产品发现，报名后到首课之间的退课率明显高于开课之后。旅程图画出来，问题很清楚：<strong>报名是一个高峰，开课是下一个触点，中间七天完全空白</strong>。用户在这七天里没有任何接触，只收到过一封确认邮件，而他的问题（要准备什么、能不能改时间、老师是谁）没人回答。</p>
+
+<p>改法不是「多发几条提醒」，而是在空档里放<strong>低成本、有实际用途的触点</strong>：报名后立刻给一份「开课前准备清单」，第三天给一个五分钟的预习任务（有反馈），开课前一天给倒计时与上课链接。三个触点都不推销，只降低不确定性。</p>
+
+<p>这里有个判据值得记住：<strong>每个触点都要能回答「用户此刻的问题」，而不是「我们此刻想说的话」</strong>。前者降低流失，后者制造流失。</p>
+
+<h2>六、旅程图的三个用途，和两个误用</h2>
+
+<p>用途：</p>
+<ul>
+  <li><strong>对齐</strong>：把市场、产品、客服、运营拉到同一张图上，争论从「我觉得」变成「这一段归谁」。</li>
+  <li><strong>找断点</strong>：空档、跨渠道不一致、失败无出口，三类断点一画就现形。</li>
+  <li><strong>排优先级</strong>：断点落在关键时刻上的，先修；落在无关紧要处的，记下来就行。</li>
+</ul>
+
+<p>误用：</p>
+<ul>
+  <li><strong>做成装饰画</strong>：一张漂亮的大图挂在墙上，没有一行带数据、没有一行带负责人。判断标准很简单——图里能不能指出「这一段本周要改什么」。</li>
+  <li><strong>只画新用户</strong>：老用户、出问题的用户、要走的用户，旅程完全不同。只画一条最顺的路，等于只研究成功者。</li>
+</ul>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>用户投诉「你们短信说退款已到账，App 里还显示退款中」。按本讲的思路，最该先查的是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>短信通道是否延迟，导致两条消息错位</li>
+      <li>客服话术是否与产品文案不一致</li>
+      <li><b>两个渠道是否各自推导了「退款状态」这件事</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>同一事实出现两种说法，最常见的根因是每个系统各自维护状态、各自推导，而不是某一次通道延迟。通道延迟只会造成短暂错位，修复也不难；状态机分裂会持续产生矛盾，且每加一个渠道就多一处。查文案、查话术只能治标，对不齐的根源仍会在下次大促时复发。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>旅程图上你会看到很多「我们以为用户想要」的东西。下一讲解决怎么验证这些以为：怎么找对人、怎么问出不带礼貌的回答、怎么把一段原话变成一条可验证的需求。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="https://www.nngroup.com/articles/journey-mapping-101/" target="_blank" rel="noopener">NN/g · Journey Mapping 101</a>（旅程图的构成要素与常见错误）；
+  <a href="https://www.nngroup.com/articles/customer-journey-mapping/" target="_blank" rel="noopener">NN/g · Customer Journey Maps: When and How to Create Them</a>（什么时候值得画、怎么落地）。
+  <strong>课程内：</strong><a href="../lessons/0004-churn-signals-and-winback.html">第 4 讲 · 流失与召回</a> ·
+  <a href="../lessons/0006-user-interviews-and-insight.html">第 6 讲 · 用户访谈</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a>
+</p>

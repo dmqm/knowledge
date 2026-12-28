@@ -1,0 +1,227 @@
+<!-- lc-lesson v1 -->
+<h1>四类基本分析：先问对问题，再拉数据</h1>
+<p class="lc-lede">运营 80% 的分析动作只有四种：对比、分群、漏斗、留存。它们不是四个工具，而是四个不同的问题。选错类型，表拉得再大也得不出结论。</p>
+
+<p>一个典型场景：周一早上老板问「上周订单为什么掉了 8%」。你打开后台，导出 200 列明细，做了十几个透视表，最后交上去一句话：「多因素共同影响。」老板沉默，你也很委屈——数据明明都看了。</p>
+
+<p>问题不在勤奋，在顺序。<strong>「为什么掉了」是一个诊断问题，诊断要先定位，再解释。</strong> 而定位的动作是固定的四步：先对比确认「确实掉了、掉在哪一段」，再分群确认「是谁在掉」，再用漏斗确认「掉在哪一步」，最后用留存确认「是短期波动还是结构变化」。这一讲把这四步拆开讲清楚，每一类分析各自能回答什么、不能回答什么。</p>
+
+<h2>先分清：描述、诊断，还是预测</h2>
+
+<p>运营日常遇到的问题分三层，混层是效率最大的杀手。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">问题层</th><th scope="col">典型问法</th><th scope="col">对应的分析</th><th scope="col">产出</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>描述</td><td>上周发生了什么</td><td>对比 + 分群</td><td>一张事实表：哪个指标、变了多少、在哪群人身上变</td></tr>
+    <tr><td>诊断</td><td>为什么会这样</td><td>漏斗 + 分群 + 留存</td><td>一条因果假设链：哪个环节、哪群人、什么机制</td></tr>
+    <tr><td>预测</td><td>下周会怎样</td><td>趋势外推 / 实验外推</td><td>一个有区间的估计，且标注假设</td></tr>
+  </tbody>
+</table>
+
+<p>大多数无效分析，是把「诊断」当成「描述」做完了：给了一堆切片，但没有一条假设链。判断标准很简单——<strong>你的结论里有没有一个可以被推翻的因果句？</strong>「A 渠道的新客首单转化下降，导致整体掉了 8%」是因果句，可以被验证；「多因素共同影响」不是结论，是免责声明。</p>
+
+<h2>一、对比：没有对照，就没有「变化」</h2>
+
+<p>对比是所有分析的底座。它的难点从来不是算差值，而是<strong>选对「和谁比」</strong>。运营手上通常只有三种对照来源，各有各的坑。</p>
+
+<dl>
+  <dt>时间对照（同比 / 环比）</dt>
+  <dd>拿本期和上期、去年同期比。优点是现成、直观；坑是季节性与基线漂移——去年双十一和今年双十一之间，平台规则、竞争格局、产品版本都变了，同比只能说明「不一样」，不能说明「你的动作有效」。</dd>
+  <dt>组间对照（实验组 / 对照组）</dt>
+  <dd>同一时间、同一人群，随机分两组，一组改、一组不改。这是唯一能直接支撑因果的对照，第 3 讲专讲。坑是实验成本与溢出效应。</dd>
+  <dt>基准对照（同业 / 内部标杆）</dt>
+  <dd>和同类产品、同类渠道、公司内表现最好的模块比。优点是便宜；坑是口径不可比——别人的「活跃」和你的「活跃」很可能不是一件事（回链第 1 讲）。</dd>
+</dl>
+
+<p>计算式本身很朴素：</p>
+
+<pre>环比增长率 = (本期值 − 上期值) ÷ 上期值 × 100%
+同比：把「上期」换成去年同一时间窗
+增量（实验语境）= 实验组指标 − 对照组指标
+相对提升 = 增量 ÷ 对照组指标 × 100%</pre>
+
+<p>边界同样重要：<strong>比率指标不能直接相减再当百分点用</strong>。转化率从 4% 到 5%，是「提升 1 个百分点」，也是「相对提升 25%」，两个说法都能用，但必须说清是哪一个。周报里最常见的误导，就是把「相对提升 25%」写成「提升 25%」，读者会以为是 25 个百分点。</p>
+
+<p>对比还有一个隐性前提：<strong>两边的统计口径与数据延迟一致</strong>。上周的数是 T+2 补齐后的最终值，本周的数是 T+1 的临时值，直接比一定「下降」——这不是业务问题，是数据成熟度问题。</p>
+
+<h2>二、分群：平均值是最会骗人的一个数</h2>
+
+<p>分群（segmentation）是把总体拆成几组分别看。它存在的唯一理由，是<strong>平均值会掩盖方向相反的两个人</strong>。一个产品整体留存 30%，可能是 60% 的人留存 45%、40% 的人留存 8%；只报 30%，等于什么都没说。</p>
+
+<p>常见的分群维度有五类，按稳定性从高到低排：</p>
+
+<ol>
+  <li><strong>渠道来源</strong>：自然搜索、信息流、老带新、线下。它决定用户带着什么预期进来。</li>
+  <li><strong>新老</strong>：首日、7 日内、30 日以上。它决定你看到的是「拉新效果」还是「留存效果」。</li>
+  <li><strong>设备与端</strong>：iOS / Android / Web，机型档位。它常常解释「同一个功能，两群人反应完全相反」。</li>
+  <li><strong>地域与语言</strong>：一线 / 下沉，境内外。它常与渠道、供给质量纠缠在一起。</li>
+  <li><strong>行为分层</strong>：高频 / 低频、有无核心行为、是否领过券。它最贴近业务，但也最容易过拟合。</li>
+</ol>
+
+<p>下面这个<strong>脱敏合成案例</strong>演示平均值如何骗人。某月整体下单转化率从 20% 掉到 18%，看起来是「产品变差了」。分渠道拆开：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">渠道</th><th scope="col">上月转化率</th><th scope="col">本月转化率</th><th scope="col">上月流量占比</th><th scope="col">本月流量占比</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>A · 信息流</td><td>5%</td><td>5%</td><td>30%</td><td>55%</td></tr>
+    <tr><td>B · 老带新</td><td>35%</td><td>35%</td><td>70%</td><td>45%</td></tr>
+    <tr><td>整体</td><td>20%</td><td>18%</td><td>100%</td><td>100%</td></tr>
+  </tbody>
+</table>
+
+<p>两条渠道的转化率一点没变，整体却掉了 2 个百分点。原因只是流量结构变了：低转化的 A 渠道占比从 30% 涨到 55%。<strong>这时候去改产品是白费力气，该问的是「为什么这个月买了这么多低质流量」。</strong></p>
+
+<p>这个现象有个正式名字叫辛普森悖论，第 5 讲会专门拆。这里先记住分群的第一条纪律：<strong>看到整体变化，先按「结构最可能变化」的那一维拆一次。</strong> 渠道、新老、端，通常三选一就能解释掉大半。</p>
+
+<p>分群也有代价，而且很贵：<strong>切得越细，每格样本越少，随机波动越容易被当成发现。</strong> 把一个 10 万人的实验切成 20 个格子，每格 5,000 人，其中两格「显著变好」几乎必然发生——这不是洞察，是数学。纪律是：<strong>分群维度在看数据之前定好，最多看三个，且每个格子要够大。</strong></p>
+
+<h2>三、漏斗：回答「在哪一步掉的」</h2>
+
+<p>漏斗（funnel）把一个多步流程按顺序串起来，算每一步的转化与流失。它回答的问题非常具体：<strong>用户在哪一步停下，以及停下的比例有多大。</strong></p>
+
+<pre>单步转化率 = 完成第 n+1 步的去重用户数 ÷ 到达第 n 步的去重用户数 × 100%
+整体转化率 = 完成最后一步的人数 ÷ 进入第一步的人数 × 100%
+某步流失人数 = 到达该步人数 − 完成该步人数</pre>
+
+<p>漏斗成立需要三个参数被写死，少一个就会出现「两个人做出两张不同的漏斗」：</p>
+
+<ul>
+  <li><strong>步骤顺序</strong>：是严格按 A→B→C，还是只要都发生过就算？前者叫有序漏斗，后者叫无序。结论可以完全相反。</li>
+  <li><strong>转化窗口</strong>：从进入第一步起，多长时间内完成下一步才算？1 小时、1 天、7 天，转化率能差一倍以上。</li>
+  <li><strong>分母</strong>：是「进入第一步的人」，还是「注册过的人」，还是「全站活跃」？</li>
+</ul>
+
+<p>公开文档也把这两个参数摆在了显眼位置：Amplitude 的漏斗文档把漏斗定义为「在用户设定的时间上限内，按顺序完成一串事件的人数」，并说明转化窗口是「从进入漏斗到完成漏斗，允许的最长间隔」；它的默认值是一天（UTC）。也就是说，<strong>同一个功能，用默认窗口与用 7 天窗口，会得到两个都「正确」的转化率</strong>。这不是工具特性，是漏斗这个方法本身的性质（链接见文末）。</p>
+
+<p>漏斗最常见的三个误读，刚好对应三个参数：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">误读</th><th scope="col">表现</th><th scope="col">正确动作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>窗口太短</td><td>「支付转化只有 12%」，其实很多人第二天才付</td><td>先画转化时间分布，再定窗口；窗口内应覆盖 80% 以上的最终转化</td></tr>
+    <tr><td>顺序太严</td><td>用户先加购、再回来看详情页，被判为「没走对路径」</td><td>确认业务上是否真的要求顺序；不要求就用无序漏斗</td></tr>
+    <tr><td>分母混入</td><td>把「来过首页的人」当分母，把「从落地页进来的人」也算进去</td><td>分母只保留真正进入流程的人，并按来源分群</td></tr>
+  </tbody>
+</table>
+
+<p>漏斗的价值不在于那个百分比，而在于<strong>它把「整体不行」翻译成了「第 3 步不行」</strong>。有了这一步，你才知道该改文案、改表单，还是改支付通道——这三件事的责任人、成本、验证方式完全不同。</p>
+
+<h2>四、留存：回答「留下来的是不是对的人」</h2>
+
+<p>留存（retention）看的是「第一次来的人，之后还会不会回来」。它和漏斗的区别是：漏斗看一次流程内的转化，留存看跨时间的回访。<strong>漏斗决定一次成交，留存决定这门生意能不能持续。</strong></p>
+
+<p>标准做法是队列（cohort）矩阵：把同一周（或同一日）新增的用户放成一行，横向看他们在第 0、1、7、14、30 天的回访比例。</p>
+
+<pre>第 n 日留存率 = 该队列在第 n 天有回访行为的去重用户数
+             ÷ 该队列首日新增去重用户数 × 100%
+
+队列 = 同一新增周期（如同一自然周）的一批用户
+矩阵读法：看同一行（这群人怎么衰减）
+          看同一列（不同批次在同一生命周期阶段的差异）</pre>
+
+<p>这个矩阵有一个平均值给不了的能力：<strong>区分「拉新变差」和「留存变差」</strong>。如果最近四周的队列在第 1 天就明显更低，问题更可能在渠道或新手引导；如果第 1 天正常、第 14 天开始分叉，问题更可能在长期价值或竞争。只看一个总留存率，这两种情况长得一模一样。</p>
+
+<p>留存的坑，第 1 讲已经拆过口径部分，这里补两个结构性的：</p>
+
+<ul>
+  <li><strong>聚合平均掩盖分层</strong>：总留存 30%，可能是两个完全不同的人群各占一半。留存一定要配合分群看，否则你不知道自己在留谁。</li>
+  <li><strong>幸存者偏差的变体</strong>：只统计「还在用的人」的满意度、只分析「完成订单的人」的路径，都会得到一个漂亮但无意义的结论。第 5 讲细讲。</li>
+</ul>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 260" role="img" aria-labelledby="fig-four-analyses">
+    <title id="fig-four-analyses">四类分析各自的输入、回答的问题与典型产出</title>
+    <rect x="10" y="10" width="210" height="100" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="115" y="34" text-anchor="middle" fill="currentColor" font-size="13">对比</text>
+    <text x="115" y="56" text-anchor="middle" fill="currentColor" font-size="10">输入：两期 / 两组 / 一个基准</text>
+    <text x="115" y="74" text-anchor="middle" fill="currentColor" font-size="10">回答：变了多少？和谁比？</text>
+    <text x="115" y="92" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">产出：一个方向与幅度</text>
+
+    <rect x="240" y="10" width="210" height="100" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="345" y="34" text-anchor="middle" fill="currentColor" font-size="13">分群</text>
+    <text x="345" y="56" text-anchor="middle" fill="currentColor" font-size="10">输入：一个维度 + 足够大的格子</text>
+    <text x="345" y="74" text-anchor="middle" fill="currentColor" font-size="10">回答：是谁在变？</text>
+    <text x="345" y="92" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">产出：一个可疑人群</text>
+
+    <rect x="10" y="140" width="210" height="100" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="115" y="164" text-anchor="middle" fill="currentColor" font-size="13">漏斗</text>
+    <text x="115" y="186" text-anchor="middle" fill="currentColor" font-size="10">输入：有序步骤 + 转化窗口</text>
+    <text x="115" y="204" text-anchor="middle" fill="currentColor" font-size="10">回答：在哪一步掉的？</text>
+    <text x="115" y="222" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">产出：一个待改环节</text>
+
+    <rect x="240" y="140" width="210" height="100" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="345" y="164" text-anchor="middle" fill="currentColor" font-size="13">留存</text>
+    <text x="345" y="186" text-anchor="middle" fill="currentColor" font-size="10">输入：队列 + 回访定义</text>
+    <text x="345" y="204" text-anchor="middle" fill="currentColor" font-size="10">回答：留下来的是不是对的人？</text>
+    <text x="345" y="222" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">产出：一条衰减曲线</text>
+
+    <text x="230" y="130" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-accent">四种分析是串联的，不是四选一</text>
+  </svg>
+  <figcaption><b>怎么读：</b>先对比确认异常存在，再分群定位人群，再用漏斗定位环节，最后用留存判断这是波动还是结构性变化。顺序反过来（一上来就拉留存矩阵）也能做，但你不知道自己该看哪一行。</figcaption>
+</figure>
+
+<h2>一条完整的诊断链</h2>
+
+<p>把四类分析串起来，回到开头那个「订单掉了 8%」的问题，动作是这样的：</p>
+
+<ol>
+  <li><strong>对比</strong>：和上周比、和去年同周比、和数据成熟度相同的版本比。确认不是延迟或口径问题——这一步能排除掉三成的「假异常」。</li>
+  <li><strong>分群</strong>：按渠道、新老、端各拆一次。发现掉的主要是安卓新客，来自 A 渠道。</li>
+  <li><strong>漏斗</strong>：看这批人的路径，掉点在「提交订单 → 支付成功」，其他步骤正常。</li>
+  <li><strong>留存</strong>：看这批人的 7 日留存，与历史队列持平，说明不是人群质量突然变差。</li>
+  <li><strong>形成假设</strong>：A 渠道 + 安卓 + 支付环节，最可能是支付通道或机型兼容问题；下一步去验证，而不是先改产品。</li>
+</ol>
+
+<p>注意这条链的长度：<strong>四步，每一步只回答一个问题。</strong> 大多数「分析了两天没结论」，是因为把四步混在一起同时做，每张表都想回答所有问题。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>「上周转化率下降，我想知道是哪类用户导致的」，该先做哪类分析？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>留存分析，看新用户是否留下来</li>
+      <li><b>分群，按渠道与新老拆开看</b></li>
+      <li>漏斗，直接看每一步转化率</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>问题问的是「哪类用户」，主体是人群，所以先分群。漏斗回答「哪一步」，留存回答「跨时间是否回来」；先做漏斗会让你知道掉在哪一步，但不知道是谁在掉，容易改错地方。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>两个团队做出两个不同的漏斗转化率（12% 与 21%），最可能的原因是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>其中一方的埋点坏了</li>
+      <li><b>转化窗口或步骤顺序不同</b></li>
+      <li>样本量不够导致随机波动</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>埋点与样本量都会造成差异，但漏斗的两个必填参数（窗口、顺序）不同，是最常见也最容易被忽略的原因，且差异幅度通常正好在这个量级。先交换参数，再怀疑数据质量。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>下面哪个做法会让分群结论最不可信？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>看数据前就定好按渠道分群</li>
+      <li>每个格子保留至少几千人</li>
+      <li><b>把数据切成二十个格子，挑出显著的两格汇报</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>切二十格再挑显著，等于做了二十次检验只报一次结果，假阳性概率大幅上升（第 5 讲的多重比较）。正确做法是事先限定维度与数量，并如实报告所有格子。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>四类分析能告诉你「哪里不对」，但不能告诉你「改了会不会好」。要把「我觉得」变成一个能被验证的判断，需要一次设计正确的实验——那是下一讲的内容。</p>
+
+<p><strong>推荐资料：</strong><a href="https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-interpret" target="_blank" rel="noopener">Amplitude Docs · Interpret your funnel analysis</a>（步骤顺序与转化窗口是漏斗的必填参数）；<a href="https://docs.mixpanel.com/docs/reports/funnels" target="_blank" rel="noopener">Mixpanel Docs · Funnels</a>（同一方法的另一种参数表达）。相关：<a href="../lessons/0001-metric-definitions-and-alignment.html">第 1 讲 · 口径对齐</a> · <a href="../lessons/0003-hypothesis-and-experiment-design.html">第 3 讲 · 假设与实验设计</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>

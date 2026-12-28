@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- fasting-power: 时钟与空盘 -->
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="30" r="17"/>
+    <path d="M32 30V19M32 30l8 5"/>
+    <circle cx="66" cy="68" r="20"/>
+    <circle cx="66" cy="68" r="13" opacity="0.35"/>
+    <path d="M40 58v20M36 58v7M44 58v7"/>
+  </g>
+</svg>

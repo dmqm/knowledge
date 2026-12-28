@@ -1,0 +1,222 @@
+<!-- lc-lesson v1 -->
+<h1>消费指标：曝光、点击、读完、互动、负反馈</h1>
+<p class="lc-lede">这一讲解决一个最实际的问题：同一篇内容，为什么换个人算出来的「读完率」能差一倍？指标不是名字，是口径；口径不写清，复盘就会变成各说各话。</p>
+
+<p>内容消费是一条链：内容被展示（曝光）→ 用户选择（点击）→ 内容被消费（读完 / 完播）→ 用户留下行为（互动）→ 或者用户拒绝（负反馈）。五个环节，五个指标，每个都有自己的分母陷阱。你不需要背更多指标，你需要给每个指标写一张<strong>口径卡</strong>。</p>
+
+<h2>一、五个指标的口径</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">指标</th><th scope="col">计算式</th><th scope="col">必须写清的边界</th><th scope="col">它回答什么</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>曝光</td>
+      <td>内容进入可视区域的次数（UV / PV 分开报）</td>
+      <td>可见面积阈值、停留时长阈值、是否含自动播放、是否含重复曝光</td>
+      <td>有没有被看见的机会</td>
+    </tr>
+    <tr>
+      <td>点击率 CTR</td>
+      <td>点击 UV ÷ 曝光 UV</td>
+      <td>UV 去重键（设备 / 账号）、点击是否含误触、是否含二次点击</td>
+      <td>标题与人群是否匹配</td>
+    </tr>
+    <tr>
+      <td>读完率</td>
+      <td>读完 UV ÷ 打开 UV</td>
+      <td>「读完」是滚到底、读到 80%、还是停留超过 N 秒；分母是打开还是曝光</td>
+      <td>内容有没有接住承诺</td>
+    </tr>
+    <tr>
+      <td>完播率</td>
+      <td>完播 UV ÷ 播放 UV</td>
+      <td>播放的起点（自动播放 / 点击播放 / 播放 2 秒）、是否含后台播放、是否含循环</td>
+      <td>视频有没有被看完</td>
+    </tr>
+    <tr>
+      <td>互动率</td>
+      <td>互动 UV ÷ 曝光 UV（或 ÷ 消费 UV）</td>
+      <td>互动含哪些动作（赞 / 藏 / 评 / 转 / 关注）、是否去重、分母用哪个</td>
+      <td>内容有没有引发表达</td>
+    </tr>
+    <tr>
+      <td>负反馈率</td>
+      <td>负反馈 UV ÷ 曝光 UV</td>
+      <td>负反馈含哪些动作（不感兴趣 / 举报 / 屏蔽 / 快速划走 / 取关）</td>
+      <td>这次匹配是不是错了</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>这张表最重要的不是公式，是第三列。举例：同一个「读完率 40%」，如果 A 团队的分母是「打开」、读完定义是「滚到底」，B 团队的分母是「曝光」、读完定义是「读到一半」，两个数根本不可比。<strong>跨团队对齐时，先对口径，再对数字。</strong></p>
+
+<h2>二、口径卡：一张纸写清一个指标</h2>
+
+<p>给每个核心指标建一张口径卡，至少包含七项：</p>
+
+<ol>
+  <li><strong>业务含义</strong>：它回答什么问题，不回答什么问题。</li>
+  <li><strong>分子</strong>：事件定义、过滤条件（是否含内部账号、爬虫、测试流量）。</li>
+  <li><strong>分母</strong>：同上，并写清是否与分子同源。</li>
+  <li><strong>去重键</strong>：设备、账号、还是「设备 + 账号」；跨端是否合并。</li>
+  <li><strong>时间窗</strong>：自然日、滚动 7 日、还是内容发布后 24 小时；时区。</li>
+  <li><strong>操作性定义</strong>：曝光、读完、完播、互动的具体判定（像素、秒数、比例）。</li>
+  <li><strong>已知偏差</strong>：自动播放、误触、后台播放、重复曝光、机器人流量。</li>
+</ol>
+
+<p>第 7 项是很多团队缺的。没有「已知偏差」的口径卡，数字一旦异常，团队会先怀疑数据管道，而不是先怀疑定义。<strong>偏差写出来，讨论才有起点。</strong></p>
+
+<p>举个具体的边界：同一篇内容，A 团队把「曝光」定义为「渲染完成」，B 团队定义为「可见面积超过一半且停留 1 秒」。前者会把预加载也算进去，CTR 的分母被放大，点击率被系统性低估；两个团队开会时，一个说「点击率跌了」，另一个说「没跌」，其实谁都没错，只是口径不同。这类差异不会在报表上自动标注，只能靠口径卡对齐。</p>
+
+<h3>一个公开案例：分母换错，误差六到八成</h3>
+
+<p><strong>公开案例（附链接）：</strong>2016 年，Facebook 承认其「视频平均观看时长」被高估了 60%–80%，持续约两年。原因是定义与计算不一致：定义说分母是「播放过视频的人数」，实际计算只用了「观看满 3 秒的人数」——大量短播放被排除在分母之外，平均值自然被抬高。Facebook 当时的说明是：这个指标本应反映总观看时长除以总播放人数，但它没有。<a href="https://www.theverge.com/2018/10/17/17989712/facebook-inaccurate-video-metrics-inflation-lawsuit" target="_blank" rel="noopener">The Verge（2018-10-17）：Facebook 视频指标被高估</a></p>
+
+<p>读法：这不是数据管道坏了，是<strong>口径卡上的一句话没有被执行</strong>。它也解释了为什么「操作性定义」与「已知偏差」必须写在同一张卡上：分母少算了一部分人，指标就会系统性偏高，而且偏高得很稳定，稳定到没人会怀疑它。</p>
+
+<h2>三、公开研究：用户本来就不会读完</h2>
+
+<p><strong>公开研究（附链接）：</strong>NN/g 在 2008 年的一项分析里，用了 45,237 个页面浏览的数据，结论是：在一个平均页面上，用户在一次访问中最多有 28% 的文字阅读时间，更可能只有 20%。<a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">NN/g · How Little Do Users Read?</a></p>
+
+<p>这个数字经常被误用。它说的是「网页文字」与「平均访问」，不是「你的内容」，也不是「所有形态」。它真正支持的结论只有一条：<strong>用户是扫描式消费，不是逐字阅读</strong>。所以读完率低，不自动等于内容差；要跟同长度、同类型、同入口的内容比，才有意义。</p>
+
+<p>同一机构后来对 F 型阅读模式的复盘也值得看：用户在页面上快速扫视，形成 F 形或层叠的注视路径，这个模式在移动端与桌面端都成立，但具体形状会随内容结构变化。<a href="https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/" target="_blank" rel="noopener">NN/g · F-Shaped Pattern of Reading</a> 对运营的启示是：<strong>把结论放在前面、用小标题和列表承载结构</strong>，比在结尾抖包袱更符合真实消费。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 480 250" role="img" aria-labelledby="fig-consume-funnel">
+    <title id="fig-consume-funnel">消费漏斗：曝光、点击、读完、互动，负反馈是旁路</title>
+    <rect x="40" y="24" width="300" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="190" y="46" text-anchor="middle" fill="currentColor" font-size="12">曝光：被看见的机会</text>
+
+    <rect x="70" y="74" width="240" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="190" y="96" text-anchor="middle" fill="currentColor" font-size="12">点击：标题与人群匹配</text>
+
+    <rect x="100" y="124" width="180" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="190" y="146" text-anchor="middle" fill="currentColor" font-size="12">读完 / 完播：承诺兑现</text>
+
+    <rect x="130" y="174" width="120" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="190" y="196" text-anchor="middle" fill="currentColor" font-size="12">互动：表达与留存</text>
+
+    <path d="M190 58 L190 68" stroke="currentColor" marker-end="url(#con-arrow)"></path>
+    <path d="M190 108 L190 118" stroke="currentColor" marker-end="url(#con-arrow)"></path>
+    <path d="M190 158 L190 168" stroke="currentColor" marker-end="url(#con-arrow)"></path>
+
+    <path d="M340 41 L400 41 L400 210" stroke="currentColor" stroke-dasharray="5 4" fill="none"></path>
+    <text x="404" y="126" fill="currentColor" font-size="12">负反馈</text>
+    <text x="404" y="146" fill="currentColor" font-size="10" class="lc-svg-muted">不感兴趣</text>
+    <text x="404" y="162" fill="currentColor" font-size="10" class="lc-svg-muted">举报 / 屏蔽</text>
+    <text x="404" y="178" fill="currentColor" font-size="10" class="lc-svg-muted">划走 / 取关</text>
+
+    <text x="40" y="232" fill="currentColor" font-size="11" class="lc-svg-muted">任何一层都会漏；负反馈不是漏斗的一层，而是对整条链的否决票</text>
+
+    <defs>
+      <marker id="con-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>漏斗越往下越窄是正常的；异常的是某一层突然变窄。<strong>负反馈画在旁路，是因为它不参与「转化」，而是否决</strong>：一次「不感兴趣」会同时影响这条内容的下一次曝光和同类内容的排序。</figcaption>
+</figure>
+
+<h2>四、指标组合读法：四个格子</h2>
+
+<p>单看一个指标容易被骗，两个指标交叉就能读出病因。最常用的是 CTR 与读完率的组合：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">组合</th><th scope="col">典型含义</th><th scope="col">先查什么</th><th scope="col">别急着做什么</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>高 CTR、低读完</td>
+      <td>标题与内容不匹配，或开头没接住</td>
+      <td>标题承诺与正文第一段是否一致</td>
+      <td>别再优化标题，会把错配放大</td>
+    </tr>
+    <tr>
+      <td>低 CTR、高读完</td>
+      <td>标题 / 封面信息气味弱，或曝光人群不对</td>
+      <td>封面、标题的可读性；曝光位置与人群</td>
+      <td>不要改内容，内容本身没问题</td>
+    </tr>
+    <tr>
+      <td>高曝光、低 CTR</td>
+      <td>位置错配，或被用户忽略（广告盲区）</td>
+      <td>入口位置、素材是否像广告、人群标签</td>
+      <td>不要加曝光，越加越浪费</td>
+    </tr>
+    <tr>
+      <td>高互动、低回访</td>
+      <td>情绪型内容，有表达欲但没形成使用习惯</td>
+      <td>内容是否可复用、是否有系列、是否有下一步</td>
+      <td>不要用更多同类内容硬拉回访</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>「高曝光、低 CTR」这一格值得多说一句。可用性研究里有一个老现象叫<mark class="lc-pill">广告盲区</mark>：用户会主动忽略看起来像广告的区域。<a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/" target="_blank" rel="noopener">NN/g · Banner Blindness Revisited</a> 内容运营的含义是：<strong>曝光量不等于被看见</strong>。把内容放在一个用户已经学会忽略的位置，曝光报表再漂亮，消费也不会动。</p>
+
+<h2>五、负反馈：最便宜的质量信号</h2>
+
+<p>负反馈常被当成「用户挑剔」，这是最危险的误读。它是系统里最便宜、最及时的质量信号：用户愿意点「不感兴趣」，说明他还在意推荐质量；真正流失的用户什么都不点，直接不来了。</p>
+
+<p>负反馈要分动作看，因为强度不同：</p>
+
+<ul>
+  <li><strong>快速划走 / 快速返回</strong>：弱信号，可能只是不感兴趣，也可能只是时机不对。</li>
+  <li><strong>不感兴趣</strong>：明确信号，通常针对这一条或这一类。</li>
+  <li><strong>屏蔽 / 取关</strong>：强信号，往往针对作者或主题，代价是关系断裂。</li>
+  <li><strong>举报</strong>：最强信号，进入审核流程，可能涉及合规。</li>
+</ul>
+
+<p>运营要盯的不是「负反馈总数」，而是<strong>负反馈率的结构</strong>：哪类内容、哪个人群、哪个入口的负反馈率高。一个整体 2% 的负反馈率，可能是所有内容都 2%，也可能是 90% 的内容 0%、10% 的内容 20%——后者才是真问题。</p>
+
+<h2>六、合成案例：一次「读完率下降」的误判</h2>
+
+<p><strong>（脱敏合成案例，非真实公司数据）</strong>某资讯产品的读完率在一个月内从 45% 掉到 30%，内容团队被要求「提升内容质量」。排查发现，同期产品把信息流的打开方式从「点击进入详情页」改成了「点开即自动播放全文音频」，读完的判定也从「滚到底」改成了「播放完成」。</p>
+
+<p>分母没变，但「读完」的操作性定义变了：音频播放会被电话、切后台、锁屏打断，完成率天然低于滚动阅读。内容本身没有变差，变的是口径。团队把口径卡补上「播放完成」的判定与「后台播放」的排除规则后，数字回到 42%，剩下的 3 个点才是真实下降，对应的是某类长文的结构问题。</p>
+
+<p>这个案例的教训是：<strong>指标异动时，先查口径变更记录，再查内容</strong>。产品改版、埋点升级、去重规则调整，都会让指标「无缘无故」地跳。</p>
+
+<h2>七、决策链：一张消费看板怎么读</h2>
+
+<ol>
+  <li><strong>确认口径没变</strong>：比对口径卡版本与产品发版记录。</li>
+  <li><strong>拆入口</strong>：首页、搜索、推送、站外，各自的 CTR 与读完率往往差一个量级。</li>
+  <li><strong>拆内容类型</strong>：图文 / 视频 / 问答 / 长文的基线不同，不能混着平均。</li>
+  <li><strong>交叉两指标</strong>：用上面的四格定位病因，而不是单指标归因。</li>
+  <li><strong>看负反馈结构</strong>：是内容问题、人群问题，还是入口问题。</li>
+  <li><strong>写结论与动作</strong>：改什么、不改什么、下周看哪个数验证。</li>
+</ol>
+
+<p>第 6 步是看板与复盘的分界线。看板负责「是什么」，复盘必须回答「所以做什么」。只描述不动作的看板，看久了会让人对异常脱敏。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一篇内容的曝光 10 万、CTR 8%（同类均值 4%）、读完率 12%（同类均值 35%）、负反馈率 3%（同类均值 0.5%）。最合理的判断是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>内容很受欢迎，应该加大推荐</li>
+      <li><b>标题吸引了错误人群，内容没兑现承诺</b></li>
+      <li>曝光不够，应该再扩一波量</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>CTR 是同类两倍，说明标题 / 封面极强；但读完率只有同类三分之一、负反馈是六倍，说明点进来的人发现内容不是他要的。这是典型的「高点击低读完 + 高负反馈」，属于标题与内容错配，继续加推荐只会放大失望并拉低账号信任。曝光已经不小，问题不在量。正确动作是对齐标题承诺与正文，或重新界定目标人群。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>指标解决「怎么判断」，下一讲回到供给端：内容矩阵与栏目化。它决定你能不能稳定地生产「值得被消费」的内容，而不是每次都靠单篇爆款。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="https://www.nngroup.com/articles/how-little-do-users-read/" target="_blank" rel="noopener">NN/g · How Little Do Users Read?</a>（28% / 20% 的阅读时间结论与样本量）·
+  <a href="https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/" target="_blank" rel="noopener">NN/g · F-Shaped Pattern of Reading</a>（扫描式消费）·
+  <a href="https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/" target="_blank" rel="noopener">NN/g · Banner Blindness Revisited</a>（曝光不等于被看见）。
+  <strong>课程内：</strong><a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../lessons/0005-distribution-recall-rank-rerank.html">第 5 讲 · 分发逻辑</a> ·
+  <a href="../lessons/0007-content-matrix-and-columns.html">第 7 讲 · 矩阵与栏目</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

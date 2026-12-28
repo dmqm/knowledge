@@ -1,0 +1,15 @@
+<!-- wealth-of-nations: 国富论 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="34" cy="36" r="12"/>
+    <path d="M34 24V17M34 48v7M22 36h-7M46 36h7M25.5 27.5l-5-5M42.5 44.5l5 5M25.5 44.5l-5 5M42.5 27.5l5-5"/>
+    <circle cx="34" cy="36" r="5"/>
+    <path d="M70 84C68 68 70 48 76 28"/>
+    <path d="M70 68C62 66 60 60 62 55c6 2 8 6 8 13zM70 68C78 66 81 60 80 55c-6 2-9 6-10 13zM72 54C64 52 62 46 64 41c6 2 8 6 8 13zM72 54C80 52 83 46 82 41c-6 2-9 6-10 13zM76 28c-4 4-4 10 0 14 5-4 4-10 0-14z" fill="#fff" fill-opacity="0.3"/>
+    <circle cx="18" cy="72" r="3" fill="#fff"/>
+    <path d="M21 72l21-12M21 72h25M21 72l19 12"/>
+    <polyline points="35 60 42 60 38 66"/>
+    <polyline points="40 68 46 72 40 76"/>
+    <polyline points="33 83 40 84 37 78"/>
+  </g>
+</svg>

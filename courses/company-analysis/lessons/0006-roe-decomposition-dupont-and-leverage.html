@@ -1,0 +1,153 @@
+<!-- lc-lesson v1 -->
+<h1>ROE 拆解：杜邦分析与杠杆的双刃</h1>
+<p class="lc-lede">「净资产收益率 25%」这句话本身没有信息量。同样 25%，可能来自一门能提价的生意，可能来自一年转六次的库存，也可能只是借了很多钱。杜邦分析的全部作用，是把这三个来源分开，让你知道这个 25% 值不值钱、能撑多久、什么时候会反向。</p>
+
+<p>本讲是教育信息，不构成投资建议。案例数据来自公开披露文件并标注会计期间，比率为本课复算；示例中的假设条件逐条列明，可自行复算验证。</p>
+
+<h2>机制：一个比率，三个来源</h2>
+
+<p>把 ROE 展开成三个比率的乘积，是一个纯代数动作，但它是本课最有用的一步：</p>
+
+<p><strong>ROE = 净利润 ÷ 营业收入 × 营业收入 ÷ 总资产 × 总资产 ÷ 股东权益</strong></p>
+
+<p>三个因子各有名字，各有含义：</p>
+
+<dl>
+  <dt>净利率（净利润 ÷ 收入）</dt>
+  <dd>每卖一百块钱能留下多少。它衡量定价权与成本控制。高净利率的典型是品牌消费品、专利药、软件——它们能把价格定在成本之上很多。</dd>
+  <dt>总资产周转率（收入 ÷ 总资产）</dt>
+  <dd>每一块钱资产一年能做出多少收入。它衡量资产使用效率。高周转的典型是零售、分销、代工——单品毛利薄，但货转得快。</dd>
+  <dt>权益乘数（总资产 ÷ 股东权益）</dt>
+  <dd>每一块钱自有资本撬动了多少资产。它衡量杠杆，等于 1 ÷（1 − 资产负债率）。资产负债率 50% 对应乘数 2，80% 对应乘数 5。</dd>
+</dl>
+
+<p>这三个因子在现实里几乎不会同时最优，因为它们互相牵制：追求高毛利往往要放弃周转（囤货、铺渠道、做定制）；追求高周转往往要牺牲毛利（低价、简化SKU）；而杠杆可以人为放大前两者的结果，代价是脆弱性。</p>
+
+<p>所以看到一个 ROE，正确的第一个动作是<strong>做一次分解，看哪个因子是主导</strong>：</p>
+
+<ul>
+  <li>净利率主导 → 问：这个溢价靠什么维持？会不会被替代品或监管削掉？（第 7、8 讲）</li>
+  <li>周转率主导 → 问：周转还能再快吗？规模扩张时周转会不会被稀释？</li>
+  <li>权益乘数主导 → 问：借钱成本多少？现金流能不能覆盖利息与到期本金？</li>
+</ul>
+
+<h2>机制：杠杆为什么是双刃</h2>
+
+<p>把 ROE 换一种写法，杠杆的双刃性就一目了然。设 ROA 为总资产回报率、i 为债务税后成本、D/E 为有息负债与权益之比，则近似有：</p>
+
+<p><strong>ROE ≈ ROA + (ROA − i) × D/E</strong></p>
+
+<p>括号里那一项是全部关键。当 ROA 高于借款成本时，借钱能放大股东的回报；一旦 ROA 跌到借款成本以下，同一笔杠杆会放大亏损。举个<strong>示例假设</strong>（不对应任何真实公司）：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">情形</th><th scope="col">ROA</th><th scope="col">税后债务成本</th><th scope="col">D/E</th><th scope="col">ROE</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>好年景</td><td>8%</td><td>5%</td><td>1.0</td><td>8% + 3% × 1.0 = 11%</td></tr>
+    <tr><td>平庸年景</td><td>6%</td><td>5%</td><td>1.0</td><td>6% + 1% × 1.0 = 7%</td></tr>
+    <tr><td>差年景</td><td>3%</td><td>5%</td><td>1.0</td><td>3% − 2% × 1.0 = 1%</td></tr>
+    <tr><td>差年景 + 高杠杆</td><td>3%</td><td>5%</td><td>3.0</td><td>3% − 2% × 3.0 = −3%</td></tr>
+  </tbody>
+</table>
+
+<p>最后一行是全部要点：<strong>资产回报只下跌 5 个百分点，高杠杆公司的股东回报就从正变负</strong>。而且这是税后、静态的算法，没有算上再融资风险与契约条款（covenant）——真实世界里，银行会在你最难的时候收紧额度，让「暂时亏损」变成「被迫出售」。</p>
+
+<p>有一类行业要单独说明：银行、保险、地产。它们的商业模式本身就是经营杠杆，权益乘数 10 以上是常态，不能用制造业的尺子去量。对这类公司，真正该看的是资产质量（不良率、拨备覆盖）与久期匹配，而不是 ROE 数字本身。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 258" role="img" aria-labelledby="l6-dupont-title">
+    <title id="l6-dupont-title">杜邦分解树：ROE 拆成净利率、资产周转率与权益乘数，杠杆同时放大上行与下行</title>
+    <rect x="166" y="14" width="128" height="38" rx="8" fill="currentColor" fill-opacity="0.1"></rect>
+    <text x="230" y="38" text-anchor="middle" fill="currentColor" font-size="13">ROE</text>
+    <path d="M196 52 L76 104" stroke="currentColor" stroke-width="2" marker-end="url(#l6-arrow)"></path>
+    <path d="M230 52 L230 104" stroke="currentColor" stroke-width="2" marker-end="url(#l6-arrow)"></path>
+    <path d="M264 52 L384 104" stroke="currentColor" stroke-width="2" marker-end="url(#l6-arrow)"></path>
+    <rect x="16" y="112" width="120" height="60" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="76" y="134" text-anchor="middle" fill="currentColor" font-size="11">净利率</text>
+    <text x="76" y="154" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">定价权与成本</text>
+    <rect x="170" y="112" width="120" height="60" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="230" y="134" text-anchor="middle" fill="currentColor" font-size="11">资产周转率</text>
+    <text x="230" y="154" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">资产使用效率</text>
+    <rect x="324" y="112" width="120" height="60" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="384" y="134" text-anchor="middle" fill="currentColor" font-size="11">权益乘数</text>
+    <text x="384" y="154" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">杠杆</text>
+    <path d="M384 176 L384 196 L300 196" stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#l6-arrow)"></path>
+    <rect x="140" y="182" width="156" height="34" rx="6" fill="currentColor" fill-opacity="0.12"></rect>
+    <text x="218" y="204" text-anchor="middle" fill="currentColor" font-size="10">ROA &gt; 借款成本时放大上行</text>
+    <text x="230" y="240" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">ROA &lt; 借款成本时等比例放大下行</text>
+    <defs>
+      <marker id="l6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>上面三个框是 ROE 的三个乘法因子；只有第三根分支带「方向性」——它没有自己的上限，但会把前两个因子的波动成倍放大。</figcaption>
+</figure>
+
+<h2>真实案例：Apple 的 ROE 从 171% 降到 142%，生意变差了吗</h2>
+
+<p>数据取自 Apple FY2026 年报（Form 10-K，2026-11-03 提交，SEC 档案编号 0000320193-26-000026），单位亿美元。为消除期末时点扰动，总资产与权益均取期初期末平均值，比率为本课复算，核实日期 2026-12-13。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">因子</th><th scope="col">FY2025</th><th scope="col">FY2026</th><th scope="col">变化</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>净利率</td><td>26.9%</td><td>27.6%</td><td>+0.7 个百分点</td></tr>
+    <tr><td>资产周转率（收入 ÷ 平均总资产）</td><td>1.149</td><td>1.254</td><td>+9.1%</td></tr>
+    <tr><td>权益乘数（平均总资产 ÷ 平均权益）</td><td>5.54</td><td>4.11</td><td>−25.8%</td></tr>
+    <tr><td>ROE（三因子连乘）</td><td>171.4%</td><td>142.2%</td><td>−29.2 个百分点</td></tr>
+  </tbody>
+</table>
+
+<p>算式写全，任何人都能复算：FY2026 净利率 1,321.75 ÷ 4,788.34 = 27.60%；资产周转 4,788.34 ÷ 3,818.95 = 1.254；权益乘数 3,818.95 ÷ 929.13 = 4.111；三者相乘 = 142.2%。其中 3,818.95 是（3,592.41 + 4,045.48）÷ 2，929.13 是（737.33 + 1,120.93）÷ 2。</p>
+
+<p>这张表最有价值的一行是第三行。<strong>净利率在升、周转在升，ROE 却在降，唯一的原因是权益乘数掉了四分之一。</strong>而权益乘数下降的原因不是还债还得多，主要是权益本身从 737.3 涨到 1,120.9——利润留存加上回购规模从 907.1 降到 863.9，分母变大了。</p>
+
+<p>这就带出本讲最重要的判断：<strong>ROE 是一个对资本结构极度敏感的指标，用它做跨公司比较之前必须还原资本结构。</strong>一家靠大额回购把权益压到很小的公司，ROE 可以轻易超过 100%；这既不代表它的生意比同行好一倍，也不代表它更安全——它只是选择了更薄的权益垫。反过来，一家刚完成大额增发、账上现金堆积的公司，ROE 会被暂时压低，这时看 ROIC（投入资本回报率）或 ROA 更能反映生意本身。</p>
+
+<p>所以对 Apple 这组数据，正确的读法是：<strong>生意在变好（净利率、周转双双改善），资本结构在变保守（杠杆下降），两者叠加使 ROE 回落</strong>。如果有人只拿「ROE 从 171% 掉到 142%」下结论说公司变差了，那就是被单一指标骗了。</p>
+
+<h2>决策链：四步做完一次 ROE 体检</h2>
+
+<p><strong>第一步，统一口径。</strong>分母用期初期末平均权益，别用期末；净利润用扣非后的（第 5 讲），别用报告净利润。跨公司比较时，还要确认是否都用归属母公司股东的净利润与权益。</p>
+
+<p><strong>第二步，做三因子分解，看主导项。</strong>算出三个因子近三年的走势，标出哪一个在推动 ROE 变化。若主导项是权益乘数，直接进入第三步。</p>
+
+<p><strong>第三步，算杠杆的「利差」。</strong>用 ROA 减税后债务成本（利息费用 ×（1 − 实际税率）÷ 有息负债）。利差为正且稳定，杠杆是有效的；利差在收窄，说明回报在向借款成本靠拢，杠杆正在变成负担。</p>
+
+<p><strong>第四步，检查权益垫的厚度。</strong>用「股东权益 ÷ 总资产」看缓冲：低于 20% 意味着资产只要减值两成，权益就被吃光。再看有息负债的到期分布，把「哪一年要还多少」列出来。</p>
+
+<h2>两个常见误判</h2>
+
+<p><strong>误判一：ROE 越高越好。</strong>ROE 可以靠回购、靠高负债、靠一次性收益推高。真正值得付溢价的是「高 ROE 且低杠杆、可持续」，也就是 ROIC 明显高于资本成本的那种。看到 ROE 超过 50%，第一反应应该是去找杠杆和回购，而不是去赞叹。</p>
+
+<p><strong>误判二：ROE 下降就是经营恶化。</strong>增发、留存利润累积、主动降杠杆，都会让 ROE 下降而生意变好。判断的关键是三因子里哪一项在动：净利率与周转在升、只有乘数在降，那是资本结构变化；净利率与周转同时下降，才是生意本身的问题。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>两家公司 ROE 都是 20%。甲：净利率 20%、周转 0.5、乘数 2.0。乙：净利率 4%、周转 2.5、乘数 2.0。哪一句判断更站得住？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>两家一样好，ROE 相同即等价</li>
+      <li><b>甲的可持续性取决于溢价能否维持</b></li>
+      <li>乙更安全，因为周转快抗风险</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>甲是高毛利、低周转的生意，乙是薄利多销的生意，两者的风险来源完全不同：甲怕价格战与替代品，乙怕需求下滑导致库存周转失速。ROE 相同只说明结果相同，不说明过程相同，更不说明未来相同。第一个选项把结果当成了全部信息；第三个选项里「周转快就抗风险」并不成立——周转快的公司一旦卖不动，存货和应收会同时恶化。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（三十分钟）：</b></p>
+  <ol>
+    <li>取一家公司三年数据，抄下：净利润、收入、总资产（期初期末）、股东权益（期初期末）、有息负债、利息费用。</li>
+    <li>用平均值算出三个因子，连乘验证是否等于 ROE。误差超过 1 个百分点就去找原因（通常是口径不一致）。</li>
+    <li>算出 ROA 与税后债务成本，得到利差；再算出「权益 ÷ 总资产」的缓冲比例。</li>
+    <li>写一句结论：这家公司的 ROE 主要靠什么，最脆弱的一环是什么，哪个数字变化会让你改变判断。</li>
+  </ol>
+</aside>
+
+<p>到这里，你已经能判断一家公司「现在赚不赚钱、赚得实不实」。下一讲开始回答更难的问题：这种赚钱能力能维持多久？<a href="./0007-moat-why-durable-profits.html">第 7 讲：护城河（一）</a>。</p>
+
+<p><strong>推荐一手资料：</strong>纽约大学斯特恩商学院 Aswath Damodaran 的公开数据页（<a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html" target="_blank" rel="noopener">pages.stern.nyu.edu/~adamodar</a>）按行业提供资本回报率、资本成本、利润率等面板数据，每年 1 月初更新（该页注明最近一次更新为 2026 年 1 月 9 日）。它的用法不是抄结论，而是给你一把尺子：把你要分析的公司的 ROIC 与它所在行业的资本成本放在一起，才知道这个回报是行业给的还是公司挣的。</p>

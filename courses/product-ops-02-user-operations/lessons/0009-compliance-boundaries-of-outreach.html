@@ -1,0 +1,202 @@
+<!-- lc-lesson v1 -->
+<h1>触达的合规边界：凭什么发、发多少、怎么退出</h1>
+<p class="lc-lede">合规不是法务在你上线前盖的一个章，而是三个具体问题：你凭什么给他发、你发了多少、他能不能痛快地让你停下。三个问题里任何一个答不上来，这条触达就不该发。</p>
+
+<p>这一讲不构成法律意见，也不替你的法务做判断。它要给你的是一套<strong>可执行的检查顺序</strong>：先问合法性基础，再问频次与必要性，最后问退出机制。按这个顺序走，你会发现自己省掉很多本来就不该发的消息。</p>
+
+<h2>一、第一个问题：凭什么发</h2>
+
+<p>触达的本质是「处理个人信息」＋「向你推送商业信息」，这两件事在法律上各有各的门槛。前者看<strong>合法性基础</strong>，后者看<strong>是否经你同意或请求</strong>。</p>
+
+<p>《中华人民共和国个人信息保护法》自 2021 年 11 月 1 日施行，<a href="http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html" target="_blank" rel="noopener">全文见中国人大网</a>。运营最需要熟悉的几条：</p>
+
+<dl>
+  <dt>第 13 条 · 合法性基础</dt>
+  <dd>处理个人信息要有依据：取得个人同意；为订立、履行合同所必需；履行法定职责或义务所必需；为应对突发公共卫生事件或紧急情况下保护生命健康、财产安全所必需；在合理范围内处理已公开信息等。<strong>「我们想发」不在其中。</strong></dd>
+
+  <dt>第 16 条 · 不得捆绑</dt>
+  <dd>不得以个人不同意处理或撤回同意为由，拒绝提供产品或服务——处理该信息属于提供产品所必需的除外。翻译成运营语言：<strong>「不同意收营销短信就不给用」是不成立的</strong>，除非这条短信本身就是服务的一部分（比如验证码、订单通知）。</dd>
+
+  <dt>第 17 条 · 告知</dt>
+  <dd>处理前要以显著方式、清晰易懂的语言告知处理目的、方式、种类、保存期限等。<strong>把告知塞在 30 页协议第 17 条里，不算「显著」。</strong></dd>
+
+  <dt>第 24 条 · 自动化决策与推送</dt>
+  <dd>通过自动化决策向个人推送信息、商业营销，应当同时提供<strong>不针对其个人特征的选项</strong>，或提供<strong>便捷的拒绝方式</strong>。这一条直接约束「猜你喜欢式」的个性化触达。</dd>
+
+  <dt>第 44–47 条 · 个人权利</dt>
+  <dd>知情、决定、查阅复制、更正补充、删除。第 47 条列了应当删除的情形，包括处理目的已实现或无法实现、停止提供服务、保存期限届满、撤回同意等。</dd>
+</dl>
+
+<p>营销信息另有一条：<strong><a href="https://www.gov.cn/guoqing/2021-10/29/content_5647620.htm" target="_blank" rel="noopener">《广告法》第 43 条</a></strong>规定，未经当事人同意或请求，不得以电子信息方式向其发送广告；以电子信息方式发送的，应当明示发送者的真实身份和联系方式，<strong>并向接收者提供拒绝继续接收的方式</strong>。这条是「退订入口」最直接的法定来源。</p>
+
+<p>还有一条容易被忽略：<strong><a href="https://tjca.miit.gov.cn/zwgk/zcwj/flfg/art/2020/art_20cf1a2e1b854924b5caa744c8045d1f.html" target="_blank" rel="noopener">《民法典》第 1033 条</a></strong>把「以电话、短信、即时通讯工具、电子邮件、传单等方式侵扰他人的私人生活安宁」列为侵害隐私权的行为。它意味着<strong>「我没同意但你也没明确拒绝」不是安全区</strong>——持续性打扰本身就可能构成侵权。</p>
+
+<h2>二、对照一下欧盟：反对权是绝对权</h2>
+
+<p>做跨境业务的同学会碰到 GDPR。<a href="https://gdpr-info.eu/art-21-gdpr/" target="_blank" rel="noopener">第 21 条</a>规定：数据主体有权随时反对基于直接营销的处理，<strong>且该反对必须无条件受理</strong>——你不需要评估「有没有正当理由」，收到就得停。条文还要求：首次沟通时就要明确提示这项权利，且提示要与其他信息显著区分。</p>
+
+<p>这一条值得抄进内部规范，因为它把「退订」从「客服流程」变成了「产品功能」：<strong>如果退订要靠人工处理、要等 3–7 个工作日，那在设计上就已经不合格了。</strong></p>
+
+<h2>三、第二个问题：发多少</h2>
+
+<p>法律不会给你一个「每周几条」的数字，但有两个方向的要求是明确的：<strong>目的限定与最小必要</strong>（只发与当初告知目的相关的信息）、<strong>不得侵扰私人生活安宁</strong>。所以频次控制的落点是「有没有超出用户合理预期」，而不是「有没有超某个数字」。</p>
+
+<p>运营侧能做的，是把频次从「各业务各自为政」变成<strong>中心化预算</strong>：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">机制</th><th scope="col">作用</th><th scope="col">没有它会怎样</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>统一触达台账</td>
+      <td>一个用户所有渠道的触达记录集中在一处</td>
+      <td>三个业务各发一条，用户一天收到三条，谁都以为自己是唯一一条</td>
+    </tr>
+    <tr>
+      <td>频次预算 + 优先级仲裁</td>
+      <td>单用户单周上限，命中多个活动时只发价值最高的一条</td>
+      <td>大促期间短信量翻倍，退订率同步翻倍</td>
+    </tr>
+    <tr>
+      <td>降频触发</td>
+      <td>连续多条未打开、关闭通知、投诉、卸载 → 自动降频或静默</td>
+      <td>用户已经在用脚投票，系统还在加码</td>
+    </tr>
+    <tr>
+      <td>时段规则</td>
+      <td>深夜与清晨不发营销类触达</td>
+      <td>「打扰安宁」最典型的形态，投诉高发</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>「骚扰」的判据，可以做成一张 5 条的检查表，每条都是「否」就说明这条触达有问题：</p>
+
+<ol>
+  <li>他<strong>明确同意过</strong>接收这类信息（且同意是可证明的）？</li>
+  <li>这条信息的<strong>内容与他当初同意的范围一致</strong>？</li>
+  <li>他能<strong>在触达载体里直接退订</strong>，不用登录、不用打电话？</li>
+  <li><strong>频次在他的合理预期内</strong>（和同类产品、和他之前收到的相比）？</li>
+  <li>如果他现在就问「你怎么知道我手机号」，你能<strong>说清来源</strong>？</li>
+</ol>
+
+<h2>四、第三个问题：怎么退出</h2>
+
+<p>退订是整套体系里最诚实的一块试金石。<strong>你有多想让用户留下，就会有多想把退订入口藏起来</strong>——而法律恰恰在这一处要求「便捷」。</p>
+
+<p>合格与不合格的差别很具体：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">环节</th><th scope="col">不合格的做法</th><th scope="col">合格的做法</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>入口位置</td>
+      <td>藏在设置第 5 层、需要先登录</td>
+      <td>短信/邮件正文内一键退订，站内消息内置退订</td>
+    </tr>
+    <tr>
+      <td>生效时间</td>
+      <td>「3–7 个工作日内处理」</td>
+      <td>即时或分钟级生效，并在下次触达前核验</td>
+    </tr>
+    <tr>
+      <td>范围</td>
+      <td>只能「全部退订」，退了连订单通知也没了</td>
+      <td>可按渠道/品类退订，保留服务类必要通知</td>
+    </tr>
+    <tr>
+      <td>撤回同意后的服务</td>
+      <td>降级、限权、提示「功能受限」</td>
+      <td>仅保留必需处理，其余正常使用</td>
+    </tr>
+    <tr>
+      <td>再次触达</td>
+      <td>换个业务主体继续发</td>
+      <td>退订在全域生效，静默期内不跨主体复用</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>最后一行值得强调：<strong>退订不该被「换个马甲」绕过</strong>。用另一个 App、另一个公众号、另一个短信通道继续发，在合规上是高风险行为，在体验上是把用户往投诉渠道推。国内有 12321 网络不良与垃圾信息举报受理中心这类公开举报入口，<a href="https://www.12321.cn/" target="_blank" rel="noopener">其站点</a>就是用户投诉垃圾短信/骚扰电话的通道之一——它也是你评估自身风险时的现实参照系。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 210" role="img" aria-labelledby="fig-outreach-gates">
+    <title id="fig-outreach-gates">一次触达要过四道闸：授权、范围、频次、退出</title>
+    <rect x="20" y="76" width="92" height="52" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="66" y="98" text-anchor="middle" fill="currentColor" font-size="11">① 授权</text>
+    <text x="66" y="116" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">同意可证明</text>
+
+    <rect x="132" y="76" width="92" height="52" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="178" y="98" text-anchor="middle" fill="currentColor" font-size="11">② 范围</text>
+    <text x="178" y="116" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">与告知一致</text>
+
+    <rect x="244" y="76" width="92" height="52" rx="8" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></rect>
+    <text x="290" y="98" text-anchor="middle" fill="currentColor" font-size="11">③ 频次</text>
+    <text x="290" y="116" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">预算内且不扰</text>
+
+    <rect x="356" y="76" width="92" height="52" rx="8" fill="currentColor" fill-opacity="0.1" class="lc-svg-accent"></rect>
+    <text x="402" y="98" text-anchor="middle" fill="currentColor" font-size="11">④ 退出</text>
+    <text x="402" y="116" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">一键且即时</text>
+
+    <path d="M112 102 L132 102" stroke="currentColor" stroke-width="1.3" marker-end="url(#og-arrow)"></path>
+    <path d="M224 102 L244 102" stroke="currentColor" stroke-width="1.3" marker-end="url(#og-arrow)"></path>
+    <path d="M336 102 L356 102" stroke="currentColor" stroke-width="1.3" marker-end="url(#og-arrow)"></path>
+
+    <text x="66" y="152" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">没有 → 不发</text>
+    <text x="178" y="152" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">超出 → 重做同意</text>
+    <text x="290" y="152" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">超限 → 排队或丢弃</text>
+    <text x="402" y="152" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">缺 → 整条不合规</text>
+    <defs>
+      <marker id="og-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>四道闸是串联的，不是并联的——任何一道不通，整条触达就不发。<strong>第四道闸（退出）最容易在上线后被慢慢做坏</strong>：先加一层确认页，再加一个「确定要退订吗」的挽留弹窗，最后变成要找客服。每加一层，都是在给自己攒投诉。</figcaption>
+</figure>
+
+<h2>五、一个合成案例：退订入口的「优化」</h2>
+
+<p><strong>（脱敏合成案例，非真实公司数据）</strong>某产品的短信退订原本是回复「TD」，后来因为「退订率太高」，产品侧把短信里的退订提示改小、并去掉关键词，改成「如需退订请登录 App-设置-消息中心-订阅管理-关闭」。三个月内短信投诉上升，平台侧也开始对该通道的发送质量提出警告。</p>
+
+<p>这个改动的思路很典型：<strong>把「用户不想收」当成「用户没找到」</strong>。它违反的正是第 24 条与《广告法》第 43 条要求的「便捷拒绝方式」，而且必然反噬——退订越难，投诉越多，通道质量越差，最后连正常用户都收不到。</p>
+
+<p>正确解法是反过来的：<strong>把退订做得更容易，然后把省下来的发送量投给真正想看的人</strong>。退订率短期上升是正常代价，长期看，留下来的名单打开率更高、投诉更低、通道更健康。</p>
+
+<h2>六、运营能落地的三件事</h2>
+
+<ol>
+  <li><strong>一张触达台账</strong>：谁、在什么时候、因为什么授权、通过哪个渠道、发了什么内容、退订方式是什么。没有台账，出事时你连「他什么时候同意的」都答不上来。</li>
+  <li><strong>一份最小化清单</strong>：列出你为了触达收集的每个字段，逐条问「没有它就不能发吗」。生日、地址、职业这类字段，多数触达用不上，收进来就是负债。</li>
+  <li><strong>一个升级路径</strong>：什么情况找法务（新渠道、新主体、跨境、敏感个人信息），什么情况运营自己判（频次、文案、退订入口）。把界限写下来，别每次都临时问。</li>
+</ol>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>「用户注册时勾选了《用户协议》，协议里包含『同意接收商业推广信息』。」仅凭这一条，能不能给该用户发营销短信？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>可以，协议已经包含了同意条款</li>
+      <li><b>不够：告知要显著、同意要单独且可证明，且要提供便捷拒绝方式</b></li>
+      <li>可以，只要短信里带上发送者身份和联系方式</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>把营销同意埋在协议里，通常不满足「显著方式、清晰易懂」的告知要求，也难以证明是单独、自愿作出的同意；此外《广告法》第 43 条还要求提供拒绝继续接收的方式。只带身份和联系方式是发送广告的必要条件之一，不是充分条件——没有可证明的同意与可用的退订，仍然不合规。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>到这里，动作层面的东西都齐了：分群、激活、留存、召回、旅程、访谈、激励、KOC、合规。最后一讲把它们收进一张周报：怎么用一页纸说清「这周我们发现了什么、决定了什么」。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="http://www.npc.gov.cn/npc/c2/c30834/202108/t20210820_313088.html" target="_blank" rel="noopener">《中华人民共和国个人信息保护法》全文（中国人大网）</a>；
+  <a href="https://gdpr-info.eu/art-21-gdpr/" target="_blank" rel="noopener">GDPR 第 21 条 · 反对权（gdpr-info.eu）</a>；
+  <a href="https://www.12321.cn/" target="_blank" rel="noopener">12321 网络不良与垃圾信息举报受理中心</a>。
+  （法条以官方公布文本为准；本讲内容不构成法律意见。）
+  <strong>课程内：</strong><a href="../lessons/0008-high-value-users-and-koc.html">第 8 讲 · 高价值用户与 KOC</a> ·
+  <a href="../lessons/0010-weekly-review-and-retro.html">第 10 讲 · 周报与复盘</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a>
+</p>

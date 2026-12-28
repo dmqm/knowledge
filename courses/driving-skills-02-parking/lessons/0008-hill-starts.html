@@ -1,0 +1,129 @@
+<!-- lc-lesson v1 -->
+<h1>坡道起步与溜车控制</h1>
+<p class="lc-lede">坡道起步的核心不是「油门给大一点」，而是在驱动力超过重力沿坡分量之前，让车有一个可靠的支点。手刹、脚刹、自动驻车，本质都是这个支点。</p>
+
+<h2>一、闸机前的那半米</h2>
+
+<p>脱敏合成案例：一位司机在地库出口的坡道上排队，前车走远后他松刹车准备跟上去。车没有立刻前进，而是先往后溜了半米，后车按了一声长喇叭。他赶紧踩油门，车又窜了一下，差点追上前车。整个过程不到三秒，但他说「比开高速还紧张」。</p>
+
+<p>坡道起步的物理很简单：车受到一个沿坡向下的重力分量，大小与坡度成正比。你要让车前进，驱动力必须超过这个向下的分量；在驱动力建立之前，必须有一个制动源把车按住。松刹车太早、驱动力还没建立，车就后溜；油门给太猛、驱动力突然超过阻力，车就窜。平稳起步，就是把「按住—建立—释放」这三步做出顺序。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-hill-forces">
+    <title id="fig-hill-forces">坡道上重力分量、驱动力与制动力的关系</title>
+    <path d="M80 240 L600 120" stroke="currentColor" stroke-opacity="0.45" stroke-width="3"></path>
+    <rect x="280" y="150" width="90" height="46" rx="9" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-opacity="0.55" transform="rotate(-13 325 173)"></rect>
+
+    <line x1="320" y1="178" x2="320" y2="82" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" marker-end="url(#hill-arrow)"></line>
+    <text x="332" y="90" font-size="12" fill="currentColor">驱动力</text>
+
+    <line x1="320" y1="178" x2="320" y2="260" stroke="currentColor" stroke-opacity="0.45" stroke-width="2" marker-end="url(#hill-arrow)"></line>
+    <text x="332" y="258" font-size="12" fill="currentColor">重力</text>
+
+    <line x1="320" y1="178" x2="246" y2="196" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" marker-end="url(#hill-arrow)"></line>
+    <text x="196" y="212" font-size="12" fill="currentColor">沿坡下滑分量</text>
+
+    <line x1="320" y1="178" x2="380" y2="164" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" marker-end="url(#hill-arrow)"></line>
+    <text x="390" y="160" font-size="12" fill="currentColor">制动力</text>
+
+    <defs>
+      <marker id="hill-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>车在坡上同时受重力、沿坡下滑分量、驱动力和制动力。起步时先有制动力按住车，再建立驱动力；当驱动力超过下滑分量，释放制动力，车才前进。<b>结论：</b>后溜不是油门不够大，而是制动力释放得太早。误读是「多给油就不会溜」，结果车窜出去。</figcaption>
+</figure>
+
+<h2>二、三种支点，三种做法</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">方式</th>
+      <th scope="col">适合</th>
+      <th scope="col">步骤</th>
+      <th scope="col">风险</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>手刹起步</td><td>手动挡、陡坡</td><td>拉手刹，半联动，车头微抬，松手刹</td><td>松早了后溜，松晚了熄火</td></tr>
+    <tr><td>脚刹起步</td><td>自动挡、缓坡</td><td>踩住刹车，挂 D 挡，轻给油，松刹车</td><td>松刹车太快，驱动力未建立</td></tr>
+    <tr><td>自动驻车</td><td>带 Auto Hold 的车</td><td>停稳后自动保持，轻给油自动释放</td><td>依赖系统，仍需确认释放</td></tr>
+    <tr><td>坡道辅助</td><td>多数新车</td><td>松刹车后短暂保持制动</td><td>保持时间有限，别慢慢磨</td></tr>
+  </tbody>
+</table>
+
+<p>手动挡的手刹起步可以拆成四拍：拉紧手刹；踩离合挂一挡；慢抬离合到半联动，感觉车头微微抬起、车身有向前绷的力；这时再缓慢松手刹，同时轻给油。关键是第四拍：手刹松开之前，驱动力已经建立；手刹松开之后，车不会后溜，也不会因为离合抬太快而熄火。找半联动需要练，最好在空地坡道上重复十几次，形成脚感。</p>
+
+<p>自动挡的脚刹起步更简单：踩住刹车，挂 D 挡，轻踩油门，感觉到车有向前的力，再松刹车。难点在于「轻」：油门太轻，驱动力不够，松刹车就后溜；油门太重，车会窜。缓坡上可以只靠怠速蠕行，松刹车后车自己会走；陡坡上需要先给一点油，再松刹车。不同车型的怠速蠕行强度不同，换车后先在安全坡道上试一次。</p>
+
+<p>坡度越大，需要的驱动力越大，后溜也越快。地库坡道、山区道路、桥梁引道是三个典型的陡坡场景；满载、后备箱压重、拖挂还会进一步增加沿坡下滑的分量。开重载车或拖挂车时，坡道起步要预留更大的驱动力和更长的半联动时间，不要用空车的感觉去操作。如果坡度太陡、自己没把握，宁可在坡底等前车走远，或者换一条平缓的路线。</p>
+
+<p>手动挡的半联动会磨损离合器。频繁在陡坡上长时间半联动，离合器片温度会升高，出现异味甚至打滑。正确做法是半联动只维持建立驱动力所需的最短时间，车一动就完全松开离合；不要用半联动把车「吊」在坡上等前车。等前车时踩住刹车或拉手刹，把脚从离合上拿开。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-hill-start-timeline">
+    <title id="fig-hill-start-timeline">手刹起步与自动驻车起步的时间顺序</title>
+    <line x1="70" y1="120" x2="620" y2="120" stroke="currentColor" stroke-opacity="0.35" stroke-width="3"></line>
+
+    <circle cx="130" cy="120" r="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55"></circle>
+    <circle cx="290" cy="120" r="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55"></circle>
+    <circle cx="450" cy="120" r="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55"></circle>
+    <circle cx="580" cy="120" r="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55"></circle>
+
+    <text x="130" y="92" text-anchor="middle" font-size="12" fill="currentColor">拉住</text>
+    <text x="290" y="92" text-anchor="middle" font-size="12" fill="currentColor">半联动</text>
+    <text x="450" y="92" text-anchor="middle" font-size="12" fill="currentColor">松手刹</text>
+    <text x="580" y="92" text-anchor="middle" font-size="12" fill="currentColor">给油走</text>
+
+    <text x="130" y="164" text-anchor="middle" font-size="11" fill="currentColor">制动力保持</text>
+    <text x="290" y="164" text-anchor="middle" font-size="11" fill="currentColor">驱动力建立</text>
+    <text x="450" y="164" text-anchor="middle" font-size="11" fill="currentColor">支点解除</text>
+    <text x="580" y="164" text-anchor="middle" font-size="11" fill="currentColor">平稳前进</text>
+
+    <text x="340" y="232" text-anchor="middle" font-size="12" fill="currentColor">顺序不能反：先建立驱动力，再解除支点</text>
+
+    <defs>
+      <marker id="timeline-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>四个节点是起步的四个阶段：制动保持、驱动力建立、解除支点、平稳前进。自动驻车把前两步交给系统，但顺序不变。<b>结论：</b>后溜的根因是「支点解除」早于「驱动力建立」。误读是把手刹松开当成起步的开始。</figcaption>
+</figure>
+
+<p>自动驻车和坡道辅助降低了难度，但不能完全依赖。自动驻车需要车辆停稳才会介入，低速蠕行时可能不触发；坡道辅助的保持时间通常只有一两秒，超过这个时间车还是会后溜。第一次开带这些功能的车，找一段安全坡道试一次，感受它什么时候释放、释放后车会不会后溜。不要在不熟悉的情况下直接上陡坡。</p>
+
+<h2>三、后溜了怎么办</h2>
+
+<p>如果起步时车开始后溜，第一反应是踩住刹车，把车停住，而不是猛踩油门试图冲上去。后溜时猛给油，车可能先往后滑再突然向前窜，前后都有车时非常危险。停住之后，重新拉手刹或踩住刹车，回到第一步，把驱动力建立得更充分再释放支点。</p>
+
+<p>如果后溜距离很短、后方没有车，也可以顺势停住，重新起步。不要因为「后面有车按喇叭」就慌张操作；后车按喇叭是在提醒你，不是在催你冒险。稳住，按顺序重来，比一次冲上去安全得多。</p>
+
+<h2>四、怎么练坡道起步</h2>
+
+<p>找一段车流少、视线好的缓坡，最好是有路肩或空地的支路，而不是地库出口的闸机前。练习顺序是：先在缓坡上停稳，拉手刹，挂一挡，慢抬离合到半联动，感受车头微抬；然后松手刹、轻给油，让车平稳走起来；停稳，重复十次。十次里如果有三次后溜或熄火，不要急着上陡坡，先把缓坡练到十次九稳。</p>
+
+<p>自动挡车练习的重点是「油门与刹车的交接」：踩住刹车，挂 D 挡，轻踩油门到车有向前的力，再缓慢松刹车；感觉车要后溜时，立刻踩回刹车，重新来。带自动驻车的车，先确认系统在坡道上确实保持了制动，再轻给油，感受它释放的时机。不同车型的释放逻辑不同，有的很渐近，有的很突然，第一次一定要在安全场地试。</p>
+
+<p>练完之后，再回到真实地库。第一次上陡坡时，让前车走远一点，给自己留出足够的起步空间；如果后面有车，提前打手势让对方稍等。真实地库的坡道往往比练习场地更陡、更窄，还可能有人在坡道上走动，心理压力会放大动作变形。多练几次，把「按住—建立—释放」变成不需要想的顺序，坡道就不再可怕。</p>
+
+<aside class="lc-note"><b>一句话：</b>坡道起步的顺序是「先按住、再建立、后释放」；后溜就停住重来，不要用大油门硬冲。把顺序练成肌肉记忆，坡道就只是一段普通的路。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>坡道起步时车往后溜，最正确的第一反应是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>猛踩油门冲上去</li>
+      <li><b>踩住刹车把车停住</b></li>
+      <li>立刻松开手刹</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>后溜说明驱动力还没建立，先踩刹车停住，再按顺序重来。猛踩油门会让车先滑后窜；松手刹会失去支点，后溜更快。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》General rules（103–158）与 Using the road（159–203），关于坡道、起步与车辆控制的基础规则：<a href="https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158">gov.uk — The Highway Code: General rules</a>。坡道起步的具体操作以车辆说明书为准。</p>
+
+<p>下一讲是前后夹击的出库：前后都有车时，该前进出库还是倒车出库，以及怎么判断开门空间。有不清楚的地方，回到对话里问你的老师。</p>

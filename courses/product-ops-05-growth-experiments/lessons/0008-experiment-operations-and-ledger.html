@@ -1,0 +1,195 @@
+<!-- lc-lesson v1 -->
+<h1>实验运营：台账、排期与不甩锅的复盘</h1>
+<p class="lc-lede">会设计一个实验，和能让一个团队每周稳定跑十个实验，是两种能力。后者靠的不是统计学，是台账、排期和冲突规则——这一讲讲这套「流水线」怎么搭。</p>
+
+<p>先看一个<strong>脱敏合成案例</strong>。某周，增长组在结算页加了一个「限时优惠」浮层，商品组同时把结算页的推荐位从三个改成六个。两个实验各占 50% 流量，都跑了一周。结果：增长组报「转化提升 4%」，商品组报「客单价提升 6%」。但没有人能说清，这 4% 里有多少是推荐位带来的，那 6% 里又有多少是被浮层挤出来的。</p>
+
+<p>这不是谁不专业，而是<strong>两个实验在同一个页面上互相污染</strong>。单次实验的设计再严谨，只要流水线没有排期与隔离规则，结论就会在交叉处失效。这一讲解决三件事：冲突怎么防、台账怎么记、复盘怎么沉淀成资产。</p>
+
+<h2>一、冲突的四种来源</h2>
+
+<p>实验之间的冲突不是随机的，它集中出现在四个地方。认出类型，解法就清楚了。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">冲突类型</th><th scope="col">表现</th><th scope="col">后果</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>同界面叠加</td><td>两个实验改同一个页面/同一个按钮</td><td>用户看到的是组合版本，效果无法归因到单个改动</td></tr>
+    <tr><td>同人群分流</td><td>同一批用户被同时分进多个实验</td><td>组间不再可比，指标互相干扰</td></tr>
+    <tr><td>样本争抢</td><td>小流量产品，几个实验各占 50%</td><td>每个实验的样本都不足，全部测不出</td></tr>
+    <tr><td>指标对冲</td><td>A 实验提转化、B 实验提客单价，机制上互相抵消</td><td>单看都「有效」，合起来业务没变</td></tr>
+  </tbody>
+</table>
+
+<p>第四类最隐蔽：两个实验各自的主指标都在涨，但一个靠放低门槛（转化↑、客单价↓），一个靠提高门槛（客单价↑、转化↓），合并之后互相抵消，业务原地踏步。<strong>只看各自的主指标，永远发现不了这件事；必须看同一套护栏指标。</strong></p>
+
+<h2>二、隔离：实验层与互斥域</h2>
+
+<p>成熟团队用「层」（layer）来组织实验：把互不影响的模块分到不同的层，<strong>层与层之间可以重叠人群，层内互斥</strong>。比如「搜索排序」和「支付流程」互不影响，可以同层外并行；「结算页浮层」和「结算页推荐位」改同一块界面，必须放同一层、串行跑。</p>
+
+<pre>分层原则（按影响面从大到小）：
+1. 基础层：影响全站的改动（导航、登录、定价）→ 独占，串行
+2. 模块层：单一页面/流程的改动 → 同模块互斥，跨模块可并行
+3. 文案层：不影响流程的文案/图片 → 可并行，但要防同一位置冲突
+
+判断两个实验能否并行，只问一句：
+「一个用户同时看到两个改动时，我还能把效果分开吗？」
+答不上来 → 串行。</pre>
+
+<p>小流量产品还有一条硬约束：<strong>同时运行的实验数量 × 每个实验的分流比例 ≤ 可用流量</strong>。如果每天只有 2,000 个新用户，同时跑三个各占 50% 的实验，每个实验的每组每天不到 350 人——按第 4 讲的样本量公式，多半什么都测不出来。<strong>小流量团队的正确策略是「少而狠」：一次一个实验，改动做大，观察期拉长。</strong></p>
+
+<h2>三、排期：先基础后优化</h2>
+
+<p>排期不是先到先得，而是按「依赖关系 + 影响面」排。三条实用规则：</p>
+
+<ol>
+  <li><strong>先跑基础层，再跑优化层。</strong> 定价、注册流程、导航这类改动会改变所有下游指标；如果先跑按钮颜色，等基础层上线后，颜色实验的结论就作废了。</li>
+  <li><strong>同一页面同一时间只跑一个实验。</strong> 需要同时验证多个改动时，用多变量实验（一次测组合），而不是开多个互斥不清的实验。</li>
+  <li><strong>给分析留出档期。</strong> 实验下线不等于结束，还要等数据成熟、做分析、开评审。排期表上只排「上线」，团队会同时堆十个待分析的实验，结论全部积压。</li>
+</ol>
+
+<p>还有一个常被忽略的资源：<strong>工程与设计的人力</strong>。实验的瓶颈通常在「谁能改代码、谁能出素材」，而不是流量。排期表如果不含人力列，就会排出「十个人同时等一个前端」的假计划。</p>
+
+<h2>四、台账：一张表管住所有实验</h2>
+
+<p>台账（experiment ledger）是实验运营的中枢。它同时承担四个功能：排期依据、冲突检查、结论档案、复盘素材。字段不用多，但每个都要能回答一个具体问题。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">字段</th><th scope="col">回答的问题</th><th scope="col">填写要求</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>实验 ID</td><td>怎么找到它</td><td>唯一、可检索，如 EXP-2026-014</td></tr>
+    <tr><td>名称与一句话假设</td><td>它想证明什么</td><td>含方向、人群、幅度、放弃条件</td></tr>
+    <tr><td>负责人</td><td>谁对它负责</td><td>一个名字，不是团队名</td></tr>
+    <tr><td>影响面</td><td>会碰到哪些页面/流程</td><td>用于冲突检查，必须具体到界面</td></tr>
+    <tr><td>人群与分流</td><td>谁进来、比例多少</td><td>与指标单位一致（回链第 3 讲）</td></tr>
+    <tr><td>主指标与护栏</td><td>怎么判定成败</td><td>主指标唯一，护栏含阈值</td></tr>
+    <tr><td>样本量与起止</td><td>跑多久</td><td>含预计结束日与分析日</td></tr>
+    <tr><td>状态</td><td>现在到哪一步</td><td>见下方状态机</td></tr>
+    <tr><td>结果与效应量</td><td>差了多少</td><td>中心值 + 区间，不只写 p 值</td></tr>
+    <tr><td>结论与决策</td><td>采纳/放弃/不确定</td><td>三态之一，附决策人</td></tr>
+    <tr><td>适用边界</td><td>结论在什么条件下成立</td><td>人群、版本、季节、渠道</td></tr>
+    <tr><td>关联资产</td><td>设计稿、SQL、看板链接</td><td>让下一个人能复现</td></tr>
+  </tbody>
+</table>
+
+<p>最后两个字段是台账与「项目清单」的分水岭。<strong>没有「适用边界」的结论会被到处乱套用</strong>：一个在安卓新客上有效的改动，被复制到 iOS 老客，然后失效，团队开始怀疑「实验没用」。没有「关联资产」，三个月后没人能复现当时的算法。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 220" role="img" aria-labelledby="fig-ledger-state">
+    <title id="fig-ledger-state">实验状态机：从草稿到归档，异常可随时终止</title>
+    <rect x="8" y="70" width="72" height="40" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="44" y="95" text-anchor="middle" fill="currentColor" font-size="10">草稿</text>
+
+    <rect x="102" y="70" width="72" height="40" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="138" y="95" text-anchor="middle" fill="currentColor" font-size="10">评审</text>
+
+    <rect x="196" y="70" width="72" height="40" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="232" y="95" text-anchor="middle" fill="currentColor" font-size="10">运行中</text>
+
+    <rect x="290" y="70" width="72" height="40" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="326" y="95" text-anchor="middle" fill="currentColor" font-size="10">分析</text>
+
+    <rect x="384" y="70" width="72" height="40" rx="6" fill="currentColor" class="lc-svg-accent" fill-opacity="0.12" stroke="currentColor"></rect>
+    <text x="420" y="95" text-anchor="middle" fill="currentColor" font-size="10">已决策</text>
+
+    <path d="M82 90 L100 90" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M176 90 L194 90" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M270 90 L288 90" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M364 90 L382 90" stroke="currentColor" stroke-opacity="0.5"></path>
+
+    <path d="M232 112 L232 150" stroke="currentColor" class="lc-svg-danger" stroke-opacity="0.7" stroke-dasharray="3 3"></path>
+    <rect x="180" y="150" width="104" height="34" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="232" y="171" text-anchor="middle" fill="currentColor" font-size="10">异常终止</text>
+    <text x="252" y="130" fill="currentColor" font-size="9" class="lc-svg-muted">护栏恶化 / SRM</text>
+
+    <text x="8" y="30" fill="currentColor" font-size="10" class="lc-svg-muted">每一步都要在台账留下时间戳；「已决策」之后仍可回到评审开启下一轮</text>
+    <text x="8" y="52" fill="currentColor" font-size="10" class="lc-svg-muted">没有「已取消」这一态：取消的实验也要归档，否则会重复踩坑</text>
+  </svg>
+  <figcaption><b>怎么读：</b>实验在流水线上的位置只有这几种。注意那条红色虚线：终止也是一个正式状态，需要记录原因——「为什么停」往往比「为什么赢」更有信息量。</figcaption>
+</figure>
+
+<h2>五、评审：十五分钟三个问题</h2>
+
+<p>实验上线前需要一次短评审，把可以提前避免的问题挡在门外。不需要复杂的会议，三个问题就够：</p>
+
+<ol>
+  <li><strong>假设可证伪吗？</strong> 能不能说出「什么结果让我放弃」？说不出来，退回重写（回链第 3 讲）。</li>
+  <li><strong>指标锁定了吗？</strong> 主指标是否唯一、口径卡是否存在、护栏阈值是否写死？现场改指标的实验，一律不批。</li>
+  <li><strong>冲突检查过了吗？</strong> 同一影响面上有没有正在跑的实验？分流加起来是否超过可用流量？</li>
+</ol>
+
+<p>评审的价值不在于「把关」，而在于<strong>把隐性约定变成显性记录</strong>。三个问题问完，实验设计单和台账就自动补全了。</p>
+
+<h2>六、复盘：把实验变成可复用的判断</h2>
+
+<p>实验结束后，产出一张「结论卡片」，四个部分：</p>
+
+<pre>结论：改了什么，对谁，主指标变化多少（含区间），护栏是否恶化
+证据强度：样本是否符合计划、有无 SRM、观察期是否完整、有无新奇效应迹象
+适用边界：人群、版本、渠道、季节；哪些条件变了结论可能失效
+下一步：采纳 / 放弃 / 不确定（需要更大样本或换个设计），以及谁在什么时候做</pre>
+
+<p>「证据强度」这一栏是很多团队缺的。同样是「提升 3%」，一个是样本达标、跑满四周、无 SRM；另一个是中途停、样本只到计划的 40%。<strong>两个结论应该被不同对待，但台账里往往只写一个百分数。</strong></p>
+
+<p>还有一条容易被忽略的纪律：<strong>失败实验必须记录，而且要和成功的一样详细。</strong> 只记成功的台账，会制造双重偏差：一是幸存者偏差（回链第 5 讲），团队以为自己命中率很高；二是重复劳动，同一个想法换个名字再试一次。公开案例：HBR 2017 那篇文章提到，Microsoft 约三分之一的实验有效、三分之一无差异、三分之一让指标变差——<strong>如果只归档成功的那三分之一，你对「什么有效」的判断会系统性偏乐观。</strong></p>
+
+<h2>七、三种常见的「实验运营病」</h2>
+
+<dl>
+  <dt>把实验数量当 KPI</dt>
+  <dd>「本季度跑满 100 个实验」会催生一批没有假设、没有护栏、只为凑数的实验。数量是结果，不是目标；该考核的是「有多少结论被采纳并产生可验证的影响」。</dd>
+  <dt>只归档成功</dt>
+  <dd>见上。台账的价值一半来自失败记录，因为它们告诉你「这条路走不通」，而这条信息只能靠积累。</dd>
+  <dt>结论不写边界</dt>
+  <dd>「这个改动有效」被当成普适真理，复制到不适用的人群后失效。写清边界不是免责，是让结论可被正确复用。</dd>
+</dl>
+
+<p>最后补一句组织层面的现实：<strong>实验台账要有人维护，否则它会在两个月内变成一张没人更新的表。</strong> 通常的做法是设一个「实验运营」角色（可以是兼职），负责排期冲突检查、台账完整性、每月一次的结论汇总。这个角色不需要会统计，需要的是较真。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>两个实验分别改结算页的浮层和推荐位，能否同时跑？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>可以，只要分流比例都是 50%</li>
+      <li><b>不能，同一界面的改动应串行，否则效果无法分离</b></li>
+      <li>可以，只要主指标不同</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>同一界面上的两个改动会组合成用户实际看到的版本，效果互相污染。主指标不同也不能解决——浮层会影响推荐位的曝光，推荐位也会影响浮层的注意力。正确做法是串行，或用多变量实验一次测组合。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>台账里「适用边界」这一栏，最重要的作用是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>让结论看起来更严谨</li>
+      <li><b>防止结论被复制到不适用的场景后失效</b></li>
+      <li>方便年底统计实验数量</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>实验结论几乎总是有条件的：人群、版本、渠道、季节。不写边界，下一个人就会把它当普适规律套用，失效后团队会误以为「实验不可信」，而不是「用错了地方」。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>为什么失败实验也要详细归档？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>为了证明团队很努力</li>
+      <li><b>避免重复踩坑，并校准对「什么有效」的判断</b></li>
+      <li>因为失败实验的样本量通常更大</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>失败记录回答的是「这条路走不通」，它能防止同一个想法换个名字再试，也能避免团队高估命中率（只记成功会造成幸存者偏差）。归档时同样要写清边界与证据强度。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>实验跑起来之后，团队每天看的还是看板。看板怎么分层、异常怎么报、报表凭什么可信——下一讲。</p>
+
+<p><strong>推荐资料：</strong><a href="https://hbr.org/2017/09/the-surprising-power-of-online-experiments" target="_blank" rel="noopener">Kohavi &amp; Thomke, “The Surprising Power of Online Experiments”, HBR, 2017-09</a>（大规模实验组织的运行方式与「三分之一有效」的命中率，支撑「失败也要归档」）；<a href="https://experimentguide.com/" target="_blank" rel="noopener">Experiment Guide</a>（Kohavi 等著《Trustworthy Online Controlled Experiments》的配套站点，含术语、常见问题与被推翻的观察性结论清单）。相关：<a href="../lessons/0003-hypothesis-and-experiment-design.html">第 3 讲 · 实验设计</a> · <a href="../lessons/0009-dashboards-and-reporting.html">第 9 讲 · 看板</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>

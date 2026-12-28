@@ -1,0 +1,163 @@
+<!-- lc-lesson v1 -->
+<h1>分发：内容要先「被找到」，才谈「被喜欢」</h1>
+<p class="lc-lede">这一讲解决一个问题：一篇内容发出去没有量，到底是内容不行、还是根本没进入候选？分发的第一步不是排序，是召回——没被召回的内容，连被比较的资格都没有。</p>
+
+<p>很多运营把「分发」理解成「推荐算法」，于是所有问题都变成「能不能找算法同学加权」。但分发是一条<strong>多段漏斗</strong>：召回从全库里筛出候选，排序给候选打分，重排决定最终以什么顺序、什么组合展示。每一段的失败方式不同，运营能动的杠杆也不同。分不清段位，改标题只是碰运气。</p>
+
+<h2>一、三段漏斗：召回、排序、重排</h2>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 480 250" role="img" aria-labelledby="fig-dist-funnel">
+    <title id="fig-dist-funnel">内容分发逐层收窄的漏斗：召回、粗排、精排、重排</title>
+    <rect x="30" y="26" width="420" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="240" y="48" text-anchor="middle" fill="currentColor" font-size="12">全库内容：百万级，绝大多数永远不会被这次请求看到</text>
+
+    <rect x="70" y="76" width="340" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="240" y="98" text-anchor="middle" fill="currentColor" font-size="12">召回：千级候选（关键词、向量、协同、地域、规则）</text>
+
+    <rect x="110" y="126" width="260" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="240" y="148" text-anchor="middle" fill="currentColor" font-size="12">粗排：百级（便宜模型先筛一轮）</text>
+
+    <rect x="150" y="176" width="180" height="34" rx="6" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="240" y="198" text-anchor="middle" fill="currentColor" font-size="12">精排：十级（精细打分）</text>
+
+    <text x="240" y="232" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">重排：去重、打散、多样性、频控、业务规则，决定最终露出的那几条</text>
+
+    <path d="M240 60 L240 70" stroke="currentColor" marker-end="url(#dist-arrow)"></path>
+    <path d="M240 110 L240 120" stroke="currentColor" marker-end="url(#dist-arrow)"></path>
+    <path d="M240 160 L240 170" stroke="currentColor" marker-end="url(#dist-arrow)"></path>
+
+    <defs>
+      <marker id="dist-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>越往上，候选越多、判断越粗；越往下，候选越少、判断越细。<strong>内容「没量」可能卡在任何一层</strong>：没进召回、粗排被筛掉、精排分数低、重排被去重或频控压掉。四层的修法完全不同。</figcaption>
+</figure>
+
+<dl>
+  <dt>召回</dt>
+  <dd>从全库中找出「可能相关」的候选集。常见通道有关键词检索、向量相似、协同过滤、地域 / 时间规则、关注关系。召回的目标是<strong>不漏</strong>，不是精准。</dd>
+
+  <dt>排序</dt>
+  <dd>给候选打分并排序。工业界通常再分粗排与精排：粗排用便宜模型从千级筛到百级，精排用复杂模型精算。排序的目标是<strong>排得准</strong>。</dd>
+
+  <dt>重排</dt>
+  <dd>在精排结果上做最后一轮调整：去重、打散、多样性、频控、置顶、业务规则。它管的不是「哪条最好」，而是「这一屏整体好不好看」。</dd>
+</dl>
+
+<h2>二、公开案例：两段式架构长什么样</h2>
+
+<p><strong>公开案例（附链接）：</strong>美团技术团队在一篇面向程序员的排序系统文章里写得很清楚：典型的信息检索分为索引阶段与查询阶段；查询阶段先「召回」，再交给 TopN Retriever 粗排，粗排后的前 N 个文档交给 Reranker 精排；这种「召回、粗排、精排」的架构最初由 Google 提出，也被称为 Two-Phase Scheme。<a href="https://tech.meituan.com/2018/12/20/head-in-l2r.html" target="_blank" rel="noopener">美团技术团队 · 深入浅出排序学习</a></p>
+
+<p>另一篇文章补充了重排的位置：美团搜索的排序分为粗排、精排、重排和混排层；粗排位于召回和精排之间，要从千级别的候选里筛出百级别送给精排；重排层则「使用小模型和各种机制对精排后的结果进行调序」。<a href="https://tech.meituan.com/2022/08/11/Coarse-Ranking-Exploration-Practice.html" target="_blank" rel="noopener">美团技术团队 · 搜索粗排优化的探索与实践</a></p>
+
+<p>这两段公开描述值得运营记住两点。第一，<strong>层级的存在是为了平衡效果与成本</strong>，不是故意为难内容；每一层都在用更贵的方法处理更少的候选。第二，<strong>重排是「机制」而不是「分数」</strong>：一条内容精排分很高，仍可能因为同质、频控、多样性被压后。这就是为什么「我的内容质量明明更好」和「它没被展示」可以同时成立。</p>
+
+<h2>三、运营能动的三个杠杆</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">环节</th><th scope="col">运营能做什么</th><th scope="col">看什么指标</th><th scope="col">不要做什么</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>召回</td>
+      <td>补齐标题里的同义表达、标签与结构化字段、时效标记、站内搜索词覆盖</td>
+      <td>召回覆盖率、搜索零结果率、词簇命中率</td>
+      <td>堆砌无关关键词；同一内容重复铺量</td>
+    </tr>
+    <tr>
+      <td>排序</td>
+      <td>提升点击后的真实消费（读完、收藏），让信号变好</td>
+      <td>CTR、读完率、负反馈率</td>
+      <td>用标题党骗点击；买互动</td>
+    </tr>
+    <tr>
+      <td>重排</td>
+      <td>申请栏目位、专题位；配合频控与多样性规则；冷启动期争取人工推荐</td>
+      <td>首屏占比、同质曝光率、频次分布</td>
+      <td>买榜、刷热搜、操纵排序</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>三个杠杆里，召回是最被低估的。运营常把精力放在标题的「吸引力」上，却忽略标题的「可检索性」：用户搜「发票抬头」，你的标题写「开票信息维护」，语义一样，召回通道却可能完全对不上。补同义词、补结构化字段，往往比改一个更抓眼的标题更能带来量。</p>
+
+<p>排序这一端，运营唯一正当的杠杆是<strong>让真实消费信号变好</strong>：开头接住承诺、结构清楚、有可执行结论。所有「骗点击」的手段，在排序系统里都会以负反馈和低读完的形式反噬，只是有延迟。</p>
+
+<p>重排这一端，运营能做的是「争取位置」与「配合规则」：栏目位、专题页、人工推荐位都是运营资源；而频控、去重、多样性是产品规则，运营应该理解它们，而不是绕过它们。</p>
+
+<h2>四、为什么标题党在系统里活不久</h2>
+
+<p>用一个示意公式把机制说清楚（注意：这是为了讲逻辑，不是任何平台的真实排序公式）：</p>
+
+<pre>内容健康分 ≈ CTR × 读完率 − 负反馈率
+（示意公式；真实系统会用多目标、归一化与平滑，不要拿它去反推平台算法）</pre>
+
+<p>标题党能把 CTR 推高，但会把读完率拉低、负反馈率拉高。短期看，第一项赢了；中期看，乘出来的健康分下降，排序位置随之下滑。更关键的是，<strong>负反馈是有记忆的</strong>：同一作者、同一类标题反复触发负反馈，系统会降低对整个来源的信任，这种惩罚会波及后续内容。</p>
+
+<p>这也解释了为什么「爆款方法论」经常失效：它优化的是第一项，而系统的评价是多目标的。运营真正该追的，是<strong>「点进来的人觉得值」</strong>，而不是「更多人点进来」。</p>
+
+<h2>五、治理边界：分发不是想怎么排就怎么排</h2>
+
+<p>分发涉及公共利益，所以有明确的合规边界。《互联网信息服务算法推荐管理规定》里有几条与内容运营直接相关：</p>
+
+<ul>
+  <li><strong>第十二条</strong>：鼓励综合运用内容去重、打散干预等策略，并优化检索、排序、选择、推送、展示等规则的透明度和可解释性。</li>
+  <li><strong>第十四条</strong>：不得利用算法虚假注册账号、非法交易账号、操纵用户账号，或者虚假点赞、评论、转发，不得操纵榜单或者检索结果排序、控制热搜或者精选。</li>
+  <li><strong>第十六条、第十七条</strong>：应以显著方式告知用户提供算法推荐服务的情况，公示基本原理、目的意图与主要运行机制；并向用户提供不针对个人特征的选项，或便捷的关闭选项，以及选择或删除个人特征标签的功能。</li>
+</ul>
+
+<p><a href="https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm" target="_blank" rel="noopener">中央网信办 · 互联网信息服务算法推荐管理规定</a></p>
+
+<p>对运营的含义很直接：<strong>「买榜」「刷热搜」「刷互动」不是灰色技巧，而是明确被禁止的行为</strong>；同时，产品要给用户关闭个性化推荐、管理标签的入口，运营不能把「关不掉」当成留存手段。合规不是法务一个部门的事，它约束的正是分发设计本身。</p>
+
+<h2>六、合成案例：一篇内容「没量」的三层排查</h2>
+
+<p><strong>（脱敏合成案例，非真实公司数据）</strong>某母婴内容平台的一篇《断奶期怎么安排辅食》发布两周，阅读量只有同类的十分之一。作者认为是「内容不够好」，准备重写。</p>
+
+<p>按三层排查：召回层，站内搜索「断奶」能搜到，但搜「离乳」「转奶」搜不到，而这两个词占了该需求搜索量的一大部分；排序层，已曝光人群的读完率与同类持平，说明内容本身没问题，是曝光基数太小；重排层，这篇被归到「辅食」类目，而该类目当天有六篇同质内容，被去重规则压到列表末尾。结论：不是内容差，是<strong>召回词覆盖不足 + 类目同质</strong>。改法是补同义词与结构化字段，把它从「辅食」调到「断奶」类目，并在专题页给一个位置。</p>
+
+<p>如果一开始就重写，会得到一个「更好的、但仍然没量的」版本。排查顺序的价值就在这里：<strong>先确认有没有资格被看见，再谈好不好看。</strong></p>
+
+<h2>七、决策链：内容没量，按这个顺序查</h2>
+
+<ol>
+  <li><strong>它进候选了吗？</strong>用站内搜索、类目页、标签页各搜一遍；搜不到就是召回问题。</li>
+  <li><strong>它被展示过吗？</strong>看曝光量而不是阅读量；曝光为零，问题在召回或重排。</li>
+  <li><strong>曝光后点了吗？</strong>CTR 明显低于同类，问题在标题、封面与人群匹配。</li>
+  <li><strong>点了之后看完了吗？</strong>读完率低，问题在内容与标题的承诺是否一致。</li>
+  <li><strong>看完后有负反馈吗？</strong>负反馈率高，说明「匹配错了人」或「标题骗了人」。</li>
+  <li><strong>同屏还有谁？</strong>看它是否被同质内容去重、被频控压掉、被更强的候选挤下去。</li>
+</ol>
+
+<p>这六问对应四层漏斗，问完基本能定位到一段。定位之后再改，才叫运营；没定位就改，叫碰运气。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一条内容的曝光量正常、CTR 与同类持平，但读完率只有同类的一半，负反馈率偏高。最该先改什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>换一个更抓眼的标题，把 CTR 再拉高</li>
+      <li>申请更多推荐位，扩大曝光</li>
+      <li><b>让开头与正文兑现标题的承诺</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>曝光与 CTR 都正常，说明召回、排序入口和标题吸引力没问题；问题发生在点击之后——用户被标题吸引进来，却发现内容不是他要的，于是快速退出并给负反馈。再拉高 CTR 只会放大错配；扩曝光会把同一批失望放大。正确动作是对齐标题承诺与正文内容，或者在开头就承接读者的预期。若读完率正常而负反馈高，才更可能是「推荐给了错的人」，该查人群与场景。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>分发解决「有没有被看见」，下一讲把「看见之后发生了什么」拆成可计算的指标：曝光、点击、读完、互动、负反馈。口径一错，这一讲的所有判断都会跟着错。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="https://tech.meituan.com/2018/12/20/head-in-l2r.html" target="_blank" rel="noopener">美团技术团队 · 深入浅出排序学习</a>（召回、粗排、精排的两段式架构）·
+  <a href="https://tech.meituan.com/2022/08/11/Coarse-Ranking-Exploration-Practice.html" target="_blank" rel="noopener">美团技术团队 · 搜索粗排优化</a>（排序漏斗与重排的位置）·
+  <a href="https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm" target="_blank" rel="noopener">互联网信息服务算法推荐管理规定</a>（第十二、十四、十六、十七条）。
+  <strong>课程内：</strong><a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../lessons/0004-quality-standards-and-moderation.html">第 4 讲 · 质量与审核</a> ·
+  <a href="../lessons/0006-consumption-metrics.html">第 6 讲 · 消费指标</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

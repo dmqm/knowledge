@@ -1,0 +1,243 @@
+<!-- lc-lesson v1 -->
+<h1>社群与私域的数据度量：先把分母钉死</h1>
+<p class="lc-lede">这一讲解决一个问题：怎么用一组数字说明「这个社群/这套私域到底有没有用」，以及为什么同一个群，两个人能算出三倍的差距。</p>
+
+<p>先说一句可能让人不太舒服的话：社群与私域是运营里<strong>最容易把数字做漂亮</strong>的领域。因为它的分母几乎全部由你定义——什么算成员、什么算活跃、什么算流失、什么算这次触达带来的成交，全都可以调。调一次口径，报表就换一张脸。</p>
+
+<p>所以这一讲的重点不是「算」，是<strong>把口径写下来，并且不随便改</strong>。</p>
+
+<h2>六族指标：一张表看完</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">族</th><th scope="col">核心指标</th><th scope="col">计算式</th><th scope="col">最容易被动手脚的地方</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>规模</td>
+      <td>净增成员</td>
+      <td>期初 + 入群 − 退群</td>
+      <td>用累计入群数当规模</td>
+    </tr>
+    <tr>
+      <td>活跃</td>
+      <td>发言人数占比</td>
+      <td>周期内发言 ≥1 次人数 ÷ 期末成员数</td>
+      <td>把表情、接龙、系统消息算成发言</td>
+    </tr>
+    <tr>
+      <td>留存</td>
+      <td>30 日留存</td>
+      <td>第 30 天仍活跃的同期入群人数 ÷ 同期入群人数</td>
+      <td>分母用「当前成员数」</td>
+    </tr>
+    <tr>
+      <td>转化</td>
+      <td>触达转化率</td>
+      <td>窗口内成交人数 ÷ 触达人数</td>
+      <td>不设对照、把自然成交算进来</td>
+    </tr>
+    <tr>
+      <td>贡献</td>
+      <td>Top 10% 发言占比</td>
+      <td>前 10% 成员消息数 ÷ 全部成员消息数</td>
+      <td>用全体成员当分母，掩盖集中度</td>
+    </tr>
+    <tr>
+      <td>流失</td>
+      <td>退群率 / 删除率</td>
+      <td>周期内退群（删除）人数 ÷ 期初成员数</td>
+      <td>分母用期末，越流失越好看</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>这张表可以当成口径卡的骨架：每个要被写进报表的指标，后面都要跟四个字段——<strong>分子、分母、时间窗、去重规则</strong>。四个字段缺一个，这个数就只能内部参考，不能拿去汇报。</p>
+
+<h2>活跃：DAU/WAU/MAU 与「黏性」</h2>
+
+<pre>DAU（日活）= 当日有活跃行为的人数（去重）
+WAU（周活）= 当周有活跃行为的人数（去重）
+MAU（月活）= 当月有活跃行为的人数（去重）
+黏性（stickiness）= DAU ÷ MAU</pre>
+
+<p>「活跃行为」必须在口径卡里写死。在社群里它至少有三种可能：发言、阅读、点击。三种口径算出来的数可以差好几倍，所以跨群比较时必须同口径。</p>
+
+<p>黏性这个比值的好处是它<strong>不受规模影响</strong>，适合横向比较，也适合看趋势。Amplitude 的文档把它解释为「一周或一个月内用户回访了多少天」，并用来识别「按固定节奏回来」的那批人（公开案例：<a href="https://amplitude.com/docs/analytics/charts/stickiness/stickiness-interpret" target="_blank" rel="noopener">Amplitude Docs · Interpret your stickiness analysis</a>）。要注意的是：它是厂商产品文档，讲的是怎么用这个图，不是行业基准，所以别拿它当「多少算好」的依据。</p>
+
+<p>社群里的一个常见陷阱是<strong>用「群消息数」代替活跃</strong>。消息数可以被官方和少数人无限拉高，而且方向可能是反的：一个群消息量暴涨，往往是吵架或刷屏。要判断活跃质量，至少要和「发言人数」一起看。</p>
+
+<h2>留存：按 cohort 算，不按当天算</h2>
+
+<pre>第 N 日留存率 = 同期入群且在第 N 日仍活跃的人数 ÷ 同期入群人数
+沉默率 = 连续 N 天无任何活跃行为的人数 ÷ 期末成员数
+退群率 = 周期内退群人数 ÷ 期初成员数</pre>
+
+<p>三个数分别回答三个问题：留存回答「这批人还愿不愿意回来」，沉默回答「有多少人其实已经走了但还挂在名单上」，退群回答「有多少人明确离开了」。<strong>三件事不要合并成「留存」一个词</strong>——最常见的美化手法就是把沉默的人算成留存，于是一个 80% 的人已经死掉的群，报表上写着「留存 95%」。</p>
+
+<p>cohort 的切法建议按「入群周」而不是「入群日」，因为周维度的噪音小，也更贴近运营节奏。跨群的人要按人去重，否则同一批人在五个群里会被算五次。</p>
+
+<h2>内容贡献：不要用 90-9-1 当 KPI</h2>
+
+<p>NN/g 在 2006 年总结的经验规律是：约 90% 的人只读不写，9% 偶尔贡献，1% 贡献绝大部分内容（公开案例：<a href="https://www.nngroup.com/articles/participation-inequality/" target="_blank" rel="noopener">NN/g · Participation Inequality</a>）。它经常被引用成「社群就该是 90-9-1」，这是误读。</p>
+
+<p>它是一条<strong>基于 2006 年数据的经验规律，不是定律</strong>，不同产品、不同规模会偏离很多；把它当 KPI，会导致两件坏事：一是为了凑「9%」去逼沉默的人发言，二是忽视「1% 里的人在流失」这个真正的风险。它的正确用法只有两个：</p>
+
+<ul>
+  <li><strong>预期管理</strong>：看到 200 人的群只有 8 个人说话，不必恐慌。</li>
+  <li><strong>结构监控</strong>：盯「Top 10% 发言占比」和「回答者留存」。前者上升说明话语在集中，后者下降说明核心在流失。</li>
+</ul>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 270" role="img" aria-labelledby="fig-metrics">
+    <title id="fig-metrics">社群指标树：从一个业务问题拆到六个可计算的指标</title>
+    <rect x="150" y="20" width="160" height="40" rx="6" fill="currentColor" fill-opacity="0.1" class="lc-svg-accent"></rect>
+    <text x="230" y="45" text-anchor="middle" fill="currentColor" font-size="12">这个群值不值得继续投入</text>
+
+    <line x1="230" y1="60" x2="230" y2="80" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="70" y1="80" x2="390" y2="80" stroke="currentColor" stroke-opacity="0.5"></line>
+
+    <line x1="70" y1="80" x2="70" y2="105" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="176" y1="80" x2="176" y2="105" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="282" y1="80" x2="282" y2="105" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="390" y1="80" x2="390" y2="105" stroke="currentColor" stroke-opacity="0.5"></line>
+
+    <text x="70" y="125" text-anchor="middle" fill="currentColor" font-size="11">规模与净增</text>
+    <text x="176" y="125" text-anchor="middle" fill="currentColor" font-size="11">活跃结构</text>
+    <text x="282" y="125" text-anchor="middle" fill="currentColor" font-size="11">留存与流失</text>
+    <text x="390" y="125" text-anchor="middle" fill="currentColor" font-size="11">业务产出</text>
+
+    <rect x="30" y="145" width="80" height="52" rx="5" fill="currentColor" fill-opacity="0.04" class="lc-svg-line"></rect>
+    <text x="70" y="166" text-anchor="middle" fill="currentColor" font-size="10">净增成员</text>
+    <text x="70" y="184" text-anchor="middle" fill="currentColor" font-size="10">成员来源</text>
+
+    <rect x="136" y="145" width="80" height="52" rx="5" fill="currentColor" fill-opacity="0.04" class="lc-svg-line"></rect>
+    <text x="176" y="166" text-anchor="middle" fill="currentColor" font-size="10">发言人数</text>
+    <text x="176" y="184" text-anchor="middle" fill="currentColor" font-size="10">Top10% 占比</text>
+
+    <rect x="242" y="145" width="80" height="52" rx="5" fill="currentColor" fill-opacity="0.04" class="lc-svg-line"></rect>
+    <text x="282" y="166" text-anchor="middle" fill="currentColor" font-size="10">30 日留存</text>
+    <text x="282" y="184" text-anchor="middle" fill="currentColor" font-size="10">退群 / 沉默</text>
+
+    <rect x="348" y="145" width="84" height="52" rx="5" fill="currentColor" fill-opacity="0.04" class="lc-svg-line"></rect>
+    <text x="390" y="166" text-anchor="middle" fill="currentColor" font-size="10">触达转化</text>
+    <text x="390" y="184" text-anchor="middle" fill="currentColor" font-size="10">单群成本</text>
+
+    <text x="30" y="225" fill="currentColor" font-size="11">每个叶子都要能回答：分子是什么、分母是什么、窗口多长、怎么去重。</text>
+    <text x="30" y="248" fill="currentColor" font-size="11" class="lc-svg-muted">答不出来的，就是这一季最该先补的洞。</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从最上面的业务问题出发，而不是从「系统里有什么数」出发。四条分支对应四种不同的失败方式：规模在涨但结构在塌、结构在但人在走、人在但不出活。任何一条单独看都可能骗人，四条一起看才形成判断。</figcaption>
+</figure>
+
+<h2>转化：没有对照，就不要说「社群带来的」</h2>
+
+<p>私域转化有两个必须写明的口径：<strong>窗口</strong>与<strong>归属</strong>。</p>
+
+<pre>触达转化率 = 窗口内成交人数 ÷ 触达人数
+窗口：7 天 / 30 天 / 一个复购周期
+归属：末次触达 / 首次触达 / 多人分账
+增量转化率 = 触达组转化率 − 对照组转化率</pre>
+
+<p>窗口越长，数字越好看，所以不同活动、不同渠道的数字不能直接比。归属规则决定「功劳算给谁」，末次触达会把功劳给最后一条优惠信息，首次触达会把功劳给拉新的那条内容——两种都不算错，但必须统一，并且写进报表。</p>
+
+<p>最关键的是最后一行。没有对照组时，退一步的做法是找「同期未触达的相似人群」做参照，并在报表里注明是估算。用「触达后成交了多少」直接等同于「社群贡献」，是这一行最常见的自我欺骗。</p>
+
+<h2>一个脱敏合成案例：三百万的口径拆解</h2>
+
+<p>某团队在季度汇报里写道：「社群贡献 GMV 300 万」。追问下去，口径是这样的：全公司季度 GMV 3000 万，其中「进过群」的客户贡献了 300 万——也就是把「群成员的消费」当成了「社群带来的消费」。</p>
+
+<p>这个口径的问题是：<strong>进群的人本来就是复购意愿更高的一批人</strong>，他们的消费大部分与群无关。拆开看（示意数字，仅用于演示算法）：</p>
+
+<ul>
+  <li>群成员季度消费 300 万，其中通过群内链接或群内专属活动成交的约 90 万；</li>
+  <li>这 90 万里，用同期未进群的相似客户做参照，扣掉「本来也会买」的部分，增量约 40 万；</li>
+  <li>社群的人力、激励与工具成本合计约 25 万。</li>
+</ul>
+
+<p>于是这个群的真实贡献从「300 万」变成「增量 40 万、成本 25 万」。它仍然值得做，但结论从「社群是增长引擎」变成了「社群是一个毛利不高但能维持关系的渠道」——<strong>这两个结论对应完全不同的资源决策。</strong></p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一个群的「月活跃人数」这个月涨了 40%，最该先排查什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>内容质量提升了，应该乘胜追击加大投入</li>
+      <li><b>分母和「活跃」的定义有没有被改过</b></li>
+      <li>活跃人数涨说明留存也一定涨了</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>单月 40% 的跳变在成熟社群里很罕见，先怀疑口径：成员数是不是一次拉群涨上来的？「活跃」是不是从「发言」放宽到了「读消息」？统计周期是不是从 7 天变成了 30 天？这些改动都会让数字变好看，而且往往没人记得自己改过。确认口径没变之后，再去归因内容或活动。</p>
+  </details>
+</aside>
+
+<h2>一张周报长什么样</h2>
+
+<p>周报最容易写成流水账：这周发了什么、做了几场活动、涨了多少人。它对决策没有帮助，因为读的人无法判断「要不要改」。一个有用的周报只有五行，每行都必须能被追问下去：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">行</th><th scope="col">写什么</th><th scope="col">反例</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>本周哪个主指标动了，动了多少（带口径）</td>
+      <td>「本周活跃度提升」</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>这个变化是口径变化还是真实变化</td>
+      <td>（不写，直接归因）</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>哪条动作可能与它相关，证据是什么</td>
+      <td>「因为做了活动，所以涨了」</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>下周要验证什么，怎么验证</td>
+      <td>「继续观察」</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>需要谁配合、卡在哪</td>
+      <td>（不写，等别人来问）</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>第 2 行是分水岭。绝大多数「数据变好了」的故事，最后都停在「其实是我们改了口径」。把这一行固定写进模板，团队就会在改口径之前先想一遍——这比任何数据治理制度都有效。</p>
+
+<h2>跨群汇总：三个必须先解决的问题</h2>
+
+<p>当一个团队同时运营几十个群，汇总数字会出现三个技术问题，每个都会系统性地把结果带偏：</p>
+
+<ul>
+  <li><strong>人去重</strong>：同一个人在五个群里，活跃人数算五个还是一个？建议按人去重，并按「首次出现的群」归属，否则大群永远占便宜。</li>
+  <li><strong>群的生命周期</strong>：新群和老群的留存曲线形状不同，混在一起算平均，会得到一个谁都不像的数。按「群龄」分组再汇总。</li>
+  <li><strong>主理人差异</strong>：同一个 SOP 由不同的人执行，结果差很多。汇总时至少标注「哪些群换了主理人」，否则归因会落到错误的变量上。</li>
+</ul>
+
+<p>这三条不是统计洁癖。它们决定了你最后那句结论是「模型有效，可以复制」还是「只有某个人能做好」——这恰好是下一讲的主题。</p>
+
+<h2>决策链：从业务问题到一张周报</h2>
+
+<ol>
+  <li><strong>先写业务问题。</strong> 「这个群要不要继续投人」比「看下数据」有用得多。</li>
+  <li><strong>选两个主指标、两个护栏指标。</strong> 主指标看方向，护栏看代价（退群率、投诉率）。</li>
+  <li><strong>给四个指标各写一张口径卡。</strong> 分子、分母、窗口、去重，四行字。</li>
+  <li><strong>周报只写五行。</strong> 本周变化、变化来自哪个口径、哪条动作可能相关、下周要验什么、需要谁配合。</li>
+  <li><strong>每月审一次口径。</strong> 改口径要留版本号与生效日期，否则历史数据不可比。</li>
+</ol>
+
+<p>下一讲是这门课的最后一讲：当你有一个跑通的群，怎么<strong>复制</strong>它、怎么在复制过程中不失控，以及把一部分工作交给代运营时，验收该怎么做。</p>
+
+<p>
+  <strong>本讲主源：</strong>
+  <a href="https://amplitude.com/docs/analytics/charts/stickiness/stickiness-interpret" target="_blank" rel="noopener">Amplitude Docs · Stickiness 分析</a>（按周/月统计回访天数）、
+  <a href="https://www.nngroup.com/articles/participation-inequality/" target="_blank" rel="noopener">NN/g · Participation Inequality</a>（90-9-1 的经验规律与其年代背景）。
+  相关：<a href="../lessons/0007-conversion-timing-and-compliance.html">第 7 讲 · 转化时机与合规话术</a> ·
+  <a href="../lessons/0009-scaling-and-outsourcing.html">第 9 讲 · 规模化与外包管理</a> ·
+  <a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

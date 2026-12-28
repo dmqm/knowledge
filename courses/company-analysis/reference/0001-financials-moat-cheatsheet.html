@@ -1,0 +1,248 @@
+<!-- lc-lesson v1 -->
+<h1>财报、护城河与估值速查表</h1>
+<p class="lc-lede">把 14 讲里最常用的口径、钩稽关系与红旗压成一张随时可翻的表。顺序固定：先确认三张表对得上、利润变成现金，再判断 ROE 与护城河能不能持续，最后才谈估值与价格。</p>
+
+<p>本页只做课程内容的提炼，不评价具体标的，不构成投资建议。示例数字均来自讲义引用的公开披露，或明确标注为「示例假设」。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 330" role="img" aria-labelledby="cf-flow-title">
+    <title id="cf-flow-title">公司分析流程：三表钩稽与盈利质量，ROE 三分解，护城河与治理，相对估值与 DCF，安全边际，备忘录与复盘</title>
+    <defs>
+      <marker id="cf-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <rect x="70" y="12" width="320" height="36" rx="7" fill="currentColor" fill-opacity="0.10"></rect>
+    <text x="230" y="35" text-anchor="middle" font-size="12" fill="currentColor">1 · 三表钩稽与盈利质量（第 1–5 讲）</text>
+    <path d="M230 48 L230 60" stroke="currentColor" stroke-width="1.6" marker-end="url(#cf-flow-arrow)"></path>
+    <rect x="70" y="60" width="320" height="36" rx="7" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="230" y="83" text-anchor="middle" font-size="12" fill="currentColor">2 · ROE 三因子与杠杆（第 6 讲）</text>
+    <path d="M230 96 L230 108" stroke="currentColor" stroke-width="1.6" marker-end="url(#cf-flow-arrow)"></path>
+    <rect x="70" y="108" width="320" height="36" rx="7" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="230" y="131" text-anchor="middle" font-size="12" fill="currentColor">3 · 护城河四类与治理（第 7–9 讲）</text>
+    <path d="M230 144 L230 156" stroke="currentColor" stroke-width="1.6" marker-end="url(#cf-flow-arrow)"></path>
+    <rect x="70" y="156" width="320" height="36" rx="7" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="230" y="179" text-anchor="middle" font-size="12" fill="currentColor">4 · 相对估值 × DCF（第 10–11 讲）</text>
+    <path d="M230 192 L230 204" stroke="currentColor" stroke-width="1.6" marker-end="url(#cf-flow-arrow)"></path>
+    <rect x="70" y="204" width="320" height="36" rx="7" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="230" y="227" text-anchor="middle" font-size="12" fill="currentColor">5 · 区间下沿与安全边际（第 12 讲）</text>
+    <path d="M230 240 L230 252" stroke="currentColor" stroke-width="1.6" marker-end="url(#cf-flow-arrow)"></path>
+    <rect x="70" y="252" width="320" height="36" rx="7" fill="currentColor" fill-opacity="0.10"></rect>
+    <text x="230" y="275" text-anchor="middle" font-size="12" fill="currentColor">6 · 备忘录与复盘（第 14 讲）</text>
+    <text x="230" y="314" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">并行检查：造假红旗（第 13 讲），三条以上互相印证即停</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从上往下走，前一步是后一步的输入。三张表和盈利质量没查完，不要先算倍数；护城河和治理没归类，估值里的终值假设就没有依据。造假红旗是并行检查，任何一步发现矛盾都回到原始披露文件核对。</figcaption>
+</figure>
+
+<h2>一、三张报表的钩稽关系</h2>
+<table>
+  <thead>
+    <tr><th scope="col">报表</th><th scope="col">回答的问题</th><th scope="col">关键钩稽</th><th scope="col">重点看什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>利润表</td><td>这一年权益靠什么增加</td><td>净利润期末结转到权益里的「留存收益」</td><td>收入确认、毛利率、营业利润、净利率、扣非净利（<a href="../lessons/0003-income-statement-revenue-margin-expense.html">第 3 讲</a>）</td></tr>
+    <tr><td>现金流量表</td><td>现金从哪来、到哪去</td><td>经营 + 投资 + 筹资 + 汇率影响 = 现金及现金等价物净增加额</td><td>经营现金流、资本开支、自由现金流（<a href="../lessons/0004-cash-flow-operating-cash-vs-net-income.html">第 4 讲</a>）</td></tr>
+    <tr><td>资产负债表</td><td>钱变成了什么、钱是谁给的</td><td>资产 = 负债 + 股东权益；期末现金与现金流量表的净变动一致</td><td>资产质量、有息负债、权益变动对账（<a href="../lessons/0001-three-statements-that-interlock.html">第 1 讲</a>、<a href="../lessons/0002-balance-sheet-asset-quality-and-debt.html">第 2 讲</a>）</td></tr>
+  </tbody>
+</table>
+
+<p><strong>验算顺序：</strong>经营活动现金流净额 + 投资活动现金流净额 + 筹资活动现金流净额 + 汇率变动影响 = 现金及现金等价物本年增加额；期初现金 + 本年增加额 = 期末现金。对不上时先查「现金及现金等价物」的界定（受限资金、定期存款是否计入）。</p>
+
+<aside class="lc-note"><b>权益变动对账：</b>期初权益 + 净利润 − 分红 ± 回购 ± 其他 = 期末权益，差额去「合并股东权益变动表 / 所有者权益变动表」里找。Apple FY2026 示例：净利润 1,321.8 − 回购 863.9 − 分红 157.2，三项加减后权益只增加约 300.6 亿美元，但权益实际增加 383.6 亿美元，差额 83.0 亿美元来自股权激励、其他综合收益与库存股注销等。对不上不是「算错」，而是必须追问的线索。</aside>
+
+<p><strong>串起三表的四步：</strong>① 先看现金：经营现金流三年趋势 − 资本开支 = 自由现金流；② 再看利润质量结构：收入拆成「量 × 价」，毛利拆成「售价 − 单位成本」；③ 回到资产负债表：有息负债多少、何时到期、现金够不够覆盖、有多少判断类资产；④ 用权益变动表对账。</p>
+
+<h2>二、从净利润到自由现金流</h2>
+<p><strong>间接法桥：</strong><code>净利润 + 折旧摊销 ± 营运资本变动 ± 其他 = 经营活动现金流</code>（第 4 讲）。</p>
+<table>
+  <thead>
+    <tr><th scope="col">调整项</th><th scope="col">方向</th><th scope="col">常见来源</th><th scope="col">要追问什么</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>非现金项目</td><td>加回</td><td>折旧、摊销、资产减值、股权激励、递延所得税</td><td>折旧摊销越大，生意越重资产；折旧是真实成本，只是付钱在过去</td></tr>
+    <tr><td>营运资本变动</td><td>应收增加扣、存货增加扣、应付增加加</td><td>客户账期、备货、占用供应商资金</td><td>应收、存货、应付三项之和常年为负，说明增长要垫钱、扩张受融资约束</td></tr>
+    <tr><td>非经营性损益</td><td>剔除</td><td>处置固定资产收益、公允价值变动收益</td><td>计入了净利润，但不属于经营活动</td></tr>
+  </tbody>
+</table>
+
+<p><strong>两种自由现金流口径：</strong>财报分析口径 <code>自由现金流 = 经营活动现金流 − 资本开支</code>（第 1、4 讲）；DCF 口径 <code>企业自由现金流 = 息税前利润 ×（1 − 税率）+ 折旧摊销 − 资本开支 − 营运资本增加</code>（第 11 讲）。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">指标</th><th scope="col">怎么算</th><th scope="col">讲义的警戒口径</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>CFO / NI</td><td>经营活动现金流 ÷ 净利润，至少看三年</td><td>长期显著 &lt; 0.8：利润水分大或天然占用营运资本；长期显著 &gt; 1.5：检查是否靠拖欠供应商撑起</td></tr>
+    <tr><td>资本开支 ÷ 折旧</td><td>购建长期资产现金 ÷ 折旧，看三年均值</td><td>长期 &lt; 1：吃老本；长期 &gt; 1.5：扩张</td></tr>
+    <tr><td>FCF 覆盖股东回报</td><td>自由现金流 − 分红 − 回购</td><td>连续多年为负且靠发债补：不可持续的资本回报政策</td></tr>
+    <tr><td>三类现金流组合</td><td>CFO / CFI / CFF 的正负号</td><td>CFO 负 / CFI 负 / CFF 正最需警惕；CFO 正 / CFI 正 / CFF 负是卖资产还债</td></tr>
+  </tbody>
+</table>
+
+<aside class="lc-note"><b>Apple 示例（第 4 讲）：</b>FY2026 净利润 1,321.8、经营现金流 1,451.0、资本开支 90.4、自由现金流 1,360.6（亿美元）；近三年 CFO/NI 为 1.26 / 0.99 / 1.10，均值约 1.1。FY2025 净利润 +19.5% 而经营现金流 −5.7%，说明单年比值没有意义，至少看三年趋势。</aside>
+
+<h2>三、ROE 杜邦三分解与杠杆</h2>
+<p><code>ROE = 净利率 × 总资产周转率 × 权益乘数</code></p>
+<p><code>ROE =（净利润 ÷ 营业收入）×（营业收入 ÷ 总资产）×（总资产 ÷ 股东权益）</code></p>
+<table>
+  <thead>
+    <tr><th scope="col">因子</th><th scope="col">公式</th><th scope="col">含义</th><th scope="col">它主导时要问</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>净利率</td><td>净利润 ÷ 营业收入</td><td>定价权与成本控制</td><td>溢价靠什么维持？会不会被替代品或监管削掉？</td></tr>
+    <tr><td>总资产周转率</td><td>营业收入 ÷ 总资产</td><td>资产使用效率</td><td>周转还能再快吗？规模扩张会不会稀释周转？</td></tr>
+    <tr><td>权益乘数</td><td>总资产 ÷ 股东权益 = 1 ÷（1 − 资产负债率）</td><td>杠杆；资产负债率 50% 对应 2，80% 对应 5</td><td>借款成本多少？现金流能不能覆盖利息与到期本金？</td></tr>
+  </tbody>
+</table>
+
+<p><strong>杠杆的双刃：</strong><code>ROE ≈ ROA +（ROA − i）× D/E</code>，其中 i 为债务税后成本，D/E 为有息负债 ÷ 权益（第 6 讲）。</p>
+<table>
+  <thead>
+    <tr><th scope="col">情形</th><th scope="col">ROA</th><th scope="col">税后债务成本</th><th scope="col">D/E</th><th scope="col">ROE</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>好年景</td><td>8%</td><td>5%</td><td>1.0</td><td>8% + 3% × 1.0 = 11%</td></tr>
+    <tr><td>平庸年景</td><td>6%</td><td>5%</td><td>1.0</td><td>6% + 1% × 1.0 = 7%</td></tr>
+    <tr><td>差年景</td><td>3%</td><td>5%</td><td>1.0</td><td>3% − 2% × 1.0 = 1%</td></tr>
+    <tr><td>差年景 + 高杠杆</td><td>3%</td><td>5%</td><td>3.0</td><td>3% − 2% × 3.0 = −3%</td></tr>
+  </tbody>
+</table>
+
+<aside class="lc-note"><b>Apple 示例（第 6 讲，平均权益口径）：</b>FY2026 ROE = 27.6% × 1.254 × 4.11 = 142.2%，低于 FY2025 的 171.4%；同期净利率与周转都在升，下降全部来自权益乘数 5.54 → 4.11。ROE 下降不等于生意变差，先看三因子里哪一项在动。</aside>
+
+<p><strong>ROE 体检四步：</strong>① 统一口径：分母用期初期末平均权益，净利润用扣非后，跨公司确认归母口径；② 三因子分解近三年，找主导项；③ 算利差 ROA − 税后债务成本（利息费用 ×（1 − 实际税率）÷ 有息负债）；④ 查权益垫：股东权益 ÷ 总资产低于 20%，资产减值两成就会吃光权益；再看有息负债到期分布。银行、保险、地产的权益乘数 10 以上是常态，应看资产质量与久期匹配，不直接用制造业尺子量。</p>
+
+<h2>四、护城河四类与变窄信号</h2>
+<p>先用数字证明「有超额回报」：ROIC 与资本成本的差连续五年以上为正且稳定；毛利率与营业利润率十年区间窄；再看客户留存、复购、续费、份额等行为证据。好产品、高增长、好管理层、单纯规模都不是护城河（第 7 讲）。</p>
+<table>
+  <thead>
+    <tr><th scope="col">类型</th><th scope="col">怎么挡住竞争</th><th scope="col">最好的数字证据</th><th scope="col">变窄 / 失效信号</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>转换成本</td><td>客户换掉的代价：钱、时间、风险、关系</td><td>客户留存率、续费率、净收入留存</td><td>行业标准接口出现，或客户要求数据可导出；标准化与技术换代</td></tr>
+    <tr><td>网络效应</td><td>多一个用户，让老用户得到更多价值</td><td>用户密度、双边匹配成功率、单位用户互动量</td><td>用户多栖比例上升；补贴退坡后活跃度下滑；网络分裂</td></tr>
+    <tr><td>成本优势</td><td>规模、工艺、位置、独占资源带来结构性更低的单位成本</td><td>单位成本、毛利率与同行的稳定差距</td><td>新技术路线的单位成本曲线穿过你的曲线；原材料涨价时差距缩小</td></tr>
+    <tr><td>无形资产</td><td>品牌、专利、特许经营权、监管牌照、标准必要专利</td><td>提价历史、专利剩余年限、牌照数量</td><td>专利到期表、监管征求意见稿、替代品渗透率；消费者偏好迁移</td></tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><b>转换成本三问：</b>迁移要多久？迁移期间业务会不会中断？重新培训与验证的成本谁承担？</li>
+  <li><b>网络效应三问：</b>单边还是双边？有没有地理或语言边界？密度是否比总量更重要？</li>
+  <li><b>成本优势三问：</b>单位成本差距多大（差距 &lt; 5% 且无结构性原因，不要称为成本优势）？对手追赶需要多少资本与多少年？原材料涨价时差距是扩大还是缩小？</li>
+  <li><b>无形资产三问：</b>能不能持续提价而不掉量？专利还剩几年、覆盖核心还是边缘？牌照是稀缺的还是可以增发？品牌：知名度只是必要条件，<b>能提价才是充分条件</b>。</li>
+</ul>
+
+<aside class="lc-card">
+  <b>变窄的可观察信号（至少事先写三条，每条配一个数字）</b>
+  <ul>
+    <li>十年 ROIC 中位数高于资本成本，但最低值跌破资本成本：可能是周期性好运，不是护城河。</li>
+    <li>毛利率十年最高与最低相差 15 个百分点以上，或毛利率连续两年下降超过 2 个百分点。</li>
+    <li>客户留存率、续费率、复购率下滑，退货率上升，或经销商库存堆积。</li>
+    <li>反事实测试：给你一百亿和五年时间，若能靠烧钱复制它的地位，就不是护城河。</li>
+  </ul>
+</aside>
+
+<h2>五、治理红旗：激励、占款、言行不一</h2>
+<table>
+  <thead>
+    <tr><th scope="col">领域</th><th scope="col">查什么</th><th scope="col">危险信号</th><th scope="col">去哪里查</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>激励与股东不一致</td><td>考核指标、行权难度、覆盖对象、稀释与重新定价</td><td>考核收入诱导放宽账期；考核净利润诱导削减研发；行权门槛低于过去五年实际增速；只覆盖少数高管；业绩不达标就重新定价</td><td>股权激励计划、年报「董事、监事、高级管理人员报酬」</td></tr>
+    <tr><td>关联交易与资金占用</td><td>其他应收款、预付款项、在建工程、关联采购与销售、担保、财务公司存款</td><td>其他应收款大且增速快、前五名欠款方是关联方；预付远超行业惯例、供应商成立时间很短；在建工程长期不转固；关联交易毛利率异常；为控股股东担保或把钱存进集团财务公司</td><td>附注「其他应收款前五名」「预付款项」「在建工程」「关联方交易」「或有事项」</td></tr>
+    <tr><td>分红与融资言行不一</td><td>分红、回购、定增或配股、借款的时间与金额</td><td>一边大额分红一边定增募资；一边说现金流充裕一边高息借款；分红无法被经营现金流覆盖、差额靠新增借款</td><td>年报分红与融资公告、现金流量表</td></tr>
+    <tr><td>审计意见</td><td>意见类型、关键审计事项、审计师变更</td><td>保留意见、无法表示意见、带持续经营重大不确定性；审计师用脚投票</td><td>年报「审计报告」与重要事项</td></tr>
+    <tr><td>EPS 与回购</td><td>净利润增速与股本变化分开算；回购均价对应估值区间</td><td>EPS 增长只因股数减少；股价大涨年份回购规模显著放大</td><td>利润表、股东权益变动表、回购公告</td></tr>
+  </tbody>
+</table>
+
+<aside class="lc-note"><b>Apple 示例（第 9 讲）：</b>FY2026 分红 157.2 + 回购 863.9 = 1,021.1，占自由现金流 1,360.6 的 75%；前两年分别为 101% 和 107%，缺口靠存量现金与发债。两年流通股减少 5.85 亿股（−3.9%），EPS 会被动提高约 4%——<code>EPS 增长 = 净利润增长 + 股数减少带来的摊薄逆转</code>，两者可持续性完全不同。</aside>
+
+<p><strong>治理五问：</strong>管理层的钱从哪来（薪酬结构、考核指标、是否重新定价）？大股东有没有占用资金（其他应收款 ÷ 总资产、前五名欠款方）？关联交易占比多大、价格怎么定？分红与融资是否言行一致？审计意见与关键审计事项说了什么？</p>
+
+<h2>六、造假红旗：十项可以立即查的信号</h2>
+<p>造假三层结构：<strong>虚构收入 → 虚增资产承接</strong>（应收、货币资金、存货、在建工程、预付款项）<strong>→ 隐瞒负债与表外安排</strong>。硬约束是资产与负债必须平衡、现金流必须闭环。</p>
+<table>
+  <thead>
+    <tr><th scope="col">信号</th><th scope="col">怎么查</th><th scope="col">危险在哪</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>毛利率显著且持续高于同业</td><td>与 3–5 家同业比，看三年趋势</td><td>要么有真壁垒，要么成本被隐藏</td></tr>
+    <tr><td>应收增速持续高于收入增速</td><td>附注账龄表、前五名客户</td><td>收入可能提前确认或客户是关联方</td></tr>
+    <tr><td>经营现金流长期低于净利润</td><td>三年 CFO/NI 比值</td><td>利润没有变成现金</td></tr>
+    <tr><td>存贷双高</td><td>货币资金与有息负债同时高企</td><td>账上的钱可能不存在或被占用</td></tr>
+    <tr><td>利息收入与货币资金不匹配</td><td>利息收入 ÷ 平均货币资金</td><td>隐含收益率远低于市场利率</td></tr>
+    <tr><td>其他应收款、预付款项激增</td><td>看对方是否为关联方</td><td>资金被转出的典型通道</td></tr>
+    <tr><td>在建工程长期不转固</td><td>看转固政策与工程进度</td><td>成本挂在资产上，利润被高估</td></tr>
+    <tr><td>审计师变更或非标意见</td><td>年报「审计报告」与重要事项</td><td>审计师用脚投票是最强信号</td></tr>
+    <tr><td>高管与财务负责人频繁离职</td><td>公告与临时报告</td><td>知情者先走</td></tr>
+    <tr><td>一边大额分红一边定增融资</td><td>分红与融资的时间与金额</td><td>资金可能在体外循环</td></tr>
+  </tbody>
+</table>
+
+<ul>
+  <li><b>现金流死穴：</b>利息收入与货币资金规模不匹配；账上现金很多却维持高额有息负债（存贷双高）；经营现金流长期落后净利润，差额单向沉淀在其他应收款、预付款项、在建工程。</li>
+  <li><b>体外关卡：</b>税务、海关、物流、用电、社保。可先比「支付的各项税费 ÷ 营业收入」与收入增速、「员工人数与人均产出」、「产量与库存量」是否匹配。</li>
+  <li><b>判断规则：</b>单条红旗很容易有正当解释；三条以上同时出现且互相印证时，才值得下重手排除。审计意见是必要门槛，不是担保。</li>
+</ul>
+
+<aside class="lc-note"><b>案例与算例（第 13 讲）：</b>瑞幸咖啡案中，SEC 第 2020-319 号新闻稿称其 2019 年 6 月 30 日止期间收入高估约 28%、9 月 30 日止期间高估约 45%，通过关联方构造虚假销售超过 3 亿美元，同步虚增费用超过 1.9 亿美元，并伪造运营数据库与银行记录。算例：货币资金 60 亿元、利息收入 800 万元，隐含收益率约 0.13%；同期有息负债 45 亿元、利息支出 1.9 亿元（约 4.2%），这类组合优先怀疑货币资金的真实性。</aside>
+
+<h2>七、相对估值口径速查</h2>
+<table>
+  <thead>
+    <tr><th scope="col">口径</th><th scope="col">公式</th><th scope="col">最适合</th><th scope="col">最典型失真 / 检查</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>PE</td><td>市值 ÷ 净利润；盈利收益率 = 净利润 ÷ 市值</td><td>盈利稳定的成熟公司</td><td>周期高点利润、一次性收益、杠杆差异；利润下滑时 PE 被动抬高</td></tr>
+    <tr><td>PB</td><td>市值 ÷ 净资产；<code>PB = PE × ROE</code></td><td>金融、重资产、资产驱动型</td><td>轻资产公司净资产很小、PB 天然极高；用恒等式检查倍数是否自相矛盾</td></tr>
+    <tr><td>PS</td><td>市值 ÷ 营业收入；<code>PS = PE × 净利率</code></td><td>亏损期成长公司、毛利率稳定行业</td><td>彻底忽略成本结构：毛利 60% 与 15% 的公司不能同 PS 比，必须配毛利率</td></tr>
+    <tr><td>EV/EBITDA</td><td><code>EV = 市值 + 有息负债 − 现金及等价物</code>；EV ÷ EBITDA</td><td>跨国、跨资本结构比较</td><td>忽略资本开支与营运资本占用；同时看「资本开支 ÷ 折旧」与「经营现金流 ÷ EBITDA」</td></tr>
+  </tbody>
+</table>
+
+<p><strong>可比公司怎么选：</strong>同行业、同商业模式、同增长阶段、同资本结构、同会计口径，五条同时接近；会计口径（研发资本化、租赁是否入表）优先统一。选 5–10 家，取<b>中位数</b>而不是均值；少于 5 家时中位数意义有限，应回到绝对估值。至少用两个口径交叉验证，给区间而不是点估计，并写明溢价或折价的理由。</p>
+
+<aside class="lc-note"><b>第 10 讲示例（示例假设，不对应真实公司）：</b>市值 500、有息负债 80、现金 30、净利润 20、净资产 200、营业收入 250、EBITDA 45（亿元）→ PE = 500 ÷ 20 = 25 倍（盈利收益率 4.0%）；PB = 500 ÷ 200 = 2.5 倍（ROE = 10%，25 × 10% = 2.5 ✓）；PS = 500 ÷ 250 = 2.0 倍（净利率 8%，25 × 8% = 2.0 ✓）；EV = 500 + 80 − 30 = 550，EV/EBITDA = 550 ÷ 45 = 12.2 倍。若净利润下滑 30% 至 14 亿元，市值不变时 PE 变为 35.7 倍。</aside>
+
+<h2>八、DCF 口径速查</h2>
+<p><code>EV = Σ FCF<sub>t</sub> ÷ (1 + r)<sup>t</sup> + TV ÷ (1 + r)<sup>N</sup></code>（t = 1..N）</p>
+<p><code>企业自由现金流 FCF = 息税前利润 ×（1 − 税率）+ 折旧摊销 − 资本开支 − 营运资本增加</code></p>
+<p><code>WACC = 股权成本 × 股权占比 + 税后债务成本 × 债务占比</code>；<code>股权成本 ≈ 无风险利率 + β × 股权风险溢价</code></p>
+<p><code>终值 TV = FCF<sub>N+1</sub> ÷ (r − g)</code>（戈登增长模型），或退出倍数法 <code>TV = 第 N 年 EBITDA × 倍数</code>。终值通常占企业价值的 60%–80%。</p>
+<table>
+  <thead>
+    <tr><th scope="col">假设</th><th scope="col">怎么写 / 约束</th><th scope="col">常见错误</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>收入增速与高增长年数</td><td>写清为什么是 8 年而不是 5 年：专利剩余年限、产能投放节奏、渗透率空间</td><td>无依据地外推高增长</td></tr>
+    <tr><td>经营利润率</td><td>不能用当前利润率直接外推；判断周期位置与规模扩大后是升还是降</td><td>把周期高点利润率当作稳态</td></tr>
+    <tr><td>再投资率</td><td><code>g = ROIC × 再投资率</code>；示例：g = 2.5%、ROIC = 15% → 再投资率 = 16.7%</td><td>一边假设高增长，一边假设资本开支等于折旧、自由现金流很高</td></tr>
+    <tr><td>折现率 r</td><td>WACC；无风险利率锚点可用 2026-12-10 美国 10 年期国债 4.93%（FRED DGS10）；任何低于无风险利率的折现率都是错的</td><td>直接套用「行业惯例」，忽略公司自身风险（杠杆、波动、客户集中）</td></tr>
+    <tr><td>终值增长率 g</td><td>上限是长期名义 GDP 增速；2%–3% 更诚实，5% 需要极强的结构性理由</td><td>终值占 70% 以上时，g 每高 0.5 个百分点，价值可能高 8%–10%</td></tr>
+  </tbody>
+</table>
+
+<aside class="lc-note"><b>第 11 讲示例（示例假设，不对应真实公司）：</b>FCF<sub>0</sub> = 10.0 亿元；第 1–5 年增速 12% / 10% / 8% / 6% / 5%；r = 9%，g = 2.5%，长期 ROIC = 15%。各年 FCF 为 11.20 / 12.32 / 13.31 / 14.10 / 14.81，现值合计 50.5；FCF<sub>6</sub> = 15.18，TV = 233.5，折现后 151.8；EV = 202.3 亿元，终值占 75.0%，隐含再投资率 16.7%。</aside>
+
+<table>
+  <thead>
+    <tr><th scope="col">企业价值（亿元）</th><th scope="col">g = 2.0%</th><th scope="col">g = 2.5%</th><th scope="col">g = 3.0%</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>r = 8%</td><td>223.3</td><td>239.8</td><td>259.6</td></tr>
+    <tr><td>r = 9%</td><td>190.8</td><td>202.3</td><td>215.8</td></tr>
+    <tr><td>r = 10%</td><td>166.4</td><td>174.9</td><td>184.5</td></tr>
+  </tbody>
+</table>
+<p>示例区间 166–260 亿元，最高与最低相差 56%；r 从 9% 到 10%，价值降 14%；g 从 2.5% 到 3.0%，价值升 7%。结论对折现率更敏感，下一步应论证「为什么是 9% 而不是 10%」。DCF 五步：先算历史（5–8 年 FCF、ROIC、再投资率）→ 假设写成表并标依据 → 一致性检查 → 双向敏感性 → 写证伪条件。</p>
+
+<h2>九、从估值到价格：两条硬规矩</h2>
+<ul>
+  <li><b>比较基准用区间下沿，不用中值。</b>第 11 讲示例区间 166–260 亿元（中值 202）：市值 175 亿元看似比中值便宜 13%，其实比下沿还高 5%；市值 130 亿元才对下沿折价 22%、对中值折价 36%。</li>
+  <li><b>折价 =（下沿 − 价格）÷ 下沿。</b>小于 0 不动作；小于 15% 边际太薄；大于 30% 才算留出余地（第 12 讲的示例门槛，具体门槛必须事先写下）。安全边际的大小还要与确定性挂钩；价格下跌时先问「是价格变了，还是价值变了」。</li>
+</ul>
+<p>可复制粘贴的备忘录模板、三阶段 DCF 假设表、敏感性空表与放行/放弃清单：<a href="0002-valuation-memo-template.html">投资备忘录模板</a>。</p>
+
+<p>继续读：<a href="../lessons/0001-three-statements-that-interlock.html">第 1 讲 · 三张报表如何咬合</a> · <a href="../lessons/0004-cash-flow-operating-cash-vs-net-income.html">第 4 讲 · 现金流量表</a> · <a href="../lessons/0006-roe-decomposition-dupont-and-leverage.html">第 6 讲 · ROE 拆解</a> · <a href="../lessons/0008-moat-switching-costs-network-effects-cost-brand.html">第 8 讲 · 护城河四类</a> · <a href="../lessons/0010-relative-valuation-multiples.html">第 10 讲 · 相对估值</a> · <a href="../lessons/0011-absolute-valuation-dcf.html">第 11 讲 · DCF</a> · <a href="../lessons/0013-financial-fraud-red-flags.html">第 13 讲 · 造假红旗</a></p>

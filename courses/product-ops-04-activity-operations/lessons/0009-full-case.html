@@ -1,0 +1,226 @@
+<!-- lc-lesson v1 -->
+<h1>案例拆解：一场会员日活动的全流程</h1>
+<p class="lc-lede">这一讲不再讲新概念，而是把前面八讲装进一个完整案例：从一句模糊的需求，走到可验收的目标、可算的预算、可查的路径、可复用的结论。案例为脱敏合成，数字只用于演示算式。</p>
+
+<p>案例背景（脱敏合成）：一家线上会员制生鲜平台，会员 30 日内二次购买率长期在 38% 左右，低于公司的目标值。运营负责人接到任务：「做个会员日活动，把复购拉起来。」预算 20 万，周期一周。</p>
+
+<p>下面按 brief 的六段走，再补节奏与复盘。每一步都标出「当时的判断」和「事后看对不对」——因为案例的价值不在流程本身，而在那些看起来很合理的错误。</p>
+
+<h2>第一步：把「复购拉起来」翻译成目标</h2>
+
+<p>「复购」不是一个动作，是一个比率。要把它变成可验收的目标，至少要回答三个问题：谁的复购、多久内、算哪一单。</p>
+
+<dl>
+  <dt>主目标</dt>
+  <dd>在活动期 7 天内，让「近 90 天有首单但未二次购买」的会员中，完成第二单的人数达到 1.26 万人。</dd>
+  <dt>主指标</dt>
+  <dd>二次购买率 = 完成第二单人数 ÷ 目标人群人数。基线 38%，目标 45%。</dd>
+  <dt>护栏指标</dt>
+  <dd>毛利率不低于 28%；活动后退款率不高于 6%；客诉率不高于 0.5%；活动后 30 日复购率不低于活动前。</dd>
+</dl>
+
+<p>注意这里的取舍：目标没有写成「GMV 提升 20%」，因为 GMV 会被客单价与大额订单带偏；也没有写「DAU 提升」，因为打开不等于复购。<strong>目标要贴着行为写，而不是贴着结果写</strong>——结果是指标，行为才是你能影响的。</p>
+
+<p>护栏里最容易被忽略的是第四条：活动后 30 日复购率。它的作用是防止「活动期把能买的人都催了一遍，活动后无人可催」。没有这条护栏，活动一定「成功」，代价是下个月的空洞。</p>
+
+<h2>第二步：人群与增量设计</h2>
+
+<p>目标人群按三个条件圈选：近 90 天有首单、首单后未产生第二单、近 7 天有登录或打开行为。符合条件的会员 2.8 万人。排除名单四类：内部与测试账号、退款黑名单、近 30 天已参与同类活动的人、近 7 天已下过单的人（他们不构成「未二次购买」）。</p>
+
+<p>关键动作是<strong>留出对照组</strong>：随机抽取 10%（2800 人）不触达、不发券，只做观察。这一步在立项时被质疑过——「白白浪费 2800 人的机会」。但没有它，一周后你无法回答「这批人里有多少本来就会买」。</p>
+
+<pre>实验组二次购买率 = 实验组完成第二单人数 ÷ 实验组人数
+对照组二次购买率 = 对照组完成第二单人数 ÷ 对照组人数
+增量人数 = (实验组率 − 对照组率) × 实验组人数
+增量毛利 = 增量人数 × 客单价 × 毛利率</pre>
+
+<p>对照组还有个副作用：它会让活动的「总成绩」看起来差一点。这在汇报时是个压力，但它是唯一能让复盘说真话的设计。<strong>如果你只能争取到一个资源，争取对照组，而不是更多预算。</strong></p>
+
+<h2>第三步：机制与预算</h2>
+
+<p>机制设计成两层：</p>
+
+<ol>
+  <li><strong>主激励</strong>：完成第二单（实付满 59 元）立减 20 元。券需在活动页领取，全场限量 8000 张，先领先得——限量的作用是控成本，不是制造焦虑。</li>
+  <li><strong>加成激励</strong>：完成第二单后获得一次抽奖机会，奖池为平台周边与积分，单人最多一次。</li>
+</ol>
+
+<p>规则里写死了六个边界：每人限一次；券不与新人券叠加；退款则券失效；抽奖概率公示；活动时间精确到时分；系统故障时以实际支付成功为准。这六条对应第 3 讲「规则七要素」里的关键项。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">预算项</th><th scope="col">算法</th><th scope="col">金额（示意）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>优惠券</td><td>预计核销 7400 张 × 20 元</td><td>14.8 万</td></tr>
+    <tr><td>奖品</td><td>预计 5000 次抽奖 × 单次期望成本 4 元</td><td>2.0 万</td></tr>
+    <tr><td>流量与人力</td><td>站内资源位机会成本 + 客服加班</td><td>3.2 万</td></tr>
+    <tr><td>合计（期望）</td><td>—</td><td>20.0 万</td></tr>
+    <tr><td>最大敞口</td><td>2.8 万人 × 20 元 + 奖品上限 5 万 + 固定 3.2 万</td><td>64.2 万</td></tr>
+  </tbody>
+</table>
+
+<p>期望成本 20 万刚好等于预算，最大敞口 64 万是预算的三倍多。这个差距是正常的，因为它假设所有人都参与且都用券；但它必须在文档里，并且配一条「预算消耗到 80% 时自动降速」的规则。<strong>把期望当上限，是活动超支最常见的原因。</strong></p>
+
+<h2>第四步：路径与埋点</h2>
+
+<p>路径设计成五步，每一步都有对应事件：</p>
+
+<pre>站内信 / push（activity_touch）
+  → 活动页（activity_page_view，带渠道参数）
+  → 领券（activity_coupon_claim，含成功/失败原因）
+  → 下单（activity_order_create）
+  → 支付（activity_order_paid）
+  → 核销 / 退款（activity_coupon_redeem / activity_refund）</pre>
+
+<p>两个细节值得记：<strong>领券的失败原因要埋</strong>（不满足门槛、已领过、风控拦截、库存不足），它是判断「规则断点」还是「认知断点」的唯一依据；<strong>页面要带渠道参数</strong>，否则你不知道站内信和 push 哪个更有效，下一场只能凭感觉分配预算。</p>
+
+<h2>第五步：风控</h2>
+
+<p>这场活动的套利空间不大（20 元券、限一次、限量 8000 张），所以风控重点不在防刷，而在<strong>防规则误用与履约</strong>：</p>
+
+<ul>
+  <li>券与账号绑定，不可转赠，退款即失效；</li>
+  <li>同一设备最多 2 个账号参与，超出进入人工复核；</li>
+  <li>抽奖在支付成功后发放，而不是领券时发放；</li>
+  <li>客服话术统一，明确「券什么时候到、为什么没到、怎么补」；</li>
+  <li>合规检查：活动页的「原价」必须有依据，划线价必须是真实成交过的价格，规则与实际一致。</li>
+</ul>
+
+<p>最后一条在这类活动里经常被忽略：会员日会写「低至 5 折」，如果这个 5 折是拿一个从未成交过的「原价」算出来的，就落进了价格欺诈的范围。第 7 讲引用的 2020 年三平台案例，罚的正是这类「先提价后打折、虚假折价」的行为（公开案例：<a href="https://www.samr.gov.cn/xw/zj/art/2023/art_4e646023dd7b41269c78782654f1b954.html" target="_blank" rel="noopener">市场监管总局处罚决定通报</a>）。</p>
+
+<h2>第六步：节奏</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">时间</th><th scope="col">动作</th><th scope="col">主指标</th><th scope="col">止损条件</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>T−3</td><td>站内信预告，可提前领券</td><td>领券率</td><td>领券成本超单人上限</td></tr>
+    <tr><td>T 日</td><td>push 引爆，券当日可用</td><td>下单率、支付率</td><td>支付失败率超 3% 即切备用通道</td></tr>
+    <tr><td>T+1</td><td>未支付召回</td><td>支付挽回率</td><td>客服排队超 10 分钟</td></tr>
+    <tr><td>T+3</td><td>对领券未下单会员二次触达</td><td>领券未用率</td><td>退款率超 6%</td></tr>
+    <tr><td>T+7</td><td>活动页下线，进入观察期</td><td>30 日复购率</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<p>「T−3 可提前领券」是一个小设计，作用是把一部分流量提前摊开，避免 T 日集中涌入。它的代价是券的持有时间变长，未用提醒要多做一次。</p>
+
+<h2>结果：一场「达标但亏钱」的活动</h2>
+
+<p>七天后，数据如下（示意值）：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">指标</th><th scope="col">目标</th><th scope="col">实际</th><th scope="col">达成</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>二次购买人数</td><td>1.26 万</td><td>1.28 万</td><td>101%</td></tr>
+    <tr><td>二次购买率（全体）</td><td>45%</td><td>45.6%</td><td>达标</td></tr>
+    <tr><td>毛利率</td><td>≥28%</td><td>26.1%</td><td>跌穿护栏</td></tr>
+    <tr><td>退款率</td><td>≤6%</td><td>7.4%</td><td>跌穿护栏</td></tr>
+    <tr><td>活动后 30 日复购率</td><td>≥活动前</td><td>低 2.3 个百分点</td><td>跌穿护栏</td></tr>
+  </tbody>
+</table>
+
+<p>主指标达标，三条护栏全破。再看增量：</p>
+
+<pre>实验组二次购买率 46.0%，对照组 41.9%，差值 4.1 个百分点
+实验组人数 = 25200（28000 减去 10% 对照）
+增量人数 = 4.1% × 25200 ≈ 1033 人
+增量毛利 = 1033 × 78 元 × 35% ≈ 2.82 万元
+活动总成本 = 14.8 万 + 2.0 万 + 3.2 万 = 20.0 万元
+活动 ROI = (2.82 − 20.0) ÷ 20.0 ≈ −86%</pre>
+
+<p>如果按「全量成绩」算：1.28 万人 × 78 元 × 35% ≈ 34.9 万毛利，减 20 万成本，ROI 是 +75%。两个数字差 161 个百分点，差别只在于<strong>分子里有没有减去「本来就会买的人」</strong>。这就是第 1 讲那句话的分量：不做对照，你永远在用「投入产出比」冒充 ROI。</p>
+
+<p>但这里还有一层：7 天窗口只算了当次毛利，没有算这些用户后续的价值。如果按 12 个月 LTV 折算，ROI 可能转正——前提是这些增量用户真的留下来了。而护栏里那条「活动后 30 日复购率低 2.3 个百分点」恰恰说明：<strong>没有</strong>。所以这个案例的结论不是「ROI 算法太苛刻」，而是「这场活动的机制没有创造留存，只是提前催了一次单」。</p>
+
+<h2>复盘：三个会改的决策</h2>
+
+<ol>
+  <li><strong>人群收窄。</strong> 2.8 万人里，有相当一部分是「高意向但还没到时间」的用户，他们本来就会在两周内复购。应该只投「首单后 30 到 60 天、近 7 天有浏览但未下单」的人，规模小一半，增量率会高很多。</li>
+  <li><strong>激励换成「下一次」而不是「这一次」。</strong> 20 元立减本质是让本次订单便宜 20 元，对「要不要再来」没有作用。改成「本次完成后，下次减 30 元」，把激励绑定在第二次行为上，才可能改变留存。</li>
+  <li><strong>把护栏前置成止损。</strong> 毛利率跌穿时，活动应该自动降速，而不是等复盘才发现。护栏如果只在复盘时看，它就只是装饰。</li>
+</ol>
+
+<p>这三个决策有一个共同点：它们都在<strong>立项阶段</strong>就能想到，而不是在复盘时才能发现。这也是为什么第 8 讲说，复盘模板最好的用法是反过来当立项检查表。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 300" role="img" aria-labelledby="fig-case">
+    <title id="fig-case">会员日活动的全流程与三个关键决策点</title>
+    <rect x="20" y="20" width="96" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="30" y="45" fill="currentColor" font-size="11">目标 45%</text>
+
+    <rect x="132" y="20" width="96" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="142" y="38" fill="currentColor" font-size="11">人群 2.8 万</text>
+    <text x="142" y="53" fill="currentColor" font-size="9" class="lc-svg-muted">留 10% 对照</text>
+
+    <rect x="244" y="20" width="96" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="254" y="38" fill="currentColor" font-size="11">机制 券+抽奖</text>
+    <text x="254" y="53" fill="currentColor" font-size="9" class="lc-svg-muted">限一次</text>
+
+    <rect x="356" y="20" width="84" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="366" y="45" fill="currentColor" font-size="11">预算 20 万</text>
+
+    <rect x="356" y="100" width="84" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="366" y="125" fill="currentColor" font-size="11">路径 5 步</text>
+
+    <rect x="244" y="100" width="96" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="254" y="125" fill="currentColor" font-size="11">风控 4 条</text>
+
+    <rect x="132" y="100" width="96" height="40" rx="6" fill="currentColor" fill-opacity="0.07" class="lc-svg-accent"></rect>
+    <text x="142" y="125" fill="currentColor" font-size="11">节奏 3 段</text>
+
+    <rect x="20" y="100" width="96" height="40" rx="6" fill="currentColor" fill-opacity="0.10" class="lc-svg-danger"></rect>
+    <text x="30" y="118" fill="currentColor" font-size="11">复盘</text>
+    <text x="30" y="133" fill="currentColor" font-size="9" class="lc-svg-muted">ROI −86%</text>
+
+    <path d="M116 40 L132 40" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+    <path d="M228 40 L244 40" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+    <path d="M340 40 L356 40" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+    <path d="M398 60 L398 100" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+    <path d="M356 120 L340 120" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+    <path d="M244 120 L228 120" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+    <path d="M132 120 L116 120" stroke="currentColor" stroke-opacity="0.6" marker-end="url(#case-arrow)"></path>
+
+    <text x="20" y="180" fill="currentColor" font-size="10" class="lc-svg-danger">三个会改的决策：</text>
+    <text x="20" y="202" fill="currentColor" font-size="10">① 人群收窄到「首单后 30–60 天」</text>
+    <text x="20" y="224" fill="currentColor" font-size="10">② 激励后置到「下一次」</text>
+    <text x="20" y="246" fill="currentColor" font-size="10">③ 护栏前置为止损开关</text>
+
+    <text x="20" y="282" fill="currentColor" font-size="9" class="lc-svg-muted">主指标达标、护栏全破、增量 ROI 为负——这是活动运营最典型的一种「成功」。</text>
+
+    <defs>
+      <marker id="case-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>上半行是立项，下半行是执行与回收。注意最后的复盘不是终点——它产出的三个决策，应该回到下一场的上半行，这才是闭环。</figcaption>
+</figure>
+
+<h2>如果重做一次</h2>
+
+<p>把三个决策改掉之后，重做的版本会长这样：人群从 2.8 万收窄到 1.4 万；激励从「本次减 20」改成「下次减 30」；预算降到 12 万，其中 3 万留给「活动后 14 天的第二次触达」；护栏里加一条「活动后 30 日复购率」，并设成自动降速阈值。</p>
+
+<p>预期结果不是「更大的数字」，而是<strong>更小的分母、更真的增量、更长的观察期</strong>。这三样东西不会让战报好看，但会让下一场活动的起点更高——这正是第 8 讲说的「资产」，也是这门课最后想留给你的东西。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>这场活动主指标 103% 达成，但三条护栏全破。下面哪个结论最站得住？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>活动成功，护栏只是参考指标，不必在意</li>
+      <li><b>活动在「量」上达标，但在「质」上失败：增量小、毛利被击穿、活动后复购下滑，机制需要重做</b></li>
+      <li>数据有问题，应该重新统计一遍再下结论</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>第二项同时看了主指标、增量与护栏，结论指向机制而不是执行。第一项把护栏当装饰，正是「达标但亏钱」的根源。第三项在没有具体口径疑点的情况下先怀疑数据，是常见的逃避动作——复盘的第一步是核对口径，不是推翻结论。</p>
+  </details>
+</aside>
+
+<h2>收尾：这门课真正想留给你的</h2>
+
+<p>八讲下来，方法其实只有一句话：<strong>把「热闹」翻译成「账」。</strong> 目标要能验收，人群要能圈选，机制要能算敞口，路径要能看见断点，节奏要能止损，复盘要能产出改动。这些都不性感，但它们决定了一场活动是资产还是负债。</p>
+
+<p>最后提醒一句边界：活动运营能做到的是「在有限时间内放大已经成立的价值」，做不到的是「用补贴买来一个不存在的产品价值」。识别这两者的区别，比任何玩法都重要。</p>

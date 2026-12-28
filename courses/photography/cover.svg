@@ -1,0 +1,17 @@
+<!-- photography: 日常摄影实践 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="14" y="34" width="72" height="44" rx="5"/>
+    <polygon points="38,34 43,24 57,24 62,34"/>
+    <rect x="68" y="28" width="12" height="6" rx="2"/>
+    <circle cx="50" cy="56" r="17"/>
+    <circle cx="50" cy="56" r="12" stroke-opacity="0.6"/>
+    <polygon points="54.33,58.5 50,61 45.67,58.5 45.67,53.5 50,51 54.33,53.5"/>
+    <line x1="54.33" y1="58.5" x2="60.39" y2="50"/>
+    <line x1="50" y1="61" x2="60.39" y2="62"/>
+    <line x1="45.67" y1="58.5" x2="50" y2="68"/>
+    <line x1="45.67" y1="53.5" x2="39.61" y2="62"/>
+    <line x1="50" y1="51" x2="39.61" y2="50"/>
+    <line x1="54.33" y1="53.5" x2="50" y2="44"/>
+  </g>
+</svg>

@@ -1,0 +1,161 @@
+<!-- lc-lesson v1 -->
+<h1>画一张利率传导图</h1>
+<p class="lc-lede">前十一讲各自讲了一条边。这一讲把它们接起来，得到一张完整的图：从央行的政策利率出发，经过货币市场、收益率曲线与信用利差，走到债券、股票、房产、汇率，最后落到你的资产负债表。图上每一条边都有时滞，也都有阻断点。</p>
+
+<p>本讲是教育信息，不构成投资建议。文中涉及的历史事件只描述方向与机制，数据口径与前几讲一致；核实日期 2026-12-13。</p>
+
+<h2>五个节点</h2>
+
+<p>整张图只有五个节点，把它们记住，比记住二十个指标有用：</p>
+
+<dl>
+  <dt>政策利率</dt>
+  <dd>央行直接设定的短期资金价格（第 6 讲）。它是图的起点，但不是终点。</dd>
+  <dt>货币市场利率</dt>
+  <dd>银行与机构之间拆借的价格。它紧贴政策利率，是传导的第一站。中国的 DR007、美国的 SOFR 都属于这一层。</dd>
+  <dt>收益率曲线</dt>
+  <dd>不同期限的无风险利率（第 4 讲）。短端由货币市场决定，长端由「预期短端路径 + 期限溢价」决定——这是政策影响力开始衰减的地方。</dd>
+  <dt>信用利差与折现率</dt>
+  <dd>风险资产的定价基础（第 3 讲）。无风险利率加上信用利差、风险溢价，构成股票与房产的折现率。</dd>
+  <dt>资产价格与实体</dt>
+  <dd>债券、股票、房产、汇率，以及最终的投资、消费与通胀。这一层是政策想影响的，也是反馈回起点的部分。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 480 300" role="img" aria-labelledby="l12-map">
+    <title id="l12-map">利率传导图：政策利率经货币市场、收益率曲线、信用利差传至资产价格与实体，再反馈回政策</title>
+    <rect x="14" y="18" width="96" height="28" rx="4" fill="currentColor" fill-opacity="0.22" class="lc-svg-accent"></rect>
+    <text x="62" y="36" font-size="9" fill="currentColor" text-anchor="middle">政策利率</text>
+    <rect x="134" y="18" width="96" height="28" rx="4" fill="currentColor" fill-opacity="0.14"></rect>
+    <text x="182" y="36" font-size="9" fill="currentColor" text-anchor="middle">货币市场利率</text>
+    <rect x="254" y="18" width="106" height="28" rx="4" fill="currentColor" fill-opacity="0.14"></rect>
+    <text x="307" y="36" font-size="9" fill="currentColor" text-anchor="middle">收益率曲线</text>
+    <rect x="254" y="86" width="106" height="28" rx="4" fill="currentColor" fill-opacity="0.14"></rect>
+    <text x="307" y="104" font-size="9" fill="currentColor" text-anchor="middle">信用利差</text>
+    <rect x="376" y="86" width="92" height="28" rx="4" fill="currentColor" fill-opacity="0.14"></rect>
+    <text x="422" y="104" font-size="9" fill="currentColor" text-anchor="middle">汇率</text>
+    <rect x="118" y="152" width="132" height="28" rx="4" fill="currentColor" fill-opacity="0.3"></rect>
+    <text x="184" y="170" font-size="9" fill="currentColor" text-anchor="middle">债券 / 股票 / 房产</text>
+    <rect x="118" y="240" width="132" height="28" rx="4" fill="currentColor" fill-opacity="0.14"></rect>
+    <text x="184" y="258" font-size="9" fill="currentColor" text-anchor="middle">投资 / 消费 / 通胀</text>
+    <path d="M112 32 L132 32" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M232 32 L252 32" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M307 48 L307 84" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M290 48 L226 150" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M300 116 L240 150" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M360 34 L416 84" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M404 116 L250 238" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)" stroke-opacity="0.7"></path>
+    <path d="M184 182 L184 238" stroke="currentColor" stroke-width="1.4" marker-end="url(#l12-arrow)"></path>
+    <path d="M250 254 L466 254 L466 32 L362 32" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.45" marker-end="url(#l12-arrow)"></path>
+    <text x="240" y="222" font-size="8" fill="currentColor" class="lc-svg-muted">进口价格</text>
+    <text x="336" y="272" font-size="8" fill="currentColor" class="lc-svg-muted">反馈：通胀与增长回到政策</text>
+    <defs>
+      <marker id="l12-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>先看实线的方向，再看虚线那条反馈。政策只直接控制最左边一个节点；越往右、往下，央行的控制力越弱，市场与实体的自主反应越强。整张图里真正由央行「决定」的，只有第一个框。</figcaption>
+</figure>
+
+<h2>六条边，六种时滞，六个阻断点</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">边</th><th scope="col">典型时滞</th><th scope="col">常见阻断点</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>政策利率 → 货币市场</td><td>当日</td><td>银行间流动性分层：大行资金充裕，非银与中小机构仍紧</td></tr>
+    <tr><td>货币市场 → 曲线短端</td><td>数日</td><td>流动性淤积，短端不跟随政策利率下行</td></tr>
+    <tr><td>短端 → 曲线长端</td><td>数周至数月</td><td>财政供给激增、通胀不确定性、海外利率走高（第 4、6 讲）</td></tr>
+    <tr><td>无风险利率 → 信用利差</td><td>数周至数月</td><td>风险厌恶时利差与利率同向上升，「降息也救不了信用」</td></tr>
+    <tr><td>折现率 → 资产价格</td><td>即时至一个季度</td><td>盈利变化抵消折现率变化；估值已在高位时弹性更大</td></tr>
+    <tr><td>资产价格 → 实体</td><td>半年至一年半</td><td>信贷需求不足、银行息差压缩、居民资产负债表受损（第 6、9 讲）</td></tr>
+  </tbody>
+</table>
+
+<p>这张表最该记住的是最后一列。多数关于「政策无效」的争论，其实是某一条边被阻断了，而不是政策本身没做。判断是哪一条边断了，比争论「该不该宽松」有用得多。</p>
+
+<h2>走查一：2020 年 3 月的宽松</h2>
+
+<p>按图的顺序走一遍。起点：美联储在 2020 年 3 月两度紧急降息，把目标区间降到 0–0.25%，并宣布大规模资产购买（第 6 讲）。</p>
+
+<ol>
+  <li><b>政策利率 → 货币市场</b>：短端迅速触零，但 3 月中下旬货币市场与国债市场同时出现流动性紧张，「零利率」并没有立刻带来「资金充裕」——第一条边被流动性需求打断了。</li>
+  <li><b>货币市场 → 曲线</b>：美联储改用资产负债表工具（不限量购买国债与 MBS）后，曲线整体下移，短端贴近零。</li>
+  <li><b>曲线 → 信用利差</b>：投资级与高收益利差先急剧走阔（避险），随后在央行兜底与财政刺激落地后收窄。</li>
+  <li><b>折现率 → 资产价格</b>：股市在 3 月暴跌后快速反弹，长端利率下行是主要推动之一；房产在随后一年因低利率与财政转移而大涨。</li>
+  <li><b>资产价格 → 实体</b>：投资与消费在 2020 年下半年恢复，但供给侧受疫情约束，需求恢复快于供给，为 2021–2022 年的通胀埋下伏笔。</li>
+  <li><b>反馈</b>：通胀上行回到起点，2022 年起政策转向紧缩。整张图走完一圈约两年。</li>
+</ol>
+
+<h2>走查二：2022 年的紧缩</h2>
+
+<ol>
+  <li><b>政策利率</b>：从 0 快速升至 2023 年 7 月的 5.25%–5.50% 区间（美联储 FOMC 声明口径），是四十年来最陡的一次加息。</li>
+  <li><b>曲线</b>：短端被政策利率顶住，长端上行幅度较小，2 年期与 10 年期在 2022 年 7 月转为倒挂（第 4 讲）。</li>
+  <li><b>信用利差</b>：先扩后收，高收益债利差在 2022 年下半年明显走阔。</li>
+  <li><b>资产价格</b>：2022 年出现罕见的「股债双杀」——10 年期美债单年约 −17.8%（Damodaran 数据集口径），股票同时下跌，因为折现率与盈利预期同时恶化。美元大幅走强，新兴市场货币承压（第 8 讲）。</li>
+  <li><b>实体</b>：时滞开始起作用。2023 年 3 月，硅谷银行倒闭（第 9 讲的链条 B）——利率风险通过银行的持有至到期账户，直接变成了偿付能力问题。这是传导图上一个不在预期内的分支。</li>
+  <li><b>反馈</b>：通胀逐步回落，但经济并未按传统规律进入衰退（NBER 口径下最近一次衰退仍是 2020 年），说明这张图的边在这轮周期里发生了变形。</li>
+</ol>
+
+<h2>五个常见误读（全课收束）</h2>
+
+<ol>
+  <li><b>把政策利率当全部利率。</b>长端、信用利差、房贷利率、汇率都有自己的定价逻辑。第 4、6 讲的核心。</li>
+  <li><b>忽略时滞，用当期资产价格判断政策效果。</b>政策落地到实体要一年以上，头几个月的资产价格波动更多是预期而非效果。第 6、10 讲。</li>
+  <li><b>以为「利率下行，股票一定涨」。</b>还取决于盈利。利率下行如果是衰退导致的，盈利下滑可以盖过折现率下降的好处。第 7 讲。</li>
+  <li><b>忽略汇率这条边。</b>开放经济体里，利率变化会通过汇率影响进口价格与通胀，形成反馈。第 8 讲。</li>
+  <li><b>把这张图当择时工具。</b>图上每条边都有时滞与阻断点，用它择时等于在一条有延迟、会断的管道上下注。第 11 讲。</li>
+</ol>
+
+<h2>这张图在中国不完全一样</h2>
+
+<p>图是通用的，但每条边的粗细因制度而异。三个差异值得知道：</p>
+
+<ul>
+  <li><b>信贷那条边更粗、也更「行政」。</b>中国的融资以银行为主，信贷投放受窗口指导、额度管理与监管考核影响，不完全由价格决定。所以「降息 → 企业多借钱」这一步，在中国的传导往往比美国慢，也更依赖银行愿不愿意放、企业愿不愿意借。这一点与 `inside-the-system` 讨论的政府参与经济方式直接相关。</li>
+  <li><b>房贷那条边有明确的制度接口。</b>存量房贷利率通常按合同约定的重定价日跟随 LPR 调整，所以政策利率变化传导到居民月供，存在一个可预期的时点差——这在美国（以 30 年固定利率为主）几乎不存在。</li>
+  <li><b>汇率那条边有管理。</b>中国实行有管理的浮动汇率制度，并保留资本项目部分管制（第 8 讲的三元悖论）。这意味着「利差 → 资本流动 → 汇率」这条链在国内被部分截断，代价是货币政策在汇率维度上仍受约束。</li>
+</ul>
+
+<p>所以正确用法是：<strong>用这张图理解机制，用本国的制度细节校准每条边的粗细。</strong>直接照搬别国的传导速度，是宏观分析里最常见的跨制度错误。</p>
+
+<aside class="lc-note"><b>三句话总结全课：</b>利率是债券的价格，久期是它的刻度；周期是理解环境的框架，不是切换仓位的按钮；宏观信息最好的用法，是让你知道自己站在哪、会被什么伤到，而不是让你猜下一秒往哪走。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>某国央行降息 50 个基点，但三个月后信用利差走阔、股市下跌、本币贬值。用传导图看，最可能是哪条边出了问题？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>政策利率到货币市场这一条，因为降息没传导</li>
+      <li><b>无风险利率到信用利差这一条，风险厌恶主导</b></li>
+      <li>资产价格到实体这一条，因为时滞还没到</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>降息之后利差反而走阔、股市跌、本币贬，这是典型的「避险主导」组合：市场认为经济或金融体系的风险上升，要求的补偿超过了无风险利率下降带来的好处。此时第一、二条边可能都是通的（货币市场利率确实降了），但第三条边（无风险 → 信用利差）被风险偏好打断了。第一项错在把「利差走阔」归因于传导失败——传导失败通常表现为短端不跟随，而不是利差扩大。第三项把时滞当解释，但时滞影响的是实体，不影响利差的方向。<b>结论：当利差与政策方向相反时，先看风险偏好，不要先怪传导。</b></p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>结课练习（四十分钟，建议真的画出来）：</b></p>
+  <ol>
+    <li>拿一张 A4 纸，横放，照本讲的图画出五个节点（可以简化成四个）。</li>
+    <li>在每个节点旁写下你自己的数字：债券部分的修正久期、信用暴露的评级分布、外币资产占比、浮动利率负债金额。</li>
+    <li>在三条你最关心的边上标注「时滞」与「如果这条边断了，我会看到什么信号」。</li>
+    <li>在图的右下角写一句话：这张图里，我最脆弱的一个节点是 ____，因为 ____。</li>
+    <li>把这张纸拍照存下来，半年后拿出来对照——你会发现自己的暴露变了，而图没变。这正是学这张图的意义。</li>
+  </ol>
+</aside>
+
+<h2>接下来去哪里</h2>
+
+<p>这门课到此结束，但它只是系列中的一块。三个方向的延伸：</p>
+
+<ul>
+  <li><b>政府如何参与经济</b>：本课提到「财政供给推高长端」「信贷投放不完全由价格决定」，这些现象的制度根源在 `inside-the-system` 那门课里。想理解中国的利率与信贷，那门课是必要的补充。</li>
+  <li><b>危机的完整叙事</b>：第 9 讲只给了机制骨架。想知道 2008 年 9 月那个周末发生了什么、为什么救 AIG 不救雷曼，去读 `too-big-to-fail`。</li>
+  <li><b>配置与再平衡</b>：本课提供「会怎么疼」的刻度，`index-funds-and-allocation` 提供「配多少、怎么调」的规则。两门课合起来，才是一套完整的个人方案。</li>
+</ul>
+
+<p><strong>推荐一手资料（结课版）：</strong>把 FRED 的 DGS10（<a href="https://fred.stlouisfed.org/series/DGS10">10 年期美债收益率</a>）与 T10Y2Y（<a href="https://fred.stlouisfed.org/series/T10Y2Y">10 年减 2 年利差</a>）两个序列加进你的收藏夹，每月看一次；中国的曲线用中债（<a href="https://yield.chinabond.com.cn/cbweb-mn/yield_main">yield.chinabond.com.cn</a>）；政策原文看人民银行（<a href="https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/index.html">货币政策司</a>）。只看这三处，你已经比大多数「宏观分析」的信息源更接近一手。</p>

@@ -1,0 +1,228 @@
+<!-- lc-lesson v1 -->
+<h1>人格会变吗：排序稳定性、年龄趋势与可塑性</h1>
+<p class="lc-lede">「三岁看老」和「人是会变的」这两句话，各自都能找到支持。它们的冲突来自一个混淆：<strong>「谁比谁高」的排序</strong>和<strong>「整体往哪边走」的均值</strong>是两件事。这一讲把两件事分开算，再给可塑性的边界。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：一、先分清两种「变」 → 二、排序稳定性：比大多数人想的更高 → 三、平均水平的移动：方向清楚，速度很慢 → 四、可塑性：能改，但别指望几周见效 → 五、真实案例：「三十岁以后性格就定型了」 → 六、决策链：判断「这件事我能不能变」</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">一、先分清两种「变」</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">二、排序稳定性：比大多数人想的更高</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">三、平均水平的移动：方向清楚，速度很慢</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">四、可塑性：能改，但别指望几周见效</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">五、真实案例：「三十岁以后性格就定型了」</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">六、决策链：判断「这件事我能不能变」</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
+<p>上一讲结束时留下一个问题：这些维度上的位置会随时间移动吗。答案取决于你问的是哪个问题。
+如果问「班里最内向的那位，二十年后还是最内向的吗」，答案是<strong>相当程度上是的</strong>；如果问「这一代人整体上会不会变得更有责任感」，
+答案是<strong>会，但很慢</strong>。两个答案都对，混在一起讲就会得出「人格既稳定又善变」这种什么也没说的话。</p>
+
+<h2>一、先分清两种「变」</h2>
+
+<dl>
+  <dt>排序稳定性（rank-order stability）</dt>
+  <dd>同一批人测两次，两次分数的<strong>相关</strong>有多高。它回答「谁高谁低这件事保住了没有」。相关高，说明顺序基本没动，
+  但每个人的绝对分数可以整体上移或下移。</dd>
+  <dt>平均水平变化（mean-level change）</dt>
+  <dd>整个样本的<strong>平均分</strong>随年龄怎么走。它回答「这一群人整体上变得怎样」。均值可以明显上升，同时排序几乎不动——
+  就像全班都加了十分，名次没变。</dd>
+  <dt>个体差异变化（individual differences in change）</dt>
+  <dd>不是所有人都朝同一个方向走。有人升、有人降，这两股力量互相抵消，均值就可能看起来没变。
+  这一层最容易被前两个指标掩盖，也最贴近你关心的「我会变成什么样」。</dd>
+</dl>
+
+<p>三个指标各自用不同的统计量：排序用相关（r），均值变化用效应量（d），个体差异用增长模型。它们不能互相替代，
+这也是为什么「人格稳不稳定」这个问题，如果没有指明是哪一种变，就没法回答。</p>
+
+<h2>二、排序稳定性：比大多数人想的更高</h2>
+
+<p>Roberts 与 DelVecchio（2000）汇总了 152 项纵向研究，画出排序稳定性随年龄的曲线：<strong>童年期约 0.3，成年中期升到 0.6–0.7，
+50–70 岁区间最高（约 0.7 以上），高龄后略有回落</strong>。这个形状有几个含义：</p>
+
+<ul>
+  <li><strong>0.3 是起点，不是终点。</strong>第 1 讲讲过的「人格系数 0.30」，在这张图上正好对应儿童期——那个年龄的行为本来就更多由情境与发育阶段决定。</li>
+  <li><strong>成年后稳定性高得出乎意料。</strong>两次测量相隔五年、十年，排序相关常在 0.6 以上。也就是说，五年后你在同事里的「尽责程度排名」，大概率还在原来的位置附近。</li>
+  <li><strong>稳定性本身也有年龄趋势。</strong>越年长越稳，这不是因为人「僵化」，而是角色、关系、居住地都趋于稳定，触发改变的情境少了。</li>
+</ul>
+
+<p>后续研究把这条曲线钉得更实。Bleidorn 等（2022）汇总更新的纵向研究，结论一致：稳定性随年龄上升，成年后增幅放缓。
+Damian 等（2019）追踪同一批人从 16 岁到 66 岁，跨半个世纪仍能测到可观的排序稳定性——虽然比「相隔五年重测」的系数低得多，
+这正好说明时间越长、重排的机会越多。Harris 等（2016）用苏格兰出生队列做 14 岁到 77 岁的比较，方向相同。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 290" role="img" aria-labelledby="fig-stab">
+    <title id="fig-stab">排序稳定性随年龄上升的曲线：童年约 0.3，成年中期 0.6 至 0.7，50 至 70 岁最高，高龄略降；虚线标出 0.30 的人格系数参照线</title>
+    <defs>
+      <marker id="stab-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"></path>
+      </marker>
+    </defs>
+
+    <line x1="56" y1="30" x2="56" y2="222" stroke="currentColor" class="lc-svg-line"></line>
+    <line x1="56" y1="222" x2="446" y2="222" stroke="currentColor" class="lc-svg-line" marker-end="url(#stab-arrow)"></line>
+
+    <text x="12" y="40" font-size="9" fill="currentColor" class="lc-svg-muted">相关 r</text>
+    <text x="30" y="44" font-size="9" fill="currentColor" class="lc-svg-muted">1.0</text>
+    <text x="30" y="140" font-size="9" fill="currentColor" class="lc-svg-muted">0.5</text>
+    <text x="30" y="226" font-size="9" fill="currentColor" class="lc-svg-muted">0</text>
+
+    <line x1="56" y1="36" x2="446" y2="36" stroke="currentColor" class="lc-svg-line" stroke-dasharray="3 5" stroke-opacity="0.35"></line>
+    <line x1="56" y1="129" x2="446" y2="129" stroke="currentColor" class="lc-svg-line" stroke-dasharray="3 5" stroke-opacity="0.35"></line>
+
+    <line x1="56" y1="166" x2="446" y2="166" stroke="currentColor" stroke-dasharray="5 4" class="lc-svg-danger"></line>
+    <text x="62" y="160" font-size="9" fill="currentColor" class="lc-svg-danger">0.30：Mischel 的「人格系数」参照</text>
+
+    <polyline points="66,172 116,150 166,118 226,84 296,58 356,52 406,70 436,88" fill="none" stroke="currentColor" stroke-width="2" class="lc-svg-accent"></polyline>
+    <circle cx="66" cy="172" r="3.5" fill="currentColor" class="lc-svg-accent"></circle>
+    <circle cx="226" cy="84" r="3.5" fill="currentColor" class="lc-svg-accent"></circle>
+    <circle cx="356" cy="52" r="3.5" fill="currentColor" class="lc-svg-accent"></circle>
+
+    <text x="66" y="244" font-size="9" fill="currentColor" class="lc-svg-muted" text-anchor="middle">童年</text>
+    <text x="166" y="244" font-size="9" fill="currentColor" class="lc-svg-muted" text-anchor="middle">青春期</text>
+    <text x="266" y="244" font-size="9" fill="currentColor" class="lc-svg-muted" text-anchor="middle">成年早期</text>
+    <text x="356" y="244" font-size="9" fill="currentColor" class="lc-svg-muted" text-anchor="middle">中年</text>
+    <text x="436" y="244" font-size="9" fill="currentColor" class="lc-svg-muted" text-anchor="middle">高龄</text>
+
+    <text x="62" y="270" font-size="9" fill="currentColor">曲线是群体层面的平均系数；个体完全可以在曲线上方或下方大幅移动。</text>
+    <text x="62" y="284" font-size="9" fill="currentColor" class="lc-svg-muted">数据形状取自 Roberts &amp; DelVecchio（2000）的 152 项纵向研究汇总。</text>
+  </svg>
+  <figcaption><b>怎么读：</b>先找到自己现在的年龄段，看曲线上对应的位置——那大致是「五年后你还排在原处」的概率描述，不是判决。
+  再看那条 0.30 的虚线：第 1 讲里被当成「特质预测力天花板」的数字，在这里其实是曲线的下缘，属于儿童期。同一个数字，放在不同年龄上含义完全不同。</figcaption>
+</figure>
+
+<p>要把相关系数翻译成直觉，可以这样算：r = 0.6 大致相当于<strong>「随便抽两个人比一比，有八成概率他们的相对高低顺序没变」</strong>；
+r = 0.3 大约是六成半。这就是为什么「成年后人格很稳」这个说法经得起数据，而「三岁看老」经不起——三岁时的 r 只有 0.3 上下。</p>
+
+<h2>三、平均水平的移动：方向清楚，速度很慢</h2>
+
+<p>Roberts、Walton 与 Viechtbauer（2006）汇总 92 项纵向研究，看各维度的平均分随年龄怎么走。结论可以压成三句：</p>
+
+<ul>
+  <li><strong>尽责性与宜人性在青年期上升最明显。</strong>从二十岁到三十岁，这两项的均值上升，效应量多在 <strong>d = 0.2–0.5</strong> 之间。</li>
+  <li><strong>神经质在成年期下降。</strong>幅度不大（多数研究在 d = 0.2 上下），但方向一致：年纪大一些的人，报告的焦虑与情绪波动更少。</li>
+  <li><strong>开放性的走向分两段。</strong>青春期到成年早期上升，之后缓慢下降——这与社会角色的收窄有关（工作与家庭把「探索」的预算挤掉）。</li>
+</ul>
+
+<p>这些数字单看很小，但要乘以时间尺度。d = 0.3 的变化发生在<strong>十年</strong>里，和「上了一门课之后感觉自己变了」不是一个量级。
+反过来说，如果有人在三周里报告「我变得更有责任心了」，那更可能是情境要求（新工作、新截止日期）带来的行为改变，
+而不是底层倾向移动了——这两者的区别，几个月后就能看出。</p>
+
+<p>为什么均值会朝这个方向走？目前最常用的一套解释叫<strong>社会投资原则</strong>：进入工作、稳定关系、成为父母，这些角色持续要求你「按点交付、顾及他人、压住情绪」，
+行为被角色反复塑形，长期平均下来就推动了均值。与之配套的还有<strong>相应性原则</strong>（corresponsive principle）：不是随便什么经历都改变人，
+而是<strong>与你原有倾向相匹配的经历</strong>更容易把人往那个方向推——一个本来就偏尽责的人，更容易进入要求尽责的岗位，然后被推得更远。</p>
+
+<p>不过这条路比流行说法保守得多。Bleidorn、Hopwood 与 Lucas（2018）系统梳理了「生活事件—人格变化」的研究，发现多数事件的效应<strong>小且不一致</strong>：
+换工作、结婚、搬家这些人生大事，在群体数据里往往只对应很小的均值变化，个体之间的方向还常常相反。也就是说，<strong>事件本身不改变人，
+事件带来的持续角色要求才可能改变人</strong>。</p>
+
+<h2>四、可塑性：能改，但别指望几周见效</h2>
+
+<p>有一条线在 2010 年代被反复验证：<strong>针对性的干预确实能带来可测的人格改变</strong>。Roberts 等（2017）系统综述了各类干预研究（心理治疗、教练、
+职业培训、简短在线课程），发现干预组的特质分数相对对照组有变化，幅度大多落在<strong>小到中等</strong>（效应量在 0.2–0.5 量级，不同研究差异很大），
+其中神经质与外向性的可动性相对更高一些。</p>
+
+<p>但这项综述同时标出了三个限制，读的时候必须一起读：</p>
+
+<ol>
+  <li><strong>样本小、随访短。</strong>多数研究的追踪只有几个月，看不出改变能不能留住。人格改变如果半年后就回弹，对生活的意义有限。</li>
+  <li><strong>对照条件弱。</strong>「参加了一个有结构的项目」本身就会带来报告上的变化（期待效应、社会赞许），不完全是特质在动。</li>
+  <li><strong>测量是自评。</strong>如果只有本人觉得变了，同事没觉得，那更可能是自我概念的移动，而不是行为的移动。</li>
+</ol>
+
+<p>把这三条放在一起，得到的实用结论是：<strong>可塑性真实存在，但它是「角色 + 时间 + 反复行为」的产物，不是「决心 + 课程」的产物</strong>。
+想改一个倾向，最有效的手不是「提醒自己要变成另一种人」，而是换一个持续要求新行为的环境，然后待够久。</p>
+
+<h2>五、真实案例：「三十岁以后性格就定型了」</h2>
+
+<p>这句话在中文互联网上流传很广，通常配一张「人格在 30 岁后不再变化」的图。数据不支持这个说法，但也不完全否定它——准确的说法是
+<strong>变化速度在 30 岁后明显放缓，而不是停止</strong>。</p>
+
+<p>看一个具体的人。小林，26 岁进了一家做政企项目的公司，做实施。头两年她的自评是「怕冲突、不敢催客户」。第三年她被派去驻场，一个人对接三个部门，
+每周要开协调会、追进度、跟客户争需求优先级。她的变化不是某天顿悟，而是被角色按着做了几百次「必须开口」的动作：</p>
+
+<ul>
+  <li>第一年：会上不发言，靠邮件；被追问时心跳快、事后反复回想。</li>
+  <li>第二年：会前写提纲，会上照着念；开始能在被质疑时回一句「我确认后回复」。</li>
+  <li>第三年：能在会上直接说「这个需求这周做不完，您要哪个先」；事后不再反复回想。</li>
+  <li>第四年：换了一家公司，做同样的驻场，但这次入职第一个月就能开口。</li>
+</ul>
+
+<p>按本讲的框架，这里发生的是：<strong>行为层面的改变</strong>（可观察、有频率）→ <strong>自我概念的移动</strong>（「我怕冲突」这句话她不再说了）→
+可能在宜人性或神经质上有一个小幅的均值移动（这个只能靠测，不能靠感觉）。但要注意：她的<strong>排序位置</strong>很可能没怎么变——
+在「敢不敢在会上争」这件事上，她从一个偏保守的位置移动到了一个中间位置，而不是变成全场最强势的人。</p>
+
+<p>反过来，也有大量「换了环境但没变」的例子。有人换了三份工作，每次都说「这次一定要变得强硬」，但每次都在同一个环节退回去。
+按第三节的逻辑，这通常不是意志问题，而是<strong>新环境的角色要求与旧模式兼容</strong>——他选的都是「不需要正面冲突」的岗位，于是没有触发改变的条件。</p>
+
+<aside class="lc-note"><b>一个必须说明的边界：</b>本讲所有的稳定性数字都来自群体研究，描述的是「同一批人内部顺序保持得如何」。
+它不能回答「我会不会变」——那是个体轨迹问题，只能靠你自己的多次记录来回答。把群体系数当个人预言，是把统计当命理。</aside>
+
+<h2>六、决策链：判断「这件事我能不能变」</h2>
+
+<ol>
+  <li><strong>先问是哪一种变。</strong>你想改的是排序位置（在人群里更靠前）、绝对水平（比过去的自己高一点），还是具体行为频率？目标不同，方法完全不同。</li>
+  <li><strong>看时间尺度。</strong>几周能改的是行为与习惯；几个月能改的是自我概念；几年才可能推动维度均值。声称「21 天重塑人格」的项目，先问它的测量是什么。</li>
+  <li><strong>找角色，不找决心。</strong>有没有一个持续要求新行为的场景（岗位、社团、固定协作对象）？没有的话，改变只会停在计划阶段。</li>
+  <li><strong>设一个可核对的指标。</strong>不写「变得更外向」，写「三个月内，在十人以上的会上主动发言不少于 6 次」。行为计数比自评可靠。</li>
+  <li><strong>约好复查时间，并找一个他评。</strong>三个月后，请一个同事按行为记录给你打分，跟你自己的感觉对照。两者都动了，才算改到了。</li>
+</ol>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一项研究报告「这批人 20 年间尽责性平均分上升，效应量 d = 0.35」，同时「排序稳定性 r = 0.65」。这两句话放在一起说明什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>结论矛盾，两者不可能同时成立</li>
+      <li><b>整体在往上走，但谁高谁低的顺序基本保持</b></li>
+      <li>说明测量工具在两个时间点不一致</li>
+      <li>说明只有高尽责性的人发生了变化</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>这正是第二节与第三节分开讲的原因：均值上移和排序保持可以同时为真——全班都加了分，名次不变。
+    它不是矛盾，也不是工具问题；第四条则混淆了「均值移动」与「谁在移动」，均值上升既可能来自所有人均匀上移，也可能来自低分者上移更多，需要分布数据才能分辨。</p>
+  </details>
+</aside>
+
+<p>到这里，「人格会不会变」有了一个可操作的答案。但下一个问题更尖锐：既然变化这么慢、系数又不高，那我们凭什么相信一份测评给出的分数？
+下一讲拆测量本身——信度、效度、MBTI 的类型切分，以及为什么大多数测评报告读起来都像在说你。有不清楚的地方，回到对话里问你的老师。</p>
+
+<p>
+  <strong>本讲依据：</strong>排序稳定性的元分析与年龄曲线（Roberts &amp; DelVecchio, 2000，152 项纵向研究；报告童年约 0.3、成年中期 0.6–0.7、50–70 岁最高）；
+  平均水平的年龄趋势与效应量（Roberts, Walton &amp; Viechtbauer, 2006，92 项研究，多数 |d| 在 0.2–0.5）；
+  更新元分析（Bleidorn 等, 2022）；跨 50 年追踪（Damian 等, 2019）；14 至 77 岁队列（Harris 等, 2016）；
+  生活事件与特质变化（Bleidorn, Hopwood &amp; Lucas, 2018）；干预效果的系统综述（Roberts 等, 2017，效应量 0.2–0.5 量级，样本小、随访短）。
+    主源：<a href="https://doi.org/10.1037/0033-2909.126.1.3">Roberts &amp; DelVecchio（2000），<em>The rank-order consistency of personality traits from childhood to old age</em>，Psychological Bulletin, 126(1), 3–25</a>。
+    上一讲：<a href="0002-big-five.html">第 2 讲 · 大五</a> ·
+    下一讲：<a href="0004-personality-assessment-validity.html">第 4 讲 · 信度、效度与 MBTI 争议</a> ·
+    速查：<a href="../reference/0001-big-five-reference.html">大五速查表</a>
+</p>

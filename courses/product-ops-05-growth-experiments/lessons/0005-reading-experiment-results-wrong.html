@@ -1,0 +1,194 @@
+<!-- lc-lesson v1 -->
+<h1>四种误读：显著的结果，也可能是假的</h1>
+<p class="lc-lede">样本够了、p 值也过了，结论仍然可能是错的。这一讲拆四种结构性误读——新奇效应、多重比较、辛普森悖论、幸存者偏差——每一种都能让一个「真实的数字」指向错误的决定。</p>
+
+<p>先看一个<strong>脱敏合成案例</strong>。新首页上线，第一周核心点击率从 22% 涨到 26%，相对提升 18%，p 值远小于 0.05。你把它写进周报，标题叫「改版显著提升互动」。第三周，数字回到 23%；第五周，22.5%。没有人再提这次改版，但它已经在全量了——因为「显著」两个字已经进了季度总结。</p>
+
+<p>这四种误读的共同点是：<strong>数据本身没错，错的是数据与结论之间的那一步推理。</strong> 它们不靠更复杂的统计解决，靠的是四个具体的检查动作。</p>
+
+<h2>一、新奇效应：用户在看「新」，不是在看「好」</h2>
+
+<p>新奇效应（novelty effect）指的是：一个改动刚上线时，指标因为「它变了」而变化，而不是因为「它更好」。老用户发现界面不一样，会多点几下、多逛两页；这种好奇带来的行为，会在几周内衰减。</p>
+
+<p>它的机制值得说清，因为它决定了怎么防：</p>
+
+<ul>
+  <li><strong>注意力是稀缺的</strong>。用户对变化的默认反应是「看看这是什么」，这个动作本身就会产生点击与停留，与内容质量无关。</li>
+  <li><strong>新鲜感会耗尽</strong>。同一个改动看第四周，它已经是「常态」，额外行为消失，指标回落到改动的真实水平。</li>
+  <li><strong>它更像「处理效应的时间结构」，不是统计误差</strong>。公开资料（附链接）：Statsig 的专文把新奇效应定义为「因为新，而对新功能的反应暂时偏离其内在价值」，并明确指出<strong>新奇效应本身就是处理效应的一部分，不应该用统计方法去「校正」，最有效的识别方式是看处理效应的时间序列</strong>。这句话很重要：它意味着你没法在分析阶段把它「修掉」，只能在设计阶段把它测出来。</li>
+</ul>
+
+<p>三个可执行的检查：</p>
+
+<ol>
+  <li><strong>拉时间序列，而不是只看汇总</strong>。把实验组与对照组的差异按天画出来。如果差异在第一周最大、随后单调收窄，基本可以判定有新奇怪效应。</li>
+  <li><strong>把新用户与老用户分开看</strong>。新用户没有「旧版本记忆」，他们的反应更接近真实价值；如果提升只出现在老用户身上，警惕。</li>
+  <li><strong>把观察期拉长到一个完整周期以上</strong>，并提前规定「以第几周的数据做判定」。用首周数据下结论，本质上是在测新鲜感。</li>
+</ol>
+
+<p>反过来，也有「新事物厌恶」（change aversion）：老用户不喜欢变化，短期指标下跌，长期回升。这两种效应方向相反，但处理方法一样——<strong>看曲线，不看首周。</strong></p>
+
+<h2>二、多重比较：切得越多，越容易「发现」</h2>
+
+<p>实验跑完，你按渠道、按端、按新老、按城市各切一刀，发现「安卓端 25–34 岁女性用户提升了 12%，p = 0.02」。你兴奋地汇报，但心里应该先算一道小学题。</p>
+
+<pre>至少出现一次假阳性的概率 ≈ 1 − (1 − α)^m
+α = 单次检验的假阳性率（0.05），m = 独立检验次数
+
+m = 5  → 1 − 0.95^5  ≈ 23%
+m = 10 → 1 − 0.95^10 ≈ 40%
+m = 20 → 1 − 0.95^20 ≈ 64%</pre>
+
+<p>切 20 刀，即使所有改动都完全无效，也有约 64% 的概率至少切出一格「显著」。这不是数据有问题，是<strong>你在用二十次机会换一次中奖</strong>。实验平台通常会在你切片时提示「多重比较」，很多人直接忽略。</p>
+
+<p>公开资料：Analytics ToolKit 的术语条目把这类问题归为「族错误率」（Family-Wise Error Rate, FWER）——一族逻辑相关的检验里，只要有一个显著就拒绝原假设，会放大整体错误率，因此需要校正（如 Bonferroni、Dunnett）。</p>
+
+<p>运营层面的三条纪律，比任何校正公式都实用：</p>
+
+<ul>
+  <li><strong>切片清单在看数据前定好</strong>，最多三刀，写进实验设计单。事后新增的切片只能当「假设来源」，不能当结论。</li>
+  <li><strong>如果一定要看很多切片，用更严的门槛</strong>。Bonferroni 的直觉版是「α ÷ 检验次数」：看 20 个切片，每个切片的门槛用 0.05 ÷ 20 = 0.0025。它会漏掉一些真效果，但能挡住大部分噪声。</li>
+  <li><strong>把切片结果当作下一轮实验的输入</strong>。这一轮发现的「可疑人群」，下一轮单独拿它做一次预注册实验；两次都成立，才值得信。</li>
+</ul>
+
+<h2>三、辛普森悖论：整体在变好，每一组都在变差</h2>
+
+<p>辛普森悖论（Simpson's paradox）指的是：把分组数据合并后，趋势与每一组的趋势相反。它不是数学游戏，是运营报表里最常见的「看起来矛盾」。公开资料（附链接）：斯坦福哲学百科在条目里复述了辛普森 1951 年的原始算例，数字如下。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">组别</th><th scope="col">治疗组成功率</th><th scope="col">对照组成功率</th><th scope="col">治疗组人数</th><th scope="col">对照组人数</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>男性</td><td>约 61%（8/13）</td><td>约 57%（4/7）</td><td>13</td><td>7</td></tr>
+    <tr><td>女性</td><td>约 44%（12/27）</td><td>约 40%（2/5）</td><td>27</td><td>5</td></tr>
+    <tr><td>合并</td><td>50%（20/40）</td><td>50%（6/12）</td><td>40</td><td>12</td></tr>
+  </tbody>
+</table>
+
+<p>读法很反直觉：<strong>男性里治疗更好，女性里治疗也更好，合并之后两边一模一样。</strong> 原因不是治疗无效，而是两组的性别结构不同——治疗组 40 人里有 27 位女性（67.5%），对照组 12 人里只有 5 位（41.7%）；而女性的整体成功率本来就低（44% 与 40%），把更多女性放进治疗组，就把治疗组的整体成功率往下拉了。</p>
+
+<p>换算成运营语言：<strong>一个混杂变量（这里是性别，运营里常是渠道、端、新老）同时影响「谁被分到哪组」和「结果好坏」，合并出来的数就会骗人。</strong> 第 2 讲那个「整体转化率下降但两条渠道都没变」的例子，是同一个机制。</p>
+
+<p>两条对策，一前一后：</p>
+
+<ol>
+  <li><strong>实验前：检查分流是否真的随机。</strong> 如果某个关键维度的分布在两组之间明显不同，先怀疑分流逻辑，而不是急着解读结果。这是 SRM 检查的延伸。</li>
+  <li><strong>分析时：先分层，再合并。</strong> 主指标至少按「最可能影响结果的维度」拆一次；如果分层结论与合并结论矛盾，以分层为准，并说明为什么。</li>
+</ol>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 470 250" role="img" aria-labelledby="fig-simpson">
+    <title id="fig-simpson">辛普森悖论示意：合并后两组持平，分层后治疗组在每一层都更高</title>
+    <text x="20" y="22" fill="currentColor" font-size="11">合并看：治疗 50%，对照 50%</text>
+    <text x="250" y="22" fill="currentColor" font-size="11">分层看：每一层治疗组都更高</text>
+
+    <line x1="20" y1="190" x2="220" y2="190" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="250" y1="190" x2="460" y2="190" stroke="currentColor" stroke-opacity="0.5"></line>
+
+    <rect x="58" y="120" width="46" height="70" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="81" y="112" text-anchor="middle" fill="currentColor" font-size="9">50%</text>
+    <text x="81" y="208" text-anchor="middle" fill="currentColor" font-size="9">治疗</text>
+
+    <rect x="126" y="120" width="46" height="70" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="149" y="112" text-anchor="middle" fill="currentColor" font-size="9">50%</text>
+    <text x="149" y="208" text-anchor="middle" fill="currentColor" font-size="9">对照</text>
+
+    <rect x="256" y="105" width="36" height="85" fill="currentColor" class="lc-svg-accent" fill-opacity="0.15" stroke="currentColor"></rect>
+    <text x="274" y="97" text-anchor="middle" fill="currentColor" font-size="9">61%</text>
+    <text x="274" y="210" text-anchor="middle" fill="currentColor" font-size="8">男治</text>
+
+    <rect x="298" y="110" width="36" height="80" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="316" y="102" text-anchor="middle" fill="currentColor" font-size="9">57%</text>
+    <text x="316" y="210" text-anchor="middle" fill="currentColor" font-size="8">男对</text>
+
+    <rect x="352" y="128" width="36" height="62" fill="currentColor" class="lc-svg-accent" fill-opacity="0.15" stroke="currentColor"></rect>
+    <text x="370" y="120" text-anchor="middle" fill="currentColor" font-size="9">44%</text>
+    <text x="370" y="210" text-anchor="middle" fill="currentColor" font-size="8">女治</text>
+
+    <rect x="394" y="134" width="36" height="56" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="412" y="126" text-anchor="middle" fill="currentColor" font-size="9">40%</text>
+    <text x="412" y="210" text-anchor="middle" fill="currentColor" font-size="8">女对</text>
+
+    <text x="250" y="236" fill="currentColor" font-size="9" class="lc-svg-muted">男治 = 男性治疗组；男对 = 男性对照组；女治 / 女对 同理</text>
+  </svg>
+  <figcaption><b>怎么读：</b>左边两根柱一样高，右边四根柱里治疗组都更高。差别来自「治疗组里女性更多，而女性基线更低」。数字取自辛普森 1951 年原始算例（由斯坦福哲学百科复述），是真实公开数据，不是合成值。</figcaption>
+</figure>
+
+<h2>四、幸存者偏差：你只看到了活下来的那部分</h2>
+
+<p>公开案例（附链接）：二战期间，统计学家 Abraham Wald 所在的哥伦比亚大学研究组受命研究如何加固飞机。最初的做法是统计返航飞机的中弹位置，准备加固弹孔最多的地方。Wald 指出了这个推理的漏洞：<strong>你看到的只是飞回来的飞机，那些被击落的飞机没有进入样本。</strong> 弹孔少的部位不代表安全，恰恰可能是「中一发就回不来」的要害部位。</p>
+
+<p>这个故事的运营版本每天都在发生：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">场景</th><th scope="col">你看到的样本</th><th scope="col">消失的那部分</th><th scope="col">结论为什么错</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>分析下单路径</td><td>已支付用户的行为</td><td>在支付页放弃的人</td><td>你优化的是「已经愿意买的人」的体验</td></tr>
+    <tr><td>用户满意度调研</td><td>愿意填问卷的人</td><td>已流失、已放弃的人</td><td>满意度天然偏高，且流失原因永远看不到</td></tr>
+    <tr><td>活动复盘</td><td>上线成功的活动</td><td>被砍掉、失败后没人提的活动</td><td>形成「我们的活动都挺有效」的错觉</td></tr>
+    <tr><td>渠道评估</td><td>投放后仍活跃的用户</td><td>装完即删的用户</td><td>渠道质量被系统性高估</td></tr>
+  </tbody>
+</table>
+
+<p>防法只有一个动作：<strong>主动去定义「谁不在样本里」，并想办法给他们留一个观测位。</strong> 具体到运营，就是三件事——漏斗要包含放弃步骤，调研要抽样而不是等自愿，复盘台账要把失败与取消的项也记进去（第 8 讲会讲台账怎么记）。</p>
+
+<h2>拿到结果先过四问</h2>
+
+<p>把这四种误读压成一张清单，下次看到「显著提升」时按顺序问：</p>
+
+<ol>
+  <li><strong>时间上稳定吗？</strong> 把差异按天/周画出来，看是否只在头几天最大（新奇效应）。</li>
+  <li><strong>我切了多少刀？</strong> 切片是不是事后加的？如果是，把门槛调严，或者下一轮再验（多重比较）。</li>
+  <li><strong>两组的构成一样吗？</strong> 关键维度的分布有没有明显差异？分层结论与合并结论一致吗（辛普森悖论）？</li>
+  <li><strong>谁不在数据里？</strong> 流失的、放弃的、被砍掉的，有没有进入分析（幸存者偏差）？</li>
+</ol>
+
+<p>这四问不需要统计学背景，只需要在兴奋之前停三秒。<strong>大部分错误结论不是算错的，是没问。</strong></p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>改版后首周指标涨 15%，第二周涨 6%，第三周涨 2%。最合理的解释是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>改动确实有效，只是效果在减弱</li>
+      <li><b>可能是新奇效应，应以稳定期数据判定</b></li>
+      <li>数据埋点坏了，应该重装</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>差异随时间单调收窄，是新奇效应的典型形状。以首周数据下结论，测到的是好奇心；应以预先规定的稳定期（如第 3–4 周）数据判定，并分新老用户看。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>实验整体无效，但你切了 15 个细分人群，其中 1 个 p = 0.03。正确做法是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>针对这个人群立即全量</li>
+      <li>认为实验有效，因为找到了增长点</li>
+      <li><b>把它当作假设，下一轮对该人群单独做预注册实验</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>切 15 刀时，即使全部无效，出现至少一次假阳性的概率也接近 54%。单格显著不能作为结论；正确动作是把它变成下一轮实验的假设，两次都成立才可信。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>「我们调研了 500 位活跃用户，87% 对产品满意，说明产品体验很好。」这句话的问题是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>样本量不够大，应该调研 5,000 人</li>
+      <li><b>只调研了活跃用户，流失用户被排除在样本外</b></li>
+      <li>满意度不能量化，应该用净推荐值</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>这是典型的幸存者偏差：留下来的人本来就满意，真正的问题在已经走掉的人身上。样本量再大也修不了抽样框偏误，必须对流失用户做抽样（哪怕回收率低，也要报告回收率与偏差方向）。</p>
+  </details>
+</aside>
+
+<h2>下一讲</h2>
+
+<p>到这里，单次实验的判断能力已经齐了。下一个问题是结构性的：一个业务到底该用漏斗描述，还是用循环描述？选错模型，你的指标会一直指向错误的方向。</p>
+
+<p><strong>推荐资料：</strong><a href="https://plato.stanford.edu/entries/paradox-simpson/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy · Simpson’s Paradox</a>（含辛普森 1951 年原始算例与 Bickel 等 1975 年伯克利招生案例的讨论）；<a href="https://fs.blog/survivorship-bias/" target="_blank" rel="noopener">Farnam Street · Survivorship Bias</a>（Wald 与二战飞机加固的故事及推论方式）；<a href="https://www.statsig.com/perspectives/novelty-effects" target="_blank" rel="noopener">Statsig · Novelty effects: Everything you need to know</a>（新奇效应是处理效应的一部分，应看时间序列）；<a href="https://www.analytics-toolkit.com/glossary/multiple-comparisons/" target="_blank" rel="noopener">Analytics ToolKit · Multiple Comparisons</a>（族错误率与校正方法）。相关：<a href="../lessons/0002-four-basic-analyses.html">第 2 讲 · 分群</a> · <a href="../lessons/0004-sample-size-and-significance.html">第 4 讲 · 显著性</a> · <a href="../reference/0001-glossary.html">术语速查</a></p>

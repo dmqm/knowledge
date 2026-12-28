@@ -1,0 +1,9 @@
+<!-- bonds-rates-and-macro: 债券、利率与宏观周期 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 18v60h52"/>
+    <path d="M20 68C30 68 34 46 46 34 52 28 58 24 67 22"/>
+    <circle cx="73" cy="58" r="13"/>
+    <path d="M73 58V49M73 58l7 4"/>
+  </g>
+</svg>

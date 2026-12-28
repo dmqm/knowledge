@@ -1,0 +1,131 @@
+<!-- lc-lesson v1 -->
+<h1>盈利质量：应收账款、存货、非经常性损益</h1>
+<p class="lc-lede">利润表上的净利润是一个可以被三种方式「提前支取」的数字：把货赊出去算成收入、把卖不动的货留在账上不算损失、把一次性的好处算成经营成果。这三处不查，你对一家公司的所有判断都建立在别人给的数字上。</p>
+
+<p>本讲是教育信息，不构成投资建议。引用的公司数据来自公开披露文件并标注会计期间；示例数字一律注明为假设，假设条件逐条列明，可自行复算。</p>
+
+<h2>机制：三个提款机</h2>
+
+<p><strong>第一个：应收账款与合同资产。</strong>收入按履约义务完成确认，钱按合同账期收回，两者之间的时间差就是应收。它本身完全正常——企业间交易很少现款现货。问题出在三处：</p>
+
+<ul>
+  <li><strong>账龄结构恶化</strong>：一年以内占比下降、三年以上占比上升，说明老账收不回来。要看附注的账龄表，不看主表总额。</li>
+  <li><strong>坏账计提比例异常低</strong>：同行按 5% 计提，它按 1% 计提，当期利润就凭空多出来一块。计提比例是可以调的会计估计，调低一次，当年的利润就「改善」一次。</li>
+  <li><strong>客户集中度过高</strong>：前五名客户占应收 60% 以上，只要有一家出问题，减值就是集中爆发。这一项在附注「应收账款前五名」里能查到。</li>
+</ul>
+
+<p>还有一个变体要留意：<strong>应收票据与应收款项融资</strong>。把应收账款换成银行承兑票据，看起来「回款了」，实际上只是换了个科目，还多了贴现成本；把应收打包做保理，当期现金流入增加、应收减少，但本质是把未来的钱提前用了。这两类操作都会让「应收账款周转天数下降」这个指标失真，所以看周转率时要同时看票据与保理规模。</p>
+
+<p>再补一个容易混淆的概念：<strong>合同资产不等于应收账款</strong>。应收账款是「已经拥有、只等对方付款」的无条件收款权；合同资产是「要看后续履约或验收才转为应收」的有条件收款权。它更靠前，也更脆弱——一旦验收不通过、或后续履约出问题，这笔「收入」就要退回。所以在做工程、软件实施、设备集成类公司的分析时，看到合同资产快速增长而应收账款平稳，含义不是「回款变好」，而是「钱卡在了更早的一步」。</p>
+
+<p><strong>第二个：存货。</strong>存货按成本与可变现净值孰低计量，跌价准备靠估计。三种典型的利润操纵路径：少提跌价准备（利润虚高）、把固定制造费用留在存货里（成本资本化，营业成本偏低）、把存货堆在渠道里当成已销售（收入提前确认）。对应三个观察点：存货周转天数、存货跌价准备占存货余额的比例、以及「存货增速 vs 收入增速」的对比。</p>
+
+<p><strong>第三个：非经常性损益。</strong>政府补助、处置长期资产损益、公允价值变动收益、债务重组收益、以及各种「其他收益」。这些东西真实存在、也真的进了净利润，但它们不可持续。判断工具是<strong>扣除非经常性损益后的净利润</strong>（简称扣非净利）：把上面这些项目剔掉之后剩下的，才是主营业务的赚钱能力。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 250" role="img" aria-labelledby="l5-quality-title">
+    <title id="l5-quality-title">盈利质量的三个漏点：收入挂账、存货积压、一次性收益，分别侵蚀利润的可信度</title>
+    <rect x="150" y="16" width="160" height="42" rx="8" fill="currentColor" fill-opacity="0.08"></rect>
+    <text x="230" y="42" text-anchor="middle" fill="currentColor" font-size="13">净利润</text>
+    <path d="M196 58 L96 120" stroke="currentColor" stroke-width="2" marker-end="url(#l5-arrow)"></path>
+    <path d="M230 58 L230 120" stroke="currentColor" stroke-width="2" marker-end="url(#l5-arrow)"></path>
+    <path d="M264 58 L364 120" stroke="currentColor" stroke-width="2" marker-end="url(#l5-arrow)"></path>
+    <rect x="24" y="128" width="144" height="70" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="96" y="150" text-anchor="middle" fill="currentColor" font-size="11">应收与合同资产</text>
+    <text x="96" y="170" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">账龄、计提比例、客户集中</text>
+    <text x="96" y="188" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">票据与保理会让周转失真</text>
+    <rect x="158" y="128" width="144" height="70" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="230" y="150" text-anchor="middle" fill="currentColor" font-size="11">存货</text>
+    <text x="230" y="170" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">周转天数、跌价准备</text>
+    <text x="230" y="188" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">成本是否留在存货里</text>
+    <rect x="292" y="128" width="144" height="70" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="364" y="150" text-anchor="middle" fill="currentColor" font-size="11">非经常性损益</text>
+    <text x="364" y="170" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">补助、处置、公允价值</text>
+    <text x="364" y="188" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">看扣非净利与主营占比</text>
+    <text x="230" y="230" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">三条路径都能让当期利润变好，而现金与竞争力没有变化</text>
+    <defs>
+      <marker id="l5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>三个分支都从同一个净利润出发，分别对应「收入端」「资产端」「损益端」的操纵空间。检验方式是三选一：找现金流、找附注、找扣非。</figcaption>
+</figure>
+
+<h2>真实案例：Apple 的两条线索，一条放心一条要追问</h2>
+
+<p>数据取自 Apple FY2026 年报（Form 10-K，2026-11-03 提交，SEC 档案编号 0000320193-26-000026），单位亿美元，比率由本课复算，核实日期 2026-12-13。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">科目</th><th scope="col">FY2025</th><th scope="col">FY2026</th><th scope="col">同比</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>营业收入</td><td>4,161.6</td><td>4,788.3</td><td>+15.1%</td></tr>
+    <tr><td>应收款项</td><td>397.8</td><td>438.2</td><td>+10.2%</td></tr>
+    <tr><td>应收 ÷ 营业收入</td><td>9.56%</td><td>9.15%</td><td>−0.41 个百分点</td></tr>
+    <tr><td>存货</td><td>57.2</td><td>145.4</td><td>+154.3%</td></tr>
+    <tr><td>存货 ÷ 营业收入</td><td>1.37%</td><td>3.04%</td><td>+1.67 个百分点</td></tr>
+  </tbody>
+</table>
+
+<p><strong>线索一：应收。放心。</strong>收入增长 15.1%，应收只增长 10.2%，应收占收入的比例从 9.56% 降到 9.15%。这意味着新增收入里更多是现款或短期结算，回款没有恶化。再结合第 4 讲看到的经营现金流（1,451.0，为净利润的 1.10 倍），收入端的质量是站得住的。</p>
+
+<p><strong>线索二：存货。要追问。</strong>存货一年增长 154.3%，而收入只增长 15.1%，存货占收入的比例从 1.37% 跳到 3.04%。这个幅度不能直接用「备货」两个字带过，必须回答三个问题：</p>
+
+<ol>
+  <li><strong>结构问题</strong>：原材料、在产品、成品各占多少？成品占比大幅上升 + 收入增速放缓，才是需求端的坏消息；原材料占比上升更像主动锁价备货。</li>
+  <li><strong>口径问题</strong>：有没有新增并表主体、有没有把原来记在别处的项目重分类进存货？会计政策变更公告与附注的「合并范围变化」能给答案。</li>
+  <li><strong>后续验证</strong>：下一个财年的存货跌价准备计提了多少、毛利率有没有因为清库存而下滑。这两个数是滞后但确定的证据。</li>
+</ol>
+
+<p>把这两条线索并排，就得到本讲最实用的一个判断习惯：<strong>同一份年报里，有的指标让你放心，有的指标让你提问，两者都要写下来</strong>。只写放心项，你会变成公司的宣传员；只写疑问项，你会变成永远的怀疑者。分析的价值在于把「已证实」和「待证实」分开。</p>
+
+<h2>示例：非经常性损益如何改变结论</h2>
+
+<p>以下为<strong>示例假设</strong>，不对应任何真实公司，仅用于演示算法：甲公司当年营业收入 100 亿元，净利润 10 亿元，净利率 10%；其中包含处置一栋办公楼的一次性收益 4 亿元（税后），政府补助 1 亿元（税后），主营业务带来的净利润为 5 亿元。假设主业对应的收入 100 亿元不变，则扣非净利率 = 5 ÷ 100 = 5%。</p>
+
+<p>此时两个结论完全不同：按净利润看，这是一家净利率 10% 的「稳健」公司；按扣非看，它的主营净利率只有 5%，而且当年利润的 50% 来自卖楼与补助。如果你用 10% 的净利率去预测未来五年，就会系统性高估。这就是为什么估值模型（第 11 讲）的起点必须是<strong>扣非后的、可持续的</strong>利润，而不是报告净利润。</p>
+
+<h2>决策链：五问给盈利质量打分</h2>
+
+<ol>
+  <li><strong>应收增速 vs 收入增速</strong>：连续两年应收增速高于收入增速，扣分。</li>
+  <li><strong>坏账计提比例 vs 同行</strong>：显著低于同行且没有业务解释，扣分；三年内下调过计提比例，记录并在利润里剔除影响。</li>
+  <li><strong>存货增速 vs 收入增速</strong>：存货增速超过收入增速 2 倍以上，触发追问；连续两年如此，扣分。</li>
+  <li><strong>扣非净利 ÷ 净利润</strong>：低于 80%，说明利润里有较多一次性成分；低于 60%，基本不能拿报告净利润做估值基础。</li>
+  <li><strong>经营现金流 ÷ 净利润</strong>：三年均值低于 0.8，扣分；同时检查应付账款周转天数是否在拉长。</li>
+</ol>
+
+<h2>两个常见误判</h2>
+
+<p><strong>误判一：应收账款增加就是坏事。</strong>收入增长 50%、应收增长 45%，应收占收入的比例其实在下降，这是健康的。判断要看比例与账龄，不看绝对额。反过来，收入零增长而应收增长 30%，才是明确的坏信号。</p>
+
+<p><strong>误判二：扣非净利就一定干净。</strong>「非经常性」的界定本身有空间：有的公司把经常发生的补助、退税放进「其他收益」并声称是经常性的；也有的公司每年都「处置资产」，连续五年就不是非经常了。判断办法是看这一项的<strong>连续性</strong>——连续多年出现，就按经常性处理，别让它被剔除。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一家公司净利润 6 亿元，扣非净利 2 亿元，应收账款增长 40%，收入增长 12%。最该优先核查的是哪一项？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>存货跌价准备的计提是否充分</li>
+      <li>资本开支是否超出经营现金流</li>
+      <li><b>非经常性损益的构成与应收账龄</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>扣非净利只占净利润的三分之一，说明三分之二的利润来自一次性项目；同时应收增速（40%）远超收入增速（12%），说明收入质量也在恶化。这两条恰好是本讲的两个主漏点，应该先查。存货与资本开支也值得看，但在这个数据组合里，它们不是最突出的异常。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（三十分钟）：</b></p>
+  <ol>
+    <li>取一家公司最近两年的年报，抄下：营业收入、净利润、扣非净利润、应收账款、存货、经营现金流。</li>
+    <li>算出四个比率：应收 ÷ 收入、存货 ÷ 收入、扣非 ÷ 净利、经营现金流 ÷ 净利，做成两年对比。</li>
+    <li>在附注里找「应收账款账龄」与「存货跌价准备」两节，抄下一年以内占比与计提比例。</li>
+    <li>写三句话：一条「已证实的好」、一条「需要追问的疑点」、一条「如果疑点成立，利润会下调多少」。</li>
+  </ol>
+</aside>
+
+<p>下一讲把这些线索收束到一个指标上：ROE。同一句「净资产收益率 25%」，可能来自定价权，也可能来自杠杆，拆开才知道该给它多少估值。<a href="./0006-roe-decomposition-dupont-and-leverage.html">第 6 讲：ROE 拆解</a>。</p>
+
+<p><strong>推荐一手资料：</strong>SEC 的 EDGAR 全文检索（<a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">sec.gov/edgar/search</a>）支持跨公司搜索披露用语，例如搜「allowance for credit losses」可以横向对比不同公司对坏账准备的表述与计提政策；国内用巨潮资讯网（<a href="http://www.cninfo.com.cn/new/index" target="_blank" rel="noopener">cninfo.com.cn</a>）检索「关于计提资产减值准备的公告」，这类公告会明确写出计提金额与对当期利润的影响，是验证存货与应收质量最直接的文件。</p>

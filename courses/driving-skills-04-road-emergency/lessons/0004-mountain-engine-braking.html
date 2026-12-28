@@ -1,0 +1,122 @@
+<!-- lc-lesson v1 -->
+<h1>山路上下坡：发动机制动与刹车热衰减</h1>
+<p class="lc-lede">长下坡最常见的错误，是全程用刹车控制车速。刹车把动能变成热，热量散不掉，制动力就会下降——这叫热衰减。它不是「刹车坏了」，而是你把刹车用到了设计之外。</p>
+
+<h2>一、越来越软的刹车踏板</h2>
+
+<p>脱敏合成案例：一位司机自驾山路，连续十几公里下坡，全程踩着刹车控制车速，车速靠刹车「压」在四十左右。开了几公里后，他感觉刹车踏板变软，踩下去行程变长，车速越来越难压住。他继续深踩，最后一段急弯前几乎刹不住，靠路边土坡才停下。</p>
+
+<p>下坡时，重力持续给车加速，刹车要把这部分能量转换成热。短坡无所谓，长坡上热量持续累积，刹车片和刹车盘温度升高，摩擦系数下降；刹车油温度过高还可能产生气泡，导致踏板变软。这两个因素叠加，就是<strong>热衰减</strong>：踏板越踩越深，制动力却越来越小。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-brake-fade">
+    <title id="fig-brake-fade">长下坡刹车温度上升与制动力下降</title>
+    <line x1="80" y1="230" x2="620" y2="230" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <line x1="80" y1="230" x2="80" y2="50" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <text x="350" y="262" text-anchor="middle" font-size="12" fill="currentColor">连续下坡距离</text>
+    <text x="44" y="145" text-anchor="middle" font-size="12" fill="currentColor" transform="rotate(-90 44 145)">温度 / 制动力</text>
+
+    <path d="M100 200 C 220 170 320 110 440 80 C 520 62 570 58 600 56" stroke="currentColor" stroke-opacity="0.55" stroke-width="3" fill="none"></path>
+    <text x="470" y="72" font-size="11" fill="currentColor">刹车温度</text>
+
+    <path d="M100 90 C 220 92 320 108 440 150 C 520 180 570 196 600 202" stroke="currentColor" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="7 5" fill="none"></path>
+    <text x="500" y="188" font-size="11" fill="currentColor">制动力</text>
+
+    <circle cx="440" cy="150" r="5" fill="currentColor"></circle>
+    <text x="440" y="134" text-anchor="middle" font-size="11" fill="currentColor">衰减开始</text>
+  </svg>
+  <figcaption><b>怎么读：</b>实线是刹车温度随下坡距离上升，虚线是制动力随之下降。两条线交叉之后，温度还在升，制动力已经明显不够。<b>结论：</b>长下坡不能靠刹车「压」车速，要把大部分减速交给发动机制动。图中曲线是示意，不是精确数值。</figcaption>
+</figure>
+
+<h2>二、发动机制动怎么用</h2>
+
+<p>发动机制动，是利用发动机的压缩阻力和进排气阻力拖慢车速。松开油门、挂低挡，发动机转速被车轮带着走，车就会慢下来，而且这种减速是持续的、不产生刹车热的。下长坡时，正确做法是<strong>用低挡把车速控制在一个稳定区间，刹车只做短促的点刹补充</strong>。</p>
+
+<p>挡位怎么选？一个实用的标准：挂进某个挡位后，松开油门，车能靠发动机制动维持在你想用的车速附近，而不需要频繁踩刹车。如果车还在加速，就再降一挡；如果发动机转速过高、声音太大，就升一挡。手动挡逐级降挡，自动挡切到手动模式或用低速挡（L、S、1/2 等，具体看车型）。有些自动挡在低速挡下会锁定挡位，有些只是限制最高挡，下坡前先试一下，确认它真的能拖住车速。电动车通常有动能回收挡，也能起到类似作用。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 280" role="img" aria-labelledby="fig-gear-ladder">
+    <title id="fig-gear-ladder">长下坡用低挡控制车速，刹车只做补充</title>
+    <rect x="50" y="60" width="150" height="60" rx="8" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <text x="125" y="86" text-anchor="middle" font-size="12" fill="currentColor">进入坡道前</text>
+    <text x="125" y="104" text-anchor="middle" font-size="11" fill="currentColor">降到合适挡位</text>
+
+    <rect x="250" y="60" width="150" height="60" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <text x="325" y="86" text-anchor="middle" font-size="12" fill="currentColor">坡中低挡</text>
+    <text x="325" y="104" text-anchor="middle" font-size="11" fill="currentColor">发动机制动</text>
+
+    <rect x="450" y="60" width="150" height="60" rx="8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="525" y="86" text-anchor="middle" font-size="12" fill="currentColor">短促点刹</text>
+    <text x="525" y="104" text-anchor="middle" font-size="11" fill="currentColor">只做补充</text>
+
+    <path d="M200 90 L246 90 M400 90 L446 90" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" marker-end="url(#gl2-arrow)"></path>
+
+    <rect x="180" y="170" width="320" height="46" rx="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="340" y="198" text-anchor="middle" font-size="12" fill="currentColor">车速仍上升：再降一挡；转速过高：升一挡</text>
+
+    <text x="340" y="254" text-anchor="middle" font-size="12" fill="currentColor">挡位是主刹车，脚刹是辅助</text>
+
+    <defs>
+      <marker id="gl2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>进坡前先降挡，坡中用低挡维持车速，刹车只做短促补充；车速还涨就再降一挡。<b>结论：</b>长下坡把挡位当主刹车用。误读是「空挡滑行更省油」——空挡失去发动机制动，只能靠刹车。</figcaption>
+</figure>
+
+<h2>三、上坡与让行</h2>
+
+<p>上坡同样用低挡。低挡能提供更大的扭矩，让车在坡道上保持稳定动力；提前降挡，不要在坡中才降——坡中降挡会掉速，重载或陡坡上可能降不下去。手动挡在坡中换挡要果断，自动挡可以切手动模式锁定低挡。上坡跟车留出更大距离，前车如果溜车，你需要有反应空间。</p>
+
+<p>山路窄、弯多，让行规则要记清：下坡车通常让上坡车先行，因为上坡车重新起步更难；但具体以当地法规和道路标志为准。窄路会车时，靠山体一侧的车通常更容易让行，靠崖一侧的车倒车风险更大。不确定时，谁倒车更安全谁让，不要僵持在弯道中间。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">场景</th>
+      <th scope="col">正确做法</th>
+      <th scope="col">常见错误</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>长下坡</td><td>低挡发动机制动，短促点刹补充</td><td>全程踩刹车、空挡滑行</td></tr>
+    <tr><td>刹车变软</td><td>立即找安全处停车，让刹车冷却</td><td>继续深踩、加速冲坡</td></tr>
+    <tr><td>上坡</td><td>提前降挡，保持稳定动力</td><td>坡中换挡、跟车过近</td></tr>
+    <tr><td>窄路会车</td><td>按法规让行，必要时倒到宽处</td><td>弯道中间僵持</td></tr>
+    <tr><td>涉水后下坡</td><td>先轻踩刹车试制动</td><td>直接高速下坡</td></tr>
+  </tbody>
+</table>
+
+<p>如果刹车已经出现热衰减，第一动作是<strong>找安全的地方停车冷却</strong>，而不是继续深踩或加速冲坡。把车停在路肩、观景台或宽阔处，不要停在弯道或坡中；等待刹车自然冷却，不要泼冷水（骤冷可能使刹车盘变形）。冷却后先低速试几脚刹车，确认制动力恢复再继续下坡。如果踏板已经软到底、几乎没有制动，按下一讲的「刹车失灵」顺序处置。</p>
+
+<h2>四、车型与路况差异</h2>
+
+<p>不同车型的「低挡」操作不一样。手动挡直接降挡，注意转速匹配；传统自动挡可以切到手动模式，或使用 L、2、1 等低速挡；有些车只有 S 挡，S 挡会延迟升挡，能提供一定的发动机制动，但不如锁定低挡直接。电动车通常有动能回收挡，回收强度可调，强回收能模拟发动机制动，但长时间连续下坡仍要注意刹车温度。如果电池接近满电，动能回收会减弱甚至失效，下坡前要考虑到这一点。具体操作以车辆说明书为准。</p>
+
+<p>重载、拖挂会让下坡更难。车重增加，重力带来的加速更明显，刹车负担更大；拖挂车的惯性还会推着前车走。这类车下坡要用更低的挡位、更低的车速，跟车距离也要拉大。如果拖挂车没有独立的制动系统，主车的刹车负担会成倍增加，长下坡尤其危险。</p>
+
+<p>雨天、冰雪的山路要额外小心。湿滑路面附着力低，发动机制动过强也可能导致驱动轮打滑，降挡要更柔；弯道里的积水、落叶、暗冰，都可能让车突然失去附着。上坡时如果路面湿滑，低挡大扭矩反而容易打滑，可以适当升一挡、轻给油。山路下坡遇到对向来车，按规则让行，不要因为自己在下坡就抢行。</p>
+
+<p>停车冷却时，可以顺便检查轮毂和刹车盘附近有没有异常高温、焦味或冒烟。不要用手直接摸，也不要用冷水浇；等它自然冷却，再低速试刹车。如果条件允许，把车停在不妨碍交通、地面平整的地方，拉手刹、挂挡，必要时放三角牌。冷却期间不要离开太远，留意后方来车。</p>
+
+<p>下坡前先看一眼后视镜，确认后车距离；如果你已经用低挡控制了车速，后车贴得很近，找宽处让它先过，不要被它推着开快。</p>
+
+<aside class="lc-note"><b>一句话：</b>长下坡用低挡，让发动机拖住车速，刹车只做短促补充；踏板变软就停车冷却，不泼冷水、不硬撑。上坡提前降挡，窄路按规则让行。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>长下坡时，为什么不能一直靠踩刹车控制车速？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>刹车片会磨损得更快，但制动效果不变</li>
+      <li><b>持续制动会让刹车过热，制动力下降（热衰减）</b></li>
+      <li>会让发动机温度过高</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>刹车把动能变成热，长下坡热量持续累积，刹车片/盘温度升高、摩擦系数下降，刹车油也可能产生气泡，导致踏板变软。用低挡发动机制动分担大部分减速，才能避免热衰减。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Using the road（159–203）关于下坡、挡位与车速控制的规则：<a href="https://www.gov.uk/guidance/the-highway-code/using-the-road-159-to-203">gov.uk — Using the road</a>；制动系统与热衰减的背景可参考 <a href="https://www.rospa.com/resources/road-safety-advice">RoSPA — Road safety advice</a>。挡位与低速挡的具体用法以车辆说明书为准。</p>
+
+<p>下一讲回到弯道：外-内-外走线怎么走、盲弯为什么「看不见就不进」、对向越线时怎么给自己留余量。有不清楚的地方，回到对话里问你的老师。</p>

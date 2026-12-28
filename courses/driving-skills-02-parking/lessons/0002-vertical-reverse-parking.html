@@ -1,0 +1,135 @@
+<!-- lc-lesson v1 -->
+<h1>倒车入库：垂直车位的一把进标准动作</h1>
+<p class="lc-lede">垂直倒库不是背一个神秘点位，而是三个变量：起始位置、打方向时机、回正时机。把这三个变量固定下来，换一辆车、换一个车位也能复现。</p>
+
+<h2>一、为什么有人一把进，有人揉十把</h2>
+
+<p>脱敏合成案例：同一个小区的两位邻居，车位相邻，宽度一样。一位每天一次倒进去，另一位要在通道里前后揉五六把。后者并不是不会倒车，他每次都从不同的位置开始：有时车尾刚过车位就打方向，有时车头都快到下一个车位才打；打多少也凭感觉，结果每次轨迹都不一样，只能靠反复修正找补。</p>
+
+<p>倒车入库的本质是<strong>让后轮绕一个固定的圆心走圆弧</strong>。起始位置决定圆心在哪，打方向时机决定圆弧什么时候开始，回正时机决定车尾什么时候停止摆动。三个变量里有两个在变，结果就不可复现；三个都固定，动作就会稳定。所谓「点位」，只是把这三个变量翻译成车身上的参照物。</p>
+
+<p>把几何再展开一点：方向盘打满时，后轮的转弯半径大约是 5 米上下，具体看轴距。你的车从平行于车位的位置开始倒，后轮先沿着一段小圆弧把车尾送进车位口；当车身转过大约 45°，车尾已经进入车位，剩下的就是把方向回正、直线退进去。打方向太早，圆弧起点提前，车尾会切向内侧；打方向太晚，圆弧起点拖后，车尾还没转够就已经退到车位深处，只能往前重来。</p>
+
+<p>这也是为什么「车尾越过车位口多少」比「车头对齐哪里」更好用。倒车时真正决定轨迹的是后轮，车尾越过车位口的那一段，给了后轮进入圆弧的起始空间。用后视镜看车尾与车位口的关系，比扭头看车头位置更直接。</p>
+
+<h2>二、三阶段标准动作</h2>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 360" role="img" aria-labelledby="fig-reverse-bay-three-steps">
+    <title id="fig-reverse-bay-three-steps">垂直倒库的三个阶段：平行起始、打满切入、回正直入</title>
+    <rect x="60" y="30" width="560" height="280" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.25"></rect>
+    <rect x="380" y="40" width="120" height="250" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-width="2"></rect>
+    <line x1="440" y1="40" x2="440" y2="290" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="8 7"></line>
+
+    <rect x="170" y="238" width="56" height="34" rx="8" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="198" y="292" font-size="12" fill="currentColor">① 平行起始</text>
+
+    <rect x="292" y="208" width="56" height="34" rx="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.55" transform="rotate(-42 320 225)"></rect>
+    <text x="300" y="190" font-size="12" fill="currentColor">② 打满切入</text>
+
+    <rect x="412" y="120" width="56" height="34" rx="8" fill="currentColor" fill-opacity="0.24" stroke="currentColor" stroke-opacity="0.6"></rect>
+    <text x="478" y="142" font-size="12" fill="currentColor">③ 回正直入</text>
+
+    <path d="M226 252 C 270 252 300 244 320 226" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#bay-arrow)"></path>
+    <path d="M336 210 C 360 180 390 156 412 140" stroke="currentColor" stroke-opacity="0.5" stroke-width="2" fill="none" stroke-dasharray="7 6" marker-end="url(#bay-arrow)"></path>
+
+    <text x="120" y="326" font-size="12" fill="currentColor">通道</text>
+    <text x="520" y="326" font-size="12" fill="currentColor">车位</text>
+
+    <defs>
+      <marker id="bay-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>①你的车与车位边线平行，车尾越过车位口一段；②方向盘打满，车尾向车位里切，车身与车位大约成 45°；③回正方向，沿车位中线直线倒入。<b>结论：</b>三阶段的顺序固定，变化只应发生在「起始位置前后」和「打方向早晚」上。误读是「一把方向打到底然后一直倒」。</figcaption>
+</figure>
+
+<ol>
+  <li><strong>平行起始。</strong>把车开到目标车位旁边，车身与车位边线平行，横向距离大约 0.5–1 米；你的车尾越过车位口约一个后视镜到半个车身，具体看车型。太近，车头会扫到邻车；太远，后轮够不到车位。</li>
+  <li><strong>打满切入。</strong>挂倒挡，方向盘向车位一侧打满，缓慢后退。当车身与车位中线大约成 45°，或者右后视镜里看到车位内侧边线出现在镜面下半部时，准备回正。</li>
+  <li><strong>回正直入。</strong>回正方向盘，继续直线后退，同时看左右后视镜，让车身与两侧边线保持等距。车尾接近后限位或后轮压到挡车器时停住。</li>
+</ol>
+
+<p>三个阶段里最容易错的是第二阶段：打方向太早，车尾会切向车位内侧，车头扫向邻车；打方向太晚，车尾还没转够就已经退过头，只能往前开重新来。判断早晚不要靠「感觉」，要固定一个参照：比如「右后视镜里看到车位右前角」或「车身与车位线成 45°」。不同车型的参照不同，但一定要选一个每次都能看到的东西。</p>
+
+<h2>三、起始位置决定成败</h2>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-bay-start-position">
+    <title id="fig-bay-start-position">起始位置太近、适中、太远时的倒车轨迹</title>
+    <rect x="300" y="40" width="110" height="220" fill="none" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></rect>
+    <text x="355" y="28" text-anchor="middle" font-size="12" fill="currentColor">目标车位</text>
+
+    <rect x="80" y="80" width="58" height="34" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="109" y="70" text-anchor="middle" font-size="11" fill="currentColor">太近</text>
+    <rect x="80" y="160" width="58" height="34" rx="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="109" y="150" text-anchor="middle" font-size="11" fill="currentColor">适中</text>
+    <rect x="80" y="240" width="58" height="34" rx="8" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.4"></rect>
+    <text x="109" y="230" text-anchor="middle" font-size="11" fill="currentColor">太远</text>
+
+    <path d="M138 97 C 230 97 280 120 300 150" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#start-arrow)"></path>
+    <path d="M138 177 C 230 177 280 172 300 168" stroke="currentColor" stroke-opacity="0.6" stroke-width="2.5" fill="none" marker-end="url(#start-arrow)"></path>
+    <path d="M138 257 C 230 257 280 240 300 214" stroke="currentColor" stroke-opacity="0.4" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#start-arrow)"></path>
+
+    <text x="214" y="118" font-size="11" fill="currentColor">车头扫邻车</text>
+    <text x="214" y="202" font-size="11" fill="currentColor">一把进</text>
+    <text x="214" y="278" font-size="11" fill="currentColor">后轮够不到</text>
+
+    <defs>
+      <marker id="start-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>三条虚线是三种起始横向距离下的车尾轨迹。太近，转弯半径太小，车头扫向邻车；太远，后轮够不到车位，倒到一半就进不去；适中时轨迹正好落进车位。<b>结论：</b>先把横向距离固定住，再谈打方向时机。误读是只调方向、不调起始位置。</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">步骤</th>
+      <th scope="col">参照</th>
+      <th scope="col">常见错误</th>
+      <th scope="col">修正</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>平行起始</td><td>车身与车位线平行，横向 0.5–1 米</td><td>贴太近或离太远</td><td>前进重新摆位</td></tr>
+    <tr><td>打方向</td><td>车尾过车位口，后视镜看到内侧线</td><td>打早或打晚</td><td>回半圈或补半圈</td></tr>
+    <tr><td>45° 切入</td><td>车身与中线约 45°</td><td>一直打满不倒车</td><td>回正后直线倒</td></tr>
+    <tr><td>直线入位</td><td>两侧后视镜等距</td><td>只看影像不看两侧</td><td>镜中微调</td></tr>
+    <tr><td>停住</td><td>后轮压挡车器或影像到红线</td><td>倒过头撞后墙</td><td>提前减速</td></tr>
+  </tbody>
+</table>
+
+<h2>四、速度与观察</h2>
+
+<p>倒库全程用刹车或离合控制速度，不要靠油门。速度越慢，你越有时间在参照点出现的那一刻回正；速度一快，参照点一闪而过，动作必然变形。理想的速度是「随时能停住」，大约比步行还慢。手动挡用半联动，自动挡用刹车踏板控制蠕行，脚始终放在刹车上。</p>
+
+<p>观察顺序也要固定：打方向前看左右后视镜和回头确认盲区；切入时主要看目标一侧的后视镜，余光看另一侧；直线入位时左右镜交替看，确认车身与两侧边线等距。倒车影像只用来确认车尾与后墙、挡车器的距离，不要全程盯屏幕。影像的广角会让两侧看起来比实际更宽，只信它会低估车身的偏斜。</p>
+
+<p>不同车型的差异主要在轴距和后视镜视野。轴距长的车，同样的起始位置需要更晚打方向；后视镜大的车，参照点出现得更早。换车后不要直接套用旧点位，先在空地用锥桶模拟一次车位，找到自己的「45° 参照」和「回正参照」，再进真实车位。新能源车如果没有怠速蠕行，倒车时需要轻点油门，更要提前把脚放回刹车。</p>
+
+<p>最后确认车位后方的边界。地库车位常有挡车器、后墙、管道或消防箱，倒车影像里的红线不一定对应它们。第一次停某个车位时，宁可提前停住、下车看一眼，记住影像里那个位置，下次再按这个参照停。停得太靠后会碰到后墙或挡住通道，停得太靠前则车头可能伸出车位，被过往车辆刮到。入位后看一眼车头与车位线，车尾与后限位，两边都留一点余量，才是真正停好。</p>
+
+<p>为什么多数情况推荐倒车入位，而不是车头直接扎进去？因为倒车入位时，你离开时是车头朝外，视线最好；车头扎进去虽然进去快，出来时要倒车盲退，左右视线都被邻车挡住。倒车入位把「难的那一步」放在停车时做，那时你有时间慢慢调整；把「难的那一步」留到出库，往往是在赶时间、车流多的时候。当然，如果停车场明确要求车头朝里，或者车位后方有特殊障碍，就按现场规则来。</p>
+
+<aside class="lc-note"><b>一句话：</b>倒库的稳定来自三个固定：固定起始位置、固定打方向参照、固定回正参照。三个都不变，结果就不会变。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>倒库时车尾总是切向车位内侧、车头扫向邻车，最可能是什么原因？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>打方向太晚</li>
+      <li><b>打方向太早或起始太近</b></li>
+      <li>倒车速度太慢</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>打方向太早，车尾会更早向内切；起始位置太近，转弯半径太小，车头也会扫向邻车。打方向太晚通常表现为车尾进不去、需要往前重来；速度慢只会让你有更多时间修正，不会造成内切。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Waiting and parking（238–252）关于倒车与观察的规则：<a href="https://www.gov.uk/guidance/the-highway-code/waiting-and-parking-238-to-252">gov.uk — Waiting and parking</a>。泊车点位与车位尺寸以当地停车场实际标线和车辆说明书为准。</p>
+
+<p>下一讲专门处理「没一把进」的情况：车尾偏左、偏右、打早、打晚，各自该回半圈还是补半圈。有不清楚的地方，回到对话里问你的老师。</p>

@@ -1,0 +1,213 @@
+<!-- lc-lesson v1 -->
+<h1>高价值用户与 KOC：谁的推荐比你的广告可信</h1>
+<p class="lc-lede">把「花得最多的人」和「会替你说话的人」当成同一批人，是用户运营里代价最高的一个误会：前者的维护成本是券，后者的维护成本是尊重，而后者一旦被当成前者，就再也不说话了。</p>
+
+<p>第 7 讲是面向所有人的规则。这一讲只处理少数人：那些值得被区别对待的用户。区别对待本身有风险——做得不到位是浪费，做得过头是打扰，做错了方向是把朋友变成广告位。</p>
+
+<h2>一、先分清两种价值</h2>
+
+<p>「高价值」在多数团队里默认等于「消费高」。这只覆盖了一半。至少三个维度要一起看：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">维度</th><th scope="col">问的问题</th><th scope="col">可观测代理</th><th scope="col">容易看错的地方</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>贡献 value</td>
+      <td>他为我们创造了多少收入或内容</td>
+      <td>窗口内实付、生产的内容量、邀请来的新用户</td>
+      <td>累计口径会把「已经走了的大客户」留在名单里（第 1 讲）</td>
+    </tr>
+    <tr>
+      <td>影响 influence</td>
+      <td>他说一句话，能让多少人的判断改变</td>
+      <td>邀请转化、内容被浏览与收藏、答疑被采纳</td>
+      <td>粉丝数、点赞数不等于影响，可能只是抽奖来的</td>
+    </tr>
+    <tr>
+      <td>稳定 stability</td>
+      <td>这种关系持续了多久、波动大不大</td>
+      <td>活跃月数、复购间隔的方差</td>
+      <td>只看最近一个月，会把偶然爆发的人当成核心</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>影响价值最难量化，但可以找代理指标。判断标准不是「他有多少粉丝」，而是<strong>「他的行为有没有带来别人的行为」</strong>：他发的帖子下面有没有人真的去买、他回答的问题有没有被采纳、他组织的活动有没有人报名。粉丝数是注意力，代理指标才是影响力。</p>
+
+<h3>怎么发现 KOC：三条低成本线索</h3>
+
+<p>不需要专门做一套招募系统，日常数据里就有三条线索：</p>
+
+<ul>
+  <li><strong>主动提及</strong>：在评论、社区、客服对话里主动推荐过产品的人。哪怕是抱怨式的「这功能只有 XX 有」，也是信号。</li>
+  <li><strong>回答别人</strong>：在群里、问答区替别人解答的人。愿意花时间帮陌生人，是信任节点的典型行为。</li>
+  <li><strong>带来新用户</strong>：邀请码、分享链接、口碑来源里出现的名字。行为已经发生，不用猜。</li>
+</ul>
+
+<p>三条线索重合的人，通常就是最值得接触的第一批。接触方式也别用模板私信——先用他具体做过的那件事开场，比任何话术都有效。</p>
+
+<h2>二、KOL 与 KOC：两种完全不同的关系</h2>
+
+<p>行业内通常这样区分（<a href="https://www.ama.org/topics/influencer-marketing/" target="_blank" rel="noopener">美国营销协会的影响者营销专题</a>收录了大量实践讨论，可以作为背景阅读）：</p>
+
+<dl>
+  <dt>KOL（key opinion leader）</dt>
+  <dd>以流量和内容能力为核心，合作通常是<strong>项目制、契约化</strong>：一次投放、一条视频、一个坑位。你买的是注意力。</dd>
+
+  <dt>KOC（key opinion consumer）</dt>
+  <dd>本身就是真实用户，在某个小圈子里有信任度。<strong>关系型、长期、非标</strong>。你借的是信任，不是流量。</dd>
+</dl>
+
+<p>三句话记住区别：<strong>KOL 的成本在预算里，KOC 的成本在耐心里；KOL 可以被替换，KOC 走了会带走一群人；KOL 的推荐被当成广告，KOC 的推荐被当成建议。</strong></p>
+
+<p>为什么 KOC 的推荐更可信？社会证明（social proof）在起作用：人在不确定时，会参照「和自己相似的人」的选择，而不是参照专家或明星。<a href="https://www.nngroup.com/articles/social-proof-ux/" target="_blank" rel="noopener">NN/g 关于社会证明的综述</a>把这个机制讲得很清楚——相似性越强，说服力越强。这也解释了为什么 KOC 一旦被明显商业化，说服力会迅速归零：他不再是「和我相似的人」，而变成了「另一个广告」。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 260" role="img" aria-labelledby="fig-koc-matrix">
+    <title id="fig-koc-matrix">按影响半径与信任强度定位 KOL、KOC 与普通用户</title>
+    <line x1="60" y1="220" x2="420" y2="220" stroke="currentColor" stroke-width="1.4"></line>
+    <line x1="60" y1="220" x2="60" y2="30" stroke="currentColor" stroke-width="1.4"></line>
+    <text x="240" y="244" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted">影响半径（能触达多少人）</text>
+    <text x="38" y="125" text-anchor="middle" fill="currentColor" font-size="11" class="lc-svg-muted" transform="rotate(-90 38 125)">信任强度</text>
+
+    <circle cx="120" cy="90" r="26" fill="currentColor" fill-opacity="0.1" class="lc-svg-accent"></circle>
+    <text x="120" y="94" text-anchor="middle" fill="currentColor" font-size="11">KOC</text>
+
+    <circle cx="340" cy="170" r="26" fill="currentColor" fill-opacity="0.06" class="lc-svg-fill"></circle>
+    <text x="340" y="174" text-anchor="middle" fill="currentColor" font-size="11">KOL</text>
+
+    <circle cx="110" cy="196" r="18" fill="currentColor" fill-opacity="0.04" class="lc-svg-fill"></circle>
+    <text x="110" y="200" text-anchor="middle" fill="currentColor" font-size="10">普通用户</text>
+
+    <text x="150" y="60" fill="currentColor" font-size="10" class="lc-svg-muted">小而信：靠关系维护</text>
+    <text x="250" y="126" fill="currentColor" font-size="10" class="lc-svg-muted">大而疏：靠预算采购</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是能触达多少人，纵轴是「他说的话别人信不信」。<strong>两个方向的价值不能互换</strong>：用预算买不到左上角的位置，用耐心也堆不出右下角的量级。运营最容易犯的错，是拿 KOL 的 KPI（曝光、转化）去考核 KOC，于是把他逼成了小号 KOL。</figcaption>
+</figure>
+
+<h2>三、权益梯度：给什么，比给多少重要</h2>
+
+<p>对少数人，权益的目标不是「补偿」，是<strong>让他感到被识别</strong>。同等预算下，稀有 > 昂贵：一张 200 元券不如一次「只有 30 个人能参加的产品共创会」。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">层级</th><th scope="col">识别口径（示例）</th><th scope="col">权益</th><th scope="col">触达方式</th><th scope="col">频次上限</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>核心共创</td>
+      <td>影响 + 贡献都进前 1%，且持续 6 个月</td>
+      <td>新功能内测、需求直达、公开致谢</td>
+      <td>1v1，运营实名</td>
+      <td>每月 1–2 次，且有实质内容</td>
+    </tr>
+    <tr>
+      <td>高价值</td>
+      <td>贡献前 5% 或影响前 5%</td>
+      <td>专属客服、优先体验、线下活动名额</td>
+      <td>专属通道 + 不定期问候</td>
+      <td>每月 ≤2 次</td>
+    </tr>
+    <tr>
+      <td>活跃普通</td>
+      <td>近 30 天有行为</td>
+      <td>常规活动、公开权益</td>
+      <td>批量触达</td>
+      <td>按第 3 讲的触达预算</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>注意最后一列。对高价值用户，<strong>频次上限应该比普通用户更严格，而不是更宽松</strong>。原因很简单：他的时间更贵，他关掉你的成本更低，而他对你的价值更高——三条加起来，过度打扰的代价最大。</p>
+
+<h2>四、共创：让他参与，不是让他代言</h2>
+
+<p>「共创」这个词被用坏了，很多团队说的共创其实是「免费内容生产 + 免费客服 + 免费代言」。真正的共创只有三个动作，而且都必须有回路：</p>
+
+<ol>
+  <li><strong>征集要有回应</strong>：提出的问题，哪怕不做，也要告诉他为什么不做。没有回应的征集，第二次就没人提了。</li>
+  <li><strong>内测要有反馈闭环</strong>：他报的 bug、提的建议，要能看到被处理的状态。这是共创与「当测试员」的区别。</li>
+  <li><strong>贡献要被公开承认</strong>：致谢、署名、线下露出。身份回报对 KOC 往往比物质回报更有效。</li>
+</ol>
+
+<p>反过来，三种做法会迅速消耗关系：把他当客服（让他替新用户答疑）、把他当广告位（要求按模板发帖）、把他当免费劳动力（持续索取内容但不给资源）。<strong>这三种做法的共同点，是只有单向索取，没有回路。</strong></p>
+
+<h3>维护节奏：把「找他」变成一件可预期的事</h3>
+
+<p>关系型维护最怕两件事：平时消失、有事就催。可预期的节奏能同时解决这两个问题——让用户知道你大概什么时候会来、来的时候干什么。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">频率</th><th scope="col">做什么</th><th scope="col">形式</th><th scope="col">用户得到什么</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>每周</td>
+      <td>公开内容：更新日志、使用技巧</td>
+      <td>公开渠道，不私聊</td>
+      <td>信息，不欠人情</td>
+    </tr>
+    <tr>
+      <td>每月</td>
+      <td>一次有主题的征集或内测邀请</td>
+      <td>1v1 或小组，带明确产出</td>
+      <td>被重视 + 参与感</td>
+    </tr>
+    <tr>
+      <td>每季</td>
+      <td>线下/线上见面，或一次公开致谢</td>
+      <td>活动、榜单、年度总结</td>
+      <td>身份与社群归属</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>节奏一旦定下来，就守它。用户对「被记得」的感知，往往来自<strong>节奏的稳定性</strong>，而不是某一次的力度。</p>
+
+<h2>五、不过度打扰：KOC 维护的头号杀手</h2>
+
+<p><strong>（脱敏合成案例，非真实公司数据）</strong>某品牌拉了 30 位核心用户进「新品内测群」，运营每天在群里要反馈、发问卷、催体验报告。两周后，群里只剩三个人说话，一个月后基本沉默，其中两位核心用户直接退群并公开表达了不满。</p>
+
+<p>复盘时看清楚了：问题不是「用户不热情」，是<strong>运营把「关系」当成了「渠道」</strong>。渠道的用法是随时可以推一条；关系的用法是有事才找、且每次找都带价值。改法很具体：</p>
+
+<ul>
+  <li><strong>定量</strong>：每人每月主动触达不超过 2 次，且每次必须带明确产出（新功能、专属内容、活动名额）。</li>
+  <li><strong>分向</strong>：他找你可以随时，你找他要有理由。别把「在吗」当开场。</li>
+  <li><strong>分场</strong>：公开群做公告与轻互动，重要沟通走 1v1；不要在群里点名催反馈。</li>
+  <li><strong>留白</strong>：允许沉默。核心用户不发言不等于流失，逼他发言才会流失。</li>
+</ul>
+
+<h2>六、三个风险</h2>
+
+<p><strong>一、信任折旧。</strong> 信任是会折旧的资产，每次商业化都在加速折旧。判断是否过度，看一个指标：<strong>他主动提到你的次数</strong>。如果所有提及都发生在你付钱或给权益之后，那已经不是 KOC，是渠道。</p>
+
+<p><strong>二、选错人。</strong> 用抽奖、返现拉起来的影响力，会在停止投放的那天消失。识别方法：看他的粉丝/好友里，有多少是<strong>因为他的内容而来</strong>，而不是因为奖品而来。</p>
+
+<p><strong>三、单点依赖。</strong> 一个 KOC 走了带走一群人，说明你的关系是「人对人」而不是「人对社区」。缓解办法是让核心用户之间互相认识——网状结构比星形结构抗风险。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>一位用户粉丝 2 万，但内容多为转发抽奖；另一位粉丝 800，每周写一篇使用心得，评论区常有人问「怎么买」。按本讲口径，谁更可能是 KOC？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>粉丝 2 万那位，触达面大，性价比更高</li>
+      <li><b>粉丝 800 那位，因为他的内容带来了别人的行为</b></li>
+      <li>两人都不算，KOC 必须由品牌官方认证</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>KOC 的判据是「影响力来自信任、且能带来别人的行为」，不是粉丝量，也不需要官方认证（认证只是一种合作形式）。抽奖来的粉丝是注意力，停止抽奖即消失；而 800 粉那位有真实的购买转化与问答互动，这正是社会证明在起作用的地方。</p>
+  </details>
+</aside>
+
+<h2>接下来</h2>
+
+<p>维护高价值用户时，你一定会遇到「能不能多给他发几条消息」「能不能把他的手机号给合作方」这类问题。下一讲就是这条线：触达的合规边界——凭什么发、发多少、怎么退出。</p>
+
+<p>
+  <strong>本讲主源：</strong><a href="https://www.nngroup.com/articles/social-proof-ux/" target="_blank" rel="noopener">NN/g · Social Proof in the User Experience</a>（为什么「相似的人的选择」比专家推荐更有说服力）；
+  <a href="https://www.ama.org/topics/influencer-marketing/" target="_blank" rel="noopener">AMA · Influencer Marketing</a>（影响者营销的行业讨论入口，用于区分 KOL 的项目制合作与 KOC 的关系型维护）。
+  <strong>课程内：</strong><a href="../lessons/0007-incentive-system-design.html">第 7 讲 · 激励体系</a> ·
+  <a href="../lessons/0009-compliance-boundaries-of-outreach.html">第 9 讲 · 合规边界</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a>
+</p>

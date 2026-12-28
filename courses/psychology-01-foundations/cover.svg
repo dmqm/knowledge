@@ -1,0 +1,10 @@
+<!-- psychology-01-foundations: 大脑与感知之眼 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 17C38 11 23 14 21 24C11 28 11 40 19 44C22 50 34 52 40 46C44 50 48 48 48 44Z"/>
+    <path d="M52 17C62 11 77 14 79 24C89 28 89 40 81 44C78 50 66 52 60 46C56 50 52 48 52 44Z"/>
+    <path d="M18 70Q50 50 82 70Q50 90 18 70Z"/>
+    <circle cx="50" cy="70" r="10"/>
+    <polygon points="50,64 56,75 44,75"/>
+  </g>
+</svg>

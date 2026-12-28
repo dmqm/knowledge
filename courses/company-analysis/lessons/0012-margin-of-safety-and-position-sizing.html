@@ -1,0 +1,163 @@
+<!-- lc-lesson v1 -->
+<h1>安全边际与仓位：价格与价值的差</h1>
+<p class="lc-lede">你算出来的价值一定不完全正确——这不是能力问题，是这门学问的性质。安全边际就是为「一定存在的误差」预留的空间；仓位则是为「误差比你想的更大」预留的空间。两者合起来，才是把分析变成决策的最后一步。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 720 434" role="img" aria-labelledby="roadmap-title">
+    <title id="roadmap-title">本讲路线：机制：为什么必须有安全边际 → 机制：安全边际不是折扣率，是区间下沿 → 机制：仓位是第二道保险 → 机制：边际可以来自三处，只有一处可靠 → 决策链：从价值到仓位的四步 → 三个常见误判</title>
+    <defs>
+      <marker id="roadmap-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0,0 L10,5 L0,10 Z" fill="currentColor" class="lc-svg-muted" />
+      </marker>
+    </defs>
+    <text x="36" y="26" font-size="13" fill="currentColor" class="lc-svg-muted">本讲路线 · 先看结构，再读细节</text>
+    <rect x="36" y="46" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="70" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="75" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">1</text>
+    <text x="88" y="76" font-size="18" fill="currentColor">机制：为什么必须有安全边际</text>
+    <line x1="62" y1="94" x2="62" y2="108" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="108" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="132" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="137" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">2</text>
+    <text x="88" y="138" font-size="18" fill="currentColor">机制：安全边际不是折扣率，是区间下沿</text>
+    <line x1="62" y1="156" x2="62" y2="170" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="170" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="194" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="199" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">3</text>
+    <text x="88" y="200" font-size="18" fill="currentColor">机制：仓位是第二道保险</text>
+    <line x1="62" y1="218" x2="62" y2="232" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="232" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="256" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="261" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">4</text>
+    <text x="88" y="262" font-size="18" fill="currentColor">机制：边际可以来自三处，只有一处可靠</text>
+    <line x1="62" y1="280" x2="62" y2="294" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="294" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="318" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="323" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">5</text>
+    <text x="88" y="324" font-size="18" fill="currentColor">决策链：从价值到仓位的四步</text>
+    <line x1="62" y1="342" x2="62" y2="356" stroke="currentColor" stroke-width="1.4" class="lc-svg-muted" marker-end="url(#roadmap-arrow)" />
+    <rect x="36" y="356" width="648" height="48" rx="10" stroke="currentColor" fill="currentColor" fill-opacity="0.03" class="lc-svg-line" />
+    <circle cx="62" cy="380" r="14" stroke="currentColor" fill="currentColor" fill-opacity="0.12" class="lc-svg-accent" />
+    <text x="62" y="385" text-anchor="middle" font-size="14" fill="currentColor" class="lc-svg-accent">6</text>
+    <text x="88" y="386" font-size="18" fill="currentColor">三个常见误判</text>
+  </svg>
+  <figcaption>读法：从上到下是本讲的 6 步论证顺序。先看每一步在回答什么问题，再回到正文找对应证据或案例；文末总结图收拢结论，这张图提醒你不要跳步。</figcaption>
+</figure>
+
+<p>本讲是教育信息，不构成投资建议。本讲不给出任何具体买卖价或仓位建议；示例中的数字全部为<strong>示例假设</strong>，用于演示算法，不构成对任何标的的判断。</p>
+
+<h2>机制：为什么必须有安全边际</h2>
+
+<p>先说清楚一件事：估值的误差不是随机的，它系统性偏乐观。原因有三：</p>
+
+<ul>
+  <li><strong>分子被高估。</strong>做 DCF 时，人倾向于给增长更长的持续时间、给利润率更乐观的稳态值。这不是不诚实，而是人性对「自己选的标的」天然宽容。</li>
+  <li><strong>折现率被低估。</strong>风险溢价很难量化，大多数人下意识用「大家都用 10%」这类惯例，而惯例通常对应的是平均风险，不是这家公司的风险。</li>
+  <li><strong>意外总在预期之外。</strong>监管变化、技术替代、关键客户流失、管理层失误，这些在模型里没有位置，但它们在十年里几乎必然发生。</li>
+</ul>
+
+<p>三类误差叠加，意味着「我算出来值 200 亿，现在市值 190 亿」这种判断，信息量几乎为零——190 与 200 的差距远小于模型误差。安全边际的作用，就是把这个差距扩大到你能够承受误判的程度。</p>
+
+<p>第二层理由更基本：<strong>两种错误的代价不对称</strong>。错过一家好公司，代价是机会成本（少赚）；买错一家公司并遭遇永久性损失，代价是本金的不可逆减少。因为不对称，所以决策标准也应该不对称：宁可多错过几次，也不要让一次判断失误吃掉多年积累。这就是为什么价值投资者普遍要求「打对折才买」，而不是「差不多就买」。</p>
+
+<h2>机制：安全边际不是折扣率，是区间下沿</h2>
+
+<p>最常见的错误用法，是拿一个点估值乘以一个折扣系数。正确做法是先用第 11 讲的敏感性表得到区间，然后<strong>用区间下沿，而不是中值</strong>作为比较基准。</p>
+
+<p><strong>示例假设</strong>（沿用第 11 讲的 DCF 结果，不对应任何真实公司）：某公司的企业价值区间为 166–260 亿元，中值 202 亿元。若当前市值是 175 亿元，看起来「比中值便宜 13%」，但它其实还比区间下沿高 5%——也就是说，只要你的乐观假设稍微收敛，这个折扣就消失了。相反，若市值是 130 亿元，它对下沿折价 22%，对中值折价 36%，这才是真正留出了误差空间的位置。</p>
+
+<p>所以判断的标准应该写成一句话：<strong>「即使我采用最保守的一组假设，当前价格仍然低于那个价值」</strong>。这句话比任何百分比都严格，因为它强制你面对悲观情形。</p>
+
+<p>还有一层要考虑：<strong>安全边际的大小应与确定性挂钩</strong>。生意稳定、现金流可预测、资产负债表干净的公司，需要的折价小一些；周期性强、技术变化快、治理有瑕疵的公司，需要的折价大得多。给所有公司统一要求「打七折」，等于假设所有公司的估值误差相同。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 236" role="img" aria-labelledby="l12-margin-title">
+    <title id="l12-margin-title">价值区间与价格的关系：从下沿到上沿，价格落在不同位置对应不同的安全边际</title>
+    <line x1="60" y1="150" x2="430" y2="150" stroke="currentColor" stroke-opacity="0.4" class="lc-svg-line"></line>
+    <rect x="150" y="120" width="180" height="30" fill="currentColor" fill-opacity="0.16"></rect>
+    <text x="240" y="112" text-anchor="middle" fill="currentColor" font-size="10">估值区间（保守 → 乐观）</text>
+    <line x1="150" y1="110" x2="150" y2="160" stroke="currentColor" stroke-width="2"></line>
+    <line x1="330" y1="110" x2="330" y2="160" stroke="currentColor" stroke-width="2"></line>
+    <text x="150" y="176" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">下沿</text>
+    <text x="330" y="176" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">上沿</text>
+    <line x1="240" y1="120" x2="240" y2="150" stroke="currentColor" stroke-dasharray="3 3"></line>
+    <text x="240" y="176" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">中值</text>
+    <rect x="60" y="40" width="86" height="60" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="103" y="64" text-anchor="middle" fill="currentColor" font-size="10">低于下沿</text>
+    <text x="103" y="82" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">有真实边际</text>
+    <rect x="200" y="40" width="86" height="60" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="243" y="64" text-anchor="middle" fill="currentColor" font-size="10">区间之内</text>
+    <text x="243" y="82" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">边际取决于假设</text>
+    <rect x="340" y="40" width="86" height="60" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="383" y="64" text-anchor="middle" fill="currentColor" font-size="10">高于上沿</text>
+    <text x="383" y="82" text-anchor="middle" fill="currentColor" font-size="9" class="lc-svg-muted">无边际，靠故事</text>
+    <text x="240" y="212" text-anchor="middle" fill="currentColor" font-size="10" class="lc-svg-muted">价格越低越安全，但「低」要相对于下沿，而不是相对于中值</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三个区域对应三种决策姿态。真正可以被称为「有安全边际」的，只有价格低于区间下沿的那一档；落在区间之内时，你的边际来自假设本身，而不是价格。</figcaption>
+</figure>
+
+<h2>机制：仓位是第二道保险</h2>
+
+<p>安全边际解决「买不买、什么价买」，仓位解决「买多少」。两者分工不同：即使估值对了，仓位错了也能毁掉组合。</p>
+
+<p>仓位的第一条原则是<strong>按「判断错了会怎样」而不是「判断对了能赚多少」来决定</strong>。这意味着先算最坏情形：如果这家公司三年后价值腰斩，这笔仓位会让整体组合回撤多少？如果答案是「超过 5%」，那就说明这笔仓位太大了，不管你对它多有把握。</p>
+
+<p>第二条原则来自凯利公式的直觉版本。凯利公式给出的是「在已知胜率与赔率下的最优下注比例」，但现实中的胜率与赔率恰恰是你最不确定的东西。所以实务上普遍采用<strong>分数凯利</strong>——取理论值的四分之一到二分之一。举个<strong>示例假设</strong>：假设你判断某笔投资上涨空间与下跌空间各 100%（赔率 1:1），胜率 60%，凯利比例为 (0.6 × 1 − 0.4) ÷ 1 = 20%；取半凯利是 10%，取四分之一是 5%。而「胜率 60%」这个输入本身可能就有 ±10 个百分点的误差，这正是要打折的原因。</p>
+
+<p>第三条原则是<strong>看合并后的风险，而不是单笔</strong>。五家公司如果都是同一门生意（同一条地产链、同一类消费降级受益股），它们在你的组合里其实是一笔仓位。判断方法很简单：假设这个行业同时出现一个坏消息，五家会不会一起跌？会，就当一笔算。</p>
+
+<h2>机制：边际可以来自三处，只有一处可靠</h2>
+
+<p>安全边际并不只能来自「价格便宜」。把它拆开，实际上有三种来源，三者的可靠性差别很大：</p>
+
+<ul>
+  <li><strong>价格边际。</strong>同样的价值，用更低的价格买到。这是最可靠的一种，因为它可验证、可计算、不需要依赖任何额外能力。代价是它要求耐心，而且市场不给出这种价格时你只能等着。</li>
+  <li><strong>信息边际。</strong>你读了别人没读的附注、跑了别人没跑的渠道、把分部数据重新拼过一遍，因此你的估值比市场共识更接近真相。它真实存在，但极易被高估——你以为的独家信息，往往只是公开文件里被忽略的一段，而市场不反应可能是因为它不重要，而不是因为它没看见。</li>
+  <li><strong>时间边际。</strong>持有期足够长，短期波动被抹平，复利与内生增长会消化一部分估值误差。它有效，但有两个前提：生意本身在增值，以及你没有用借来的钱、也没有被迫在任何时点卖出。缺了这两条，时间就从中立变成敌人。</li>
+</ul>
+
+<p>三者的实践含义很直接：<strong>把结论建立在你唯一能控制的那一项上</strong>。价格可以等，信息需要证据，时间需要结构（闲钱、无杠杆、无强制赎回）。很多人的失败不是因为估值算错，而是因为把「时间会救我」当成了默认前提，却在最坏的时刻被迫卖出。</p>
+
+<h2>决策链：从价值到仓位的四步</h2>
+
+<ol>
+  <li><strong>确定区间，取下沿。</strong>用第 11 讲的敏感性表得到价值区间，把「保守情形」固定下来，之后所有比较都用它。</li>
+  <li><strong>算价格对下沿的折价。</strong>折价 =（下沿 − 价格）÷ 下沿。这个数小于 0，就不该有动作；小于 15%，边际太薄；大于 30%，才算留出了余地。具体门槛因人而异，但一定要事先写下，不能临场调整。</li>
+  <li><strong>算最坏情形的组合影响。</strong>假设这笔投资归零（或腰斩），组合回撤多少？超过你能忍受的阈值，就降低仓位。</li>
+  <li><strong>写下卖出与加仓的条件。</strong>卖出触发点通常是「价格超过上沿」或「基本面证伪」，加仓触发点通常是「价格更低且假设未变」。把这两条写在买入之前，是为了防止下跌时用情绪替代判断。</li>
+</ol>
+
+<h2>三个常见误判</h2>
+
+<p><strong>误判一：跌了就更有安全边际。</strong>价格下跌可能是在告诉你假设错了。每次下跌都要重新问一遍：是价格变了，还是价值变了？如果关键假设（客户、毛利、监管）已经恶化，那么更低的价格对应的是更低的价值，边际并没有扩大。区分这两者，是这门课最重要的能力之一。</p>
+
+<p><strong>误判二：安全边际就是低市盈率。</strong>低 PE 可能是市场在定价你没看见的风险（治理、周期、替代）。安全边际必须建立在「你自己算出的价值」上，而不是别人给的倍数上。用低 PE 代替估值，等于把判断外包给了市场。</p>
+
+<p><strong>误判三：有把握就该重仓。</strong>把握感与真实胜率的相关性远低于人的直觉。All-in 的问题不在于「这次可能错」，而在于「错一次就没有下一次」。仓位管理的全部意义，是保证你还能继续参与。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>某公司价值区间 80–120 亿元，当前市值 95 亿元。你的判断是「比中值便宜 5%，可以买」。这个推理的问题在哪？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>没有问题，中值是合理基准</li>
+      <li>没有考虑公司的负债水平</li>
+      <li><b>基准该用下沿，95 反而高于下沿</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>95 亿元高于区间下沿 80 亿元，意味着只要采用保守假设，当前价格就已经高于价值——没有任何安全边际。用中值做基准，等于默认「我的中性假设一定成立」，而这正是估值误差最容易发生的地方。负债水平会影响股权价值，但不是这个推理的核心错误。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>今天就能做的练习（二十分钟）：</b></p>
+  <ol>
+    <li>拿出你在第 11 讲做的估值区间，写下下沿、中值、上沿三个数。</li>
+    <li>用当前市值分别算出对下沿与对中值的折价，比较两个数字差多少。</li>
+    <li>写下三条「价值被证伪」的信号（例如毛利率连续两年下滑超过 3 个百分点），以及一旦出现你会怎么做。</li>
+    <li>假设这笔投资占组合 10%，若它腰斩，组合回撤多少？把这个数写在纸上，问自己能否接受。</li>
+  </ol>
+</aside>
+
+<p>下一讲转向另一侧：当你怀疑一份财报不真实时，该从哪里开始查。<a href="./0013-financial-fraud-red-flags.html">第 13 讲：财务造假识别</a>。</p>
+
+<p><strong>推荐一手资料：</strong>橡树资本 Howard Marks 的投资备忘录合集（<a href="https://www.oaktreecapital.com/insights/memo" target="_blank" rel="noopener">oaktreecapital.com/insights/memo</a>）长期讨论「价格与价值的关系」「风险的真实含义」「周期位置」，是理解安全边际最贴近实战的公开文本。建议挑标题里带 price、value、risk、cycle 的几篇读，注意他几乎从不说「应该买什么」，只在讨论「在什么条件下值得承担风险」——这正是本讲想建立的思维顺序。</p>

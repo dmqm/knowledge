@@ -1,0 +1,209 @@
+<!-- lc-lesson v1 -->
+<h1>感知 · 注意 · 记忆 · 条件反射 · 图式：核心概念表</h1>
+<p class="lc-lede">把十个高频术语压成一张表，每条给三层：<strong>一句话</strong>说它是什么，<strong>机制</strong>说它为什么这样，
+<strong>最容易误用</strong>说它通常在哪儿被用错。概念不清楚时先查这里，再回讲义看案例。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 460 268" role="img" aria-labelledby="fig-flow-t">
+    <title id="fig-flow-t">认知流程速查：外界刺激先经感知与注意筛选，再编码存储，提取时被图式改写，最终进入判断与行为</title>
+    <defs>
+      <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="currentColor"></path>
+      </marker>
+    </defs>
+
+    <text x="16" y="24" font-size="12" fill="currentColor" class="lc-svg-muted">输入</text>
+    <rect x="16" y="34" width="92" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="62" y="52" text-anchor="middle" font-size="12" fill="currentColor">外界刺激</text>
+    <text x="62" y="68" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">光、声、文字</text>
+
+    <rect x="128" y="34" width="96" height="44" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line"></rect>
+    <text x="176" y="52" text-anchor="middle" font-size="12" fill="currentColor">感知</text>
+    <text x="176" y="68" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">预测 + 填补</text>
+
+    <rect x="244" y="34" width="86" height="44" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line"></rect>
+    <text x="287" y="52" text-anchor="middle" font-size="12" fill="currentColor">注意</text>
+    <text x="287" y="68" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">筛选瓶颈</text>
+
+    <rect x="350" y="34" width="94" height="44" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line"></rect>
+    <text x="397" y="52" text-anchor="middle" font-size="12" fill="currentColor">编码</text>
+    <text x="397" y="68" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">与已有知识挂钩</text>
+
+    <rect x="350" y="126" width="94" height="44" rx="8" stroke="currentColor" fill="currentColor" class="lc-svg-line"></rect>
+    <text x="397" y="144" text-anchor="middle" font-size="12" fill="currentColor">存储</text>
+    <text x="397" y="160" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">强度随时间衰减</text>
+
+    <rect x="204" y="126" width="112" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="260" y="144" text-anchor="middle" font-size="12" fill="currentColor">提取</text>
+    <text x="260" y="160" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">靠线索，且会重写</text>
+
+    <rect x="16" y="126" width="164" height="44" rx="8" stroke="currentColor" fill="currentColor" fill-opacity="0.06" class="lc-svg-line"></rect>
+    <text x="98" y="144" text-anchor="middle" font-size="12" fill="currentColor">判断与行为</text>
+    <text x="98" y="160" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">被后果塑形</text>
+
+    <path d="M108 56 L124 56" stroke="currentColor" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <path d="M224 56 L240 56" stroke="currentColor" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <path d="M330 56 L346 56" stroke="currentColor" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <path d="M397 78 L397 122" stroke="currentColor" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <path d="M350 148 L320 148" stroke="currentColor" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <path d="M204 148 L184 148" stroke="currentColor" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+
+    <path d="M62 122 L62 84 L290 84 L290 78" fill="none" stroke="currentColor" stroke-dasharray="5 4" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <text x="86" y="100" font-size="10" fill="currentColor" class="lc-svg-accent">后果改变下一次的选择（学习）</text>
+
+    <path d="M260 174 L260 210 L397 210 L397 174" fill="none" stroke="currentColor" stroke-dasharray="5 4" class="lc-svg-accent" marker-end="url(#flow-arrow)"></path>
+    <text x="270" y="226" font-size="10" fill="currentColor" class="lc-svg-accent">图式与预期回填到感知与编码</text>
+
+    <text x="16" y="252" font-size="11" fill="currentColor" class="lc-svg-muted">实线 = 信息往前流；虚线 = 经验往回改</text>
+  </svg>
+  <figcaption><b>怎么读：</b>上面一路往右是「一次处理」，下面两条虚线才是重点——
+<strong>经验会回头修改感知与提取</strong>。所以「我看到的」「我记得的」都不是原始录像，而是经过预测与图式加工的产物。
+讲义第 2、4、5、7 讲分别展开这条链上的四段。</figcaption>
+</figure>
+
+<h2 id="s1">一、感知与注意</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">概念</th><th scope="col">机制</th><th scope="col">最容易误用</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>自上而下加工</strong></td>
+      <td>大脑用已有知识与预期去解释匮乏的输入，先猜再核对；省算力，代价是猜错也照样「看见」。</td>
+      <td>以为「我看清了」等于「信息完整」。实际上画面越模糊、越熟悉，填补越多。</td>
+    </tr>
+    <tr>
+      <td><strong>预测加工</strong></td>
+      <td>把知觉理解为「预测 + 误差修正」：上行传递的主要是没被预测到的偏差，不是原始像素。</td>
+      <td>把它当成已验证的定论。它是解释框架，具体预测的神经细节仍在争论中。</td>
+    </tr>
+    <tr>
+      <td><strong>选择性注意</strong></td>
+      <td>容量有限，只能对一部分输入做深度加工；选择既靠刺激显著性，也靠当前目标。</td>
+      <td>以为「想做就做得到」。目标只能提高优先级，不能取消容量上限。</td>
+    </tr>
+    <tr>
+      <td><strong>非注意盲视</strong></td>
+      <td>注意被主任务占满时，意料之外的显著物体可以完全不被报告（Simons &amp; Chabris, 1999）。</td>
+      <td>拿它当「人眼不可靠」的万能结论。效应受任务负荷、物体相似度影响，不是每次都发生。</td>
+    </tr>
+    <tr>
+      <td><strong>变化盲视</strong></td>
+      <td>两次注视之间若无稳定表征，场景中的大变化也可能漏掉；变化检测依赖注意与比较。</td>
+      <td>用它解释一切「没发现」。有时只是没看第二眼，不必上升到知觉机制。</td>
+    </tr>
+  </tbody>
+</table>
+
+<aside class="lc-note"><b>一句话：</b>感知负责「猜得准」，注意负责「只算一部分」。两者的省力设计在熟悉环境里几乎无成本，
+在陌生或高风险环境里就是漏检的来源。</aside>
+
+<h2 id="s2">二、记忆</h2>
+
+<dl>
+  <dt>编码（encoding）</dt>
+  <dd>把输入转成可存储的形式。加工深度（Craik &amp; Lockhart, 1972）比重复次数更决定留存：
+  问「这句话什么意思」比问「这个词几个字母」记得久。</dd>
+  <dt>存储（storage）</dt>
+  <dd>保持。没有「存进去就一直都在」这回事：不使用会衰减，干扰会覆盖，睡眠不足会削弱巩固。</dd>
+  <dt>提取（retrieval）</dt>
+  <dd>按线索把内容取回来。取回动作本身会改变记忆——既可能强化（提取练习，Roediger &amp; Karpicke, 2006），
+  也可能被后来的信息污染。</dd>
+  <dt>编码特异性（Tulving &amp; Thomson, 1973）</dt>
+  <dd>提取成功取决于「提取时的线索」与「编码时的情境」是否匹配。换房间、换语言、换情绪状态都会改变可得性。</dd>
+  <dt>重构记忆</dt>
+  <dd>回忆不是播放，而是按图式与线索重新拼装（Bartlett, 1932）。拼装会补齐缺口、抹平矛盾，
+  且当事人主观上同样确信。</dd>
+  <dt>遗忘曲线</dt>
+  <dd>Ebbinghaus（1885）用无意义音节测出的下降曲线：先快后慢。有意义、有结构、被使用过的材料下降更慢。</dd>
+</dl>
+
+<aside class="lc-card">
+  <p><b>两个必须分开的词：</b></p>
+  <ul>
+    <li><strong>流畅度</strong>（fluency）：当下读起来顺、想得起来，感觉「我会了」。</li>
+    <li><strong>存储强度</strong>（storage strength）：隔一周、换情境还能取回。</li>
+  </ul>
+  <p>重读、划线主要抬高流畅度；提取练习与间隔主要抬高存储强度。混淆这两者是「复习了很多遍还是不会」的常见原因。</p>
+</aside>
+
+<h2 id="s3">三、学习与条件反射</h2>
+
+<table>
+  <thead>
+    <tr><th scope="col">概念</th><th scope="col">机制</th><th scope="col">最容易误用</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>经典条件反射</strong></td>
+      <td>原本中性的刺激因反复与有意义的刺激同时出现，获得了引发反应的能力（Pavlov, 1927）。</td>
+      <td>以为靠「同时出现」就够。真正起作用的是<strong>预测关系</strong>（Rescorla, 1966）：中性刺激要能预测后果。</td>
+    </tr>
+    <tr>
+      <td><strong>操作性条件反射</strong></td>
+      <td>行为被后果塑形：被强化的行为增多，被惩罚或不再有结果的行为减少（Skinner, 1938）。</td>
+      <td>以为惩罚最有效。惩罚只告诉「别这样」，不告诉「该怎样」，且容易附带恐惧与回避。</td>
+    </tr>
+    <tr>
+      <td><strong>强化程式</strong></td>
+      <td>固定比率 / 固定间隔 / 可变比率 / 可变间隔，产生不同的反应速率与消退曲线。</td>
+      <td>把「可变比率最难消退」当万能解释。它解释的是坚持度，不解释动机内容。</td>
+    </tr>
+    <tr>
+      <td><strong>消退</strong></td>
+      <td>不再给强化，反应频率下降——但不是删除，原联结可能自发恢复。</td>
+      <td>把「不做了」当「忘了」。压力回来时旧行为常会回来，这叫自发恢复。</td>
+    </tr>
+    <tr>
+      <td><strong>准备性学习</strong></td>
+      <td>某些联结更容易学会，如味觉与恶心（Garcia &amp; Koelling, 1966）。</td>
+      <td>外推成「所有恐惧都是条件反射」。不同物种、不同刺激的学习难度差别很大。</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="s4">四、概念、图式与问题解决</h2>
+
+<dl>
+  <dt>概念</dt>
+  <dd>把不同实例归为一类的心理表征。多数日常概念是<strong>原型</strong>结构（Rosch, 1973）：有典型成员，
+  边界模糊。「鸟」的典型是麻雀，不是企鹅。</dd>
+  <dt>图式</dt>
+  <dd>关于某类情境的知识包，规定「通常有什么、按什么顺序发生」。它让理解变快，也让不符合预期的信息被忽略或改写。</dd>
+  <dt>功能固着</dt>
+  <dd>只看到物体的常规用途（Duncker, 1945 的蜡烛问题）。不是笨，是用途表征被压窄了。</dd>
+  <dt>定势效应</dt>
+  <dd>连续用同一方法成功后，遇到新问题仍套旧解法（Luchins, 1942 的量水问题）。</dd>
+  <dt>问题表征</dt>
+  <dd>你如何描述问题，决定了搜索空间有多大。把「缺时间」重述为「优先级冲突」，
+  可行动作会立刻不同。</dd>
+</dl>
+
+<aside class="lc-note"><b>一句话：</b>图式是省力的前提，也是错误的来源。判断自己是否被图式带偏，最快的办法是问：
+「这个情境里，有什么是不符合我预期的？」</aside>
+
+<h2 id="s5">五、四条容易被说错的结论</h2>
+
+<ol>
+  <li><strong>「人只有 7±2 个记忆槽」</strong>——米勒（Miller, 1956）讲的是<em>组块</em>容量，不是「一辈子只能记 7 件事」。
+  组块大小随专业知识增长，专家与新手的差别常在这里。</li>
+  <li><strong>「左右脑分工决定性格」</strong>——偏侧化真实存在（语言多在左半球），但「左脑人理性、右脑人感性」没有证据支持。</li>
+  <li><strong>「学习风格匹配才学得好」</strong>——「视觉型 / 听觉型」匹配教学的研究反复未得到支持；有效的是按<em>材料</em>选呈现方式，不是按人贴标签。</li>
+  <li><strong>「遗忘就是记忆消失」</strong>——更多时候是<em>取不回来</em>：线索不对、干扰太强。给对线索，十年前的事也能回来。</li>
+</ol>
+
+<p>这张表是压缩过的。哪一条想展开、想配自己的例子，或想核对某篇文献？回 OpenCode 问你的老师（那个正在运行
+<code>teach</code> 的 agent）即可。</p>
+
+<p>
+  相关讲义：<a href="../lessons/0002-perception-as-prediction.html">第 2 讲 · 感知是预测</a> ·
+  <a href="../lessons/0003-attention-and-blindness.html">第 3 讲 · 注意与盲视</a> ·
+  <a href="../lessons/0004-memory-encoding-storage-retrieval.html">第 4 讲 · 记忆三段</a> ·
+  <a href="../lessons/0005-memory-reconstruction-forgetting.html">第 5 讲 · 重构与遗忘</a> ·
+  <a href="../lessons/0006-classical-operant-conditioning.html">第 6 讲 · 条件反射</a> ·
+  <a href="../lessons/0007-concepts-schemas-problem-solving.html">第 7 讲 · 概念与图式</a>
+    工具：<a href="0002-study-planner.html">学习策略清单与 4 周排期</a>
+    来源：Schacter 等《Psychology》；Sternberg《Cognitive Psychology》；
+  Tulving &amp; Thomson（1973）；Roediger &amp; Karpicke（2006）；Simons &amp; Chabris（1999）；Rosch（1973）。
+</p>

@@ -1,0 +1,10 @@
+<!-- product-ops-01-foundations: 运营全局与指标体系 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 18 H46 L35 40 V72 L26 78 V40 Z"/>
+    <circle cx="68" cy="50" r="17"/>
+    <path d="M68 30 V35 M85 50 H80 M51 50 H56"/>
+    <path d="M68 50 L78 38"/>
+    <circle cx="68" cy="50" r="3"/>
+  </g>
+</svg>

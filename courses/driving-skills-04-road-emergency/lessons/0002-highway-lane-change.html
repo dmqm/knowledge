@@ -1,0 +1,115 @@
+<!-- lc-lesson v1 -->
+<h1>高速并线、超车与车距：时速 120 的三秒</h1>
+<p class="lc-lede">高速上的车距不能用「几个车身」来数，因为车速越高，同样的车身数对应的反应时间越短。用时间数：三秒是底线，雨夜和跟大车要更长。</p>
+
+<h2>一、变道时后视镜里没有车</h2>
+
+<p>脱敏合成案例：一位司机在高速上想从中间车道变到左道，看了一眼后视镜，左道后方似乎没有车，就打灯变了过去。刚压线，左侧传来喇叭声——一辆车正从他的左后方驶来，一直在他后视镜的盲区里。他赶紧回方向，两车擦身而过。</p>
+
+<p>后视镜有盲区，这不是驾驶技术问题，而是镜面覆盖范围的物理限制。车速越高，盲区里的车接近得越快，留给你的反应时间越短。高速变道的正确观察顺序是：<strong>内后视镜 → 外后视镜 → 回头扫一眼盲区 → 打灯 → 再确认 → 变道</strong>。回头那一眼不是多余，它覆盖的正是后视镜看不到的那块区域。回头看的时间要短，扫一眼就回正视线，不要长时间扭头；高速上视线离开前方一秒，车已经开出几十米。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 300" role="img" aria-labelledby="fig-blindspot">
+    <title id="fig-blindspot">后视镜覆盖范围与盲区</title>
+    <rect x="250" y="120" width="120" height="60" rx="10" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="310" y="156" text-anchor="middle" font-size="11" fill="currentColor">你的车</text>
+
+    <path d="M250 150 L110 90 L110 210 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.3"></path>
+    <text x="150" y="230" font-size="11" fill="currentColor">左后视镜</text>
+
+    <path d="M370 150 L510 90 L510 210 Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.25"></path>
+    <text x="450" y="230" font-size="11" fill="currentColor">右后视镜</text>
+
+    <path d="M250 130 L180 110 L180 190 L250 170 Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="5 4"></path>
+    <text x="196" y="84" font-size="12" fill="currentColor">盲区</text>
+    <text x="196" y="68" font-size="11" fill="currentColor">回头扫一眼</text>
+
+    <text x="340" y="278" text-anchor="middle" font-size="12" fill="currentColor">后视镜看到的，不等于旁边没有车</text>
+  </svg>
+  <figcaption><b>怎么读：</b>两个扇形是左右后视镜的大致覆盖范围，车身斜后方仍有一块盲区。<b>结论：</b>变道前除了看镜子，还要回头扫盲区。误读是「镜子里没车就可以变」。</figcaption>
+</figure>
+
+<h2>二、三秒车距怎么数</h2>
+
+<p>找路边一个固定物：标志牌、路灯、桥墩、路面接缝。前车经过它时开始数「一千零一、一千零二、一千零三」，如果你数完才到达同一个固定物，车距大约就是三秒。三秒是干路、白天、正常车况下的底线；雨天、夜间、跟大车、自己载重或疲劳时，要加到四秒甚至更多。</p>
+
+<p>为什么用时间而不是距离？因为反应时间不变，车速越高，同样的反应时间对应的距离越长。时速 100 公里时，一秒就是将近 28 米；三秒接近 84 米。用「几个车身」估距离，在高速上很容易低估。三秒法则把「反应 + 制动」折算成一段你可以直接数出来的时间，比目测距离可靠。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 680 280" role="img" aria-labelledby="fig-three-second">
+    <title id="fig-three-second">用固定物测量三秒车距</title>
+    <line x1="60" y1="210" x2="620" y2="210" stroke="currentColor" stroke-opacity="0.4" stroke-width="2"></line>
+    <rect x="90" y="186" width="60" height="24" rx="5" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <text x="120" y="174" text-anchor="middle" font-size="11" fill="currentColor">前车</text>
+
+    <line x1="300" y1="150" x2="300" y2="220" stroke="currentColor" stroke-opacity="0.55" stroke-width="3"></line>
+    <text x="300" y="140" text-anchor="middle" font-size="12" fill="currentColor">固定物</text>
+
+    <rect x="480" y="186" width="60" height="24" rx="5" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-opacity="0.45"></rect>
+    <text x="510" y="174" text-anchor="middle" font-size="11" fill="currentColor">你的车</text>
+
+    <path d="M150 198 L476 198" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="6 5"></path>
+    <text x="313" y="250" text-anchor="middle" font-size="12" fill="currentColor">前车过固定物后数三秒，你才到，距离才够</text>
+  </svg>
+  <figcaption><b>怎么读：</b>前车经过固定物的瞬间开始数，数到三秒你的车才到同一位置，说明车距约三秒。<b>结论：</b>用时间数车距，比目测「几个车身」可靠。误读是「看着挺远就够了」——高速上视觉会压缩距离。</figcaption>
+</figure>
+
+<h2>三、超车与跟大车</h2>
+
+<p>高速超车通常从左侧进行，具体以当地法规为准。超车前确认：左道后方没有快速接近的车、前车没有变道意图、前方有足够的空间完成超车并回到原车道。打灯、变道、加速超越，超过前车后不要立刻切回——从内后视镜里看到被超车辆的车头，再打灯回到原车道。切回太早，会别到被超车辆。</p>
+
+<p>不要长时间与被超车辆并排。并排时你处在对方的盲区里，对方一旦变道，你没有躲避空间。超车要果断，要么过去，要么退回，不要犹犹豫豫地卡在旁边。如果左道有车快速接近，让它先过，你再找下一个窗口。</p>
+
+<p>跟大车要格外小心。大车车身高，会挡住你前方的视线，你看不到它前面的路况；它急刹时，你也看不到前方的连锁反应。跟大车时把车距加到四秒以上，尽量错开一条车道，让自己能看到前方；不要长时间待在大车正后方或右侧。超大车时动作要快，不要并排行驶。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">场景</th>
+      <th scope="col">车距</th>
+      <th scope="col">额外动作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>干路、白天</td><td>≥ 3 秒</td><td>正常观察</td></tr>
+    <tr><td>雨天、夜间</td><td>≥ 4 秒</td><td>开灯、降速</td></tr>
+    <tr><td>跟大车</td><td>≥ 4 秒，最好错开车道</td><td>让自己能看到前方</td></tr>
+    <tr><td>拥堵缓行</td><td>留出可刹停的距离</td><td>不频繁变道，注意后车</td></tr>
+    <tr><td>被后车紧跟</td><td>加大与前车距离</td><td>给自己留缓冲，不故意急刹</td></tr>
+  </tbody>
+</table>
+
+<p>被后车紧跟时，不要用急刹「教训」对方。正确做法是加大与前车的距离，给自己留出更长的缓冲；如果后车仍然贴得很近，在安全的时候变到右侧车道让它过去。路怒和斗气在高速上没有赢家，一次急刹可能引发连环追尾。</p>
+
+<h2>四、速度感与自己的节奏</h2>
+
+<p>高速上最容易出现的一种失控，是「被前车吸着走」。前车快，你跟着快；前车变道，你也想变；开了一小时，发现自己一直在跟着别人做决定，既没有看导航，也没有看限速。这种状态在长途驾驶里很常见，也很危险，因为你的注意力被前车占满，对周围的变化反而迟钝。</p>
+
+<p>正确的做法是保持自己的节奏：用导航或路牌确认限速，用巡航或油门把车速稳定在一个你选定的值，前车快就让它走，前车慢就找机会超。不要因为别人超你就加速，也不要因为别人慢就贴上去。高速上的事故很多不是「开太快」，而是「节奏被别人带乱」。</p>
+
+<p>限速会变化：进入隧道、桥梁、施工路段、匝道，限速往往降低；长下坡即使不踩油门，车速也可能超过限速。看到限速牌提前松油，不要等到测速点才刹车。雨天、夜间、雾天，限速是上限，不是目标，按能见度和附着调整。夜间跟车时，前车尾灯在黑暗中会显得比实际更近，三秒车距要数得更保守，必要时加到五秒。跟大车时，它的限速可能比你低，不要长时间压在它后面，也不要贴着它超车。</p>
+
+<p>长途驾驶还要管理疲劳。连续开两小时左右就进服务区休息，不要等到困得睁不开眼；夜间凌晨时段尤其容易犯困。疲劳时人的反应时间变长、对车距的判断变差，三秒车距会不知不觉缩成一秒。休息十分钟，比任何提神饮料都有效。</p>
+
+<p>变道之后不要立刻减速。有些人变道时习惯松油，后车刚给你让出空间，你就慢下来，后车反而要刹车。正确的做法是变道前就把速度调到与目标车道匹配，变道后保持或略微加速，让后车看到你的意图稳定。如果变道后发现后车逼近，不要慌，保持车速，找机会回到右侧车道，不要连续变道躲闪。</p>
+
+<p>如果后视镜里有一辆车正在快速接近，不要抢在它前面变道，等它过去再变；高速上判断「它会不会让我」没有意义，把决定权留给自己。</p>
+
+<aside class="lc-note"><b>一句话：</b>变道「镜—镜—回头—灯—再确认」；车距用三秒数，雨夜跟大车加到四秒；超车果断不并排，被跟不斗气；保持自己的节奏，不被前车吸着走。</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>高速上三秒车距的正确数法是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>数三个车身</li>
+      <li><b>前车经过固定物后数三秒，你才到同一位置</b></li>
+      <li>看前车尾灯，感觉「不太近」就行</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>车身数在高速上很难目测准确，而且同样三个车身在 60 和 120 km/h 下的时间完全不同。用固定物计时，把车距换算成时间，才不受车速影响。</p>
+  </details>
+</aside>
+
+<p>主源：英国交通部《The Highway Code》Motorways（253–273）关于车距、变道与超车的规则：<a href="https://www.gov.uk/guidance/the-highway-code/motorways-253-to-273">gov.uk — Motorways</a>；车距与制动距离可参考 <a href="https://www.rospa.com/resources/road-safety-advice/stopping-distances">RoSPA — Stopping distances</a>。</p>
+
+<p>下一讲处理高速上最突发的场景：爆胎。第一脚该踩哪里、方向盘怎么握、为什么急刹是最危险的反应。有不清楚的地方，回到对话里问你的老师。</p>

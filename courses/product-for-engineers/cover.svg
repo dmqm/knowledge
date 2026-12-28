@@ -1,0 +1,11 @@
+<!-- product-for-engineers: 工程师的产品思维 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 16 L16 26 L26 36"/>
+    <path d="M54 14 L46 38"/>
+    <path d="M74 16 L84 26 L74 36"/>
+    <rect x="22" y="52" width="56" height="30" rx="4"/>
+    <path d="M50 52 V82"/>
+    <path d="M30 52 L22 44 M70 52 L78 44"/>
+  </g>
+</svg>

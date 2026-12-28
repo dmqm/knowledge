@@ -1,0 +1,12 @@
+<!-- real-estate-investing: 房产投资 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 46 38 22 62 46"/>
+    <path d="M20 46v28h36V46"/>
+    <rect x="32" y="56" width="10" height="18" rx="1"/>
+    <circle cx="74" cy="42" r="12"/>
+    <circle cx="74" cy="42" r="7"/>
+    <circle cx="68" cy="76" r="5"/>
+    <path d="M73 76h13M83 76v5"/>
+  </g>
+</svg>

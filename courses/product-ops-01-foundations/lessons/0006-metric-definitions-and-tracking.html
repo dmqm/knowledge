@@ -1,0 +1,192 @@
+<!-- lc-lesson v1 -->
+<h1>口径、埋点与数据可信度：为什么同一个指标有三个数</h1>
+<p class="lc-lede">运营的每一次判断都建立在一个数上，而那个数随时可能是错的。这一讲给你一套「口径说明书 + 埋点验证 + 不一致排查」的流程，让争论停在数据层，而不是停在立场上。</p>
+
+<h2>一、三个日活</h2>
+
+<p>脱敏合成案例。某产品周一例会，三张 PPT 同时出现日活：增长组写 11.4 万，产品组写 8.2 万，老板手机上第三方监测工具显示 6.7 万。会议开了四十分钟，没有一个人错。</p>
+
+<ul>
+  <li><strong>11.4 万</strong>：统计了 App、H5、小程序三端，只要启动就算，用了「设备 ID + 账号 ID」双去重。</li>
+  <li><strong>8.2 万</strong>：只算 App，要求完成一次核心行为，按账号去重。</li>
+  <li><strong>6.7 万</strong>：第三方 SDK 口径，只算它识别到的设备，且过滤了疑似模拟器。</li>
+</ul>
+
+<p>三个数的差异不是「谁在造假」，而是三个不同问题的答案：多少人碰过产品、多少人真正用了、第三方能看见多少人。<strong>当「日活」这个词同时承担这三个意思时，任何比较都是无效的。</strong></p>
+
+<p>这一讲要建立的第一个习惯是：<strong>指标不是名字，是一段可执行的定义。</strong> 名字只是标签，定义才是本体。下面把这个定义拆成必须写清的六件事。</p>
+
+<h2>二、口径的六个必填项</h2>
+
+<dl>
+  <dt>分子</dt>
+  <dd>什么行为算「发生了」。是启动、浏览、还是完成核心操作？有没有最低时长或最低深度要求（例如停留 3 秒以上）？</dd>
+  <dt>分母</dt>
+  <dd>谁被纳入统计。全体注册用户、某段时间的新增、还是某个渠道来的？是否剔除内部账号、测试设备、机器人？</dd>
+  <dt>去重键</dt>
+  <dd>按账号、设备、手机号还是 unionid 去重。多端用户会被算成几个人，直接取决于这一项；换设备、清缓存、多账号都会改变结果。</dd>
+  <dt>时区与自然日</dt>
+  <dd>用 UTC 还是本地时区，一天从 0 点还是 4 点切。跨时区产品在这一点上能差出半个工作日的数据。</dd>
+  <dt>事件定义与触发时机</dt>
+  <dd>「点击」是按下时上报，还是接口成功回调后上报？「曝光」是元素进入视口，还是页面加载完成？时机不同，同一动作的数量能差一倍。</dd>
+  <dt>过滤规则</dt>
+  <dd>是否排除爬虫、模拟器、异常高频设备；是否排除公司 IP；是否对异常值做截断。</dd>
+</dl>
+
+<p>这六项里，<strong>去重键和触发时机</strong>是事故高发区。去重键的经典问题是「同一人多端」：用户在手机和网页各登录一次，按设备去重就是 2 个人，按账号去重是 1 个。触发时机的经典问题是「把埋点挂在点击上而不是成功回调上」：网络失败、余额不足、重复提交都会被算成成功，转化率虚高，而且虚高的部分恰好集中在新用户身上（他们的失败率更高）。</p>
+
+<p>「自然日」这一项看似琐碎，实则决定了很多比率的分母。自然日按 0 点切，一个晚上 23 点注册、次日 0 点半回来的用户，只隔了一个多小时却被算成「次日留存」，于是次留偏高；改用「注册后 24 小时」作窗口，不同时刻注册的人又处在不同长度的观察期里，可比性下降。没有绝对正确的选择，只有必须写明的选择——写明了，别人才能在你的基础上做判断，而不是重新发明一套。</p>
+
+<h2>三、埋点：事件字典与三步验证</h2>
+
+<p>埋点不是「让开发加一行代码」，而是一份需要长期维护的契约。最小可用的形式是一张事件字典，每个事件至少写四列：事件名、触发时机、必填属性、负责人。</p>
+
+<pre><code>事件名：order_submit
+触发时机：支付接口返回成功后上报（失败不上报，另有 order_fail）
+必填属性：user_id, device_id, ts, app_version, channel, page, amount
+负责人：交易组 · 数据运营复核</code></pre>
+
+<p>命名建议用「对象_动作」，全小写加下划线，属性名同风格。不是为了好看，是为了让「所有下单相关事件」能被一条前缀查出来——出事时能快速定位影响面。</p>
+
+<p>属性里最容易被省掉、又最不该省的是三个：<strong>版本号、渠道、实验分组</strong>。没有版本号，改版前后的数据只能整段丢弃；没有渠道，拉新质量无法归因；没有实验分组，A/B 的结果只能靠时间前后对比，而时间前后对比几乎总是错的（季节性、投放节奏、版本迭代全混在一起）。这三个属性加起来只占几字节，缺了却能让一整年的数据变成废纸。</p>
+
+<p>验证分三步，缺一不可：</p>
+
+<ol>
+  <li><strong>客户端调试：</strong>开发环境触发一次，看事件是否按预期发出、属性是否齐全、时间戳是否本地时间被误当 UTC。</li>
+  <li><strong>服务端对账：</strong>拿客户端上报的事件数，和业务库里的真实订单/注册数比。差异在 2% 以内通常可接受（重试、延迟、丢包），超过 5% 必须查。</li>
+  <li><strong>抽样人工核对：</strong>随机抽 20 个用户，逐个看他们的行为序列是否符合常识（例如「注册 3 秒后下单 500 元」多半是测试数据或刷单）。</li>
+</ol>
+
+<p>三步里最容易被跳过的是第二步，而它恰恰是最有效的。<strong>客户端埋点只能证明「代码跑了」，服务端对账才能证明「业务发生了」。</strong> 两者的差值本身就是一个重要指标：差值突然变大，往往意味着前端有 bug、或者有异常流量。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 660 300" role="img" aria-labelledby="fig-data-pipeline">
+    <title id="fig-data-pipeline">数据从客户端到看板的五个环节与三处常见断点</title>
+
+    <rect x="18" y="110" width="104" height="56" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="70" y="134" text-anchor="middle" font-size="11" fill="currentColor">客户端</text>
+    <text x="70" y="152" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">触发埋点</text>
+
+    <rect x="146" y="110" width="104" height="56" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="198" y="134" text-anchor="middle" font-size="11" fill="currentColor">SDK / 网关</text>
+    <text x="198" y="152" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">缓冲与上报</text>
+
+    <rect x="274" y="110" width="104" height="56" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="326" y="134" text-anchor="middle" font-size="11" fill="currentColor">管道</text>
+    <text x="326" y="152" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">清洗与去重</text>
+
+    <rect x="402" y="110" width="104" height="56" rx="6" fill="currentColor" fill-opacity="0.06"></rect>
+    <text x="454" y="134" text-anchor="middle" font-size="11" fill="currentColor">数仓</text>
+    <text x="454" y="152" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">建模与口径</text>
+
+    <rect x="530" y="110" width="112" height="56" rx="6" fill="currentColor" fill-opacity="0.10"></rect>
+    <text x="586" y="134" text-anchor="middle" font-size="11" fill="currentColor">看板</text>
+    <text x="586" y="152" text-anchor="middle" font-size="10" fill="currentColor" class="lc-svg-muted">人看见的数</text>
+
+    <path d="M122 138 L146 138" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M250 138 L274 138" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M378 138 L402 138" stroke="currentColor" stroke-opacity="0.5"></path>
+    <path d="M506 138 L530 138" stroke="currentColor" stroke-opacity="0.5"></path>
+
+    <path d="M96 166 L96 210" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="3 3"></path>
+    <text x="24" y="228" font-size="10" fill="currentColor" class="lc-svg-danger">断点①：异常、离线、被拦截</text>
+
+    <path d="M300 166 L300 210" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="3 3"></path>
+    <text x="228" y="228" font-size="10" fill="currentColor" class="lc-svg-danger">断点②：重复上报与迟到的数据</text>
+
+    <path d="M480 166 L480 210" fill="none" stroke="currentColor" stroke-opacity="0.6" stroke-dasharray="3 3"></path>
+    <text x="408" y="228" font-size="10" fill="currentColor" class="lc-svg-danger">断点③：加工口径与业务理解不一致</text>
+
+    <line x1="18" y1="262" x2="642" y2="262" stroke="currentColor" stroke-opacity="0.25"></line>
+    <text x="18" y="282" font-size="10" fill="currentColor" class="lc-svg-muted">越靠右的断点越难发现：数已经「长得像对的」了</text>
+  </svg>
+  <figcaption><b>怎么读：</b>数据每经过一个环节，都可能丢一点、重一点、或者被换个口径。左侧的断点通常是技术问题（异常、断网），有监控能发现；右侧的断点是<strong>语义问题</strong>，系统不会报错，只有拿业务事实对照才能发现。<b>所以对账要放在业务侧，不能只看埋点平台的成功率。</b></figcaption>
+</figure>
+
+<h2>四、可信度的五个问题</h2>
+
+<p><a href="https://amplitude.com/blog/data-quality" target="_blank" rel="noopener">Amplitude 关于数据质量的文章</a>把可靠性拆成了完整、准确、一致、及时、唯一五个维度。这个拆法好用，因为每个维度都能配一个具体检查动作：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th scope="col">维度</th>
+      <th scope="col">问什么</th>
+      <th scope="col">怎么查</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>完整</td>
+      <td>该有的人和事件都在吗</td>
+      <td>用服务端订单数对账，看缺口是否集中在某端/某版本</td>
+    </tr>
+    <tr>
+      <td>准确</td>
+      <td>记的数值对不对</td>
+      <td>抽 20 条原始记录人工核对金额、时间、用户</td>
+    </tr>
+    <tr>
+      <td>一致</td>
+      <td>两个看板说的是同一件事吗</td>
+      <td>把口径说明并排放，逐项比对分子分母</td>
+    </tr>
+    <tr>
+      <td>及时</td>
+      <td>今天的数什么时候能看</td>
+      <td>看 T+1 延迟分布，迟到的数据是否被重复计入</td>
+    </tr>
+    <tr>
+      <td>唯一</td>
+      <td>一条行为被算了几次</td>
+      <td>按事件 ID 与用户 ID 去重后比总量，看重复率</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>这五行可以直接当一张周检表。新人最该养成的习惯是：<strong>每周挑一个正在用的指标，走一遍这五问</strong>。一个月四下，你会比大多数同岗位的人更清楚公司数据到底能信到什么程度。</p>
+
+<h2>五、两个数不一致时，按顺序做五件事</h2>
+
+<ol>
+  <li><strong>先对齐口径，不要先查数。</strong> 八成的不一致在写完口径后自动消失。拿纸把两个数的六项定义并排写出来，差异通常会跳出来。</li>
+  <li><strong>看差异的量级与形状。</strong> 差 3% 且稳定，可能是口径细节；差 30% 或某天突然跳变，多半是链路问题；差在某个版本/某个渠道，几乎一定是埋点问题。</li>
+  <li><strong>抽样到原始日志。</strong> 找一个具体用户，把他的行为序列在两个系统里逐条对。对不上的一条，就是根因所在。</li>
+  <li><strong>定 owner 与修复时间。</strong> 口径归数据运营，埋点归开发，业务定义归业务负责人。没有 owner 的结论等于没结论。</li>
+  <li><strong>记录变更。</strong> 修了口径就写进口径变更日志，注明生效日期。否则三个月后会有人拿新旧两套数做对比，得出完全错误的结论。</li>
+</ol>
+
+<p>第 5 条是很多团队不做的，也是最贵的。指标口径一改，历史曲线就断了；如果不留记录，下一个人会把「口径变化造成的跳变」当成「业务增长」，然后基于这个假信号做决策。</p>
+
+<h2>六、合成案例：那 12% 的缺口</h2>
+
+<p>脱敏合成案例。某 App 发现客户端上报的「支付成功」事件比服务端订单少 12%，而且缺口集中在新版本。排查顺序如下：先对齐口径，两边都以「服务端订单状态 = 已支付」为准，排除定义差异；再看形状，缺口只在新版本、且集中在夜间；抽样发现这些用户使用了「先下单、后补款」的支付方式，客户端在补款回调时没触发埋点；修复方式是把埋点移到服务端的支付状态变更事件上，客户端只做辅助校验。</p>
+
+<p>这次修复的副产品比修复本身更有价值：他们建立了「客户端事件数 / 服务端业务数」的日监控比值。这个比值平时稳定在 0.98 左右，一旦跌破 0.95 就报警。<strong>一个稳定的比值，比一个绝对准确的数更容易维护</strong>——因为比值会自动吸收版本迭代带来的小波动，只对真正的断裂敏感。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测：</b>点击按钮的埋点挂在「点击时」而不是「接口成功后」，最可能造成什么后果？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>点击数偏低，因为用户常常点不到</li>
+      <li><b>转化率虚高，失败请求也被算作成功</b></li>
+      <li>事件量减少，因为只上报一次</li>
+      <li>只影响新用户，老用户不受影响</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>点击时上报会把网络失败、余额不足、重复提交一并算进去，分子变大、转化率虚高，而且新用户失败率更高，所以虚高会集中出现在新用户群——这会让你误判「新手引导很有效」。正确做法是成功回调后上报，失败单独一个事件，方便算失败率。</p>
+  </details>
+</aside>
+
+<p>
+  <strong>延伸阅读：</strong>
+  <a href="https://amplitude.com/blog/data-quality" target="_blank" rel="noopener">Amplitude · Is Your Data Actually Reliable?</a>
+  （完整/准确/一致/及时/唯一五维度的原始清单）与
+  <a href="https://amplitude.com/blog/cohort-analysis" target="_blank" rel="noopener">Amplitude · Cohort Analysis</a>
+  （口径变了之后，队列是唯一还能比较历史的方式）。
+  相关：<a href="../lessons/0003-north-star-and-metric-tree.html">第 3 讲 · 指标树</a> ·
+  <a href="../lessons/0008-common-pitfalls.html">第 8 讲 · 指标美化</a> ·
+  <a href="../reference/0001-glossary.html">术语速查</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>

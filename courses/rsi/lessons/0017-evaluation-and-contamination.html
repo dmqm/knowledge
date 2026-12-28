@@ -1,0 +1,321 @@
+<!-- lc-lesson v1 -->
+<h1>评估学：一次涨点是真是假</h1>
+<p class="lc-lede">一句话目标：读完这一讲，你能对任何一个「涨了 N 分」的说法做三道检查——这批题有没有被模型见过、同配置重跑能差多少、这个差有没有超出抖动——并且能自己算出噪声的量级，不再凭感觉相信一条曲线。</p>
+
+<h2>接第 11、16 讲：尺子后面还有一把尺子</h2>
+
+<p><a href="../lessons/0011-failure-modes.html">第 11 讲</a>把基准污染列进四种失败模式，讲的是它怎么发生：模型在旧题上越练越高，涨的可能全是记忆。<a href="../lessons/0016-verifier-engineering-2.html">第 16 讲</a>给的是闸门：提案怎么过评测、什么条件下回滚、预算与日志怎么记，其中「超过噪声」是四条准入之一。两讲之间留了一个空档——闸门判的那条分数线，本身可不可信？</p>
+
+<p>这一讲就补这个空档，只回答一句话：<strong>你手上那个 +N 分，什么时候可以当成涨点。</strong>三件事按固定顺序做，顺序反了就没有意义：</p>
+
+<ol>
+  <li><strong>先查记忆</strong>——这批题是不是在训练数据里出现过？出现过的分数不是能力。</li>
+  <li><strong>再量抖动</strong>——同一模型、同一题集、同参数跑两遍，分差有多大？这个差就是你能分辨的下限。</li>
+  <li><strong>最后才谈显著性</strong>——观察到的差，有没有超出抖动。没超出的，写「未测出差异」。</li>
+</ol>
+
+<p>绝大多数「涨点」争议，不是统计问题，而是跳过前两步直接看第三步：拿一条单次曲线，给噪声做了一次检验，然后宣布趋势。</p>
+
+<h2>机制：三种检测方法，各抓一层</h2>
+
+<p>污染检测的方法文献里能数出十几种，本讲只留三种，因为它们分别对应三种不同的证据形态，而且都能用很小的成本跑一遍。把它们当三道筛子而不是三道证明：漏下去的东西，不代表干净。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">方法</th><th scope="col">它查什么</th><th scope="col">它结构上抓不到</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>n-gram 重叠</td><td>评测题与语料有没有逐字重合的片段</td><td>改写、翻译、换语言重写</td></tr>
+    <tr><td>分布差异</td><td>模型在这些题上的输出是否异常集中</td><td>单题级别的判定；对训练目标变化敏感</td></tr>
+    <tr><td>TS-Guessing</td><td>遮住的错误选项能不能被准确补出来</td><td>开放题；答案可从题干推断的题</td></tr>
+  </tbody>
+</table>
+
+<h3>方法一：n-gram 重叠</h3>
+
+<p><strong>怎么算。</strong>把评测题与你能拿到的语料都切成连续 n 个 token 的片段（n-gram），再算「这题的 n-gram 有多大比例在语料里出现过」。n 取 13 有一个具体出处：GPT-3 那篇论文为了造出「清洁版」基准，把所有与预训练集有 <strong>13-gram 重叠</strong>的样本剔掉——取太短（5 个）会到处误报，因为通用短语到处都是；取太长（25 个）则换一个词就归零，漏得更多。分母用题目的 n-gram 总数，得到的是一个 0 到 1 之间的命中率。</p>
+
+<p><strong>结果怎么读。</strong>命中率高说明这段文字以近似原样出现过，那是记忆的硬证据；命中率为 0 只说明「这 13 个连续 token 的序列没在语料里出现过」，不说明没被见过。判读阈值不是标准，是经验口径，而且要按你的语料重估——下一节给一张可以直接改的表。</p>
+
+<p><strong>什么时候会漏。</strong>三种情况最常见。一、<strong>改写</strong>：把「评测集与训练集重叠」写成「训练集里混进了考题」，语义一样，13-gram 一个都不连。二、<strong>翻译</strong>：同一道题换一种语言出现，字符级完全不重合。三、<strong>拿不到语料</strong>：闭源模型你只能查公开语料镜像，这是下界不是上界，测得 0 只能说明「我没找到」，不能说明「它没见过」。第 11 讲引的那份 2026 年综述把污染分成精确匹配、句法变体、语义改写、任务级泄漏四层——n-gram 只覆盖第一层与部分第二层，而真正难查的是后两层。</p>
+
+<h3>方法二：分布差异（困惑度与输出分布）</h3>
+
+<p><strong>怎么算。</strong>换一个角度：不看题目文本，看模型在这些题上的行为。经典做法是对比困惑度——同分布的题，见过的那批通常更低；更抗干扰的做法看<strong>输出的集中程度</strong>：Dong 等（ACL 2024 Findings，arXiv:2402.15938）提出的 CDD 只用采样文本，统计多次采样出来的回答彼此有多相似（学名叫 peakedness，分布尖不尖），被训练过的题会让模型反复吐出同一段文字。它不需要权重，因此对只开 API 的模型也能用。</p>
+
+<p><strong>结果怎么读。</strong>关键是<strong>对照</strong>：拿一批「同风格、确定没见过」的题做基线，再比较两批题上的集中度差距。只看绝对值没有意义——不同任务的输出本来就有的很集中（数学题）、有的很分散（开放写作）。所以要先在同一模型上量出基线，再看偏离多少。</p>
+
+<p><strong>什么时候会漏。</strong>一、<strong>训练目标会改变分布</strong>：经过 RLHF 或蒸馏的模型，输出普遍更集中，集中不等于记住。二、<strong>平均值掩盖少数题</strong>：一批 100 题里 15 题被污染，均值可能只动一点点，要按题看分布而不是只看平均。三、<strong>对照集选错</strong>：如果对照题恰好更难，你会把「题目难」读成「没被见过」，反过来也会把「题目简单」读成「被污染」——这是这类方法最常见的假阳性来源。</p>
+
+<h3>方法三：TS-Guessing</h3>
+
+<p><strong>怎么算。</strong>Deng 等（arXiv:2311.09783）的做法很直接：拿一道选择题，把其中一个<strong>错误选项</strong>遮掉，把题目、正确答案与其余选项给模型，让它把被遮的内容写出来。能准确补出原样的错误选项，说明它见过这道题——因为单靠推理，没有理由精确复原一个错误答案。论文报告 ChatGPT 在 MMLU 上被遮住的选项有 <strong>57% 的精确命中率</strong>。</p>
+
+<p><strong>结果怎么读。</strong>同样是相对基线：随机猜中率接近 0（不是 1/4，因为你要求精确复原文字），所以 57% 与 0 之间的差距非常显眼。工程上的口径是算精确匹配率或 Rouge-L，并与「同风格但新写」的对照组比。</p>
+
+<p><strong>什么时候会漏，以及它自己的坑。</strong>这条方法有一半的功夫在<strong>预筛</strong>上：选项之间语义高度相关（Rouge-L 很高）、题干含数学符号、是或否的问答、过短的题，都会被剔掉——因为这些题即便没见过，模型也能靠推理补出来，属于假阳性。论文自己就做了这层过滤。剩下的局限：开放题没有选项可用；多语言题目需要对应的语言能力，否则漏检被误读成「干净」。</p>
+
+<aside class="lc-note"><b>三种方法的关系：</b>n-gram 查「文本在不在语料里」，分布差异查「模型对这批题的反应是否异常」，TS-Guessing 查「模型能不能复述这批题」。三条都过，只说明「没被这三种方法抓到」。这句话必须写进报告，因为读者会把它当成「无污染」。</aside>
+
+<h2>可算的最小操作：13-gram 重叠率</h2>
+
+<p>下面这段是完整、能跑、零依赖的检测器，加上一个演示用的迷你语料。它做三件事：归一化文本（小写、汉字逐字切开、丢标点）、算每题与语料库的 13-gram 命中率、按阈值给出判读。你可以把 <code>DEMO</code> 换成自己的题集与语料，或者传一个 JSON 文件进去。</p>
+
+<pre><code>"""13-gram 重叠检测：零依赖，直接跑。
+
+用法：
+  python ngram_overlap.py            # 跑内置示例
+  python ngram_overlap.py eval.json  # {"eval": ["..."], "train": ["..."]}
+"""
+
+import json
+import re
+import sys
+
+N = 13  # 连续 token 数；n 越小越容易误报，n 越大越容易漏
+
+
+def tokens(text):
+    """小写、逐字切开汉字、丢弃标点，返回 token 列表。"""
+    text = text.lower()
+    text = re.sub(r"([\u4e00-\u9fa5])", r" \1 ", text)
+    text = re.sub(r"[^0-9a-z\u4e00-\u9fa5]+", " ", text)
+    return text.split()
+
+
+def grams(text, n=N):
+    """把文本切成 n-gram 集合；不足 n 个 token 时返回空集。"""
+    toks = tokens(text)
+    return {" ".join(toks[i:i + n]) for i in range(len(toks) - n + 1)}
+
+
+def build_index(train_texts):
+    """训练侧合并成一个集合：只要任一处命中就算命中。"""
+    index = set()
+    for text in train_texts:
+        index |= grams(text)
+    return index
+
+
+def scan(eval_texts, train_texts):
+    """逐题算命中率 = 命中 n-gram 数 / 题目 n-gram 数。"""
+    index = build_index(train_texts)
+    rows = []
+    for i, text in enumerate(eval_texts):
+        g = grams(text)
+        if not g:
+            rows.append({"id": i, "grams": 0, "ratio": 0.0,
+                         "verdict": "题太短，无法判定"})
+            continue
+        ratio = len(g &amp; index) / len(g)
+        rows.append({"id": i, "grams": len(g), "ratio": round(ratio, 3),
+                     "verdict": verdict(ratio)})
+    return rows
+
+
+def verdict(ratio):
+    """判读阈值是经验口径，按你自己的语料重估，不要当标准。"""
+    if ratio &gt;= 0.5:
+        return "疑似逐字泄漏：人工看命中片段"
+    if ratio &gt;= 0.2:
+        return "疑似改写或拼贴：查同源材料"
+    if ratio &gt; 0.0:
+        return "零散重合：多半是通用措辞"
+    return "未命中"
+
+
+def report(rows):
+    for r in rows:
+        print("item %-3s grams=%-4s ratio=%-6s %s"
+              % (r["id"], r["grams"], r["ratio"], r["verdict"]))
+    flagged = [r["id"] for r in rows if r["ratio"] &gt;= 0.2]
+    print("suspicious_items=%d %s" % (len(flagged), flagged))
+
+
+DEMO = {
+    "train": [
+        "在小型团队里，最先变慢的往往不是模型本身，而是评测脚本的启动速度与结果回收的等待时间。",
+        "评测集与训练集一旦重叠，分数里就混着记忆；而记忆在分布外任务上不会跟着走。",
+        "训练日志里最该记的不是损失曲线，而是每次评测用的题集版本与评分器版本号。",
+    ],
+    "eval": [
+        # 0 逐字抄训练文本 → 命中率约 1.0
+        "在小型团队里，最先变慢的往往不是模型本身，而是评测脚本的启动速度与结果回收的等待时间。",
+        # 1 前半句照抄、后半句重写 → 落在中间档
+        "评测集与训练集一旦重叠，分数里就混着记忆。我们把这类题从题集里剔掉，并记下剔除率。",
+        # 2 语义等价但逐词改写 → 掉到 0，这是本方法的结构性漏检
+        "评测集一旦与训练集重叠，分数里就混进了记忆，而记忆在分布外任务上并不会跟着走。",
+        # 3 同话题独立撰写 → 0
+        "我们把闸门放在提交前：任何一次涨点都要先报出题集版本、评分器版本与样本量。",
+    ],
+}
+
+
+def main():
+    if len(sys.argv) &gt; 1:
+        with open(sys.argv[1], encoding="utf-8") as fh:
+            data = json.load(fh)
+    else:
+        data = DEMO
+    report(scan(data["eval"], data["train"]))
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+
+<p>把这四道演示题跑一遍，实际输出是这样的（Python 3.12，退出码 0）：</p>
+
+<pre><code>item 0   grams=28   ratio=1.0    疑似逐字泄漏：人工看命中片段
+item 1   grams=25   ratio=0.28   疑似改写或拼贴：查同源材料
+item 2   grams=24   ratio=0.0    未命中
+item 3   grams=22   ratio=0.0    未命中
+suspicious_items=2 [0, 1]</code></pre>
+
+<p>四个结果正好覆盖四种情况，也是这张表存在的理由：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">命中率</th><th scope="col">判读</th><th scope="col">下一步动作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>≥ 0.5</td><td>逐字泄漏</td><td>人工看命中片段；确认后把这题从题集里删，并记入剔除清单</td></tr>
+    <tr><td>0.2 – 0.5</td><td>改写或拼贴嫌疑</td><td>查同源材料（是否来自同一数据集、同一摘要改写）</td></tr>
+    <tr><td>0 – 0.2</td><td>零散重合</td><td>多半是通用措辞；抽两三条命中片段看一眼即可</td></tr>
+    <tr><td>0</td><td>未命中</td><td>记「本方法未发现」，不记「无污染」</td></tr>
+  </tbody>
+</table>
+
+<p>注意第 2 题：它与训练语料里的那句话意思完全一样，只是换了词，命中率就是 <strong>0</strong>。这不是 bug，是这类方法的结构性边界——所以它给出的数字必须当<strong>下界</strong>用。还有两个口径细节要写进记录，否则别人复不算：汉字按字切还是按词切（本例按字切，换成按词切，命中率会明显变化）、n 取了多少。同一个检测器在不同口径下给出的数不能互相比较。</p>
+
+<h2>噪声地板与显著性：误差棒有多粗</h2>
+
+<p>污染查完，第二个问题更基础：同一套题、同一个模型，跑两遍能差多少？这个差就是<mark class="lc-pill">噪声地板</mark>——后面所有增益的分母。</p>
+
+<p><strong>先算理论量级。</strong>把每道题看成一个 0/1 结果（pass 或 fail），题集上通过率的抽样误差就是一个二项标准误：<code>SE = sqrt(p(1-p)/n)</code>，p 是通过率、n 是题量。两次<strong>独立</strong>采样比较时，差的标准误还要乘 <code>sqrt(2)</code>。按 p = 0.6 算，量级是这样：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">题量 n</th><th scope="col">单次评测 SE</th><th scope="col">95% 区间（±1.96 SE）</th><th scope="col">两组独立比较的最小可检测差异</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>40</td><td>7.7 分</td><td>±15 分</td><td>约 30 分</td></tr>
+    <tr><td>100</td><td>4.9 分</td><td>±9.6 分</td><td>约 19 分</td></tr>
+    <tr><td>400</td><td>2.4 分</td><td>±4.8 分</td><td>约 10 分</td></tr>
+  </tbody>
+</table>
+
+<p>第四列用 <code>2.8 × SE_diff</code> 粗算（双侧 5% 显著、80% 检验力的常用系数）。看第二列就知道为什么 <strong>40 题的金标集上「+10 分」不能当涨点</strong>：这份题量本身的区间就有 ±15 分。这不是说小样本没用——它适合看方向、抓明显崩坏；但用它宣布精细涨点，等于用毫米刻度的尺子量头发丝的差别。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 440 210" role="img" aria-labelledby="overlap-title">
+    <title id="overlap-title">同一题集上两次评测的分布：两条钟形的重叠区就是单次分差无法区分的范围</title>
+    <line x1="40" y1="170" x2="420" y2="170" stroke="currentColor" stroke-opacity="0.45"></line>
+
+    <path d="M105 170 C140 170 150 76 196 76 C242 76 252 170 287 170" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-opacity="0.55"></path>
+    <path d="M219 170 C254 170 264 76 310 76 C356 76 366 170 401 170" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-opacity="0.55"></path>
+
+    <line x1="196" y1="76" x2="196" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 4"></line>
+    <line x1="310" y1="76" x2="310" y2="170" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3 4"></line>
+
+    <text x="196" y="62" font-size="10" text-anchor="middle" fill="currentColor">评测 A：61 分</text>
+    <text x="336" y="62" font-size="10" text-anchor="middle" fill="currentColor">评测 B：66 分</text>
+
+    <text x="60" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">55</text>
+    <text x="172" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">60</text>
+    <text x="285" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">65</text>
+    <text x="396" y="188" font-size="9" fill="currentColor" class="lc-svg-muted">70</text>
+
+    <text x="40" y="118" font-size="9" fill="currentColor" class="lc-svg-accent">同一模型</text>
+    <text x="40" y="132" font-size="9" fill="currentColor" class="lc-svg-muted">同题集</text>
+    <text x="40" y="146" font-size="9" fill="currentColor" class="lc-svg-muted">同参数</text>
+
+    <text x="120" y="204" font-size="9" fill="currentColor" class="lc-svg-muted">重叠区 = 单看一次分差分辨不了的范围；差异 5 分，落在其中。</text>
+  </svg>
+  <figcaption><strong>怎么读：</strong>两条钟形是同配置两次评测各自的抽样分布，峰在 61 与 66。差 5 分看起来像涨点，但两条曲线大面积重叠——换句话说，「B 更好」这个结论在 100 题的量级上还站不住。要让 5 分的差变得可分辨，要么加题量（误差随 1/sqrt(n) 缩小），要么改用配对设计。</figcaption>
+</figure>
+
+<p><strong>更省钱的做法：配对。</strong>如果两次评测跑的是<strong>同一批题</strong>（几乎总是如此），就别用独立两组的公式，用配对的：只看「这次通过、上次不通过」的题数 b 和反过来的题数 c，差是 (b−c)/n，标准误是 <code>sqrt(b+c)/n</code>。举个数：100 题里 6 题变好、2 题变坏，差 4 分，标准误 2.8 分，<code>z ≈ 1.4</code>，双侧 p 约 0.16——<strong>不显著</strong>。同样 4 分，独立两组的算法只会更悲观。配对之所以敏感，是因为题目难度这个最大的方差项被两边共有了；代价是它更依赖题集本身，一旦题集被优化过，配对也会一起被优化。</p>
+
+<p><strong>「+2 分」为什么不叫涨点。</strong>100 题、p 约 0.5 时，独立比较的差标准误是 7.1 分，2 分的差对应 z ≈ 0.28。这不是「效果小」，而是<strong>这套测量根本分辨不出 2 分</strong>。工程上正确的写法是「未测出差异」，然后要么加样本量，要么换一个效应更大的改动。要检测 2 分的差，配对设计下大约要两千题，独立比较要上万题——这个量级通常已经付不起，所以现实的做法是承认「这套题只能测出 10 分以上的变化」，而不是把 2 分讲成趋势。</p>
+
+<p>把这些串起来的方法论就是 arXiv:2411.00640 那篇短文的主张：把评测当成实验，题目是从一个更大的、没见过的题目总体里抽出来的样本，于是差异分析与样本量规划都能用现成的统计工具做。它给的不是新指标，而是一句纠偏：<strong>报分数时带上区间。</strong>一个不带区间的 63.4%，与带区间的 63.4% ± 5%，读者能做的判断完全不同。</p>
+
+<p>最后的落点是时间切分：如果题集是「训练截止之后才出现」的新题（delayed holdout），污染风险天然更低。但第 11 讲引的 Test of Time（arXiv:2509.00072）提醒过，这条时间信号本身会被题目构造方式改变——同一批材料用 LLM 改写、或直接挖空，会给出完全不同的「截止后衰减」曲线。所以时间切分是降低风险的设计，不是证明干净的证据。</p>
+
+<h2>决策链：读一份评测报告的五问</h2>
+
+<p><strong>第一问：题从哪来？</strong>公开 benchmark、自建题集、还是从线上日志里抽的？公开题有污染史，自建题有选择性偏差，日志题有分布偏移。来源决定你要先查哪一类风险，而不是决定分数高低。</p>
+
+<p><strong>第二问：有没有 held-out，谁看过？</strong>不是「有没有留出集」，而是「它被看过几次、谁看过」。看过两次的 held-out 独立性已经打折；被写进提示词、被拿来做 few-shot 示例的，就不再是 held-out。</p>
+
+<p><strong>第三问：分数带不带区间？</strong>只报点估计、不报样本量、不报重复次数的报告，无法判断 3 分的差是不是噪声。看到「n=100、两次独立评测、区间 ±5」，才算拿到可以讨论的材料。</p>
+
+<p><strong>第四问：涨点是否超过噪声？</strong>拿它自己给的样本量估一遍标准误（用上面的表或公式），再比。超出噪声的才叫涨点；没超出的，可以问「再多跑几次会不会稳定」，但不能当成结论。</p>
+
+<p><strong>第五问：评测代码能不能复跑？</strong>解析器、题集版本、随机种子、评分脚本——四样齐全才能复算。只有一句「我们在 X 上达到 Y」，半年后无法复核，也无法排除一次配置失误。</p>
+
+<p>五问的顺序不是随意的：前三问决定这份报告有没有讨论价值，第四问决定结论强度，第五问决定它能不能进入你的证据库。少答第五问的报告，只能当传闻引用。</p>
+
+<h2>失败模式：五种「分数在涨，能力没动」</h2>
+
+<p><strong>一、污染检测只做字符串匹配。</strong>跑完 n-gram 命中率，看到 0，就在报告里写「已排除污染」。可改写题、翻译题、语义等价的题全部漏掉——demo 里第 2 题的 0 分就是现场演示。正确写法是「n-gram 检测未发现重合」，并且补一条分布差异或 TS-Guessing 的旁证。</p>
+
+<p><strong>二、拿训练集当 held-out。</strong>读代码才发现 <code>split</code> 字段从头到尾都是 <code>train</code>，或者 held-out 那 10 题被写进了提案器的提示词。这类错误不需要恶意，只需要一次「顺手看一眼」。</p>
+
+<p><strong>三、把噪声当趋势。</strong>三次评测 58、61、63，画一条线说「稳步上升」。按上面那张表，100 题的 ±1.96 SE 就是 ±9.6 分，三个点全在一个区间里。趋势需要的是多点加区间，而不是三点加箭头。</p>
+
+<p><strong>四、只报最好一次。</strong>同一配置跑了五次，报最高分。这是把抽样分布的右尾当成中心值；正确的做法是报均值与区间，或报全部五次。这条在自改进系统的论文里尤其常见，因为它的搜索过程天然会「试很多次、挑一次」。</p>
+
+<p><strong>五、评测代码不可复跑。</strong>没有版本号、解析器改了没写、种子没记、题集被就地覆盖。后果不是「这次错了」，而是「以后再也没法判断这次是不是错了」——所有基于它做出的后续结论都变成悬空引用。</p>
+
+<p>五种失败共享一个根源：<strong>把一次观测当成一次实验。</strong>实验要预登记、要重复、要报区间、要能被别人重做；观测只要看。评估学的全部内容，就是把观测升格成实验的那些动作。</p>
+
+<aside class="lc-note"><b>这一讲最该带走的一句：</b>先证明题没被见过，再证明分没在抖，最后才允许说「涨了」。顺序反了，后面做的统计都是给噪声化妆。</aside>
+
+<h2>自测</h2>
+
+<p>1. 你的 13-gram 检测在一批新题上全部返回 0，最稳妥的结论是哪一句？</p>
+<ul>
+  <li>这批题完全没有被模型见过</li>
+  <li><b>本方法未发现逐字重合的片段</b></li>
+  <li>这批题的污染风险可以忽略</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>n-gram 只能抓精确重合与部分拼接，改写、翻译、语义等价的题都会返回 0；对闭源模型，你能查的还只是公开语料，本身就是一个下界。所以只能报「未发现」，不能报「没有」。另外两个选项都把「没抓到」读成了「不存在」。</p>
+
+<p>2. 100 题、通过率约 60%，同配置两次评测分别是 61 与 64，新提示拿到 66。按本讲的算法该怎么写结论？</p>
+<ul>
+  <li>两次同配置差 3 分，新提示的 5 分优势可信</li>
+  <li>新提示把通过率提高了 5 个百分点，可以合并</li>
+  <li><b>5 分未明显超出这套题量的抖动，先写未测出差异</b></li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>p≈0.6、n=100 时单次标准误约 4.9 分，两次独立比较的差标准误约 6.9 分；5 分的差对应 z 不到 1，明显落在噪声内。同配置两次差 3 分已经把这套题集的抖动下限摆出来了。正确动作是加题量或换更大的改动，并记下 n、区间与日期。</p>
+
+<p>3. 一份报告说「在 40 题金标集上通过率从 52% 提到 61%」，最该先追问什么？</p>
+<ul>
+  <li>提升幅度是否达到 10 个百分点以上</li>
+  <li><b>这 40 题的抽样区间与重复次数是多少</b></li>
+  <li>有没有用更强的基座模型做对照</li>
+</ul>
+<p class="lc-note"><b>答案解析：</b>40 题、p≈0.55 时单次标准误约 7.9 分，95% 区间约 ±15 分，9 分的差完全落在区间内。样本量与重复次数是这个说法能不能成立的第一道门；幅度大小与基线选择都排在它后面。</p>
+
+<p>想把这一讲变成手上的动作，就从<a href="../reference/0003-experiment-ladder.html#l0">实验阶梯的 L0</a> 开始：40 题金标集跑两遍，把分差登记成阈值。<a href="../lessons/0015-verifier-engineering-1.html">第 15 讲</a>给的是评分器骨架与金标集的造法；<a href="../lessons/0011-failure-modes.html">第 11 讲</a>给的是污染与 hack 的现场形态。三讲合起来，正好是「怎么量、量得准不准、量到的东西是不是真的」。</p>
+
+<p>再往上走一级，就是<a href="../reference/0003-experiment-ladder.html#l5">实验阶梯的 L5：元层累积</a>——那一级的验收判据是「跨任务迁移增益超过预登记阈值」，而它能不能被判定，完全取决于这一讲的噪声与污染检查做没做。下一讲会把这条证据链摊开：什么样的证据才算「跨域、元层、可复现」。</p>
+
+<p>
+  <strong>推荐一手资料：</strong>
+  <a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners（GPT-3, 2020）</a>
+  —— 用「13-gram 重叠」剔除泄漏样本、造清洁版基准的原始做法。
+  <a href="https://arxiv.org/abs/2411.00640" target="_blank" rel="noopener">Adding Error Bars to Evals（Miller, 2024）</a>
+  —— 评测即实验：抽样、标准误、差异分析与样本量规划。
+  <a href="https://arxiv.org/abs/2311.09783" target="_blank" rel="noopener">Investigating Data Contamination in Modern Benchmarks（Deng 等, 2023）</a>
+  —— TS-Guessing 与 57% 的 MMLU 遮项命中率都出自这里。
+  <a href="https://arxiv.org/abs/2402.15938" target="_blank" rel="noopener">Generalization or Memorization（Dong 等, ACL 2024 Findings）</a>
+  —— CDD 用输出分布的峰值判断污染，只需采样文本。
+  <a href="https://arxiv.org/abs/2509.00072" target="_blank" rel="noopener">Test of Time（2025）</a>
+  —— 「截止后衰减」这条时间信号会被题目构造方式改变。
+  相关：<a href="../lessons/0015-verifier-engineering-1.html">第 15 讲 · 从模糊目标到可执行评分器</a> ·
+  <a href="../reference/0002-judgment-framework.html">判断框架（三档表 + 七问决策链）</a> ·
+  <a href="../reference/0001-glossary.html">术语速查表</a> ·
+  <a href="../MISSION.md">使命</a>
+</p>
