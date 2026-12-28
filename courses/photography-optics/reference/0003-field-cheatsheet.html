@@ -1,0 +1,235 @@
+<!-- lc-lesson v1 -->
+<h1>现场速查：两台机与排障</h1>
+<p class="lc-lede">出门只带两样：iPhone Air 与 DJI Osmo Pocket 4 单摄版。这一页把两台机的参数口径、七类场景的站位决策、十一种「出问题先查哪」和五条一分钟估算压成一张现场卡。两台机都不能拧光圈——在能调的东西里，只有站位、1×/2×、对焦位置和背景距离。</p>
+
+<h2>一、两台机参数卡</h2>
+<table>
+  <thead>
+    <tr><th scope="col">项目</th><th scope="col">iPhone Air（单摄）</th><th scope="col">DJI Osmo Pocket 4（单摄版）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>传感器</td><td>官方未公布尺寸；单摄，4800 万像素融合式主摄</td><td>1 英寸（常见尺寸约 13.2×8.8 mm，对角线约 15.9 mm）</td></tr>
+    <tr><td>等效焦距 / 视角</td><td>26 mm（对角线约 79.5°）；2× 为 52 mm（约 45.2°）</td><td>20 mm（对角线约 94.5°）；2× 约 40 mm（约 56.8°）</td></tr>
+    <tr><td>实际焦距</td><td>官方未列；算例假设 4.5 mm（非官方数据）</td><td>按 1 英寸画幅约 2.7× 折算，约 7.35 mm（估算）</td></tr>
+    <tr><td>光圈 / 入瞳估算</td><td>f/1.6，不可调；按假设 f=4.5 mm 算，D≈4.5/1.6≈2.8 mm（假设）</td><td>f/2.0，不可调；D≈7.35/2.0≈3.7 mm（估算）</td></tr>
+    <tr><td>对焦</td><td>100% Focus Pixels（按 Apple 说法，全像素双核类相位检测）；最近对焦距离官方未列，现场实测</td><td>焦点范围 0.2 m 至无穷远（官方最近对焦 20 cm）；对焦方式官方未列</td></tr>
+    <tr><td>2× 是什么</td><td>1200 万像素裁切，等效 52 mm</td><td>无损变焦，约等效 40 mm</td></tr>
+    <tr><td>可调性与格式</td><td>光圈不可调；HEIF / JPEG（无 ProRAW）</td><td>光圈不可调；可存 DNG；三轴云台；拍照快门 1/8000–4 秒；ISO 50–12800</td></tr>
+    <tr><td>虚化来源</td><td>真实光学景深有限（小画幅、入瞳约 2.8 mm）＋ 人像模式等算法虚化</td><td>真实光学景深（1 英寸画幅、入瞳约 3.7 mm、最近能到 0.2 m）</td></tr>
+  </tbody>
+</table>
+<aside class="lc-note"><b>口径：</b>「估算 / 假设」只用于算例，不代表厂商实测。iPhone Air 的实际焦距、传感器尺寸、最近对焦距离官方均未公布；Pocket 4 的实际焦距是按 1 英寸画幅约 2.7× 折算的估算。规格原文：<a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a>、<a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a>、<a href="https://www.dji.com/cn/support/product/osmo-pocket-4" target="_blank" rel="noopener">DJI 官方支持（常见问题）</a>。</aside>
+
+<h2>二、七类场景决策表</h2>
+<p>读表顺序：先看「默认焦段」和「站位距离」，再定「对焦到哪」与「背景怎么处理」。同构图的虚化看入瞳 D 与背景距离，不看 2× 的数字大小。</p>
+<table>
+  <thead>
+    <tr><th scope="col">场景</th><th scope="col">默认焦段</th><th scope="col">站位距离</th><th scope="col">对焦到哪</th><th scope="col">背景怎么处理</th><th scope="col">用哪台机</th><th scope="col">理由与原理</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>人像半身</td>
+      <td>Pocket 4 2×（约 40 mm）；iPhone Air 2×（52 mm）</td>
+      <td>Pocket 4 2× 约 1.5–2 m；Air 2× 约 2–2.5 m（1× 则 1–1.5 m）</td>
+      <td>眼睛（靠镜头那侧）</td>
+      <td>让背景离人 3 m 以上，别贴墙；人占画面大半</td>
+      <td>Pocket 4 优先</td>
+      <td>入瞳约 3.7 mm 大于手机假设的 2.8 mm，真实虚化更明显（<a href="../lessons/0007-background-blur-and-bokeh.html">0007</a>）</td>
+    </tr>
+    <tr>
+      <td>人像特写</td>
+      <td>iPhone Air 2×（52 mm）；Pocket 4 2×（约 40 mm）</td>
+      <td>Air 2× 约 1–1.5 m；Pocket 4 2× 约 0.8–1.2 m</td>
+      <td>眼睛</td>
+      <td>挑 3–5 m 以外的背景，越远越接近 c∞</td>
+      <td>Pocket 4（1 英寸底、云台稳）或 Air 2×（轻便，弱光慎用 2×）</td>
+      <td>近 + 背景远，m·D 才够虚（<a href="../lessons/0007-background-blur-and-bokeh.html">0007</a>）；景深浅，注意别转头（<a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a>）</td>
+    </tr>
+    <tr>
+      <td>风景三层</td>
+      <td>Pocket 4 1×（20 mm）；iPhone Air 1×（26 mm）</td>
+      <td>前景离镜头至少约 1.2 m（Pocket 4 对焦 H 时近限约 1.25 m）；手机假设约 1.6 m</td>
+      <td>中景，或直接对到 H 附近（Pocket 4 约 2.5 m、手机假设约 3.2 m）；别对最远的山</td>
+      <td>保持清楚，用明暗与线条分层；前景想虚再靠近</td>
+      <td>Pocket 4 1× 更好（20 mm 更广、1 英寸底）；Air 1× 亦可</td>
+      <td>超焦距：对在 H，约 H/2 到 ∞ 都清楚（<a href="../lessons/0006-hyperfocal-distance-and-focus-strategy.html">0006</a>）</td>
+    </tr>
+    <tr>
+      <td>街拍抓拍</td>
+      <td>Pocket 4 1×（20 mm）；iPhone Air 1×（26 mm）</td>
+      <td>2–4 m</td>
+      <td>主体所在平面；来不及就落在 2–3 m 附近，靠景深容错</td>
+      <td>保留街景，不追求虚化；用光、影子、几何</td>
+      <td>Pocket 4（三轴云台，2× 无损可切局部）；Air 掏机快</td>
+      <td>广角景深深，对焦容错大（<a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a>）</td>
+    </tr>
+    <tr>
+      <td>合照</td>
+      <td>iPhone Air 1×（26 mm）；人多用 Pocket 4 1×（20 mm）</td>
+      <td>26 mm 约 2–2.5 m；20 mm 约 1.5–2 m</td>
+      <td>中间一排的脸</td>
+      <td>干净均匀即可；所有人尽量站同一平面</td>
+      <td>iPhone Air 26 mm 边缘变形较小；人太多再上 Pocket 4 20 mm</td>
+      <td>景深深，关键是焦平面一致、脸别贴边（<a href="../lessons/0002-focal-length-and-angle-of-view.html">0002</a>、<a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a>）</td>
+    </tr>
+    <tr>
+      <td>桌面小物</td>
+      <td>Pocket 4 2×（约 40 mm）；iPhone Air 2×（52 mm）</td>
+      <td>Pocket 4 2× 约 0.4–0.7 m；Air 2× 约 0.5–0.8 m</td>
+      <td>主体关键细节（杯口、菜的前缘）</td>
+      <td>背景离主体至少 1 m，收一点桌面或道具做层次</td>
+      <td>Pocket 4</td>
+      <td>1 英寸底 + 入瞳约 3.7 mm，40 mm 视角收窄、近距 m 大，背景比 20 mm 容易化开（<a href="../lessons/0007-background-blur-and-bokeh.html">0007</a>）</td>
+    </tr>
+    <tr>
+      <td>近摄花与饰品</td>
+      <td>Pocket 4 1× 或 2× 均可；iPhone Air 先用 1× 实测最近合焦</td>
+      <td>Pocket 4 贴到 0.2 m（官方最近），再近对不上；Air 官方未列，现场从远往近试</td>
+      <td>花蕊 / 饰品正面；近摄景深极浅，对焦前先定好</td>
+      <td>主体后面隔 0.5–1 m 放深色或干净背景，或找现成的暗处</td>
+      <td>Pocket 4</td>
+      <td>靠 m 与 D：0.2 m 处估算 m≈0.038（约 1:26），属近摄不是 1:1 微距（<a href="../lessons/0008-close-up-optics-and-macro.html">0008</a>）</td>
+    </tr>
+  </tbody>
+</table>
+<p>补充：两台机光圈固定，所以「想更虚」只能靠近主体、拉远背景、换入瞳更大的 Pocket 4；「想全清楚」只能退远、用 1× 广角、把对焦点放到中景或超焦距。场景判断的更多展开见旧课<a href="../../framing-eye/reference/0002-scenes-and-light-cheatsheet.html">取景与场景速查</a>。</p>
+
+<h2>三、出问题先查哪</h2>
+<table>
+  <thead>
+    <tr><th scope="col">现象</th><th scope="col">最可能原因</th><th scope="col">先做什么</th><th scope="col">原理在哪一讲</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>整张糊</td>
+      <td>手抖或运动糊（快门太慢）；或整体失焦、离得太近超过最近对焦</td>
+      <td>看糊的方向：整幅拖影就加快快门（经验值 1/等效焦距 或更快）并借支撑，Pocket 4 靠云台；若是整体失焦，退到最近对焦距离外重新点按</td>
+      <td><a href="../lessons/0003-focus-and-image-distance.html">0003 对焦与像距</a></td>
+    </tr>
+    <tr>
+      <td>主体糊</td>
+      <td>对焦点落在背景或前景；或景深太浅、主体前后动了一点</td>
+      <td>点按主体（眼睛或关键面）重新对焦；近处拍时退半步或让背景别抢焦；连拍挑合焦那张</td>
+      <td><a href="../lessons/0003-focus-and-image-distance.html">0003</a>、<a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a></td>
+    </tr>
+    <tr>
+      <td>背景不够虚</td>
+      <td>主体离背景太近（s 小），或主体占画面太小（m 小）；手机入瞳 D 小</td>
+      <td>在能合焦范围内靠近主体、让背景离主体更远（s 越大越接近 c∞）；能用 Pocket 4 就用；别靠「退远再切 2×」——同构图裁切不增加相对虚化</td>
+      <td><a href="../lessons/0007-background-blur-and-bokeh.html">0007 背景虚化</a></td>
+    </tr>
+    <tr>
+      <td>前后景不清晰</td>
+      <td>对焦点没放合适，或景深不够（u 近、入瞳大）</td>
+      <td>估 H（Pocket 4 约 2.5 m、手机假设约 3.2 m），对焦到中景或 H 附近；前景比 H/2 还近就退一点，或用 1× 广角</td>
+      <td><a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a>、<a href="../lessons/0006-hyperfocal-distance-and-focus-strategy.html">0006</a></td>
+    </tr>
+    <tr>
+      <td>近摄对不上</td>
+      <td>超过最近对焦极限（像距行程用完）：Pocket 4 是 0.2 m；iPhone Air 官方未列</td>
+      <td>退到还能合焦的最近点，保持距离切 2×（裁切放大主体，不改变最近对焦距离）；等合焦提示再按，别硬贴</td>
+      <td><a href="../lessons/0003-focus-and-image-distance.html">0003</a>、<a href="../lessons/0008-close-up-optics-and-macro.html">0008</a></td>
+    </tr>
+    <tr>
+      <td>脸或物体变形</td>
+      <td>离太近的广角透视（近大远小），不是镜头坏了</td>
+      <td>退远，改用 2×（Pocket 4 约 40 mm、Air 52 mm）；把脸或主体移离画面边缘；镜头保持与主体同高</td>
+      <td><a href="../lessons/0002-focal-length-and-angle-of-view.html">0002</a>、<a href="../lessons/0008-close-up-optics-and-macro.html">0008</a></td>
+    </tr>
+    <tr>
+      <td>边缘拉歪</td>
+      <td>广角畸变加主体贴近边缘的透视拉伸；机位俯仰会让竖线倒</td>
+      <td>机身保持水平（打开水平仪）；主体往中间收；退半步或切 2×；拍建筑用水平机位</td>
+      <td><a href="../lessons/0009-lens-imperfections-and-diffraction.html">0009</a>、<a href="../lessons/0002-focal-length-and-angle-of-view.html">0002</a></td>
+    </tr>
+    <tr>
+      <td>高反差紫边</td>
+      <td>色差（以横向色差为主），在高反差边缘（叶对天、窗框对亮墙）最明显，尤其靠画面边缘</td>
+      <td>别把高反差边缘放在四角；换角度让背景别过亮；后期去边。两台机光圈固定，不能靠收光圈</td>
+      <td><a href="../lessons/0009-lens-imperfections-and-diffraction.html">0009 镜头缺陷</a></td>
+    </tr>
+    <tr>
+      <td>星点拖尾</td>
+      <td>先分两类：整幅星点同向拉线是长曝光加地球自转；只有四角星点成彗星状是彗差或像散</td>
+      <td>同向拉线：缩短曝光时间，或用 1× 更广的视角；四角拖尾：把星点放到画面中央，退离边缘（Pocket 4 快门最长 4 秒）</td>
+      <td><a href="../lessons/0009-lens-imperfections-and-diffraction.html">0009</a></td>
+    </tr>
+    <tr>
+      <td>直线弯</td>
+      <td>桶形或枕形畸变（线本身弯，广角边缘明显）；或机位俯仰、机身倾斜造成竖线汇聚（线是直的但在画面里斜）</td>
+      <td>保持机身水平并对准直立面；把直线主体放画面中部；用 2× 收窄边缘；后期做几何校正</td>
+      <td><a href="../lessons/0009-lens-imperfections-and-diffraction.html">0009</a>、<a href="../lessons/0002-focal-length-and-angle-of-view.html">0002</a></td>
+    </tr>
+    <tr>
+      <td>暗光噪点与涂抹</td>
+      <td>小底进光少、高 ISO 噪点；多帧降噪或锐化过度又造成细节涂抹（iPhone Air 算法较积极；Pocket 4 的 1 英寸底进光更多，DNG 可留原始数据自己降噪）</td>
+      <td>用 1×、别用 2× 裁切（Air 的 2× 只有 1200 万像素，弱光更吃亏）；找光或靠稳（Pocket 4 云台或固定支撑）；Pocket 4 可拍 DNG，宁可留一点噪点换细节</td>
+      <td><a href="../lessons/0010-computational-photography-and-two-cameras.html">0010 计算摄影与两台机</a>、<a href="../lessons/0004-aperture-f-number-and-light.html">0004</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>四、一分钟估算</h2>
+<table>
+  <thead>
+    <tr><th scope="col">公式</th><th scope="col">算什么</th><th scope="col">一分钟算例（估算 / 假设）</th><th scope="col">展开讲</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>1/f = 1/u + 1/v</code></td><td>物距、像距、焦距三者关系</td><td>f=50 mm、u=1 m → v≈52.63 mm，镜组比无穷远时前移 2.63 mm</td><td><a href="../lessons/0001-how-a-lens-forms-an-image.html">0001</a></td></tr>
+    <tr><td><code>D = f / N</code></td><td>入瞳直径（虚化的物理孔径）</td><td>Pocket 4：7.35 / 2.0 ≈ 3.7 mm；手机假设：4.5 / 1.6 ≈ 2.8 mm</td><td><a href="../lessons/0004-aperture-f-number-and-light.html">0004</a></td></tr>
+    <tr><td><code>m = f / (u − f)</code></td><td>放大率（像高 ÷ 物高）</td><td>Pocket 4 在 u=0.2 m：m≈0.038（约 1:26）</td><td><a href="../lessons/0001-how-a-lens-forms-an-image.html">0001</a>、<a href="../lessons/0008-close-up-optics-and-macro.html">0008</a></td></tr>
+    <tr><td><code>c∞ = m · D</code></td><td>背景在无穷远时的弥散圆</td><td>手机假设 u=0.5 m：m≈0.0091，c∞≈0.026 mm，约为容许值 0.004–0.005 mm 的 5–6 倍</td><td><a href="../lessons/0007-background-blur-and-bokeh.html">0007</a>、<a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a></td></tr>
+    <tr><td><code>H ≈ f² / (N · c)</code></td><td>超焦距（对焦 H：约 H/2 到 ∞ 清楚）</td><td>Pocket 4：H≈2.5 m；手机假设 c=0.004：H≈3.2 m；全画幅 50 mm f/2、c=0.029：H≈43 m</td><td><a href="../lessons/0006-hyperfocal-distance-and-focus-strategy.html">0006</a></td></tr>
+    <tr><td><code>Dn ≈ Hu/(H+u)</code>　<code>Df ≈ Hu/(H−u)</code></td><td>景深前限与后限（u 比 H 近时）</td><td>Pocket 4 对焦 1 m：约 0.71–1.69 m；对焦约 2.5 m（H 附近）：约 1.25 m 到 ∞</td><td><a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005</a>、<a href="../lessons/0006-hyperfocal-distance-and-focus-strategy.html">0006</a></td></tr>
+    <tr><td><code>θ = 2 · arctan(d / 2f)</code></td><td>视角（d 为同方向画幅尺寸）</td><td>全画幅对角线：20 mm≈94.5°、26 mm≈79.5°、40 mm≈56.8°、50 mm≈46.8°、52 mm≈45.2°</td><td><a href="../lessons/0002-focal-length-and-angle-of-view.html">0002</a></td></tr>
+    <tr><td><code>Δv = m · f</code></td><td>近摄时像距要伸长多少</td><td>Pocket 4 在 u=0.2 m：Δv≈0.28 mm（估算）</td><td><a href="../lessons/0008-close-up-optics-and-macro.html">0008</a></td></tr>
+    <tr><td><code>N_eff = N · (1 + m)</code></td><td>近摄有效光圈与进光损失</td><td>m=1（1:1）时 N_eff=2N、少 2 档；Pocket 4 在 0.2 m 约损失 0.11 档，可忽略</td><td><a href="../lessons/0008-close-up-optics-and-macro.html">0008</a></td></tr>
+  </tbody>
+</table>
+<aside class="lc-card">
+  <p><b>随手记：</b>两台机的三个常用数——Pocket 4：f≈7.35 mm、N=2.0、c≈0.011 mm、D≈3.7 mm、最近 0.2 m；手机假设：f=4.5 mm、N=1.6、c=0.004–0.005 mm、D≈2.8 mm。背景虚化先心算 <code>c∞ = m·D</code>，问「背景离主体多远」；要全清楚先心算 <code>H ≈ f²/(N·c)</code>，问「前景会不会比 H/2 还近」。所有带估算的数字都只作量级判断，不是厂商实测。更多推导与算例见<a href="0001-optics-formulas.html">光学公式速查</a>；术语按<a href="0002-glossary.html">摄影原理词汇表</a>。</p>
+</aside>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 660 264" role="img" aria-labelledby="rf3-flow-title">
+    <title id="rf3-flow-title">现场五步决策流程：先看画幅与入瞳，再看主体距离与虚化，接着查景深，最后落到站位、焦段、对焦点与背景距离的动作</title>
+    <text x="330" y="24" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">现场五步：从参数到动作</text>
+    <rect x="6" y="48" width="120" height="92" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="66" y="72" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">① 画幅与入瞳</text>
+    <text x="66" y="98" font-size="12" fill="currentColor" text-anchor="middle">D = f / N</text>
+    <text x="66" y="122" font-size="12" fill="currentColor" text-anchor="middle">2.8 vs 3.7 mm</text>
+    <path d="M127 94 L136 94" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf3-flow-arrow)"></path>
+    <rect x="138" y="48" width="120" height="92" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="198" y="72" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">② 主体多近</text>
+    <text x="198" y="98" font-size="12" fill="currentColor" text-anchor="middle">m = f / (u−f)</text>
+    <text x="198" y="122" font-size="12" fill="currentColor" text-anchor="middle">最近 0.2 m</text>
+    <path d="M259 94 L268 94" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf3-flow-arrow)"></path>
+    <rect x="270" y="48" width="120" height="92" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="330" y="72" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">③ 要多虚</text>
+    <text x="330" y="98" font-size="12" fill="currentColor" text-anchor="middle">c∞ = m · D</text>
+    <text x="330" y="122" font-size="12" fill="currentColor" text-anchor="middle">背景越远越接近</text>
+    <path d="M391 94 L400 94" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf3-flow-arrow)"></path>
+    <rect x="402" y="48" width="120" height="92" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="462" y="72" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">④ 要多清楚</text>
+    <text x="462" y="98" font-size="12" fill="currentColor" text-anchor="middle">H ≈ f²/(N·c)</text>
+    <text x="462" y="122" font-size="12" fill="currentColor" text-anchor="middle">对焦中景或 H</text>
+    <path d="M523 94 L532 94" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf3-flow-arrow)"></path>
+    <rect x="534" y="48" width="120" height="92" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="594" y="72" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">⑤ 落到动作</text>
+    <text x="594" y="98" font-size="12" fill="currentColor" text-anchor="middle">站位 · 1×/2×</text>
+    <text x="594" y="122" font-size="12" fill="currentColor" text-anchor="middle">对焦点·背景距</text>
+    <rect x="6" y="164" width="648" height="88" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="18" y="190" font-size="13" font-weight="bold" fill="currentColor">两台机都不能拧光圈：第 ⑤ 步只能动 站位、1×/2×、对焦位置、主体到背景的距离。</text>
+    <text x="18" y="216" font-size="12" fill="currentColor">估算：Pocket 4 f≈7.35 mm、N=2.0、c≈0.011 mm；手机假设 f=4.5 mm、N=1.6、c=0.004 mm。</text>
+    <text x="18" y="240" font-size="12" fill="currentColor">分不清类型时：整张糊查对焦与手抖；背景不虚查距离；变形、紫边、弯线查镜头缺陷。</text>
+    <defs>
+      <marker id="rf3-flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>从左到右走五格：① 先写两台机的入瞳（Pocket 4 约 3.7 mm、手机假设约 2.8 mm）；② 算主体放大率；③ 用 c∞=m·D 判断背景能多虚；④ 用 H 与 Dn、Df 查清楚范围；⑤ 落到可执行的动作。下面三条是提醒：不能拧光圈，只能动站位、焦段、对焦与背景距离；参数都是估算；问题分不清时先查排障表。</figcaption>
+</figure>
+
+<h2>五、收束</h2>
+<p>现场遇到拿不准的画面，按这个顺序问自己：主体要多近（算 m）？背景要多虚（c∞=m·D，背景多远）？前后要多大清楚（H 与 Dn、Df）？两台机不能拧光圈，答案最后一定落在脚、焦段、对焦点和背景距离四件事上。推导回<a href="../lessons/0001-how-a-lens-forms-an-image.html">第 1 讲 · 薄透镜如何成像</a>，公式与算例查<a href="0001-optics-formulas.html">光学公式速查</a>，术语查<a href="0002-glossary.html">摄影原理词汇表</a>。延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/depth-of-field.htm" target="_blank" rel="noopener">Cambridge in Colour：景深</a>、<a href="https://www.cambridgeincolour.com/tutorials/macro-extension-tubes-closeup.htm" target="_blank" rel="noopener">Cambridge in Colour：近摄</a>、<a href="https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm" target="_blank" rel="noopener">Cambridge in Colour：衍射</a>；规格以官方为准：<a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a>、<a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a>。</p>

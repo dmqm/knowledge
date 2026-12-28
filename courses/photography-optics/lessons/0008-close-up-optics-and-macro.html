@@ -1,0 +1,262 @@
+<!-- lc-lesson v1 -->
+<h1>近摄：像距伸长之后，镜组、光圈与景深怎么变</h1>
+<p class="lc-lede">把镜头凑近一个小东西，画面会变大，但这只是表面：像距要伸长，镜组要前移，有效光圈变慢，景深薄得飞快；凑到镜组顶住行程尽头，再往前就只剩糊。这一讲算清近摄的账，再落回两台固定光圈相机。</p>
+
+<h2>一、放大率、物距与像距：近摄的比例</h2>
+<p>从 0001 的成像公式出发，放大率与物距只有一个关系：<code>m = v/u = f/(u − f)</code>；反过来 <code>v = u·f/(u − f) = f(1 + m)</code>，<code>u = f(1 + 1/m)</code>。把 v 减去 f，得到对焦到近处时像距比无穷远伸长了多少：<code>Δv = v − f = m·f</code>。物越近，像距越长，镜组要朝主体方向前移。</p>
+<table>
+  <thead>
+    <tr><th scope="col">物距 u</th><th scope="col">像距 v</th><th scope="col">放大率 m</th><th scope="col">比例</th><th scope="col">像距伸长 Δv = v − f</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>10f</td><td>1.11f</td><td>0.111</td><td>1:9</td><td>0.11f</td></tr>
+    <tr><td>5f</td><td>1.25f</td><td>0.25</td><td>1:4</td><td>0.25f</td></tr>
+    <tr><td>3f</td><td>1.5f</td><td>0.5</td><td>1:2</td><td>0.5f</td></tr>
+    <tr><td>2f</td><td>2f</td><td>1</td><td>1:1</td><td>f</td></tr>
+  </tbody>
+</table>
+<p>记住最后一行的锚点：<code>u = 2f</code> 时 <code>v = 2f</code>、<code>m = 1</code>，这就是 <code>1:1</code> 的<mark class="lc-pill">微距</mark>基准；习惯上把 m=1 起的放大率叫微距，0.1 到 1 之间叫近摄或特写。怎么从物距读出放大率，看这条曲线：</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l08-f2-title">
+    <title id="l08-f2-title">放大率随物距变化：物距等于两倍焦距时放大率为 1，五倍焦距时 1:4，十倍焦距时 1:9</title>
+    <text x="320" y="22" font-size="13" fill="currentColor" text-anchor="middle">放大率 m = f / (u − f)：物距越接近 f，放大率涨得越快</text>
+    <text x="82" y="44" font-size="12" fill="currentColor">u→f：m 急剧增大</text>
+    <line x1="70" y1="300" x2="600" y2="300" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="70" y1="300" x2="70" y2="60" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="66" y1="250" x2="74" y2="250" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="66" y1="200" x2="74" y2="200" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="66" y1="150" x2="74" y2="150" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="66" y1="100" x2="74" y2="100" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="62" y="254" font-size="12" fill="currentColor" text-anchor="end">0.25</text>
+    <text x="62" y="204" font-size="12" fill="currentColor" text-anchor="end">0.5</text>
+    <text x="62" y="154" font-size="12" fill="currentColor" text-anchor="end">0.75</text>
+    <text x="62" y="104" font-size="12" fill="currentColor" text-anchor="end">1.0</text>
+    <text x="24" y="180" font-size="12" fill="currentColor" text-anchor="middle" transform="rotate(-90 24 180)">放大率 m</text>
+    <line x1="70" y1="296" x2="70" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="128.9" y1="296" x2="128.9" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="187.8" y1="296" x2="187.8" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="246.7" y1="296" x2="246.7" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="305.6" y1="296" x2="305.6" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="364.4" y1="296" x2="364.4" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="423.3" y1="296" x2="423.3" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="482.2" y1="296" x2="482.2" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="541.1" y1="296" x2="541.1" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="600" y1="296" x2="600" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="70" y="322" font-size="12" fill="currentColor" text-anchor="middle">f</text>
+    <text x="128.9" y="322" font-size="12" fill="currentColor" text-anchor="middle">2f</text>
+    <text x="187.8" y="322" font-size="12" fill="currentColor" text-anchor="middle">3f</text>
+    <text x="246.7" y="322" font-size="12" fill="currentColor" text-anchor="middle">4f</text>
+    <text x="305.6" y="322" font-size="12" fill="currentColor" text-anchor="middle">5f</text>
+    <text x="364.4" y="322" font-size="12" fill="currentColor" text-anchor="middle">6f</text>
+    <text x="423.3" y="322" font-size="12" fill="currentColor" text-anchor="middle">7f</text>
+    <text x="482.2" y="322" font-size="12" fill="currentColor" text-anchor="middle">8f</text>
+    <text x="541.1" y="322" font-size="12" fill="currentColor" text-anchor="middle">9f</text>
+    <text x="600" y="322" font-size="12" fill="currentColor" text-anchor="middle">10f</text>
+    <text x="335" y="348" font-size="12" fill="currentColor" text-anchor="middle">物距 u（以焦距 f 为单位）</text>
+    <path d="M119.5 62 L123 78 L129 100 L141 133 L158 167 L188 200 L217 220 L247 233 L306 250 L364 260 L423 267 L482 271 L541 275 L600 278" fill="none" stroke="currentColor" stroke-width="2"></path>
+    <circle cx="128.9" cy="100" r="4" fill="currentColor"></circle>
+    <text x="137" y="90" font-size="12" fill="currentColor">2f：m=1（1:1）</text>
+    <circle cx="187.8" cy="200" r="4" fill="currentColor"></circle>
+    <text x="196" y="192" font-size="12" fill="currentColor">3f：1:2</text>
+    <circle cx="305.6" cy="250" r="4" fill="currentColor"></circle>
+    <text x="314" y="242" font-size="12" fill="currentColor">5f：1:4</text>
+    <circle cx="600" cy="278" r="4" fill="currentColor"></circle>
+    <text x="592" y="262" font-size="12" fill="currentColor" text-anchor="end">10f：1:9</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是物距（以 f 为单位），纵轴是放大率 m = f/(u−f)。u=2f 时 m=1（1:1 基准），u=5f 时 1:4，u=10f 时 1:9；u 越靠近 f 曲线越陡。Pocket 4 在 0.2 m、f≈7.35 mm 时 u/f≈27、m≈0.038，在图右侧很远之外——它的近摄是近距离特写，远不是 1:1 微距。</figcaption>
+</figure>
+
+<h2>二、镜组行程与最近对焦距离</h2>
+<p>对焦靠移动镜组：传感器位置固定，物距变近，像距 v 要变长，镜组就得朝主体前移。行程有尽头——顶到前端限位那一刻，就是<mark class="lc-pill">最近对焦距离</mark>；再近，像面落到传感器后面，只能糊（0019 的现场表现）。</p>
+<p>Pocket 4 的官方焦点范围是 <code>0.2 m</code> 至无穷远（DJI 规格页与常见问题：最近对焦距离 20 厘米）。按 1 英寸画幅约 2.7 倍折算，实际焦距 f≈7.35 mm（估算）；在 u=0.2 m 处：v = uf/(u−f) ≈ 7.63 mm，m≈0.038（约 1:26），Δv≈0.28 mm（估算）。数字这么小，是因为薄透镜模型里像距变化本来只有亚毫米级；真实镜头多用内对焦或浮动镜组，靠改变镜组间距与有效焦距完成近摄，行程和有效焦距都不是这几个数，这里只看量级与趋势。另外官方 0.2 m 通常从传感器像平面量起，扣掉 v≈7.6 mm，物理物距约 0.19 m、m≈0.04，量级不变。</p>
+<p>iPhone Air 官方未列最近对焦距离，只能现场实测，方法沿用 0019：一臂远点按主体等合焦，机身慢慢前推，只盯主体边缘；边缘从「变大变清楚」变成「变大但发毛」时停住，后退 5 cm，这就是你的工作距离。Air 只有一颗主摄，没有第二颗镜头可切微距，2× 是裁切，不改变最近对焦距离。下图是镜组前移的剖面示意：</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l08-f1-title">
+    <title id="l08-f1-title">镜组对焦示意：对焦无穷远时像距等于焦距、镜组靠后；对焦近处时镜组前移像距伸长，顶到前端限位就是最近对焦距离</title>
+    <defs>
+      <marker id="l08-f1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="20" y="20" font-size="12" font-weight="bold" fill="currentColor">① 对焦无穷远：v = f，镜组靠后</text>
+    <rect x="300" y="46" width="270" height="84" rx="12" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <rect x="534" y="54" width="8" height="68" fill="currentColor" fill-opacity="0.3"></rect>
+    <rect x="470" y="58" width="14" height="58" rx="3" fill="currentColor" fill-opacity="0.35"></rect>
+    <line x1="40" y1="88" x2="570" y2="88" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4 5"></line>
+    <line x1="60" y1="74" x2="470" y2="74" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></line>
+    <line x1="60" y1="102" x2="470" y2="102" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></line>
+    <line x1="470" y1="74" x2="534" y2="88" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4"></line>
+    <line x1="470" y1="102" x2="534" y2="88" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4"></line>
+    <circle cx="534" cy="88" r="2.5" fill="currentColor"></circle>
+    <text x="60" y="64" font-size="12" fill="currentColor">平行光</text>
+    <text x="538" y="38" font-size="12" fill="currentColor" text-anchor="middle">传感器</text>
+    <line x1="477" y1="152" x2="538" y2="152" stroke="currentColor" stroke-opacity="0.55"></line>
+    <line x1="477" y1="146" x2="477" y2="158" stroke="currentColor" stroke-opacity="0.55"></line>
+    <line x1="538" y1="146" x2="538" y2="158" stroke="currentColor" stroke-opacity="0.55"></line>
+    <text x="507" y="144" font-size="12" fill="currentColor" text-anchor="middle">v = f</text>
+    <text x="477" y="172" font-size="12" fill="currentColor" text-anchor="middle">镜组</text>
+    <text x="20" y="192" font-size="12" font-weight="bold" fill="currentColor">② 对焦近处：v = f + Δv，镜组前移 Δv = m·f</text>
+    <rect x="300" y="216" width="270" height="86" rx="12" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <rect x="534" y="224" width="8" height="68" fill="currentColor" fill-opacity="0.3"></rect>
+    <rect x="470" y="228" width="14" height="60" rx="3" fill="none" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="4 4"></rect>
+    <rect x="360" y="228" width="14" height="60" rx="3" fill="currentColor" fill-opacity="0.35"></rect>
+    <line x1="352" y1="222" x2="352" y2="296" stroke="currentColor" stroke-width="3" stroke-opacity="0.75"></line>
+    <line x1="40" y1="258" x2="570" y2="258" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="4 5"></line>
+    <circle cx="64" cy="258" r="8" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></circle>
+    <text x="64" y="284" font-size="12" fill="currentColor" text-anchor="middle">主体</text>
+    <line x1="64" y1="258" x2="360" y2="232" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></line>
+    <line x1="360" y1="232" x2="534" y2="258" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4"></line>
+    <line x1="64" y1="258" x2="360" y2="284" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></line>
+    <line x1="360" y1="284" x2="534" y2="258" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.4"></line>
+    <circle cx="534" cy="258" r="2.5" fill="currentColor"></circle>
+    <text x="352" y="208" font-size="12" fill="currentColor" text-anchor="middle">前端限位</text>
+    <text x="538" y="210" font-size="12" fill="currentColor" text-anchor="middle">传感器</text>
+    <line x1="466" y1="326" x2="380" y2="326" stroke="currentColor" stroke-opacity="0.7" marker-end="url(#l08-f1-arrow)"></line>
+    <line x1="470" y1="320" x2="470" y2="332" stroke="currentColor" stroke-opacity="0.55"></line>
+    <line x1="367" y1="320" x2="367" y2="332" stroke="currentColor" stroke-opacity="0.55"></line>
+    <text x="418" y="314" font-size="12" fill="currentColor" text-anchor="middle">Δv = m·f</text>
+    <text x="367" y="314" font-size="12" fill="currentColor" text-anchor="middle">镜组</text>
+    <text x="320" y="350" font-size="12" fill="currentColor" text-anchor="middle">镜组顶到前端限位就过不去：那里就是最近对焦距离</text>
+  </svg>
+  <figcaption><b>怎么读：</b>上面①对焦无穷远：平行光进入靠后的镜组，像距 v=f，正好落在传感器上。下面②对焦近处：主体发出的光要在更长的像距才汇聚，镜组得前移 Δv=m·f；实线是近处对焦位置，虚线是无穷远位置，竖线是前端限位。顶到限位就是最近对焦距离，再近就无路可走。</figcaption>
+</figure>
+
+<h2>三、近摄的代价：有效光圈、景深、工作距离</h2>
+<p>近景不是免费的，要付四笔账。</p>
+<p><strong>第一笔：有效光圈。</strong>镜头离传感器变远，像面上的照度按 (1+m)² 下降，等效于光圈变小：<code>N_eff = N·(1 + m)</code>（对称镜头近似），进光损失 <code>2·log2(1 + m)</code> 档。m=1 时 N_eff=2N，少 2 档。下面这张表说明两台机在最近对焦时其实几乎不亏光：</p>
+<table>
+  <thead>
+    <tr><th scope="col">放大率 m</th><th scope="col">比例</th><th scope="col">N_eff / N</th><th scope="col">进光损失</th><th scope="col">典型场景</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>0.038</td><td>1:26</td><td>1.04</td><td>约 0.1 档</td><td>Pocket 4 在 0.2 m（估算）</td></tr>
+    <tr><td>0.1</td><td>1:10</td><td>1.10</td><td>约 0.3 档</td><td>近距离特写</td></tr>
+    <tr><td>0.25</td><td>1:4</td><td>1.25</td><td>约 0.6 档</td><td>近摄</td></tr>
+    <tr><td>0.5</td><td>1:2</td><td>1.50</td><td>约 1.2 档</td><td>近摄</td></tr>
+    <tr><td>1</td><td>1:1</td><td>2.00</td><td>约 2 档</td><td>真正 1:1 微距</td></tr>
+  </tbody>
+</table>
+<p>两台机最近对焦时 m 只有 0.03–0.05 量级，损失约 0.1 档，可以忽略；有效光圈真正咬人是在 1:1 微距——那才是微距镜头或接写环要补偿曝光的原因，而两台机都到不了 1:1。</p>
+<p><strong>第二笔：景深。</strong>近摄景深近似为 <code>2Nc(1 + m)/m²</code>（c 为容许弥散圆，估算），主要按 <code>1/m²</code> 收缩：m 翻倍，景深缩到约四分之一。Pocket 4 在 0.2 m、1 英寸画幅 c≈0.011 mm 时，总景深只有约 3 cm（前约 1.5 cm、后约 1.8 cm）——一枚戒指、一片花瓣的厚度就能占满它。前后景深在近摄趋近对称：精确式里前景深:后景深 = (H−u):(H+u−2f)，u 远小于超焦距 H 时比值趋近 1:1；平常说「前半后二」的约 1:2，只在 u 接近 H/3 时出现。</p>
+<p><strong>第三笔：工作距离与光线。</strong>离得近，机身和镜头会挡住光，在主体上投出影子；把主体垫高、挪到窗边侧光处，让光从侧上方来。光线不足时别只靠抬 ISO；近摄主体占画面大，手抖也更显眼——Pocket 4 有三轴云台，iPhone Air 把手肘抵桌或靠墙，2× 会把手抖一起放大。</p>
+<p><strong>第四笔：透视夸张。</strong>近处大、远处小由相机到物体的距离决定，不是镜头畸变：贴着杯口拍，杯口比杯底大很多；退到约 2 倍距离再用 2× 裁切拍回同样大，前后比例就正常（0019 与 <a href="../../framing-eye/lessons/0003-distance-and-focal-length.html">framing-eye 第 3 讲 · 距离、焦段与透视</a> 有实拍对照）。景深随 m 收缩的趋势见图：</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l08-f3-title">
+    <title id="l08-f3-title">景深总厚度随放大率急剧收窄：以 m 等于 0.1 时为 1，m 等于 0.25 时约 1/5.5，m 等于 0.5 时约 1/18，m 等于 1 时约 1/55</title>
+    <text x="320" y="22" font-size="13" fill="currentColor" text-anchor="middle">景深总厚度随 m 急剧收窄（近似正比于 (1+m)/m²）</text>
+    <line x1="80" y1="300" x2="600" y2="300" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="80" y1="300" x2="80" y2="60" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="76" y1="180" x2="84" y2="180" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="76" y1="60" x2="84" y2="60" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="72" y="304" font-size="12" fill="currentColor" text-anchor="end">0</text>
+    <text x="72" y="184" font-size="12" fill="currentColor" text-anchor="end">1/2</text>
+    <text x="72" y="64" font-size="12" fill="currentColor" text-anchor="end">1</text>
+    <text x="26" y="180" font-size="12" fill="currentColor" text-anchor="middle" transform="rotate(-90 26 180)">景深相对厚度（m=0.1 时为 1）</text>
+    <line x1="80" y1="296" x2="80" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="166.7" y1="296" x2="166.7" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="311.1" y1="296" x2="311.1" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="455.6" y1="296" x2="455.6" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="600" y1="296" x2="600" y2="304" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="80" y="322" font-size="12" fill="currentColor" text-anchor="middle">0.1</text>
+    <text x="166.7" y="322" font-size="12" fill="currentColor" text-anchor="middle">0.25</text>
+    <text x="311.1" y="322" font-size="12" fill="currentColor" text-anchor="middle">0.5</text>
+    <text x="455.6" y="322" font-size="12" fill="currentColor" text-anchor="middle">0.75</text>
+    <text x="600" y="322" font-size="12" fill="currentColor" text-anchor="middle">1.0</text>
+    <text x="340" y="348" font-size="12" fill="currentColor" text-anchor="middle">放大率 m（= v/u）</text>
+    <path d="M80 60 L92 130 L109 189 L138 235 L167 256 L196 269 L224 276 L253 281 L311 287 L369 290 L427 292 L484 294 L542 295 L600 296" fill="none" stroke="currentColor" stroke-width="2"></path>
+    <circle cx="80" cy="60" r="4" fill="currentColor"></circle>
+    <text x="88" y="52" font-size="12" fill="currentColor">m=0.1：基准 1</text>
+    <circle cx="166.7" cy="256.4" r="4" fill="currentColor"></circle>
+    <text x="175" y="248" font-size="12" fill="currentColor">m=0.25：约 1/5.5</text>
+    <circle cx="311.1" cy="286.9" r="4" fill="currentColor"></circle>
+    <text x="318" y="274" font-size="12" fill="currentColor">m=0.5：约 1/18</text>
+    <circle cx="600" cy="295.6" r="4" fill="currentColor"></circle>
+    <text x="592" y="252" font-size="12" fill="currentColor" text-anchor="end">m=1（1:1）：约 1/55</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是放大率 m，纵轴是景深总厚度（以 m=0.1 时为 1，按 (1+m)/m² 估算）。曲线一开始几乎直落：m 从 0.1 增到 0.25，景深只剩约 1/5.5；到 1:1 时只剩约 1/55。Pocket 4 在 0.2 m 时 m≈0.038，在图左端之外——那时景深已只有约 3 cm，放大率再上去会薄得更快。</figcaption>
+</figure>
+
+<h2>四、两台机的近摄操作</h2>
+<figure class="lc-fig">
+  <picture>
+    <source type="image/webp" srcset="../assets/img/opt/braun-rose-of-sharon-640.webp 640w, ../assets/img/opt/braun-rose-of-sharon-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
+    <img src="../assets/img/opt/braun-rose-of-sharon.jpg" width="1280" height="1149" loading="lazy" decoding="async" alt="棕褐色调照片：一整枝木槿，十几朵浅色花朵开在细枝上，背景是一整块带斑痕的褐色底子，四角为圆角">
+  </picture>
+  <figcaption><b>怎么读：</b>Adolphe Braun《花习作：木槿》（Flower Study, Rose of Sharon），约 1854（CC0，大都会艺术博物馆 Open Access）。他没有把镜头怼到单片花瓣上，而是退开，把整枝花连同分枝姿态收进同一个距离平面：十几朵花与叶子都在清晰的一层里，背景压成一整块单色褐底。它教近摄的取舍：整枝姿态和单片纹理只能选一个；清楚的范围在近距很薄，把要说的那层放在同一距离、背景做成安静的单色，比硬凑最近更稳。画面没有提供镜头与光圈线索，我们不去猜。</figcaption>
+</figure>
+<p>两台机光圈都固定（Air f/1.6、Pocket 4 f/2.0），近摄动作就三件事：别越过最近对焦、用 2× 把主体补回画框、把背景和光安排好。</p>
+<table>
+  <thead>
+    <tr><th scope="col">项目</th><th scope="col">iPhone Air</th><th scope="col">Pocket 4</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>最近对焦</td><td>官方未列；实测「推到发毛再退 5 cm」</td><td>官方 0.2 m–∞（按像面量起，物理物距约 0.19 m）</td></tr>
+    <tr><td>补回画框</td><td>不贴脸，退到合焦距离外，切 2× 裁切（等效 52 mm）</td><td>退到 0.2 m 以上留余量，切 2× 无损（约等效 40 mm）</td></tr>
+    <tr><td>能拍多大（估算）</td><td>若实测 15 cm、假设 f=4.5 mm：m≈0.031；2× 成片看着约 0.06，仍不是 1:1</td><td>0.2 m：m≈0.038（约 1:26）；2× 成片看着约 0.076</td></tr>
+    <tr><td>背景与光线</td><td>主体挪到桌沿，背景推到 2 m 外；窗边侧光，别让手机挡光</td><td>同理；近端更易挡光，光从侧上方来</td></tr>
+    <tr><td>稳定</td><td>无云台：手肘抵桌或靠墙；2× 更显抖</td><td>三轴云台帮稳，仍要防手抖</td></tr>
+  </tbody>
+</table>
+<p>为什么用 2× 补画框而不是贴脸：2× 是裁切，光学 m 和最近对焦距离都不变，但成片里主体放大一倍；你可以退到合焦距离外再拍，避开「越过最近对焦」「机身挡光」「贴脸拍得鼻大耳小」三件事。代价是像素少一截（Air 的 2× 是 1200 万裁切，Pocket 4 是无损裁切）且手抖被放大，所以先找光、再稳住。背景也回到 0007 那条：主体挪到桌沿、离背景远，比换设备更有效。</p>
+
+<h2>五、练习与三个自测</h2>
+<aside class="lc-card">
+  <p><b>动手练习：量出你的最近对焦，再算一遍（约 20 分钟）</b></p>
+  <ol>
+    <li><strong>实测：</strong>把一枝花或一只杯子放在桌上。iPhone Air 从一臂远点按主体等合焦，慢慢前推到边缘发毛，记下位置，后退 5 cm；用尺量机身到主体的距离，记作工作距离 u。Pocket 4 从官方 0.2 m 起留 2–5 cm 余量试拍。</li>
+    <li><strong>纸笔：</strong>按假设 f=4.5 mm，用 u 算出 m=f/(u−f)、Δv=m·f、N_eff=1.6(1+m) 与进光损失 2·log2(1+m) 档（估算）。</li>
+    <li><strong>同构图对比：</strong>在 u 处用 1× 拍一张；后退到约 2 倍距离、切 2× 让主体在画面里一样大，拍第二张。比较杯口与杯底（或鼻尖与耳）的大小比例，以及背景。</li>
+  </ol>
+  <p><b>验收标准：</b></p>
+  <ul>
+    <li>能写出 Air 的实测合焦距离与退 5 cm 后的工作距离，并说明「绿框亮了不等于合焦」。</li>
+    <li>能用假设 f=4.5 mm 算出该距离的 m、Δv、N_eff 与损失档数，并说出 Δv 是镜组从无穷远到此处要伸长的量。</li>
+    <li>第二张（后退 + 2×）的前后比例更自然；能解释这是距离的作用，不是 2× 换了焦距。</li>
+  </ul>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>物距从 10f 缩到 2f（仍在合焦范围），放大率 m 和像距 v 怎么变？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>m 从 1/9 变到 1，v 从 1.11f 变到 2f</b></li>
+      <li>m 从 1/9 变到 1/2，v 从 1.11f 变到 1.5f</li>
+      <li>m 不变，只有 v 从 f 变到 2f</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>m=f/(u−f)：u=10f 时 m=1/9；u=2f 时 m=f/f=1（1:1）。v=uf/(u−f)：u=10f 时 v=10f/9≈1.11f；u=2f 时 v=2f。选第二项的人把 1:2 的 u=3f 记混了；m 与 v 都随 u 变，不存在「m 不变」。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>Pocket 4 在 u=0.2 m（f≈7.35 mm 估算）时，下面哪项正确？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>有效光圈约 f/2.08，少约 0.1 档；2× 后物理孔径变大</li>
+      <li><b>有效光圈约 f/2.08，少约 0.1 档；2× 不改光学放大率</b></li>
+      <li>有效光圈约 f/4.0，少约 2 档；2× 后达到 1:1</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>N_eff=N(1+m)=2×(1+0.038)≈2.08，损失 2·log2(1.038)≈0.11 档。2× 是无损裁切，不改变入瞳，也不改变光学 m≈0.038，只是成片看着放大一倍（约 0.076）；1:1 需要 m=1（u=2f），这台机在 0.2 m 时远达不到。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>贴近拍杯子，杯口比杯底大很多；后退到 2 倍距离再用 2× 裁切拍回同样大，为什么比例正常？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>2× 裁切换了更长焦距，压缩了杯口和杯底</li>
+      <li>后退后景深变深，把杯子前后都拍清楚了</li>
+      <li><b>透视夸张由相机到物体的距离决定，与焦距裁切无关</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>前后大小比取决于「杯口与杯底的距离差 ÷ 相机到杯子的距离」；距离翻倍，夸张就减半。2× 是裁切，没有换镜头也没有压缩透视；景深只管清不清楚，不管大小比例。</p>
+  </details>
+</aside>
+
+<p>收成一句：<strong>近摄就是 <code>m = f/(u−f)</code>、<code>Δv = m·f</code>、<code>N_eff = N(1+m)</code> 三笔账，外加一条 <code>1/m²</code> 收缩的景深；凑不上去就退开，用 2× 裁切把主体补回画框。</strong>下一讲走出理想薄透镜，看看真实镜头的像差、衍射与最佳光圈。</p>
+<p><strong>继续读：</strong>上一讲 <a href="./0007-background-blur-and-bokeh.html">背景虚化与散景</a> · 下一讲 <a href="./0009-lens-imperfections-and-diffraction.html">真实镜头：像差、衍射与画质边界</a> · 回看 <a href="./0003-focus-and-image-distance.html">对焦与像距</a>、<a href="./0005-depth-of-field-and-circle-of-confusion.html">景深与弥散圆</a> · 速查 <a href="../reference/0001-optics-formulas.html">公式与算例</a>、<a href="../reference/0003-field-cheatsheet.html">现场速查表</a>。</p>
+<p><strong>延伸资料：</strong><a href="https://www.cambridgeincolour.com/tutorials/macro-extension-tubes-closeup.htm" target="_blank" rel="noopener">Cambridge in Colour：近摄与接写环（Macro &amp; Extension Tubes）</a>；参数以官方页为准：<a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a>（<a href="https://www.dji.com/cn/support/product/osmo-pocket-4" target="_blank" rel="noopener">官方支持</a>收录最近对焦 20 厘米问答）、<a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a>。旧课实操可对照 <a href="../../photography/lessons/0019-close-up-and-small-objects.html">photography 第 19 讲 · 近摄</a>。图片来源与许可见 <a href="../assets/CREDITS.md">图片来源与署名</a>。</p>

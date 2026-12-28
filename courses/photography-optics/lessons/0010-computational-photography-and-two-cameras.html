@@ -1,0 +1,302 @@
+<!-- lc-lesson v1 -->
+<h1>计算摄影：算法怎样补光学的账</h1>
+<p class="lc-lede">前九讲都在算光学这本账：入瞳多大、景深多厚、像差多少。手机和 Pocket 4 的成片其实还经过另一本账——算出来的。这一讲摊开两本账，看算法补了哪几笔、补不了哪几笔、何时穿帮。</p>
+
+<h2>一、一张照片的管线：光学之后还有五道工序</h2>
+
+<p>前九讲的光学全部发生在「镜头 + 传感器」这一段；成片之前还有一条<mark class="lc-pill">计算摄影</mark>管线：<strong>镜头 → 传感器 → 去马赛克与降噪 → 多帧合成与 HDR → 锐化与镜头校正 → 人像深度估计与虚化合成</strong>。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 210" role="img" aria-labelledby="l10-f1-title">
+    <title id="l10-f1-title">手机照片的处理管线：光学阶段之后依次经过去马赛克、多帧合成、校正锐化与深度虚化合成</title>
+    <defs>
+      <marker id="l10-arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="320" y="22" font-size="14" fill="currentColor" font-weight="bold" text-anchor="middle">一张照片的管线：光学在前，算法在后</text>
+
+    <rect x="13" y="56" width="94" height="66" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="60" y="80" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">镜头</text>
+    <text x="60" y="102" font-size="12" fill="currentColor" text-anchor="middle">焦距 · 光圈</text>
+    <rect x="117" y="56" width="94" height="66" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="164" y="80" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">传感器</text>
+    <text x="164" y="102" font-size="12" fill="currentColor" text-anchor="middle">拜耳滤色</text>
+    <rect x="221" y="56" width="94" height="66" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="268" y="80" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">去马赛克</text>
+    <text x="268" y="102" font-size="12" fill="currentColor" text-anchor="middle">与降噪</text>
+    <rect x="325" y="56" width="94" height="66" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="372" y="80" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">多帧合成</text>
+    <text x="372" y="102" font-size="12" fill="currentColor" text-anchor="middle">与 HDR</text>
+    <rect x="429" y="56" width="94" height="66" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="476" y="80" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">校正锐化</text>
+    <text x="476" y="102" font-size="12" fill="currentColor" text-anchor="middle">畸变暗角</text>
+    <rect x="533" y="56" width="94" height="66" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="580" y="80" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">深度估计</text>
+    <text x="580" y="102" font-size="12" fill="currentColor" text-anchor="middle">虚化合成</text>
+
+    <line x1="107" y1="89" x2="115" y2="89" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-a)"></line>
+    <line x1="211" y1="89" x2="219" y2="89" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-a)"></line>
+    <line x1="315" y1="89" x2="323" y2="89" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-a)"></line>
+    <line x1="419" y1="89" x2="427" y2="89" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-a)"></line>
+    <line x1="523" y1="89" x2="531" y2="89" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-a)"></line>
+
+    <line x1="13" y1="134" x2="207" y2="134" stroke="currentColor" stroke-opacity="0.45"></line>
+    <line x1="221" y1="134" x2="627" y2="134" stroke="currentColor" stroke-opacity="0.45"></line>
+    <text x="110" y="152" font-size="12" fill="currentColor" text-anchor="middle">光学（前九讲）</text>
+    <text x="424" y="152" font-size="12" fill="currentColor" text-anchor="middle">计算（本讲）</text>
+    <text x="320" y="188" font-size="12" fill="currentColor" text-anchor="middle">算法只加工已有信息：补不回光学虚化，也找不回边缘丢掉的分辨率</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从左往右就是一张照片的出生顺序：前两格是前九讲的光学，决定进光、景深、像差与衍射；后四格是计算摄影，补颜色、亮度、动态范围与镜头缺陷，最后合成虚化。越往后，越只能加工已经进来的信息。</figcaption>
+</figure>
+
+<p>逐段拆开看：</p>
+
+<ul>
+  <li><strong><mark class="lc-pill">去马赛克</mark>与降噪：</strong>像素前只有一种颜色的滤色片，原始数据一像素只记一色；去马赛克按邻居补出另两色。降噪压噪的代价是抹掉细节。</li>
+  <li><strong>多帧合成与 HDR：</strong>连拍对齐叠加，降噪、提亮暗部、压住高光；有物体在动，对不齐就出残影。</li>
+  <li><strong>锐化与镜头校正：</strong>按第 0009 讲的镜头账校正畸变、暗角与色差，再锐化补全开的软；过头会出光晕。</li>
+  <li><strong>深度估计与虚化合成：</strong>估一张<mark class="lc-pill">深度图</mark>，把主体以外按深度虚化。单摄没有两只眼，深度只能从多帧位移、对焦与语义里估，厂商不公开做法。</li>
+</ul>
+
+<h2>二、iPhone Air 的账本：小镜头，大算力</h2>
+
+<p>按 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple 的 iPhone Air 技术规格</a>，它是单摄：4800 万像素融合式主摄、等效 26 mm、f/1.6、100% Focus Pixels，光圈不可调；2× 是 1200 万像素裁切、等效 52 mm。官方未列实际焦距与传感器尺寸，只能推：等效 26 mm 说明实际焦距只有几毫米。算例假设 f = 4.5 mm，则入瞳 D = f ÷ N = 4.5 ÷ 1.6 ≈ 2.8 mm（假设，非官方数据）。</p>
+
+<p>2.8 mm 的入瞳意味着什么？按第 0007 讲的 c∞ = m·D，同样主体大小时背景虚化与入瞳直径成正比。全画幅 50 mm f/1.8 的入瞳约 27.8 mm，是它的约 10 倍；再加上 26 mm 广角要贴得很近才能把主体拍大，背景景深天然很深——单靠光学，iPhone Air 的虚化机会极少，明显虚化主要得靠人像模式算。</p>
+
+<p>对焦是它的强项：按 Apple 的说法，4800 万像素是 100% Focus Pixels；这类<mark class="lc-pill">相位对焦</mark>的通用原理，是把像素分成两半、比较两路信号的相位差，一次算出该往哪边、走多远，不必来回找对比度。覆盖全，弱光和运动时更稳。</p>
+
+<p>2× 是 1200 万像素裁切、等效 52 mm：镜头、传感器、光圈都没换，站在原处只把中央裁出来，所以景深、透视与近摄特性不变，弱光下像素反而少。人像模式是另一回事：Apple 官方称作「<a href="https://www.apple.com.cn/iphone-air/" target="_blank" rel="noopener">新一代人像</a>」，卖点是拍完后还能调焦点与景深；它靠多帧与深度信息合成虚化，具体算法未公开。夜景与 HDR 同理：多帧撑动态范围，锐化补细节——账面上漂亮，但都有代价。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>站在原处把 iPhone Air 从 1× 切到 2×，以下哪项正确？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>换了一枚 52 mm 镜头，虚化与近摄都变强</li>
+      <li><b>只是 1200 万像素裁切，景深与近摄特性不变</b></li>
+      <li>传感器变大，进光量增加，背景变得更虚</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>2× 是把 4800 万像素画面中央裁出 1200 万像素，等效 52 mm；镜头、传感器、光圈都没变，原地景深、透视与最近对焦特性都不变。弱光下可用像素反而变少。</p>
+  </details>
+</aside>
+
+<h2>三、Pocket 4 的账本：大一点的底和云台</h2>
+
+<p>按 <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI 的 Osmo Pocket 4 规格</a>，单摄版是 1 英寸传感器、等效 20 mm、f/2.0，光圈同样不可调；2× 是无损变焦、约等效 40 mm；可存 DNG，配三轴云台；焦点范围 0.2 m 至无穷远（<a href="https://www.dji.com/cn/support/product/osmo-pocket-4" target="_blank" rel="noopener">官方支持页</a>常见问答：最近对焦 20 厘米）。</p>
+
+<p>1 英寸画幅常见尺寸 13.2×8.8 mm、对角线约 15.9 mm，相对 43.27 mm 全画幅的折算系数约 2.7×；所以实际焦距 ≈ 20 ÷ 2.7 ≈ 7.35 mm，入瞳 D = 7.35 ÷ 2.0 ≈ 3.7 mm（都是估算）。它比手机假设的 2.8 mm 大一些，但仍比大底相机小得多——全画幅 20 mm f/1.8 的入瞳约 11 mm，是它的约 3 倍。1 英寸底换来更好的弱光与动态范围，但光学虚化仍有限，要靠「主体近、背景远」才明显。</p>
+
+<p>2× 无损约 40 mm：原处切只是取景收窄，透视、景深、0.2 m 最近对焦都不变；退远再用 2× 把主体框回来，背景反而被拉近。三轴云台稳的是手：能用更慢快门、更低 ISO，却不改变光学景深，也改不了衍射；DNG 把更多原始数据留给后期。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>Pocket 4 标称 1 英寸传感器、等效 20 mm、f/2.0，它的实际焦距与入瞳最接近哪一项？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>实际焦距约 20 mm，入瞳约 10 mm</li>
+      <li>实际焦距约 54 mm，入瞳约 27 mm</li>
+      <li><b>实际焦距约 7.35 mm，入瞳约 3.7 mm</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>等效 20 mm 是折算后的视角；1 英寸约 2.7× 折算，实际焦距 ≈ 20 ÷ 2.7 ≈ 7.35 mm（估算）。N = f ÷ D 用实际焦距，D = 7.35 ÷ 2.0 ≈ 3.7 mm（估算）。第一项错在拿等效焦距算，第二项把折算乘反了。</p>
+  </details>
+</aside>
+
+<h2>四、两台机对照：同一场景，两本账</h2>
+
+<p>把两台机放进同一张表，账本一目了然：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">项目</th><th scope="col">iPhone Air</th><th scope="col">DJI Osmo Pocket 4</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>传感器</strong></td><td>官方未公布；4800 万像素融合式主摄</td><td>1 英寸</td></tr>
+    <tr><td><strong>等效焦距</strong></td><td>26 mm</td><td>20 mm</td></tr>
+    <tr><td><strong>实际焦距</strong></td><td>只有几毫米（算例假设 4.5 mm）</td><td>约 7.35 mm（按 1 英寸≈2.7× 折算估算）</td></tr>
+    <tr><td><strong>光圈 / 入瞳</strong></td><td>f/1.6 固定；D≈2.8 mm（假设）</td><td>f/2.0 固定；D≈3.7 mm（估算）</td></tr>
+    <tr><td><strong>对焦</strong></td><td>100% Focus Pixels（全像素相位对焦）</td><td>焦点范围 0.2 m 至无穷远</td></tr>
+    <tr><td><strong>变焦方式</strong></td><td>2× 为 1200 万像素裁切，等效 52 mm</td><td>2× 无损变焦，约等效 40 mm</td></tr>
+    <tr><td><strong>虚化来源</strong></td><td>人像模式深度图合成；光学虚化很弱</td><td>光学虚化（有限，靠距离经营）</td></tr>
+    <tr><td><strong>适合场景</strong></td><td>日常记录、街拍、弱光随手拍、人像半身</td><td>vlog、自拍、稳定跟拍、20 cm 近摄、DNG 后期</td></tr>
+  </tbody>
+</table>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="l10-f2-title">
+    <title id="l10-f2-title">iPhone Air 与 Pocket 4 的成像链路与关键参数对照</title>
+    <defs>
+      <marker id="l10-arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="320" y="22" font-size="14" fill="currentColor" font-weight="bold" text-anchor="middle">两台机的成像链路：光学 → 传感器 → 算法/处理 → 成片</text>
+
+    <text x="10" y="52" font-size="13" fill="currentColor" font-weight="bold">iPhone Air</text>
+    <rect x="10" y="62" width="146" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="83" y="84" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">镜头</text>
+    <text x="83" y="103" font-size="12" fill="currentColor" text-anchor="middle">26 mm 等效 · f/1.6</text>
+    <text x="83" y="120" font-size="12" fill="currentColor" text-anchor="middle">D ≈ 2.8 mm（假设）</text>
+    <rect x="170" y="62" width="146" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="243" y="84" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">传感器</text>
+    <text x="243" y="103" font-size="12" fill="currentColor" text-anchor="middle">4800 万像素</text>
+    <text x="243" y="120" font-size="12" fill="currentColor" text-anchor="middle">100% Focus Pixels</text>
+    <rect x="330" y="62" width="156" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="408" y="84" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">计算管线</text>
+    <text x="408" y="103" font-size="12" fill="currentColor" text-anchor="middle">多帧 HDR · 锐化</text>
+    <text x="408" y="120" font-size="12" fill="currentColor" text-anchor="middle">畸变暗角 · 人像虚化</text>
+    <rect x="500" y="62" width="130" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="565" y="84" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">成片</text>
+    <text x="565" y="103" font-size="12" fill="currentColor" text-anchor="middle">HEIF / JPEG</text>
+    <text x="565" y="120" font-size="12" fill="currentColor" text-anchor="middle">2× 裁切 52 mm</text>
+    <line x1="156" y1="96" x2="167" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-b)"></line>
+    <line x1="316" y1="96" x2="327" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-b)"></line>
+    <line x1="486" y1="96" x2="497" y2="96" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-b)"></line>
+
+    <text x="10" y="154" font-size="13" fill="currentColor" font-weight="bold">DJI Osmo Pocket 4</text>
+    <rect x="10" y="164" width="146" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="83" y="186" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">镜头</text>
+    <text x="83" y="205" font-size="12" fill="currentColor" text-anchor="middle">20 mm 等效 · f/2.0</text>
+    <text x="83" y="222" font-size="12" fill="currentColor" text-anchor="middle">D ≈ 3.7 mm（估算）</text>
+    <rect x="170" y="164" width="146" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="243" y="186" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">传感器</text>
+    <text x="243" y="205" font-size="12" fill="currentColor" text-anchor="middle">1 英寸</text>
+    <text x="243" y="222" font-size="12" fill="currentColor" text-anchor="middle">0.2 m–∞ 对焦</text>
+    <rect x="330" y="164" width="156" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="408" y="186" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">处理与稳定</text>
+    <text x="408" y="205" font-size="12" fill="currentColor" text-anchor="middle">直出 或 DNG</text>
+    <text x="408" y="222" font-size="12" fill="currentColor" text-anchor="middle">三轴云台减抖</text>
+    <rect x="500" y="164" width="130" height="68" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="565" y="186" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">成片</text>
+    <text x="565" y="205" font-size="12" fill="currentColor" text-anchor="middle">2× 无损变焦</text>
+    <text x="565" y="222" font-size="12" fill="currentColor" text-anchor="middle">约等效 40 mm</text>
+    <line x1="156" y1="198" x2="167" y2="198" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-b)"></line>
+    <line x1="316" y1="198" x2="327" y2="198" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-b)"></line>
+    <line x1="486" y1="198" x2="497" y2="198" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-b)"></line>
+
+    <text x="320" y="258" font-size="12" fill="currentColor" text-anchor="middle">两台机光圈都固定：iPhone Air f/1.6 · Pocket 4 f/2.0；2× 都不是换镜头</text>
+    <text x="320" y="282" font-size="12" fill="currentColor" text-anchor="middle">实际焦距与入瞳为估算或假设，不是厂商公布数据</text>
+  </svg>
+  <figcaption><b>怎么读：</b>两条链路的上半段都是光学，差别在底和入瞳（2.8 mm 对 3.7 mm，都是假设或估算）；下半段 iPhone Air 更依赖计算管线，Pocket 4 保留直出与 DNG、靠云台稳手。共同点是光圈都固定、2× 都不是换镜头。</figcaption>
+</figure>
+
+<p>同一场景，两台机起点不同：iPhone Air 光学虚化弱、算法补得多，胜在随手与对焦；Pocket 4 入瞳略大、传感器更大，有云台和 DNG，胜在稳定与后期余地。</p>
+
+<h2>五、算法什么时候穿帮，怎么判断</h2>
+
+<p>算法补账有代价，下面五类穿帮最常见：</p>
+
+<ul>
+  <li><strong>深度图边缘错：</strong>发丝、眼镜、玻璃与透明物、手持物边缘，虚化会啃掉发丝，或把镜片后、玻璃后的景物一起糊掉；单摄深度靠多帧视差、对焦与语义，细线和透明物最难。</li>
+  <li><strong>夜景运动残影：</strong>多帧对齐假设物体不动，行人、树叶、宠物被叠成重影或糊成蜡像。</li>
+  <li><strong>HDR 过假：</strong>亮部压平、暗部提亮，边缘灰白描边，画面变平。</li>
+  <li><strong>过度锐化光晕：</strong>边缘出现亮暗细线，树梢发白、文字发毛。</li>
+  <li><strong>算法光斑不符合光学：</strong>光学里背景越远越虚（<code>c = f²·|s−u| / [N·(u−f)·s]</code> 随 s 增大趋近 c∞），边角光斑因口径蚀变猫眼；算法光斑常整幅一样圆、不随背景距离变，或被深度图切出锯齿。</li>
+</ul>
+
+<p>拿到一张可疑的虚化照片，按三问判断「光学还是算法」：</p>
+
+<ol>
+  <li><strong>按这台机的入瞳和距离，光学上可能虚成这样吗？</strong>用 c∞ = m·D 估：D≈2.8 mm 的 iPhone Air，半身背景不可能虚成奶油。</li>
+  <li><strong>虚化边界是否贴着轮廓出错？</strong>发丝、眼镜、玻璃、手持物边缘一旦出错，就是算法。</li>
+  <li><strong>改变背景距离或把主体移到画面边缘，虚化是否按光学规律变？</strong>更远更虚、边角光斑变猫眼是光学，不变就是算法。</li>
+</ol>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>手机人像模式照片里，发丝边缘围了一圈错误虚化，背景光斑大小也不随远近变化。这说明什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>深度图边界出错，虚化是算法合成的</b></li>
+      <li>镜头球差太重，收小光圈就能解决</li>
+      <li>对焦没有对准，重新对焦拍一张</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>发丝是深度估计的弱项，边缘被错误虚化；光斑不随背景距离变化，也违背 c 随 s 增大而变大的规律。两台机光圈不可调；对焦不准会表现为主体本身软，不是虚化边界出错。</p>
+  </details>
+</aside>
+
+<h2>六、把十讲串起来：现场五步</h2>
+
+<p>十讲到头，把知识串成现场五步：</p>
+
+<ol>
+  <li><strong>看距离选焦段：</strong>先定主体多大、背景留多少，再决定站位与 1×/2×（0002、0003、0008）。</li>
+  <li><strong>对焦到哪：</strong>把主体放在景深带的哪一段；近摄像距伸长、景深变薄（0003、0005、0008）。</li>
+  <li><strong>预测景深与虚化：</strong>用 c 与 c∞ = m·D 判断会不会虚、能虚多大；风光用超焦距（0005、0006、0007）。</li>
+  <li><strong>预判像差与算法：</strong>边缘像差重、N 大衍射重；固定光圈不能拧，避开逆光紫边、主体放中央；人像、夜景与锐化的穿帮提前防（0009、本讲）。</li>
+  <li><strong>拍后放大检查：</strong>100% 看对焦、边缘、紫边、直线、发丝与透明物边界、运动残影；穿帮就换 1× 走近、避开运动物体，或在 Pocket 4 上用 DNG。</li>
+</ol>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="l10-f3-title">
+    <title id="l10-f3-title">现场五步决策流程：从看距离选焦段到拍后放大检查，以及每步该回看的讲次</title>
+    <defs>
+      <marker id="l10-arrow-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="320" y="22" font-size="14" fill="currentColor" font-weight="bold" text-anchor="middle">现场五步：从站位到放大检查</text>
+
+    <rect x="30" y="44" width="580" height="44" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="46" y="61" font-size="13" fill="currentColor" font-weight="bold">1. 看距离选焦段：主体要多大、背景留多少 → 站位与 1×/2×</text>
+    <text x="46" y="79" font-size="12" fill="currentColor" fill-opacity="0.7">回看 0002 视角 · 0003 对焦 · 0008 近摄</text>
+    <line x1="320" y1="90" x2="320" y2="98" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-c)"></line>
+
+    <rect x="30" y="100" width="580" height="44" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="46" y="117" font-size="13" fill="currentColor" font-weight="bold">2. 对焦到哪：把主体放在景深带的哪一段</text>
+    <text x="46" y="135" font-size="12" fill="currentColor" fill-opacity="0.7">回看 0003 对焦 · 0005 景深 · 0008 近摄景深</text>
+    <line x1="320" y1="146" x2="320" y2="154" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-c)"></line>
+
+    <rect x="30" y="156" width="580" height="44" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="46" y="173" font-size="13" fill="currentColor" font-weight="bold">3. 预测景深与虚化：会不会虚、能虚多大</text>
+    <text x="46" y="191" font-size="12" fill="currentColor" fill-opacity="0.7">回看 0005 弥散圆 · 0006 超焦距 · 0007 背景虚化</text>
+    <line x1="320" y1="202" x2="320" y2="210" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-c)"></line>
+
+    <rect x="30" y="212" width="580" height="44" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="46" y="229" font-size="13" fill="currentColor" font-weight="bold">4. 预判像差与算法：紫边、边角、人像边界、夜景</text>
+    <text x="46" y="247" font-size="12" fill="currentColor" fill-opacity="0.7">回看 0009 像差与衍射 · 0010 本讲</text>
+    <line x1="320" y1="258" x2="320" y2="266" stroke="currentColor" stroke-width="1.5" marker-end="url(#l10-arrow-c)"></line>
+
+    <rect x="30" y="268" width="580" height="44" rx="8" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <text x="46" y="285" font-size="13" fill="currentColor" font-weight="bold">5. 拍后放大检查：对焦、边缘、彩边、直线、穿帮</text>
+    <text x="46" y="303" font-size="12" fill="currentColor" fill-opacity="0.7">回看 0009 判读表 · 速查 0003 现场速查</text>
+  </svg>
+  <figcaption><b>怎么读：</b>五个框从上到下就是一次拍摄的决策顺序，框下标了回看的讲次：前两步解决「拍多大、对到哪」，第三步算清「会虚成多大」，第四步预判光学与算法的毛病，第五步放大检查收尾。</figcaption>
+</figure>
+
+<aside class="lc-card">
+  <p><b>实拍对照：光学虚化与算法虚化（约 20 分钟）</b></p>
+  <ol>
+    <li><strong>同场景两台机（5 分钟）：</strong>找一处半身人像或静物，主体与背景隔两三米，两台机各拍 1×、2× 一张，构图一致。</li>
+    <li><strong>人像模式对照（5 分钟）：</strong>iPhone Air 开人像模式再拍一张，看发丝、眼镜或手持物边缘对不对，光斑是否随远近变化。</li>
+    <li><strong>夜景与运动（5 分钟）：</strong>弱光下拍一个走过的人，看多帧有无残影或涂抹；再拍静止物体，放大看锐化光晕。</li>
+    <li><strong>放大与三问（5 分钟）：</strong>照片放大到 100%，问三句：按入瞳光学上能不能虚成这样？边界有没有错？换背景距离虚化变不变？</li>
+  </ol>
+  <ul>
+    <li><strong>验收 1：</strong>能指出至少一处算法穿帮（发丝、眼镜、透明物边缘、运动残影、光晕或伪光斑），并说明理由。</li>
+    <li><strong>验收 2：</strong>能用 D≈2.8 mm 与 c∞ = m·D 说明 iPhone Air 的 1× 为何很难靠光学虚化背景。</li>
+    <li><strong>验收 3：</strong>能说出五步流程里自己最常漏掉的一步，以及下次怎么改。</li>
+  </ul>
+</aside>
+
+<p>十讲到此收束。公式、口径与两台机的账本都在三份速查里；下次拿起机器，先问「我在跟哪条光学规律打交道、这台机在用哪段算法补账」，再决定动脚、动焦段还是对焦。</p>
+
+<p>
+  上一讲：<a href="./0009-lens-imperfections-and-diffraction.html">第 0009 讲 · 真实镜头：像差、衍射与画质边界</a>
+</p>
+<p>
+  回看：<a href="./0001-how-a-lens-forms-an-image.html">0001 成像</a> ·
+  <a href="./0002-focal-length-and-angle-of-view.html">0002 焦距与视角</a> ·
+  <a href="./0003-focus-and-image-distance.html">0003 对焦与像距</a> ·
+  <a href="./0004-aperture-f-number-and-light.html">0004 光圈与 f 值</a> ·
+  <a href="./0005-depth-of-field-and-circle-of-confusion.html">0005 景深与弥散圆</a> ·
+  <a href="./0006-hyperfocal-distance-and-focus-strategy.html">0006 超焦距</a> ·
+  <a href="./0007-background-blur-and-bokeh.html">0007 背景虚化</a> ·
+  <a href="./0008-close-up-optics-and-macro.html">0008 近摄</a>
+</p>
+<p>
+  速查：<a href="../reference/0001-optics-formulas.html">公式与算例</a> ·
+  <a href="../reference/0002-glossary.html">术语表</a> ·
+  <a href="../reference/0003-field-cheatsheet.html">现场速查</a>
+</p>

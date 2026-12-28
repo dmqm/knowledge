@@ -1,0 +1,240 @@
+<!-- lc-lesson v1 -->
+<h1>景深：弥散圆与「清楚的范围」</h1>
+<p class="lc-lede">对焦只对准一个平面，清楚却是一段距离。判断标尺不是「有没有糊」，而是弥散圆有没有超过容许值。把这条标准写成公式，三因素、前后景深不对称和手机深景深都能算出来。</p>
+
+<h2>一、焦点只有一个平面，清楚是一段范围</h2>
+
+<p>薄透镜对焦在距离 <code>u</code> 的平面上：那个平面上的点恰好会聚在传感器上，成一个点。比它近或远的点，会聚位置在传感器前或后，到达传感器时已散开，摊成一个小圆盘，这就是<mark class="lc-pill">弥散圆</mark>。离对焦平面越远，圆盘越大。</p>
+
+<p>照片上并没有一条界线说「到这里清楚，再往后就糊」。正常观看距离与屏幕大小下，小到一定程度就分辨不出圆盘。摄影约定一个上限：<strong>容许弥散圆</strong> <code>c</code>，模糊圆直径不超过它就算「清楚」，经验取值是画幅对角线除以 1500。这是<strong>约定</strong>，不是物理常数：放大到 100% 看或大幅打印，标准都会变严。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">画幅</th><th scope="col">对角线</th><th scope="col">容许弥散圆 c ≈ 对角线 ÷ 1500</th><th scope="col">说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>全画幅</td><td>43.27 mm</td><td>约 0.029 mm</td><td>常作为比较基准</td></tr>
+    <tr><td>1 英寸（Pocket 4 一类）</td><td>约 15.9 mm</td><td>约 0.011 mm</td><td>Pocket 4 估算用</td></tr>
+    <tr><td>手机级小底（假设）</td><td>官方未列</td><td>约 0.004–0.005 mm（经验估算）</td><td>本讲算例统一取 0.004 mm</td></tr>
+  </tbody>
+</table>
+
+<p>为什么小底的容许值更小？因为照片最终要缩放到同样大小的屏幕或相纸：小传感器上的像放大更多倍，模糊圆也跟着放大，标准就得定得更严。后面解释「手机景深为什么深」时，这一步很关键。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="l05-f1-title">
+    <title id="l05-f1-title">对焦点上的像成点，离焦点的像在传感器上摊成直径 c 的弥散圆</title>
+    <text x="320" y="24" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">焦点上的点成像为点，离焦点的点摊成弥散圆</text>
+    <text x="40" y="50" font-size="12" fill="currentColor">实线：焦点上的点，会聚在传感器上</text>
+    <text x="40" y="68" font-size="12" fill="currentColor" fill-opacity="0.75">虚线：离焦点的点，提前会聚后再散开</text>
+    <line x1="40" y1="150" x2="610" y2="150" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="5 5"></line>
+    <ellipse cx="110" cy="150" rx="10" ry="70" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></ellipse>
+    <rect x="104" y="78" width="12" height="14" fill="currentColor" fill-opacity="0.4"></rect>
+    <rect x="104" y="208" width="12" height="14" fill="currentColor" fill-opacity="0.4"></rect>
+    <line x1="110" y1="92" x2="500" y2="150" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5"></line>
+    <line x1="110" y1="208" x2="500" y2="150" stroke="currentColor" stroke-opacity="0.75" stroke-width="1.5"></line>
+    <line x1="110" y1="92" x2="360" y2="150" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 4"></line>
+    <line x1="110" y1="208" x2="360" y2="150" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 4"></line>
+    <line x1="360" y1="150" x2="500" y2="117.5" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 4"></line>
+    <line x1="360" y1="150" x2="500" y2="182.5" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 4"></line>
+    <circle cx="360" cy="150" r="4" fill="currentColor"></circle>
+    <line x1="360" y1="70" x2="360" y2="236" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="4 4"></line>
+    <text x="360" y="254" font-size="12" fill="currentColor" text-anchor="middle">离焦点的会聚位置（在传感器前）</text>
+    <line x1="500" y1="40" x2="500" y2="262" stroke="currentColor" stroke-width="3"></line>
+    <ellipse cx="500" cy="150" rx="7" ry="32.5" fill="currentColor" fill-opacity="0.25" stroke="currentColor"></ellipse>
+    <line x1="524" y1="117.5" x2="524" y2="182.5" stroke="currentColor" stroke-width="1.5" marker-start="url(#l05-arrow)" marker-end="url(#l05-arrow)"></line>
+    <text x="536" y="146" font-size="13" fill="currentColor">弥散圆</text>
+    <text x="536" y="166" font-size="13" fill="currentColor">直径 c</text>
+    <text x="110" y="254" font-size="12" fill="currentColor" text-anchor="middle">镜头（开口即入瞳 D）</text>
+    <text x="500" y="284" font-size="12" fill="currentColor" text-anchor="middle">传感器</text>
+    <text x="320" y="312" font-size="12" fill="currentColor" text-anchor="middle">容许值：全画幅约 0.029 mm，1 英寸约 0.011 mm，手机级约 0.004–0.005 mm（约定）</text>
+    <defs>
+      <marker id="l05-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>两条实线从镜头开口两端射向传感器中心，正好会聚成一个点——那是焦点平面上的点。两条虚线是另一个更远的点：它本应在传感器前方会聚，穿过会聚位置后重新散开，到达传感器时摊成上下边之间的小圆盘，直径就是 c。c 小于容许值就仍算清楚，超过就开始「糊」。</figcaption>
+</figure>
+
+<h2>二、弥散圆公式：c = f²|s−u| / [N(u−f)s]</h2>
+
+<p>把上面的光路写成代数，就是：</p>
+
+<p><code>c = f² · |s − u| ÷ [N · (u − f) · s]</code></p>
+
+<p>其中 <code>f</code> 是实际焦距，<code>N</code> 是 f 值，<code>u</code> 是对焦距离，<code>s</code> 是该点离镜头的距离。<code>|s − u|</code> 是离焦平面的距离；<code>f²</code> 说明实际焦距翻倍、模糊约增四倍；分母的 <code>N</code> 说明孔越小模糊越小。</p>
+
+<p>当物体在无穷远（<code>s → ∞</code>）时，<code>c∞ = f² ÷ [N(u − f)]</code>。对焦处放大率 <code>m = f ÷ (u − f)</code>，所以 <code>c∞ = m · (f ÷ N) = m · D</code>：<strong>保持主体在画面里一样大（m 相同）时，无穷远背景的弥散圆只由入瞳直径 D 决定</strong>。这是 0007 的出发式；本讲只关心它是否超过容许值。</p>
+
+<p>代入数字验证。假设手机主摄 <code>f = 4.5 mm</code>、<code>N = 1.6</code>，对焦 <code>u = 0.5 m = 500 mm</code>，<code>u − f = 495.5 mm</code>。背景在 <code>s = 2 m = 2000 mm</code> 时：</p>
+
+<p><code>c = 4.5² × |2000 − 500| ÷ [1.6 × 495.5 × 2000] = 20.25 × 1500 ÷ 1 585 600 ≈ 0.019 mm</code>；<code>s = ∞</code> 时 <code>c∞ = 20.25 ÷ (1.6 × 495.5) ≈ 0.026 mm</code>。手机级容许值只有 0.004 mm 量级，两者分别是它的 4.8 倍与 6.4 倍，都远在清楚标准之外。</p>
+
+<p>换 Pocket 4 估算值：<code>f ≈ 7.35 mm</code>、<code>N = 2.0</code>、对焦 <code>u = 2 m</code>，<code>u − f = 1992.65 mm</code>，<code>c∞ = 54.02 ÷ 3985.3 ≈ 0.014 mm</code>。容许值 0.011 mm，0.014 mm 只略超（约 1.2 倍）；反推可知对焦 2 m 时背景要到约 10.6 m 之外才刚越过容许值。Pocket 4 比手机更容易分离背景，但也没有「把背景全糊掉」那么夸张。</p>
+
+<h2>三、超焦距与三因素：把公式变成范围</h2>
+
+<p>把 <code>s = ∞</code> 时的条件 <code>c∞ ≤ c</code> 反过来解 <code>u</code>：<code>f² ÷ [N(u − f)] ≤ c</code>，得到 <code>u ≥ f² ÷ (N·c) + f</code>。这个临界距离就是<mark class="lc-pill">超焦距</mark>：</p>
+
+<p><code>H ≈ f² ÷ (N·c) + f</code>（通常近似写成 <code>H ≈ f² ÷ (N·c)</code>）。</p>
+
+<p>对焦在 H 或更远时，无穷远仍在容许范围内；对焦在 H 上，清晰范围约从 <code>H/2</code> 到无穷远。对焦在有限距离 <code>u</code>（<code>u &lt; H</code>）时，近界与后界近似为 <code>Dn ≈ H·u ÷ (H + u)</code>、<code>Df ≈ H·u ÷ (H − u)</code>。相机标称对焦距离从传感器像平面量起，与物距 <code>u</code> 差一个 <code>v</code>，远距离可忽略，近摄不可忽略（见 0008）。</p>
+
+<p>三个变量的方向：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">因素</th><th scope="col">往哪边动</th><th scope="col">景深怎么变</th><th scope="col">条件与示例</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>光圈 N</td><td>N 越大（孔越小）</td><td>越深</td><td>H∝1/N；手机假设 f/1.6→f/4，H 由 3.2 m 缩到 1.3 m（示意，该机不可调）</td></tr>
+    <tr><td>实际焦距 f</td><td>同机位、同 N 下拉长</td><td>越浅</td><td>H∝f²；4.5→9 mm，H 由 3.2 m 增到 12.7 m</td></tr>
+    <tr><td>拍摄距离 u</td><td>离主体越近</td><td>越浅</td><td>清晰范围大致按 u² 缩小</td></tr>
+    <tr><td>画幅与构图</td><td>同视角同构图下小底</td><td>越深</td><td>小底 f 与 c 同时更小，H 缩短约一个折算系数量级</td></tr>
+  </tbody>
+</table>
+
+<p>最后一行常被说反，要分清前提：<strong>同一台相机、同一站位、同一个 N</strong>，拉长焦距，景深确实变浅；但<strong>跨画幅、固定视角与构图</strong>时，小底实际焦距更短、容许值也更小，焦距平方的缩小压过 c 的缩小，H 更近，景深反而更深。全画幅 26 mm f/1.6 的 H≈14.6 m，假设手机 4.5 mm f/1.6 只有 ≈3.2 m。</p>
+
+<h2>四、前景深与后景深：不对称，但不是铁律</h2>
+
+<p>清晰范围以焦点为界分成两半：<strong>前景深</strong> = <code>u − Dn</code>，<strong>后景深</strong> = <code>Df − u</code>。代入近似式得两者之比约 <code>(H − u) : (H + u)</code>：<strong>u 越接近 H，后景深越占绝对优势；u 相对 H 越小（如近摄），前后越接近对称</strong>。</p>
+
+<p>「前景三分之一、后景三分之二」只在 <code>u ≈ H/3</code> 时成立，不是定律。Pocket 4 对焦 2 m（H≈2.46 m），范围约 1.10–10.64 m，前 0.90 m、后 8.64 m，约 1 : 9.6；假设手机对焦 0.5 m（H≈3.17 m），范围约 0.43–0.59 m，前 0.068 m、后 0.094 m，约 1 : 1.4；全画幅 50 mm f/2 对焦 2 m（H≈43 m）则是 1.91–2.10 m，约 1 : 1.1。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 330" role="img" aria-labelledby="l05-f2-title">
+    <title id="l05-f2-title">两组算例的清晰范围数轴：后景深通常大于前景深，近摄趋于对称</title>
+    <text x="320" y="24" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">清晰范围以焦点为界：后景深通常大于前景深，近摄趋于对称</text>
+    <text x="40" y="58" font-size="12" fill="currentColor">Pocket 4 估算：f≈7.35 mm，N=2.0，c≈0.011 mm，对焦 2.0 m</text>
+    <rect x="91" y="72" width="445" height="22" rx="4" fill="currentColor" fill-opacity="0.16" stroke="currentColor"></rect>
+    <line x1="133" y1="64" x2="133" y2="102" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="86" y="116" font-size="12" fill="currentColor" text-anchor="end">1.10 m</text>
+    <text x="139" y="116" font-size="12" fill="currentColor">2.0 m（焦点）</text>
+    <text x="540" y="116" font-size="12" fill="currentColor">10.6 m</text>
+    <text x="40" y="140" font-size="12" fill="currentColor" fill-opacity="0.8">前景深 0.90 m ｜ 后景深 8.64 m ｜ 约 1 : 9.6</text>
+    <text x="40" y="178" font-size="12" fill="currentColor">手机主摄假设：f=4.5 mm，N=1.6，c=0.004 mm，对焦 0.50 m</text>
+    <rect x="111" y="192" width="363" height="22" rx="4" fill="currentColor" fill-opacity="0.16" stroke="currentColor"></rect>
+    <line x1="264" y1="184" x2="264" y2="222" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="107" y="236" font-size="12" fill="currentColor" text-anchor="end">0.43 m</text>
+    <text x="270" y="236" font-size="12" fill="currentColor">0.50 m（焦点）</text>
+    <text x="478" y="236" font-size="12" fill="currentColor">0.59 m</text>
+    <text x="40" y="260" font-size="12" fill="currentColor" fill-opacity="0.8">前景深 0.068 m ｜ 后景深 0.094 m ｜ 约 1 : 1.4（近摄趋于对称）</text>
+    <text x="320" y="292" font-size="12" fill="currentColor" text-anchor="middle">前景深 = u − Dn，后景深 = Df − u；比值约 (H−u) : (H+u)</text>
+    <text x="320" y="314" font-size="12" fill="currentColor" text-anchor="middle" fill-opacity="0.75">只有对焦在 H/3 附近时前后才接近 1 : 2，1/3–2/3 不是铁律</text>
+  </svg>
+  <figcaption><b>怎么读：</b>两条横条各按自己的比例尺画，竖线是焦点。上图 Pocket 4 对焦 2 m，焦点靠左，后景深拖到 10.6 m；下图手机对焦 0.5 m，两端到焦点距离接近。比较的是前后比例而非绝对长度：焦点越靠近 H，后景越占优势；对焦越近，前后越对称。</figcaption>
+</figure>
+
+<h2>五、手机景深为什么这么深；两台固定光圈机怎么换</h2>
+
+<p>把四组估算值并排：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">组合</th><th scope="col">实际焦距</th><th scope="col">f 值 N</th><th scope="col">容许弥散圆 c</th><th scope="col">超焦距 H</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>全画幅 50 mm f/2</td><td>50 mm</td><td>2</td><td>0.029 mm</td><td>≈43 m</td></tr>
+    <tr><td>全画幅 26 mm f/1.6</td><td>26 mm</td><td>1.6</td><td>0.029 mm</td><td>≈14.6 m</td></tr>
+    <tr><td>手机主摄（假设）</td><td>4.5 mm（假设）</td><td>1.6</td><td>0.004 mm</td><td>≈3.2 m</td></tr>
+    <tr><td>Pocket 4（估算）</td><td>7.35 mm（估算）</td><td>2.0</td><td>0.011 mm</td><td>≈2.5 m</td></tr>
+  </tbody>
+</table>
+
+<p>超焦距 <code>H ≈ f² ÷ (N·c)</code>。手机实际焦距只有几毫米，平方后缩得最狠；容许弥散圆虽也变小，只缩到约七分之一，抵不过 <code>f²</code> 缩小三十多倍。结果手机 H 只有 3 米左右，街上对焦 2–5 m 常常「哪儿都清楚」。Pocket 4 焦距约 7.35 mm、c 约 0.011 mm，H 约 2.5 m，也容易拍出大景深；但焦距与容许值都比手机大，1–2 m 对焦时远处背景会更早越过容许值，更容易做出背景分离。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="l05-f3-title">
+    <title id="l05-f3-title">四种组合的超焦距对比：全画幅 50 mm f/2 约 43 m，全画幅 26 mm 约 14.6 m，手机假设约 3.2 m，Pocket 4 约 2.5 m</title>
+    <text x="320" y="24" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">超焦距 H 对比：实际焦距越短、画幅越小，H 越近（估算）</text>
+    <text x="24" y="60" font-size="12" fill="currentColor">全画幅 50 mm，f/2，c=0.029 mm：H ≈ 43 m</text>
+    <rect x="24" y="68" width="518" height="22" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="24" y="112" font-size="12" fill="currentColor">全画幅 26 mm，f/1.6，c=0.029 mm：H ≈ 14.6 m</text>
+    <rect x="24" y="120" width="175" height="22" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="24" y="164" font-size="12" fill="currentColor">手机主摄假设：4.5 mm，f/1.6，c=0.004 mm：H ≈ 3.2 m</text>
+    <rect x="24" y="172" width="38" height="22" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="24" y="216" font-size="12" fill="currentColor">Pocket 4 估算：7.35 mm，f/2.0，c=0.011 mm：H ≈ 2.5 m</text>
+    <rect x="24" y="224" width="29" height="22" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="320" y="264" font-size="12" fill="currentColor" text-anchor="middle">H 越近，近处到无穷远越容易同时在清楚范围内——手机景深深的根源</text>
+    <text x="320" y="286" font-size="12" fill="currentColor" text-anchor="middle" fill-opacity="0.7">按 H ≈ f²/(N·c) + f 估算，f 与 c 为估算或假设</text>
+  </svg>
+  <figcaption><b>怎么读：</b>四条横条同一比例。全画幅 50 mm f/2 的 H 长达 43 m，想从前景到远山都清楚要专门安排焦点；26 mm 缩到 14.6 m；手机假设值只有 3.2 m，Pocket 4 约 2.5 m。横条越短，对焦在越近处就能把无穷远纳入清晰范围。</figcaption>
+</figure>
+
+<p>两台机都不能拧光圈，现场能动的只有位置和焦段：<strong>想让背景更虚</strong>，先让主体离背景更远，再靠近主体，必要时切 2×——2× 是裁切，实际焦距没变，但显示时模糊被放大，看起来景深更浅；<strong>想让前后都清楚</strong>，就退后、用 1×、把焦点放中景（0006 给具体位置）。iPhone Air 人像模式的虚化是算法另算的，0007 讲它如何冒充光学，0010 拆成像链路。</p>
+
+<figure class="lc-fig">
+  <picture>
+    <source type="image/webp" srcset="../assets/img/opt/fenton-still-life-fruit-640.webp 640w, ../assets/img/opt/fenton-still-life-fruit-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
+    <img src="../assets/img/opt/fenton-still-life-fruit.jpg" width="1280" height="1064" loading="lazy" decoding="async" alt="桌面静物：前景是白色流苏与葡萄、桃子，中间是菠萝和甜瓜，后方左侧有玻璃瓶、右后方是编织篮">
+  </picture>
+  <figcaption><b>怎么读：</b>Roger Fenton《水果与玻璃瓶静物》，1860 年（公有领域）。从前景的流苏与葡萄，到中间的菠萝、甜瓜，再到后排玻璃瓶与编织篮，桌面几层都清楚可读。它教一条原则：景深不是越浅越好，而是<strong>把要交代的前后层次都放进容许弥散圆里</strong>——焦点放中景、控制距离，没让最近或最远的物件提前越过标准。19 世纪器材与今天不同，这里不推断具体光圈或镜头。</figcaption>
+</figure>
+
+<aside class="lc-card">
+  <p><b>纸笔练习：算一次弥散圆与景深范围（约 15 分钟）</b></p>
+  <ol>
+    <li>按对角线 ÷ 1500 写出三档容许弥散圆（约 0.029、0.011、0.004–0.005 mm）。</li>
+    <li>手机假设 f=4.5 mm、N=1.6、u=0.5 m：算 s=2 m 与 s=∞ 的 c，与 0.004 mm 比较。</li>
+    <li>Pocket 4 估算 f≈7.35 mm、N=2.0、u=2 m：算 c∞ 并与 0.011 mm 比较；再算 H、Dn、Df。</li>
+    <li>用 (H−u):(H+u) 算 Pocket 4 对焦 2 m 的前后比，判断「1/3–2/3」是否成立。</li>
+  </ol>
+  <ul>
+    <li><b>验收 1：</b>c 约 0.019 mm 与 0.026 mm，均远超 0.004 mm。</li>
+    <li><b>验收 2：</b>c∞≈0.014 mm，H≈2.5 m，范围约 1.1–10.6 m。</li>
+    <li><b>验收 3：</b>前后比约 1 : 9.6，能说出「1/3–2/3」只在 u≈H/3 成立。</li>
+  </ul>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>「容许弥散圆 c ≈ 对角线 ÷ 1500」应该怎样理解？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>它是镜头能分辨的最小物理点，只由传感器像素决定</li>
+      <li>它是传感器允许的最大噪点，只由拍摄时的 ISO 决定</li>
+      <li><b>它是观看约定：常规观看下仍当作清楚的模糊圆上限，随画幅变小</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>容许弥散圆是「看起来够清楚」的约定，不是物理常数；它随画幅对角线缩小，也随观看尺寸与距离变化。像素与 ISO 都不决定它。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>手机假设 f=4.5 mm、N=1.6，对焦 0.5 m，背景在 2 m。弥散圆最接近哪个结果？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>约 0.019 mm，为容许值 0.004 mm 的 4.8 倍，已超出</b></li>
+      <li>约 0.004 mm，刚好落在容许弥散圆以内，仍然清楚</li>
+      <li>约 0.076 mm，为容许值 0.004 mm 的 19 倍，严重失焦</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>代入 c = f²|s−u| ÷ [N(u−f)s] 得 0.019 mm，超过 0.004 mm，说明 0.5 m 对焦时 2 m 处背景不再算清楚；若推到无穷远，c∞≈0.026 mm，超得更多。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>同样是 26 mm 等效视角、f/1.6，为什么手机主摄比全画幅景深深？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>因为手机光圈实际开到更大，进光量更多，所以景深更深</li>
+      <li><b>因为手机实际焦距与容许弥散圆都更小，H≈f²/(Nc) 大幅缩短</b></li>
+      <li>因为手机像素更高，把模糊一起裁掉，所以景深更深</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>按假设算例（实际焦距 4.5 mm、f/1.6、容许弥散圆 0.004 mm），H≈3.2 m；同为 26 mm 等效视角、f/1.6 的全画幅（f=26 mm、c≈0.029 mm），H≈14.6 m。小底把 H 压短，是因为实际焦距的平方缩得比容许弥散圆快得多（f 约缩 5.8 倍，平方约 33 倍；c 只缩约 7 倍）。f/1.6 是实际 f 值，进光密度与全画幅相同。</p>
+  </details>
+</aside>
+
+<p>下一讲把超焦距与清晰范围变成现场动作：对焦放哪儿、风景和街头怎么预对焦、什么时候反而要放弃超焦距直接对主体。</p>
+
+<p>
+  <a href="./0004-aperture-f-number-and-light.html">上一讲 · 光圈与 f 值</a> ·
+  <a href="./0006-hyperfocal-distance-and-focus-strategy.html">下一讲 · 超焦距与对焦决策</a> ·
+  速查：<a href="../reference/0001-optics-formulas.html">公式与算例</a> ·
+  <a href="../reference/0002-glossary.html">术语表</a> ·
+  <a href="../reference/0003-field-cheatsheet.html">现场速查</a>
+</p>
+
+<p>延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/depth-of-field.htm" target="_blank" rel="noopener">Cambridge in Colour：Depth of Field</a>；器材参数以 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a> 与 <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a> 为准。</p>

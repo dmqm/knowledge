@@ -1,0 +1,222 @@
+<!-- lc-lesson v1 -->
+<h1>光学公式速查与算例</h1>
+<p class="lc-lede">这门课的结论都从一条公式长出来：<code>1/f = 1/u + 1/v</code>。这一页把符号、单位、公式、算例和两台示例机的估算值压在一起，做题或现场拿不准时回来查。式子都按薄透镜、空气、近轴近似写；凡是标了「估算」「假设」的数字，都不是厂商实测值。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 660 324" role="img" aria-labelledby="rf1-map-title">
+    <title id="rf1-map-title">公式地图：成像公式分出对焦、视角与近摄，再由 f 值、入瞳、弥散圆连到景深和衍射</title>
+    <text x="330" y="24" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">公式地图：从成像公式到现场可调的量</text>
+    <rect x="220" y="40" width="220" height="44" rx="8" fill="currentColor" fill-opacity="0.10" stroke="currentColor" stroke-width="1.6"></rect>
+    <text x="330" y="68" font-size="15" font-weight="bold" fill="currentColor" text-anchor="middle">1/f = 1/u + 1/v</text>
+    <path d="M300 84 L125 120" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf1-arrow)"></path>
+    <path d="M330 84 L330 120" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf1-arrow)"></path>
+    <path d="M360 84 L535 120" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf1-arrow)"></path>
+    <rect x="15" y="124" width="200" height="52" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="115" y="146" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">对焦：v = u·f/(u−f)</text>
+    <text x="115" y="166" font-size="12" fill="currentColor" text-anchor="middle">物越近，像距越长，镜组向前</text>
+    <rect x="230" y="124" width="200" height="52" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="330" y="146" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">视角：θ = 2·arctan(d/2f)</text>
+    <text x="330" y="166" font-size="12" fill="currentColor" text-anchor="middle">u→∞ 时 v≈f，决定框住多大</text>
+    <rect x="445" y="124" width="200" height="52" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="545" y="146" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">近摄：Δv = m·f</text>
+    <text x="545" y="166" font-size="12" fill="currentColor" text-anchor="middle">m=1 时 u=v=2f，N_eff=2N</text>
+    <rect x="15" y="204" width="200" height="52" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="115" y="226" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">光圈：N = f / D</text>
+    <text x="115" y="246" font-size="12" fill="currentColor" text-anchor="middle">D 是入瞳直径</text>
+    <path d="M217 230 L227 230" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf1-arrow)"></path>
+    <rect x="230" y="204" width="200" height="52" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="330" y="226" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">虚化：c∞ = m · D</text>
+    <text x="330" y="246" font-size="12" fill="currentColor" text-anchor="middle">背景越远越接近 c∞</text>
+    <path d="M432 230 L442 230" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" marker-end="url(#rf1-arrow)"></path>
+    <rect x="445" y="204" width="200" height="52" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-width="1.3"></rect>
+    <text x="545" y="226" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">景深：H ≈ f²/(N·c)</text>
+    <text x="545" y="246" font-size="12" fill="currentColor" text-anchor="middle">Dn≈Hu/(H+u)</text>
+    <text x="330" y="288" font-size="12" fill="currentColor" text-anchor="middle">衍射：d ≈ 2.44·λ·N（λ=550 nm → d ≈ 1.34N μm）</text>
+    <text x="330" y="312" font-size="12" fill="currentColor" text-anchor="middle">近摄：Δv = m·f，N_eff = N(1+m)，进光损失 2·log2(1+m) 档</text>
+    <defs>
+      <marker id="rf1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>中间那条是总源头；第一排三个分支回答「对焦、视角、近摄」怎么由它推出来，第二排把 f 值接到入瞳、虚化与景深，最下面是近摄与衍射的补丁。先认出一条主线——对焦改 v、视角看 f、虚化看 D=m·D 里的入瞳——再往下查需要的算例与表。</figcaption>
+</figure>
+
+<h2>一、符号与单位约定</h2>
+<dl>
+  <dt>u（物距，object distance）</dt>
+  <dd>镜头（主平面）到被摄物的距离。薄透镜公式里的 u 从这里量起；相机标称的「对焦距离」通常从传感器像平面量起，与 u 差一个像距 v——远距离可忽略，近摄不可忽略。</dd>
+  <dt>v（像距，image distance）</dt>
+  <dd>镜头（主平面）到成像面（传感器）的距离。对焦就是改变 v：物越近，v 越长。</dd>
+  <dt>f（焦距，focal length）</dt>
+  <dd>平行于光轴的光经镜头后会聚点到主平面的距离。本页所有公式里的 f 都是<strong>实际焦距</strong>，不是等效焦距。</dd>
+  <dt>N（f 值）与 D（入瞳直径）</dt>
+  <dd><code>N = f / D</code>，无量纲；D 是光圈孔经镜头前组看到的直径，单位 mm。注意 N 用实际焦距算。</dd>
+  <dt>m（放大率，magnification）</dt>
+  <dd>像高 ÷ 物高，无量纲；<code>m = v / u = f / (u−f) = (v−f) / f</code>。写作 1:26 表示 m ≈ 0.038。</dd>
+  <dt>c（弥散圆直径）与 c 容许值</dt>
+  <dd>失焦物点在传感器上形成的模糊圆斑直径；「容许弥散圆」是约定多大还算清楚，经验值 <code>c ≈ 画幅对角线 / 1500</code>。</dd>
+  <dt>s、k、H、Dn、Df</dt>
+  <dd>s 是算弥散圆时点物到镜头的距离；k 是画幅系数；H 是超焦距；Dn、Df 是近似景深的前限与后限。</dd>
+</dl>
+<p><strong>单位：</strong>长度统一用毫米（mm）代入公式；手上的米先换算，5 m = 5000 mm，0.2 m = 200 mm。角度用度：<code>arctan</code> 的结果乘以 2 后再按计算器。m、N、k 无量纲。除特别注明，本页都是薄透镜、空气、近轴近似下的结果。</p>
+
+<h2>二、薄透镜成像与放大率</h2>
+<p>三个距离由一条公式锁在一起：</p>
+<p><code>1/f = 1/u + 1/v</code>　→　<code>v = u·f / (u − f)</code>　→　<code>m = v / u = f / (u − f)</code></p>
+<p>凸透镜成实像时，实物 u 大于 f；<code>u = 2f</code> 时 <code>v = 2f</code>、<code>m = 1</code>，也就是 1:1。把 f=50 mm 的镜头对到几个常见物距，像距与放大率如下表。</p>
+<table>
+  <thead>
+    <tr><th scope="col">物距 u</th><th scope="col">像距 v</th><th scope="col">放大率 m</th><th scope="col">10 cm 物体在传感器上的像高</th><th scope="col">像距比无穷远多出 Δv</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>∞</td><td>50.00 mm</td><td>趋近 0</td><td>趋近 0</td><td>0</td></tr>
+    <tr><td>5 m</td><td>50.51 mm</td><td>0.010（约 1:99）</td><td>约 1.0 mm</td><td>0.51 mm</td></tr>
+    <tr><td>1 m</td><td>52.63 mm</td><td>0.053（约 1:19）</td><td>约 5.3 mm</td><td>2.63 mm</td></tr>
+    <tr><td>0.5 m</td><td>55.56 mm</td><td>0.111（约 1:9）</td><td>约 11.1 mm</td><td>5.56 mm</td></tr>
+  </tbody>
+</table>
+<p>表里最该记住的是最后一列：从无穷远对到 1 m 只伸 2.63 mm，对到 0.5 m 合计 5.56 mm；越近，同样的物距变化换来的像距变化越大——这就是近摄时「差一点就对不上」的原因。</p>
+
+<h2>三、对焦与镜组行程</h2>
+<p>对焦不是「把镜头对准」，而是改变像距 v：物越近，v 越长，镜组要向前（远离传感器）移动 <code>Δv = v − f</code>。继续对上表的 f=50 mm：对到 0.25 m 时 v = 62.50 mm，Δv = 12.50 mm，m = 0.25（1:4）——只走了 12.5 mm 的行程，放大率就升到 1:4。</p>
+<p>镜组向前移动的行程有物理尽头，尽头对应的物距就是<strong>最近对焦距离</strong>：DJI Osmo Pocket 4 的焦点范围是 0.2 m 至无穷远；iPhone Air 官方未列最近对焦距离，只能现场实测。两台机都不能拧光圈，对焦时唯一在动的就是镜组。</p>
+<aside class="lc-note"><b>别混「对焦距离」与「物距」：</b>相机标称的对焦距离通常从传感器像平面量起，而 u 从镜头主平面量起，两者差一个 v。Pocket 4 在 0.2 m 处估算 v≈7.63 mm，按标称从像平面量起换算，真实 u 约 0.192 m，放大率只差几个百分点，量级不变——但做微距计算时要把这 7–8 mm 算进去。</aside>
+
+<h2>四、视角与等效焦距</h2>
+<p><code>θ = 2·arctan(d / 2f)</code>，其中 d 是传感器在<strong>同一方向</strong>上的尺寸：算对角线视角用对角线，算水平视角用水平边长。35 mm 全画幅对角线是 43.27 mm。</p>
+<table>
+  <thead>
+    <tr><th scope="col">全画幅等效焦距</th><th scope="col">对角线视角 θ</th><th scope="col">对应谁</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>20 mm</td><td>94.5°</td><td>Pocket 4 的 1×（等效 20 mm）</td></tr>
+    <tr><td>26 mm</td><td>79.5°</td><td>iPhone Air 的 1×（等效 26 mm）</td></tr>
+    <tr><td>40 mm</td><td>56.8°</td><td>Pocket 4 的 2×（无损变焦，约等效 40 mm）</td></tr>
+    <tr><td>50 mm</td><td>46.8°</td><td>全画幅 50 mm 标准镜头</td></tr>
+    <tr><td>52 mm</td><td>45.2°</td><td>iPhone Air 的 2×（1200 万像素裁切，等效 52 mm）</td></tr>
+  </tbody>
+</table>
+<p>不同画幅比较视角，先把焦距换算成全画幅口径：<code>f_eq = f × k</code>，<code>k = 43.27 / 传感器对角线</code>。</p>
+<ul>
+  <li><strong>1 英寸画幅：</strong>常见尺寸 13.2×8.8 mm，对角线 √(13.2²+8.8²) ≈ 15.9 mm，<code>k ≈ 43.27 / 15.9 ≈ 2.7×</code>。Pocket 4 等效 20 mm → 实际焦距 <code>f ≈ 20 / 2.7 ≈ 7.35 mm</code>（按 1 英寸画幅约 2.7× 折算的<strong>估算</strong>，官方未列）。</li>
+  <li><strong>iPhone Air：</strong>官方只给等效 26 mm 与 f/1.6，未列实际焦距与传感器尺寸，只能推出「实际焦距只有几毫米」。本页需要具体数字的算例一律写「<strong>假设</strong>主摄实际焦距 4.5 mm」，只用于演示算式，不代表 iPhone Air 的实测参数或传感器尺寸。</li>
+  <li><strong>2× 不是长焦镜头：</strong>iPhone Air 的 2× 是裁切，Pocket 4 的 2× 是无损变焦，都不改变实际焦距 f 与入瞳 D，只把取景范围收窄（详见<a href="../lessons/0002-focal-length-and-angle-of-view.html">第 2 讲 · 焦距与视角</a>）。</li>
+</ul>
+
+<h2>五、f 值、入瞳与进光</h2>
+<p><code>N = f / D</code>，用<strong>实际焦距</strong>算；反过来 <code>D = f / N</code>。同样 N 下，单位面积进光密度相同（曝光 ∝ 1/N²）；常用整档序列 1 / 1.4 / 2 / 2.8 / 4 / 5.6 / 8 / 11 / 16，每档进光差一倍。</p>
+<table>
+  <thead>
+    <tr><th scope="col">机型 / 镜头</th><th scope="col">实际焦距 f</th><th scope="col">f 值 N</th><th scope="col">入瞳直径 D = f/N</th><th scope="col">说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>DJI Osmo Pocket 4 单摄</td><td>≈7.35 mm（估算）</td><td>2.0</td><td>≈3.7 mm（估算）</td><td>按 1 英寸画幅约 2.7× 折算</td></tr>
+    <tr><td>手机主摄（算例假设）</td><td>4.5 mm（假设）</td><td>1.6</td><td>≈2.8 mm（假设）</td><td>iPhone Air 实际焦距官方未列，此处只作假设算例</td></tr>
+    <tr><td>全画幅 85 mm f/1.8</td><td>85 mm</td><td>1.8</td><td>≈47 mm</td><td>对照：真正的大入瞳来自长实际焦距</td></tr>
+  </tbody>
+</table>
+<p>三行对比：手机 f/1.6 的数字比 Pocket 4 的 f/2.0「小」，但它的入瞳只有约 2.8 mm，反而小于 Pocket 4 的约 3.7 mm；全画幅 85 mm f/1.8 的数字「大」，入瞳却有约 47 mm。所以「f 值小 = 背景虚」只在同一画幅、同一实际焦距的范围内成立；跨画幅比较虚化看 D，或者用等效光圈。</p>
+<p><strong>等效光圈：</strong><code>N_eq = N × k</code>，只用于比较<strong>同视角、同构图</strong>时的景深，不改变实际曝光。例：Pocket 4 的 k ≈ 2.7×，f/2.0 约等效全画幅 f/5.4 的景深（比较用）。两台示例机光圈都不可调——iPhone Air 固定 f/1.6，Pocket 4 固定 f/2.0——现场能调的是站位、1×/2×、对焦位置与背景距离。</p>
+
+<h2>六、弥散圆与容许弥散圆</h2>
+<p>点物在距离 s，镜头对焦在 u，它在传感器上的模糊圆直径为：</p>
+<p><code>c = f² · |s − u| / [ N · (u − f) · s ]</code></p>
+<p>背景在无穷远（s → ∞）时只剩：</p>
+<p><code>c∞ = f² / [ N · (u − f) ] = m · (f / N) = m · D</code></p>
+<p>结论有两条，值得抄下来：<strong>保持主体在画面里同样大（m 相同）时，背景虚化程度由入瞳直径 D 决定</strong>；<strong>背景离主体越远（s 越大），弥散圆越接近 c∞</strong>。s 有限时，用完整公式或按 c∞ 打个折扣估算。</p>
+<table>
+  <thead>
+    <tr><th scope="col">算例（均为估算 / 假设）</th><th scope="col">条件</th><th scope="col">弥散圆 c</th><th scope="col">与容许弥散圆比</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>手机主摄，背景 2 m</td><td>f=4.5 mm、N=1.6、u=0.5 m、s=2 m</td><td>≈0.019 mm</td><td>约 4–5 倍（容许 0.004–0.005）</td></tr>
+    <tr><td>手机主摄，背景无穷远</td><td>同上，s=∞（c∞ = m·D）</td><td>≈0.026 mm</td><td>约 5–7 倍</td></tr>
+    <tr><td>Pocket 4，背景无穷远</td><td>f≈7.35 mm、N=2.0、u=2 m</td><td>≈0.014 mm</td><td>约 1.2–1.3 倍（容许 0.011）</td></tr>
+  </tbody>
+</table>
+<p>手机假设那行，凭 c∞=m·D 心算即可复核：m = 4.5 / (500−4.5) ≈ 0.0091，D ≈ 2.8 mm，相乘 ≈ 0.026 mm。Pocket 4 那行：m ≈ 7.35 / (2000−7.35) ≈ 0.0037，D ≈ 3.7 mm，相乘 ≈ 0.014 mm。</p>
+<p><strong>容许弥散圆</strong>是约定，不是物理常数。常用经验值 <code>c ≈ 画幅对角线 / 1500</code>：</p>
+<table>
+  <thead>
+    <tr><th scope="col">画幅</th><th scope="col">对角线</th><th scope="col">容许弥散圆 c ≈ 对角线/1500</th><th scope="col">性质</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>全画幅（35 mm）</td><td>43.27 mm</td><td>≈0.029 mm</td><td>常用约定</td></tr>
+    <tr><td>1 英寸</td><td>≈15.9 mm</td><td>≈0.011 mm</td><td>常用约定</td></tr>
+    <tr><td>手机级小底</td><td>比 1 英寸更小（手机主摄常见量级）</td><td>≈0.004–0.005 mm</td><td>经验值，随画幅与用途变</td></tr>
+  </tbody>
+</table>
+<p>延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/depth-of-field.htm" target="_blank" rel="noopener">Cambridge in Colour：景深与弥散圆</a>。</p>
+
+<h2>七、超焦距与景深近似</h2>
+<p><code>H ≈ f² / (N·c) + f ≈ f² / (N·c)</code>。对焦在 H 时，清晰范围约为 <code>H/2 → ∞</code>。对焦在 u（u 比 H 近）时，景深前限与后限的近似式为：</p>
+<p><code>Dn ≈ H·u / (H + u)</code>　　<code>Df ≈ H·u / (H − u)</code></p>
+<table>
+  <thead>
+    <tr><th scope="col">机身与参数（估算 / 示例）</th><th scope="col">超焦距 H</th><th scope="col">对焦在 H 时的清晰范围</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Pocket 4：f≈7.35 mm、N=2.0、c≈0.011 mm</td><td>≈2.5 m（算得 2.46 m）</td><td>约 1.25 m 到 ∞</td></tr>
+    <tr><td>手机主摄（假设）：f=4.5 mm、N=1.6、c=0.004 mm</td><td>≈3.2 m（算得 3.17 m）</td><td>约 1.6 m 到 ∞</td></tr>
+    <tr><td>全画幅 50 mm f/2、c=0.029 mm</td><td>≈43 m（算得 43.15 m）</td><td>约 21.5 m 到 ∞</td></tr>
+  </tbody>
+</table>
+<p>把 H 用进景深限：Pocket 4（H≈2.46 m）对焦在 1 m，<code>Dn ≈ 2.46×1/(2.46+1) ≈ 0.71 m</code>、<code>Df ≈ 2.46×1/(2.46−1) ≈ 1.69 m</code>，清晰范围约 0.71–1.69 m——离得越近，清晰段越薄，而且前景深总比后景深短。注意这些近似式假定 u 比 H 近；u 等于或大于 H 时，后限直接到无穷远。</p>
+<p>三因素不要记反：N 越大（孔越小）景深越深；<strong>同构图（主体同样大）下</strong>，实际焦距更长或画幅更大，景深更浅，短焦小底景深更深；u 越近景深越浅。离开「同构图」这个前提，单说「焦距越长景深越浅」是错的。</p>
+
+<h2>八、近摄：像距伸长、有效光圈与进光损失</h2>
+<p>近摄时像距明显伸长：<code>Δv = v − f = m · f</code>。有效光圈按对称镜头近似为 <code>N_eff = N · (1 + m)</code>，进光损失为 <code>2 · log2(1 + m)</code> 档；m = 1（1:1）时 u = v = 2f，N_eff = 2N，少 2 档。</p>
+<table>
+  <thead>
+    <tr><th scope="col">放大率 m</th><th scope="col">物距 u</th><th scope="col">像距 v</th><th scope="col">像距伸长 Δv</th><th scope="col">有效光圈 N_eff</th><th scope="col">进光损失</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1:10（0.1）</td><td>11f</td><td>1.1f</td><td>0.1f</td><td>1.1N</td><td>约 0.28 档</td></tr>
+    <tr><td>1:4（0.25）</td><td>5f</td><td>1.25f</td><td>0.25f</td><td>1.25N</td><td>约 0.64 档</td></tr>
+    <tr><td>1:2（0.5）</td><td>3f</td><td>1.5f</td><td>0.5f</td><td>1.5N</td><td>约 1.17 档</td></tr>
+    <tr><td>1:1（1）</td><td>2f</td><td>2f</td><td>1f</td><td>2N</td><td>2 档</td></tr>
+  </tbody>
+</table>
+<p><strong>Pocket 4 在 u=0.2 m 的估算：</strong>按 f≈7.35 mm，<code>v = 200×7.35 / (200−7.35) ≈ 7.63 mm</code>，<code>m = v/u ≈ 0.038</code>（约 1:26），<code>Δv ≈ 0.28 mm</code>，N_eff≈2.08（约损失 0.11 档，可忽略）。这三项都只是量级说明：镜头内对焦会改变有效焦距，实际数值会偏。0.2 m 属近摄，不是 1:1 微距。</p>
+<p>延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/macro-extension-tubes-closeup.htm" target="_blank" rel="noopener">Cambridge in Colour：近摄与接写环</a>。</p>
+
+<h2>九、衍射：艾里斑</h2>
+<p>光圈越小，光绕过孔边缘的衍射越明显，一个点物被摊成直径 <code>d ≈ 2.44·λ·N</code> 的艾里斑。取 λ = 550 nm，得到 <code>d ≈ 1.34·N μm</code>。</p>
+<table>
+  <thead>
+    <tr><th scope="col">f 值 N</th><th scope="col">艾里斑直径 d（λ=550 nm）</th><th scope="col">备注</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>f/1.6</td><td>≈2.1 μm</td><td>iPhone Air 的固定光圈（假设周期内不靠收光圈）</td></tr>
+    <tr><td>f/2</td><td>≈2.7 μm</td><td>Pocket 4 的固定光圈 f/2.0</td></tr>
+    <tr><td>f/2.8</td><td>≈3.8 μm</td><td>两台机都不可调</td></tr>
+    <tr><td>f/4</td><td>≈5.4 μm</td><td>—</td></tr>
+    <tr><td>f/5.6</td><td>≈7.5 μm</td><td>—</td></tr>
+    <tr><td>f/8</td><td>≈10.7 μm</td><td>全画幅常说的「最佳光圈」附近</td></tr>
+    <tr><td>f/11</td><td>≈14.7 μm</td><td>全画幅开始能察觉衍射</td></tr>
+    <tr><td>f/16</td><td>≈21.5 μm</td><td>与全画幅容许弥散圆 29 μm 同量级，锐度明显下降</td></tr>
+  </tbody>
+</table>
+<p>判断标准：把 d 与容许弥散圆（以及像素尺寸）比较。全画幅 c≈29 μm，f/16 的 21.5 μm 已接近它，画面会整体发软；两台示例机固定在 f/1.6–f/2.0，艾里斑只有 2–3 μm，衍射不主导，它们的软更多来自对焦、手抖、镜头像差与算法降噪。延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm" target="_blank" rel="noopener">Cambridge in Colour：衍射</a>。</p>
+
+<h2>十、拿到场景怎么估：6 步流程</h2>
+<ol>
+  <li><strong>写参数：</strong>定下实际焦距 f、光圈 f 值 N、容许弥散圆 c。两台机先换算：Pocket 4 估算 f≈7.35 mm、N=2.0、c≈0.011 mm；手机假设 f=4.5 mm、N=1.6、c=0.004–0.005 mm。</li>
+  <li><strong>算 D 与 m：</strong><code>D = f/N</code> 看入瞳；<code>m = f/(u−f)</code> 看主体在传感器上多大。u 接近最近对焦距离（Pocket 4 是 0.2 m）时加算 <code>Δv = m·f</code> 与 <code>N_eff = N(1+m)</code>。</li>
+  <li><strong>算虚化：</strong>背景在无穷远用 <code>c∞ = m·D</code>；背景在有限距离 s 用完整公式 <code>c = f²|s−u|/[N(u−f)s]</code>。再和容许 c 比：不到 1 倍基本算清楚，几倍才是明显虚化。</li>
+  <li><strong>算景深：</strong>先算 <code>H ≈ f²/(N·c)</code>，再用 <code>Dn ≈ H·u/(H+u)</code>、<code>Df ≈ H·u/(H−u)</code>。对焦到主体、中景还是 H 附近，由这一步决定。</li>
+  <li><strong>算衍射：</strong><code>d ≈ 1.34·N μm</code>，与容许 c 或像素尺寸比。两台机固定光圈，这一步多数只是核对；换全画幅镜头时才用来决定要不要收小。</li>
+  <li><strong>落成动作：</strong>不能拧光圈，就只动四样——站位距离 u、1×/2× 的等效焦段、对焦点位置、主体到背景的距离 s。近摄前先确认没超过最近对焦距离（Pocket 4 0.2 m；iPhone Air 官方未列、现场实测）。</li>
+</ol>
+<aside class="lc-card">
+  <p><b>走一遍例子：Pocket 4 拍半身，人离 1.5 m、背景在 20 m 外（估算）。</b></p>
+  <ul>
+    <li>参数：f≈7.35 mm、N=2.0、c≈0.011 mm；D≈3.7 mm。</li>
+    <li>m = 7.35/(1500−7.35) ≈ 0.0049；c∞ = m·D ≈ 0.018 mm，约为容许 c 的 1.6 倍；背景在 20 m 处用完整公式算 ≈0.017 mm，已接近 c∞——背景会明显化开。</li>
+    <li>H≈2.5 m；对焦 1.5 m 时 Dn ≈ 2.46×1.5/(2.46+1.5) ≈ 0.93 m，Df ≈ 2.46×1.5/(2.46−1.5) ≈ 3.84 m：清晰范围约 0.93–3.8 m，主体（1.5 m）落在里面。</li>
+    <li>衍射 d≈2.7 μm，不主导。动作：对焦眼睛、让人背后留 3 m 以上、不需要退远切 2×。</li>
+  </ul>
+</aside>
+
+<p>推导展开回看讲义：<a href="../lessons/0001-how-a-lens-forms-an-image.html">0001 薄透镜成像</a>、<a href="../lessons/0002-focal-length-and-angle-of-view.html">0002 焦距与视角</a>、<a href="../lessons/0003-focus-and-image-distance.html">0003 对焦与像距</a>、<a href="../lessons/0004-aperture-f-number-and-light.html">0004 光圈与 f 值</a>、<a href="../lessons/0005-depth-of-field-and-circle-of-confusion.html">0005 景深与弥散圆</a>、<a href="../lessons/0006-hyperfocal-distance-and-focus-strategy.html">0006 超焦距与对焦策略</a>、<a href="../lessons/0007-background-blur-and-bokeh.html">0007 背景虚化与散景</a>、<a href="../lessons/0008-close-up-optics-and-macro.html">0008 近摄光学</a>、<a href="../lessons/0009-lens-imperfections-and-diffraction.html">0009 镜头缺陷与衍射</a>、<a href="../lessons/0010-computational-photography-and-two-cameras.html">0010 计算摄影与两台相机</a>。另两份速查：<a href="0002-glossary.html">摄影原理词汇表</a>、<a href="0003-field-cheatsheet.html">现场速查：两台机与排障</a>。器材数字以官方为准：<a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a>、<a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a>。</p>

@@ -1,0 +1,245 @@
+<!-- lc-lesson v1 -->
+<h1>对焦：把像面搬到传感器上</h1>
+<p class="lc-lede">相机对焦时，焦距并没有变，变的是镜头到传感器的距离。这一讲把这句结论算成毫米级的行程，弄清最近对焦距离从哪来，再看自动对焦凭什么知道「合上了」，以及为什么对焦框亮了画面却未必清楚。</p>
+
+<h2>一、对焦动的是像距，不是焦距</h2>
+
+<p>上一讲把视角算清楚了，这一讲回到<a href="./0001-how-a-lens-forms-an-image.html">第 1 讲</a>那条公式。<code>1/f = 1/u + 1/v</code> 里，f 是镜头的固定属性；物体一近，u 变小，v 就必须变大。可传感器固定在机身里动不了。于是唯一的办法是<strong>移动镜组</strong>：物越近，镜组越要向前（远离传感器、靠近物体）走，把透镜到传感器的距离撑到新的 v。</p>
+
+<p>这就是<mark class="lc-pill">对焦</mark>的全部动作：不是改变焦距，而是改变像距。它和变焦是两件不同的事——变焦改变 f、改变视角；对焦改变 v、只决定哪一层平面落在传感器上。对一台镜头不可换、焦距固定的机器来说，对焦更是唯一能动 v 的手段。下面用 f = 50 mm 的镜头把三个位置摆出来：</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l03-f1-title">
+    <title id="l03-f1-title">对焦无穷远、1 米、0.5 米时镜组在镜筒里的三个位置，越近镜组越远离传感器</title>
+    <defs>
+      <marker id="l03-f1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="14" y="32" text-anchor="start" fill="currentColor" font-size="12">① 对焦无穷远：u = ∞，v = f = 50.00 mm，镜组最靠后</text>
+    <rect x="230" y="44" width="380" height="72" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <circle cx="50" cy="80" r="5" fill="currentColor"></circle>
+    <line x1="55" y1="80" x2="390" y2="61" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="55" y1="80" x2="390" y2="99" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="390" y1="61" x2="580" y2="80" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="390" y1="99" x2="580" y2="80" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <rect x="386" y="59" width="8" height="42" rx="2" fill="currentColor" fill-opacity="0.35" stroke="currentColor"></rect>
+    <line x1="580" y1="46" x2="580" y2="114" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="580" y="32" text-anchor="middle" fill="currentColor" font-size="12">传感器</text>
+    <line x1="394" y1="107" x2="574" y2="107" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="394" y1="103" x2="394" y2="111" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="574" y1="103" x2="574" y2="111" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="574" y="102" text-anchor="end" fill="currentColor" font-size="12">v = 50.00 mm</text>
+    <text x="14" y="144" text-anchor="start" fill="currentColor" font-size="12">② 对焦 1 m：v = 52.63 mm，镜组向前 2.63 mm</text>
+    <rect x="230" y="156" width="380" height="72" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <circle cx="50" cy="192" r="5" fill="currentColor"></circle>
+    <line x1="55" y1="192" x2="368" y2="173" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="55" y1="192" x2="368" y2="211" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="368" y1="173" x2="580" y2="192" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="368" y1="211" x2="580" y2="192" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <rect x="364" y="171" width="8" height="42" rx="2" fill="currentColor" fill-opacity="0.35" stroke="currentColor"></rect>
+    <line x1="580" y1="158" x2="580" y2="226" stroke="currentColor" stroke-width="2.5"></line>
+    <line x1="372" y1="219" x2="574" y2="219" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="372" y1="215" x2="372" y2="223" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="574" y1="215" x2="574" y2="223" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="574" y="214" text-anchor="end" fill="currentColor" font-size="12">v = 52.63 mm</text>
+    <text x="14" y="256" text-anchor="start" fill="currentColor" font-size="12">③ 对焦 0.5 m：v = 55.56 mm，镜组向前 5.56 mm</text>
+    <rect x="230" y="268" width="380" height="72" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.5"></rect>
+    <circle cx="50" cy="304" r="5" fill="currentColor"></circle>
+    <line x1="55" y1="304" x2="338" y2="285" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="55" y1="304" x2="338" y2="323" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="338" y1="285" x2="580" y2="304" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <line x1="338" y1="323" x2="580" y2="304" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.8"></line>
+    <rect x="334" y="283" width="8" height="42" rx="2" fill="currentColor" fill-opacity="0.35" stroke="currentColor"></rect>
+    <line x1="580" y1="270" x2="580" y2="338" stroke="currentColor" stroke-width="2.5"></line>
+    <line x1="342" y1="331" x2="574" y2="331" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="342" y1="327" x2="342" y2="335" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="574" y1="327" x2="574" y2="335" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="574" y="326" text-anchor="end" fill="currentColor" font-size="12">v = 55.56 mm</text>
+    <text x="320" y="354" text-anchor="middle" fill="currentColor" font-size="12">以 f = 50 mm 为例；实际位移只有几毫米，图中镜组位置已放大</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三行是同一支 50 mm 镜头的三个对焦位置。右侧竖线是固定不动的传感器，中间小方块是镜组，光线在轴上重新会聚到传感器。物越近，像距 v 越长，镜组越往左（远离传感器、靠近物体）走：∞ 到 1 m 走 2.63 mm，再到 0.5 m 再走 2.93 mm。<b>传感器没动，动的是镜组。</b></figcaption>
+</figure>
+
+<h2>二、镜组行程、最近对焦距离与标称对焦距离</h2>
+
+<p>把行程算成表，规律一目了然。仍是 f = 50 mm，像距 v = u·f / (u − f)，行程 Δv = v − f：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">物距 u</th><th scope="col">像距 v</th><th scope="col">镜组行程 Δv</th><th scope="col">放大率 m</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>无穷远</td><td>50.00 mm</td><td>0</td><td>≈ 0</td></tr>
+    <tr><td>5 m</td><td>50.51 mm</td><td>0.51 mm</td><td>0.010</td></tr>
+    <tr><td>1 m</td><td>52.63 mm</td><td>2.63 mm</td><td>0.053</td></tr>
+    <tr><td>0.5 m</td><td>55.56 mm</td><td>5.56 mm</td><td>0.111</td></tr>
+    <tr><td>0.2 m</td><td>66.67 mm</td><td>16.67 mm</td><td>0.333</td></tr>
+    <tr><td>0.1 m（2f）</td><td>100.00 mm</td><td>50.00 mm</td><td>1.00</td></tr>
+  </tbody>
+</table>
+
+<p>物距从无穷远收到 1 m，只花 2.63 mm 行程；从 0.5 m 收到 0.2 m，却要再花 11.11 mm；走到 2f 直接要 50 mm。镜筒长度有限——<strong>镜组走到行程尽头、再也无法增大 v 时对应的物距，就是最近对焦距离</strong>。不是相机不想对焦更近的东西，而是几何上无路可走：越过这条线，像会落在传感器后面，传感器上只剩一团光斑，怎么点屏幕都没用。</p>
+
+<p>两台机把这条线画在不同位置。<strong>Osmo Pocket 4</strong> 官方规格写得很明确：焦点范围 0.2 m 至无穷远，官方常见问题也答「最近对焦距离 20 厘米」。把 1 英寸画幅按约 2.7× 折算的实际焦距约 7.35 mm（估算）代进公式，u = 0.2 m 时 v ≈ 7.63 mm，行程只有约 0.28 mm（估算；实际镜头内对焦会改变有效焦距，只作量级参考）。<strong>iPhone Air</strong> 官方未公布最近对焦距离与实际焦距，只能现场实测：沿用<a href="../../photography/lessons/0019-close-up-and-small-objects.html">摄影第 19 讲</a>的办法，慢慢往前推，盯住主体边缘，从「变大且清楚」变成「变大但发毛」时停住，再退 5 cm 留余量。若假设实际焦距是 4.5 mm，u = 0.2 m 时行程只有约 0.10 mm（假设算例）——几毫米厚的机身因此塞得下对焦机构，最近对焦距离更多取决于设计取舍。</p>
+
+<p>还有一处容易混的口径：<strong>相机标称的「对焦距离」通常从传感器像平面量起，而不是从镜头量起</strong>，它与物距 u 差一个 v（近似差一个 f）。远距离时 7 mm 可忽略；20–30 cm 的近摄会占百分之几；再近到微距就不能不算。镜头前端到主体的距离叫<mark class="lc-pill">工作距离</mark>，比标称对焦距离更短，还要留出手抖与对焦犹豫的余量。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 240" role="img" aria-labelledby="l03-f2-title">
+    <title id="l03-f2-title">物距从镜头量起，像距从镜头到传感器，标称对焦距离从传感器像平面量到主体</title>
+    <defs>
+      <marker id="l03-f2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <line x1="55" y1="96" x2="55" y2="144" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="55" y="86" text-anchor="middle" fill="currentColor" font-size="12">主体</text>
+    <path d="M300 70 Q316 120 300 170 Q284 120 300 70 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"></path>
+    <text x="300" y="62" text-anchor="middle" fill="currentColor" font-size="12">镜头主平面</text>
+    <line x1="500" y1="58" x2="500" y2="180" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="548" y="54" text-anchor="start" fill="currentColor" font-size="12">传感器像平面</text>
+    <line x1="70" y1="112" x2="298" y2="112" stroke="currentColor" stroke-opacity="0.7" marker-end="url(#l03-f2-arrow)"></line>
+    <line x1="302" y1="112" x2="498" y2="112" stroke="currentColor" stroke-opacity="0.7" marker-end="url(#l03-f2-arrow)"></line>
+    <line x1="72" y1="106" x2="72" y2="118" stroke="currentColor" stroke-opacity="0.7"></line>
+    <line x1="302" y1="106" x2="302" y2="118" stroke="currentColor" stroke-opacity="0.7"></line>
+    <line x1="498" y1="106" x2="498" y2="118" stroke="currentColor" stroke-opacity="0.7"></line>
+    <text x="185" y="102" text-anchor="middle" fill="currentColor" font-size="12">u 物距（镜头量起）</text>
+    <text x="400" y="102" text-anchor="middle" fill="currentColor" font-size="12">v 像距</text>
+    <line x1="70" y1="190" x2="498" y2="190" stroke="currentColor" stroke-opacity="0.7" marker-end="url(#l03-f2-arrow)"></line>
+    <line x1="72" y1="184" x2="72" y2="196" stroke="currentColor" stroke-opacity="0.7"></line>
+    <text x="285" y="214" text-anchor="middle" fill="currentColor" font-size="12">标称对焦距离 ≈ v + u（从传感器量起）</text>
+  </svg>
+  <figcaption><b>怎么读：</b>一条光路，三种量法。u 是镜头主平面到主体的距离，v 是镜头到传感器的距离；相机参数里的「对焦距离 0.2 m」是从最右边的传感器像平面量到主体，因此比 u 多出一个 v。镜头前端到主体的工作距离还要更短，是你实际操作时真正要留余量的那一段。</figcaption>
+</figure>
+
+<h2>三、自动对焦怎么知道「合上了」</h2>
+
+<p>人眼靠看，相机靠测。自动对焦要回答两个问题：往哪边调、调多少。常见路线有三类。</p>
+
+<dl>
+  <dt>反差对焦</dt>
+  <dd>直接读传感器上对焦区域的<strong>对比度</strong>，前后移动镜组找对比度最高的位置。物体边缘合焦时最锐、对比度最高；偏离合焦就越糊、对比度越低。它一开始不知道峰值在左边还是右边，只能试探着走，发现对比度下降再掉头——这就是暗光或低反差时镜头「拉风箱」的原因。优点是直接量成像结果，合焦判断可靠。</dd>
+  <dt>相位对焦</dt>
+  <dd>用成对像素（或专用像素）分别从镜头出瞳的左右两半接收同一物点的光，得到两路信号。合焦时两路对齐；前焦或后焦时两路横向错开，<strong>错开的方向</strong>说明往哪边调，<strong>错开的大小</strong>说明调多少，常能一步到位。</dd>
+  <dt>全像素双核类相位检测</dt>
+  <dd>把每个像素拆成两个能独立感光的部分，让整块传感器参与相位检测。按 Apple 的说法，iPhone Air 配备 100% Focus Pixels，属于这一思路；这类全像素双核相位对焦的通用原理与上面相同，只是参与测距的像素更多、覆盖更广。Apple 未公开算法细节，这里不替它编造。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l03-f3-title">
+    <title id="l03-f3-title">相位对焦示意：前焦与后焦时两路像素信号横向错开，合焦时对齐</title>
+    <text x="112" y="30" text-anchor="middle" fill="currentColor" font-size="12">前焦：会聚在传感器之前</text>
+    <text x="320" y="30" text-anchor="middle" fill="currentColor" font-size="12">合焦：两路信号对齐</text>
+    <text x="528" y="30" text-anchor="middle" fill="currentColor" font-size="12">后焦：会聚在传感器之后</text>
+    <rect x="24" y="52" width="176" height="100" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <rect x="232" y="52" width="176" height="100" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <rect x="440" y="52" width="176" height="100" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.35"></rect>
+    <path d="M46 140 L72 140 L86 76 L102 140 L132 140 L146 96 L160 140 L178 140" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+    <path d="M60 140 L86 140 L100 76 L116 140 L146 140 L160 96 L174 140 L192 140" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"></path>
+    <path d="M254 140 L280 140 L294 76 L310 140 L340 140 L354 96 L368 140 L386 140" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+    <path d="M254 140 L280 140 L294 76 L310 140 L340 140 L354 96 L368 140 L386 140" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"></path>
+    <path d="M462 140 L488 140 L502 76 L518 140 L548 140 L562 96 L576 140 L594 140" fill="none" stroke="currentColor" stroke-width="1.8"></path>
+    <path d="M448 140 L474 140 L488 76 L504 140 L534 140 L548 96 L562 140 L580 140" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"></path>
+    <text x="112" y="176" text-anchor="middle" fill="currentColor" font-size="12">错开，方向指向一侧</text>
+    <text x="320" y="176" text-anchor="middle" fill="currentColor" font-size="12">完全重合，相位差为零</text>
+    <text x="528" y="176" text-anchor="middle" fill="currentColor" font-size="12">错开，方向与左图相反</text>
+    <line x1="116" y1="206" x2="156" y2="206" stroke="currentColor" stroke-width="1.8"></line>
+    <text x="164" y="210" text-anchor="start" fill="currentColor" font-size="12">实线：一路像素信号</text>
+    <line x1="356" y1="206" x2="396" y2="206" stroke="currentColor" stroke-width="1.8" stroke-dasharray="6 4"></line>
+    <text x="404" y="210" text-anchor="start" fill="currentColor" font-size="12">虚线：另一路像素信号</text>
+    <text x="320" y="248" text-anchor="middle" fill="currentColor" font-size="12">成对像素从镜头左右两侧接光，同一物点分成两路信号</text>
+    <text x="320" y="278" text-anchor="middle" fill="currentColor" font-size="12">合焦时重合；前焦、后焦时错开且方向相反</text>
+    <text x="320" y="308" text-anchor="middle" fill="currentColor" font-size="12">错位方向定方向，错位大小定距离，因此能一步到位</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三格是同一组对焦点的两路信号（实线与虚线）。左格前焦：像会聚在传感器之前，两路信号横向错开；中格合焦：两条曲线重合，相位差为零；右格后焦：像会聚在传感器之后，错开方向与左格相反。机身只要读出「往哪边错、错了多少」，就能直接命令镜组一次走到位——这是相位对焦比反差对焦快的根本原因。</figcaption>
+</figure>
+
+<p>两类方法也常配合：相位先一步算出方向与距离，再由反差或相位微调到对比度峰值，具体切换由厂商决定。你只需记住：<strong>反差对焦怕低反差与暗光，容易拉风箱；相位对焦快，但同样需要主体上有可用信号，极限距离、纯色墙面、运动面前一样会失手。</strong></p>
+
+<h2>四、对焦框亮不等于合焦：故障对照与对焦策略</h2>
+
+<p>屏幕上的对焦框只表示相机「认为锁住了这块区域」，是提示，不是合焦证书。下面这些情况，框亮着，放大一看却发毛：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">你看到的现象</th><th scope="col">可能的原因</th><th scope="col">现场动作</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>框亮了，越近越糊，背景也救不了</td><td>越过最近对焦距离，镜组顶到尽头</td><td>往后退 5 cm，仍不够大就切 2×</td></tr>
+    <tr><td>镜头来回伸缩，半天合不上</td><td>低反差（白墙、天空）或暗光，找不到峰</td><td>对准明暗分明的边缘，借一点光</td></tr>
+    <tr><td>人脸清楚，耳朵或身后的字却最实</td><td>对焦点没落在眼睛上，或被前景抢走</td><td>点眼睛；先锁焦再构图，避开背景</td></tr>
+    <tr><td>拍的时候清楚，回看却是糊的</td><td>按快门前主体或相机移动，焦点跑了</td><td>靠近后重新点按对焦，减少按快门前的时间</td></tr>
+    <tr><td>隔着玻璃或对着镜子拍，总对不上</td><td>对焦穿过玻璃，锁到了后面的东西</td><td>贴向玻璃一侧对焦，或用手挡住倒影</td></tr>
+  </tbody>
+</table>
+
+<p>策略可以固定成四步：<strong>选对位置 → 锁住 → 重构图（如需）→ 重按确认</strong>。</p>
+
+<ul>
+  <li><strong>点眼睛。</strong>人像点离你近的那只眼睛；动物点最清晰的那只眼睛；静物点最有纹理的棱角。别点在纯色面或轮廓边缘上。</li>
+  <li><strong>锁定 AE/AF。</strong>对好焦后要移动相机构图，就先锁定曝光与对焦再挪（iPhone 上长按取景画面可锁定 AE/AF；Pocket 4 的锁定以官方说明与界面为准）。</li>
+  <li><strong>重按重锁。</strong>只要你或主体前后移动过，或切到 2×，就再点按一次重新对焦，别沿用刚才的锁定。</li>
+  <li><strong>放大验收。</strong>按快门前用预览放大看主体边缘是否发硬；最近距离附近，这一步比相信框更可靠。</li>
+</ul>
+
+<p>两台机的差异正好落在这里。<strong>Osmo Pocket 4</strong> 的 0.2 m 下限是明确的：凑到明显近于 20 cm（例如 18 cm）不会合焦，正确动作是退到 20 cm 以外、再用 2× 无损变焦（约等效 40 mm）把小东西拍大；DJI 官方未在规格里说明它的对焦方式，这里不替它下结论。<strong>iPhone Air</strong> 只有一颗镜头，最近对焦距离要自己按实测法找到；2× 只是裁切——不改变最近对焦距离，只让同一距离上的主体更大。它配备 100% Focus Pixels（按 Apple 说法），相位类对焦在光线尚可、边缘清楚时通常很快，暗光与低反差时仍会犹豫。</p>
+
+<h2>五、练习、自测与收束</h2>
+
+<p>把这一讲压成一句：<strong>对焦就是移动镜组改变像距 v；行程尽头是最近对焦距离；对焦框只是提示，边缘才是证据。</strong></p>
+
+<aside class="lc-card">
+  <p><b>实拍练习：测出 iPhone Air 的最近对焦距离（约 15 分钟）</b></p>
+  <ol>
+    <li>在桌面一臂远处立一个带清晰边缘和文字的小物件（书脊、杯子标签都行）。</li>
+    <li>用 1× 点按对焦；清楚后沿桌面把手机缓慢往前推，只盯<strong>主体边缘</strong>。</li>
+    <li>边缘从「变大且清楚」变成「变大但发毛」时停住，量镜头到物体的距离，记作 L0。</li>
+    <li>后退 5 cm，重新点按对焦，确认边缘变硬；切到 2× 重复一遍。</li>
+    <li>换 Pocket 4 在 0.2 m 附近做同样测试，验证 20 cm 边界。</li>
+  </ol>
+  <p><b>验收标准：</b>写下 Air 的临界距离 L0 与工作距离（L0 + 5 cm）；确认 1× 与 2× 下临界距离相同；记录 Pocket 4 在 0.2 m 处能合焦、明显更近处不能；能说出「最近对焦距离由镜组行程决定，裁切不改变它」。</p>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>f = 50 mm 的镜头把焦点从无穷远改到 0.5 m 外，镜组主要怎么变？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>向前移动约 5.56 mm，像距变成 55.56 mm</b></li>
+      <li>向后移动约 5.56 mm，像距变成 44.44 mm</li>
+      <li>焦距缩短 5.56 mm，像距保持 50 mm</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>u = 0.5 m 代入公式得 v ≈ 55.56 mm，比 f 多 5.56 mm；传感器固定，镜组必须向前（远离传感器）移动来增大像距。焦距是镜头属性，不随对焦改变；向后移动只会让像距变短。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>反差对焦与相位对焦最本质的区别是什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>反差对焦测相位差，相位对焦找对比度峰值</li>
+      <li><b>反差对焦找对比度峰值、常要试探，相位对焦测错位、知道方向和距离</b></li>
+      <li>相位对焦只在暗光用，反差对焦只在白天用</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>反差对焦比较不同镜组位置上的对比度，峰值在哪边起初并不知道，所以会来回找；相位对焦比较两路信号的错位，方向说明往哪调、大小说明调多少，能一步到位。两者不按白天黑夜划分。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>屏幕上的对焦框亮起，就一定合焦了吗？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>是，框亮说明相位差已经归零</li>
+      <li>是，框亮代表画面已经最清楚</li>
+      <li><b>不一定，越过最近对焦距离或低反差的暗处都可能框亮却发毛</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>对焦框只是锁定区域的提示，并不证明真合焦。越过最近对焦距离时镜组已到尽头，框仍可能亮着；低反差、暗光、运动也会让判断失准。可靠的验收是放大看主体边缘是否发硬，而不是看框。</p>
+  </details>
+</aside>
+
+<p>参数来源：DJI <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">Osmo Pocket 4 规格页</a>与 <a href="https://www.dji.com/cn/support/product/osmo-pocket-4" target="_blank" rel="noopener">DJI 官方支持</a>；Apple <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">iPhone Air 技术规格</a>（100% Focus Pixels，未列最近对焦距离）。延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/macro-extension-tubes-closeup.htm" target="_blank" rel="noopener">Cambridge in Colour · 近摄</a>。本讲没有真实照片，图示均为手写 SVG。</p>
+
+<p><a href="./0002-focal-length-and-angle-of-view.html">上一讲 · 焦距与视角</a> · <a href="./0004-aperture-f-number-and-light.html">下一讲 · 光圈、f 值与进光</a> · 速查：<a href="../reference/0001-optics-formulas.html">光学公式速查</a></p>
