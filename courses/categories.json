@@ -115,7 +115,8 @@
         "photography",
         "short-drama",
         "framing-eye",
-        "her-portrait"
+        "her-portrait",
+        "photography-optics"
       ]
     },
     {
@@ -799,6 +800,19 @@
         "两类矛盾"
       ],
       "summary": "第五卷 70 篇：建国初期、十大关系与两类矛盾"
+    },
+    "photography-optics": {
+      "tags": [
+        "摄影原理",
+        "光学",
+        "对焦",
+        "景深"
+      ],
+      "summary": "用物距、像距、焦距讲透成像、对焦与景深",
+      "related": [
+        "photography",
+        "framing-eye"
+      ]
     }
   }
 }

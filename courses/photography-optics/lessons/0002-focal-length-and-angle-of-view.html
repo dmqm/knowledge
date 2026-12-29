@@ -1,0 +1,235 @@
+<!-- lc-lesson v1 -->
+<h1>焦距与视角：数字背后是「能看到多宽」</h1>
+<p class="lc-lede">20 mm、26 mm、52 mm、2×——这些数字其实只回答一件事：画面能框进多宽的世界。弄清焦距的定义、视角的算法与裁切系数，你就能在两台机之间自由换算，看穿 2× 是裁切还是换镜头，也不会再把「长焦压缩」错记到焦距头上。</p>
+
+<h2>一、焦距量的是像距，不是「放大多少倍」</h2>
+
+<p>回到<a href="./0001-how-a-lens-forms-an-image.html">上一讲</a>的薄透镜模型。把 u 推到无穷远：<code>1/f = 1/∞ + 1/v</code>，得到 <code>v = f</code>。换句话说，<strong>远处物体合焦时，镜头到传感器的距离就等于焦距</strong>。所以<mark class="lc-pill">焦距</mark>的定义很朴素：无限远平行光经镜头会聚后，会聚点到透镜（更准确说是主平面）的距离。它是镜头自身的光学属性，不是对焦环拧出来的。</p>
+
+<p>那「焦距越长，东西拍得越大」对不对？在<strong>同一台相机、同一位置</strong>上成立，也能算：物体高 h、物距 u 远大于 f 时，像高近似为</p>
+
+<p><code>h′ ≈ f · h / u</code></p>
+
+<p>比如 1.8 m 高的人站在 5 m 外，用 20 mm、26 mm、52 mm 拍摄，传感器上的像高分别约 7.2、9.4、18.7 mm——焦距翻倍，像高也翻倍。但这里的「大」是在<strong>传感器上</strong>量的：成像面就那么大，焦距变长只意味着同样的角度铺到更多像素上。真正决定「能看到多宽」的，是焦距与传感器尺寸的比值。</p>
+
+<p>所以手机的「26 mm」能和全画幅的「26 mm」放在一起比：它们说的不是同一支物理镜头，而是同一个<strong>视角</strong>。视角公式只用焦距和画幅尺寸：</p>
+
+<p><code>θ = 2 · arctan( d / (2f) )</code></p>
+
+<p>其中 d 是传感器在所量方向上的边长（对角线、水平边或垂直边）。几何很直白：传感器边缘一点经透镜中心反向延长，与主光轴夹角为 arctan((d/2)/f)，上下两条边各占一半，总视角是两倍。f 越长视角越窄；f 相同，d 越大视角越宽。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l02-f1-title">
+    <title id="l02-f1-title">同一机位、同一面 3 米外的墙，20、26、40、52 毫米焦距分别能框进多高</title>
+    <defs>
+      <marker id="l02-f1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="72" y="22" text-anchor="start" fill="currentColor" font-size="12">同一机位、同一面墙：焦距越长，框进的范围越窄</text>
+    <rect x="24" y="166" width="40" height="28" rx="5" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <line x1="66" y1="180" x2="575" y2="180" stroke="currentColor" stroke-width="1.5" marker-end="url(#l02-f1-arrow)"></line>
+    <text x="44" y="212" text-anchor="middle" fill="currentColor" font-size="12">机位</text>
+    <line x1="72" y1="180" x2="575" y2="34.6" stroke="currentColor" stroke-width="1.6"></line>
+    <line x1="72" y1="180" x2="575" y2="325.4" stroke="currentColor" stroke-width="1.6"></line>
+    <line x1="72" y1="180" x2="575" y2="68.2" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.75"></line>
+    <line x1="72" y1="180" x2="575" y2="291.8" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.75"></line>
+    <line x1="72" y1="180" x2="575" y2="106.9" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55"></line>
+    <line x1="72" y1="180" x2="575" y2="253.1" stroke="currentColor" stroke-width="1.1" stroke-opacity="0.55"></line>
+    <line x1="72" y1="180" x2="575" y2="124.4" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></line>
+    <line x1="72" y1="180" x2="575" y2="235.6" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"></line>
+    <line x1="575" y1="12" x2="575" y2="348" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="586" y="39" text-anchor="start" fill="currentColor" font-size="12">20 mm</text>
+    <text x="586" y="73" text-anchor="start" fill="currentColor" font-size="12">26 mm</text>
+    <text x="586" y="112" text-anchor="start" fill="currentColor" font-size="12">40 mm</text>
+    <text x="586" y="141" text-anchor="start" fill="currentColor" font-size="12">52 mm</text>
+    <text x="470" y="352" text-anchor="middle" fill="currentColor" font-size="12">3 m 处的墙（约 7 m 高）</text>
+  </svg>
+  <figcaption><b>怎么读：</b>相机在左，右边竖线是 3 m 外的一面墙。四对射线是四个焦距在全画幅上的对角线视角边界：20 mm 约 94.5°（框进约 6.5 m 高），26 mm 约 79.5°（约 5.0 m），40 mm 约 56.8°（约 3.3 m），52 mm 约 45.2°（约 2.5 m）。张角越窄，框进的东西越少——焦距描述的是视野宽度，不是独立的放大倍率。</figcaption>
+</figure>
+
+<h2>二、算一张表：全画幅 20 / 26 / 40 / 50 / 52 mm 的视角</h2>
+
+<p>看视角最省事的参照是 35 mm 全画幅：画幅 36 × 24 mm，对角线 <code>d = √(36² + 24²) ≈ 43.27 mm</code>。把 d 与各焦距代进公式 <code>θ = 2·arctan(43.27 / 2f)</code>：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">焦距 f</th><th scope="col">对应机型 / 档位</th><th scope="col">对角线视角 θ</th><th scope="col">画面观感</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>20 mm</td><td>Osmo Pocket 4 · 1×</td><td>94.5°</td><td>很广，近处前景被拉开，边角易拉伸</td></tr>
+    <tr><td>26 mm</td><td>iPhone Air · 1×</td><td>79.5°</td><td>广角，日常街景与室内</td></tr>
+    <tr><td>40 mm</td><td>Osmo Pocket 4 · 2×（约）</td><td>56.8°</td><td>标准偏广，接近人眼对现场的印象</td></tr>
+    <tr><td>50 mm</td><td>经典「标头」参照</td><td>46.8°</td><td>标准，主体自然、背景略收</td></tr>
+    <tr><td>52 mm</td><td>iPhone Air · 2×（裁切）</td><td>45.2°</td><td>标准，能压掉一部分杂乱背景</td></tr>
+  </tbody>
+</table>
+
+<p>三处细节值得记牢：第一，<strong>视角不是一个数，而是一组数</strong>。同一支 26 mm 镜头，对角线视角 79.5°，水平与垂直方向因边长不同会小一些；表格里一律用对角线，这也是厂商标等效焦距的默认口径。第二，视角与焦距不是线性关系：20 mm 到 26 mm 只多 6 mm，视角却从 94.5° 收到 79.5°；50 mm 到 52 mm 只差 2°，几乎看不出变化。第三，这张表只对全画幅成立——传感器更小，同样视角需要的焦距短得多。</p>
+
+<h2>三、画幅、裁切系数与等效焦距</h2>
+
+<p>传感器比全画幅小，但镜头焦距是按物理尺寸给的。为了把不同画幅放在同一把尺子上比，引入<mark class="lc-pill">裁切系数</mark> k：</p>
+
+<p><code>k = 43.27 / 传感器对角线</code>　　<code>f_eq = f × k</code></p>
+
+<p>意思是：这块传感器配实际焦距 f 的镜头，视角等于全画幅配 f_eq 镜头。k 大于 1，是因为小画幅只截取大画幅视野的中间一块——「裁切」由此而来。f_eq 只比较<strong>视角</strong>，不代表实际焦距变了，也不改变景深与进光。</p>
+
+<p><strong>Osmo Pocket 4 的算术最干净。</strong>1 英寸画幅常见尺寸 13.2 × 8.8 mm，对角线约 15.9 mm，于是 <code>k ≈ 43.27 / 15.9 ≈ 2.7</code>。官方写等效焦距 20 mm，反推实际焦距约 7.4 mm——按 1 英寸画幅约 2.7× 折算的估算值，不是 DJI 公布的镜头参数。这很重要，因为 f 值、景深、镜组行程都得用实际焦距算：f/2.0 的入瞳直径是 7.35 ÷ 2 ≈ 3.7 mm，不是 20 ÷ 2 = 10 mm。</p>
+
+<p><strong>iPhone Air 只能推到量级。</strong>官方只写等效 26 mm，没有公布实际焦距与传感器尺寸，所以只知道实际焦距是几毫米量级——绝不可能真是 26 mm。为了演示折算，可以假设某手机主摄实际焦距 4.5 mm（纯假设，只用来走一遍算式）：配 26 mm 等效就需要 <code>k = 26 / 4.5 ≈ 5.8</code>，对应传感器对角线约 7.5 mm。结论与具体假设无关：<strong>手机写着 26 mm，镜头只有几毫米焦距</strong>，只是传感器更小，视角才对得上全画幅的 26 mm。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l02-f2-title">
+    <title id="l02-f2-title">全画幅、一英寸与手机主摄传感器的尺寸与对角线对比，画幅越小裁切系数越大</title>
+    <rect x="70" y="70" width="151" height="101" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></rect>
+    <line x1="70" y1="70" x2="221" y2="171" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+    <text x="145" y="196" text-anchor="middle" fill="currentColor" font-size="12">全画幅 36×24 mm</text>
+    <text x="145" y="214" text-anchor="middle" fill="currentColor" font-size="12">对角线 43.27 mm，k = 1</text>
+    <rect x="320" y="104" width="55" height="37" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"></rect>
+    <line x1="320" y1="104" x2="375" y2="141" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+    <text x="350" y="166" text-anchor="middle" fill="currentColor" font-size="12">1 英寸 13.2×8.8 mm</text>
+    <text x="350" y="184" text-anchor="middle" fill="currentColor" font-size="12">对角线≈15.9 mm，k≈2.7</text>
+    <rect x="470" y="114" width="50" height="34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"></rect>
+    <text x="495" y="170" text-anchor="middle" fill="currentColor" font-size="12">手机主摄</text>
+    <text x="495" y="188" text-anchor="middle" fill="currentColor" font-size="12">尺寸未公布（示意）</text>
+    <text x="320" y="242" text-anchor="middle" fill="currentColor" font-size="13">k = 43.27 ÷ 传感器对角线；f_eq = f × k</text>
+    <text x="320" y="276" text-anchor="middle" fill="currentColor" font-size="12">Pocket 4：20 ÷ 2.7 ≈ 7.4 mm（估算实际焦距）</text>
+    <text x="320" y="308" text-anchor="middle" fill="currentColor" font-size="12">iPhone Air：等效 26 mm，实际焦距只有几毫米</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三个矩形按同一比例尺画出（手机主摄只画示意大小，实际尺寸官方未公布）。虚线是对角线：全画幅 43.27 mm，1 英寸约 15.9 mm，前者约是后者 2.7 倍，所以 1 英寸画幅的 k ≈ 2.7。画幅越小、同一视角需要的实际焦距越短——这就是 Pocket 4 等效 20 mm 只对应约 7.4 mm 的原因。</figcaption>
+</figure>
+
+<h2>四、两台机的 1× 与 2×：参数、视角与现场用法</h2>
+
+<p>把两台机放进同一张表，数字才真正变成手感：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">机型与档位</th><th scope="col">等效焦距</th><th scope="col">对角线视角</th><th scope="col">实现方式</th><th scope="col">现场适合</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Osmo Pocket 4 · 1×</td><td>20 mm</td><td>94.5°</td><td>1 英寸传感器、f/2.0</td><td>室内、窄巷、前景纵深</td></tr>
+    <tr><td>Osmo Pocket 4 · 2×</td><td>约 40 mm</td><td>56.8°</td><td>官方称无损变焦</td><td>食物、半身、减少杂物</td></tr>
+    <tr><td>iPhone Air · 1×</td><td>26 mm</td><td>79.5°</td><td>4800 万像素主摄、f/1.6</td><td>街景、桌面、日常</td></tr>
+    <tr><td>iPhone Air · 2×</td><td>52 mm</td><td>45.2°</td><td>1200 万像素裁切（4800 万中央）</td><td>远处主体、街头局部</td></tr>
+  </tbody>
+</table>
+
+<p>先看两台机之间的错位：Pocket 4 的 2×（约 40 mm、56.8°）落在 iPhone Air 的 1×（26 mm、79.5°）和 2×（52 mm、45.2°）之间，所以 Pocket 4 切到 2× 约等于 Air 换到 1× 与 2× 之间的焦段，两台机并不严格对齐。</p>
+
+<p>实现方式也有差别。iPhone Air 的 2× 是<strong>裁切</strong>：传感器中央一块（1200 万像素）单独成一幅，视角只剩一半，每格像素承担的角度大一倍；亮处够用，暗光下噪点与动态范围比 1× 吃力。Pocket 4 的 2× 官方称为<strong>无损变焦</strong>，仍能得到约等效 40 mm 的画面与 DNG；弱光下仍要盯住快门和 ISO，但少了「只剩 1200 万像素」的担忧。</p>
+
+<p>「2× 什么时候用」可压成一句：<strong>画面乱、想排除多余环境，而你退不开或不想打扰主体时用 2×；需要交代环境、前景纵深或光线很暗时，回 1× 走近。</strong>落到场景：</p>
+
+<ul>
+  <li><strong>拍桌上食物</strong>：Air 用 1× 靠近桌边，让近处碗沿入画；只要主菜就退半步用 2×，把杯子纸巾挡在画外。Pocket 4 的 2×（40 mm）常正好是「主菜 + 一只酒杯」的宽度。</li>
+  <li><strong>拍街上的人</strong>：不想举着 Pocket 4 凑过去，就用 2× 在 3–4 m 外取半身；Air 亮处可用 2× 裁到 52 mm，暗下来回 1× 走到一两米内。</li>
+  <li><strong>拍建筑</strong>：整栋楼、整条街用 1×；只取檐角、窗格，先退到能退的位置再切 2×，别用数码变焦硬拉。</li>
+</ul>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l02-f3-title">
+    <title id="l02-f3-title">同一场景四幅对比：原地 1 倍与 2 倍裁切只是取景变窄，后退一倍再用 2 倍主体一样大而背景更大</title>
+    <rect x="15" y="50" width="140" height="135" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="85" y="40" text-anchor="middle" fill="currentColor" font-size="12">1× · 20 mm</text>
+    <line x1="25" y1="172" x2="145" y2="172" stroke="currentColor" stroke-opacity="0.5"></line>
+    <circle cx="85" cy="146" r="4.5" fill="currentColor" fill-opacity="0.3" stroke="currentColor"></circle>
+    <rect x="78" y="152" width="14" height="19" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <rect x="118" y="142" width="22" height="30" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <rect x="30" y="150" width="26" height="22" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <rect x="172" y="50" width="140" height="135" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="242" y="40" text-anchor="middle" fill="currentColor" font-size="12">1× · 26 mm</text>
+    <line x1="182" y1="172" x2="302" y2="172" stroke="currentColor" stroke-opacity="0.5"></line>
+    <circle cx="242" cy="137" r="5" fill="currentColor" fill-opacity="0.3" stroke="currentColor"></circle>
+    <rect x="234" y="143" width="16" height="28" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <rect x="286" y="132" width="28" height="40" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <rect x="180" y="156" width="24" height="16" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <rect x="330" y="50" width="140" height="135" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="400" y="40" text-anchor="middle" fill="currentColor" font-size="12">2× · 52 mm 裁切</text>
+    <line x1="340" y1="172" x2="460" y2="172" stroke="currentColor" stroke-opacity="0.5"></line>
+    <circle cx="400" cy="97" r="8" fill="currentColor" fill-opacity="0.3" stroke="currentColor"></circle>
+    <rect x="385" y="107" width="30" height="64" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <rect x="448" y="92" width="22" height="80" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <rect x="487" y="50" width="140" height="135" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+    <text x="557" y="40" text-anchor="middle" fill="currentColor" font-size="12">2× · 52 mm 后退</text>
+    <line x1="497" y1="172" x2="617" y2="172" stroke="currentColor" stroke-opacity="0.5"></line>
+    <circle cx="557" cy="137" r="5" fill="currentColor" fill-opacity="0.3" stroke="currentColor"></circle>
+    <rect x="549" y="143" width="16" height="28" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <rect x="602" y="108" width="24" height="64" fill="currentColor" fill-opacity="0.15" stroke="currentColor"></rect>
+    <text x="85" y="206" text-anchor="middle" fill="currentColor" font-size="12">最广，背景最多</text>
+    <text x="242" y="206" text-anchor="middle" fill="currentColor" font-size="12">主体与背景 1:1</text>
+    <text x="400" y="206" text-anchor="middle" fill="currentColor" font-size="12">只是裁切，比例不变</text>
+    <text x="557" y="206" text-anchor="middle" fill="currentColor" font-size="12">后退：背景相对更大</text>
+    <text x="320" y="250" text-anchor="middle" fill="currentColor" font-size="12">对比第二幅与第四幅：主体一样大</text>
+    <text x="320" y="276" text-anchor="middle" fill="currentColor" font-size="12">第四幅的背景楼却变成约 1.6 倍高</text>
+    <text x="320" y="302" text-anchor="middle" fill="currentColor" font-size="12">压缩感来自「后退 + 窄视角」，不是 2×</text>
+  </svg>
+  <figcaption><b>怎么读：</b>四幅是同一场景示意。第一幅 20 mm 最广，左右两栋楼都入画；第二幅 26 mm 稍收，人物与右侧楼等高；第三幅原地切 52 mm 裁切，人物和楼一起放大一倍，比例没变，只是四周被裁掉；第四幅退到两倍距离再用 52 mm，人物回到和 26 mm 一样大，身后的楼却明显更高、更贴近人物。这就是「长焦压缩」的秘密：<b>后退，再用窄视角框回来</b>。</figcaption>
+</figure>
+
+<h2>五、视角不等于透视：变焦只是裁切</h2>
+
+<p>第四幅图把最容易混淆的两件事分开了：<strong>视角由焦距与画幅决定，透视由相机到各物体的距离决定</strong>。视角管「框进多宽」，透视管「前后物体的大小比例」。站在原地变焦只改变前者；每人每栋楼离相机都没变，大小比例也没变。</p>
+
+<p>用算术看一遍。26 mm 站在离人 2.5 m 处，背景楼在 10 m 外；换成 52 mm 并退到 5 m，人还是同样大，楼却离相机 12.5 m。背景相对人物的高度比例正比于「人到相机的距离 ÷ 背景到相机的距离」：原来 2.5 / 10 = 0.25，现在 5 / 12.5 = 0.4，是原来的 1.6 倍。楼没变大，是你后退时把人「缩回去」而楼只被拉近一点，于是楼相对人显得更大。这就是<mark class="lc-pill">透视压缩</mark>的几何来源；<a href="../../framing-eye/lessons/0003-distance-and-focal-length.html">取景课第 3 讲</a>与<a href="../../photography/lessons/0019-close-up-and-small-objects.html">摄影第 19 讲</a>里「凑近」的夸张是其反面。</p>
+
+<p>所以别把「压缩背景」交给变焦：<strong>想压缩，先退后，再切 2×；不能退，2× 就只是裁切。</strong>两台机都没有真正的长焦镜头，想要明显压缩感，只能后退再用 2× 把主体框回来；「手机 2× 显得高级」多半是错觉，它让画面变干净，却不改变透视。</p>
+
+<h2>六、练习、自测与收束</h2>
+
+<p>把这一讲压成一句：<strong>焦距管视角，画幅决定实际焦距有多短，视角不等于透视。</strong>现场先问「要框多宽」，再问「能不能退」，最后才决定 1× 还是 2×。</p>
+
+<aside class="lc-card">
+  <p><b>实拍练习：裁切与后退（约 15 分钟，3 张）</b></p>
+  <p>找一个有主体和明显背景的场景（人站在楼前、杯子放在窗边都行），只用 1× 与 2×：</p>
+  <ol>
+    <li><strong>A 张：</strong>用 1× 站在约 2.5 m 处，把主体放在画面中央。</li>
+    <li><strong>B 张：</strong>脚不动，切 2×，对同一主体再拍一张。</li>
+    <li><strong>C 张：</strong>后退到约 5 m，仍用 2×，把主体框回与 A 张差不多大。</li>
+  </ol>
+  <p><b>验收标准：</b>B 张主体比 A 张大、四周被裁掉，背景相对主体的比例却与 A 一致；C 张主体与 A 大小相近，背景建筑或招牌相对主体明显更大、元素更少；你能说出 C 张距离约为 A 张的两倍。</p>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>Pocket 4 等效焦距 20 mm，实际焦距约 7.4 mm 是怎么算出来的？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>20 mm × 2.7 ≈ 54 mm，再除以 7.4</li>
+      <li><b>20 mm ÷ 2.7 ≈ 7.4 mm，2.7 是 1 英寸画幅的裁切系数</b></li>
+      <li>43.27 mm ÷ 20 ≈ 2.2 mm，按对角线直接除</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>f_eq = f × k，所以 f = f_eq ÷ k。1 英寸画幅对角线约 15.9 mm，k = 43.27 ÷ 15.9 ≈ 2.7，20 ÷ 2.7 ≈ 7.4 mm。这是按 1 英寸画幅折算的估算值；43.27 是全画幅对角线，不能直接除等效焦距。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>站在原地把 iPhone Air 从 1×（26 mm）切到 2×（52 mm），下面哪一项没有变？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>画面的对角线视角</li>
+      <li>传感器采样的像素数</li>
+      <li><b>背景相对主体的大小比例</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>站原地切 2× 只是裁切：相机到人、到背景的距离都没变，透视不变，背景与主体的比例也不变。变的是视角（79.5° 收到 45.2°）与像素（4800 万降到 1200 万）。要让背景比例变化，必须改变站位。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>想拍出「背景离主体更近」的压缩感，下面哪种做法有效？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>往后退，再用 2× 把主体框回同样大</b></li>
+      <li>站原地切到 2×，把多余背景裁掉</li>
+      <li>走近主体并贴近拍摄，让主体占满画面</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>压缩感来自距离：后退让主体到相机的距离变大，背景增加得相对少，背景相对主体就变大。站原地 2× 只是裁切；走近主体会强化近大远小，是夸张纵深而不是压缩。</p>
+  </details>
+</aside>
+
+<p>参数来源：Apple <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">iPhone Air 技术规格</a>、DJI <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">Osmo Pocket 4 规格页</a>；延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/cameras-vs-human-eye.htm" target="_blank" rel="noopener">Cambridge in Colour · 人眼与相机</a>。本讲没有真实照片，图示均为手写 SVG。</p>
+
+<p><a href="./0001-how-a-lens-forms-an-image.html">上一讲 · 成像</a> · <a href="./0003-focus-and-image-distance.html">下一讲 · 对焦与像距</a> · 速查：<a href="../reference/0001-optics-formulas.html">光学公式速查</a></p>

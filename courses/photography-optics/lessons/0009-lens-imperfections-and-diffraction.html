@@ -1,0 +1,310 @@
+<!-- lc-lesson v1 -->
+<h1>真实镜头：像差、衍射与画质边界</h1>
+<p class="lc-lede">前八讲的薄透镜都很乖：近轴光线会聚到一点。真实镜头不乖——边缘光线会跑偏，不同颜色会分开，孔收过头还会衍射。这一讲把画面为什么软、有紫边、直线为什么会弯算清。</p>
+
+<h2>一、理想薄透镜只是近轴近似</h2>
+
+<p>薄透镜公式 <code>1/f = 1/u + 1/v</code> 默认光线离光轴很近（<mark class="lc-pill">近轴近似</mark>）、镜片无限薄、按单一折射率弯光。现实里镜片有厚度、口径不小，玻璃对不同波长的折射率也不同，本该会聚到一点的光于是有的跑前、有的跑后、有的偏到旁边，落成一个小光斑。</p>
+
+<p>这些偏离统称<mark class="lc-pill">像差</mark>。像差不是镜头坏了：任何真实镜头都有，只是程度不同、有没有被镜组校掉。记住方向：<strong>像差中心小边角大、收小轻全开重</strong>。第 <a href="./0007-background-blur-and-bokeh.html">0007</a> 讲说大光圈虚化有代价，这里补上另一半：全开时画面本身也变软。</p>
+
+<h2>二、六种像差：画面哪里变形、发软、镶边</h2>
+
+<p>单色像差有五种——球差、彗差、像散、场曲、畸变，再加上跨波长的色差，一共六种。下面每一格，是一种像差作用在星点、亮暗边缘或直线上的结果。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l09-f1-title">
+    <title id="l09-f1-title">六种像差分别让星点、亮暗边缘和直线发生怎样的变形</title>
+    <text x="320" y="22" font-size="14" fill="currentColor" font-weight="bold" text-anchor="middle">六种像差：星点、边缘和直线会怎么变形</text>
+
+    <rect x="10" y="34" width="196" height="150" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <text x="108" y="54" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">球差</text>
+    <circle cx="108" cy="104" r="30" fill="currentColor" fill-opacity="0.07"></circle>
+    <circle cx="108" cy="104" r="19" fill="currentColor" fill-opacity="0.13"></circle>
+    <circle cx="108" cy="104" r="8" fill="currentColor" fill-opacity="0.35"></circle>
+    <circle cx="108" cy="104" r="3" fill="currentColor"></circle>
+    <text x="108" y="172" font-size="12" fill="currentColor" text-anchor="middle">点变柔，带一圈光晕</text>
+
+    <rect x="222" y="34" width="196" height="150" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <text x="320" y="54" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">色差</text>
+    <rect x="318" y="60" width="22" height="76" fill="currentColor" fill-opacity="0.7"></rect>
+    <line x1="311" y1="60" x2="311" y2="136" stroke="currentColor" stroke-width="2" stroke-opacity="0.45" stroke-dasharray="5 4"></line>
+    <line x1="347" y1="60" x2="347" y2="136" stroke="currentColor" stroke-width="2" stroke-opacity="0.28" stroke-dasharray="5 4"></line>
+    <text x="292" y="102" font-size="12" fill="currentColor" text-anchor="middle">紫边</text>
+    <text x="366" y="102" font-size="12" fill="currentColor" text-anchor="middle">绿边</text>
+    <text x="320" y="172" font-size="12" fill="currentColor" text-anchor="middle">亮暗交界镶上彩边</text>
+
+    <rect x="434" y="34" width="196" height="150" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <text x="532" y="54" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">彗差</text>
+    <path d="M498 102 L580 64 L580 140 Z" fill="currentColor" fill-opacity="0.12"></path>
+    <path d="M502 102 L570 78 L570 126 Z" fill="currentColor" fill-opacity="0.22"></path>
+    <circle cx="498" cy="102" r="10" fill="currentColor" fill-opacity="0.3"></circle>
+    <circle cx="498" cy="102" r="5" fill="currentColor"></circle>
+    <text x="558" y="106" font-size="12" fill="currentColor" text-anchor="middle">尾巴</text>
+    <text x="532" y="172" font-size="12" fill="currentColor" text-anchor="middle">边角点光源拖出尾巴</text>
+
+    <rect x="10" y="194" width="196" height="150" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <text x="108" y="214" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">像散</text>
+    <circle cx="108" cy="264" r="13" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="4 3"></circle>
+    <line x1="78" y1="264" x2="138" y2="264" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.75"></line>
+    <line x1="108" y1="236" x2="108" y2="292" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.75"></line>
+    <text x="108" y="332" font-size="12" fill="currentColor" text-anchor="middle">点拉成十字或短线</text>
+
+    <rect x="222" y="194" width="196" height="150" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <text x="320" y="214" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">场曲</text>
+    <line x1="244" y1="260" x2="396" y2="260" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.55" stroke-dasharray="6 4"></line>
+    <path d="M248 288 Q320 232 392 288" fill="none" stroke="currentColor" stroke-width="2.5"></path>
+    <circle cx="260" cy="280" r="6" fill="currentColor" fill-opacity="0.2"></circle>
+    <circle cx="380" cy="280" r="6" fill="currentColor" fill-opacity="0.2"></circle>
+    <circle cx="320" cy="260" r="3.5" fill="currentColor"></circle>
+    <text x="320" y="246" font-size="12" fill="currentColor" text-anchor="middle">传感器（平）</text>
+    <text x="320" y="306" font-size="12" fill="currentColor" text-anchor="middle">清晰像面（弯）</text>
+    <text x="320" y="332" font-size="12" fill="currentColor" text-anchor="middle">中心清楚，四角先软</text>
+
+    <rect x="434" y="194" width="196" height="150" rx="6" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.3"></rect>
+    <text x="532" y="214" font-size="13" fill="currentColor" font-weight="bold" text-anchor="middle">畸变：桶形 / 枕形</text>
+    <text x="482" y="232" font-size="12" fill="currentColor" text-anchor="middle">桶形</text>
+    <path d="M456 248 Q484 238 512 248 M456 274 L512 274 M456 300 Q484 310 512 300 M456 248 Q446 274 456 300 M484 248 L484 300 M512 248 Q522 274 512 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7"></path>
+    <text x="578" y="232" font-size="12" fill="currentColor" text-anchor="middle">枕形</text>
+    <path d="M550 248 Q578 258 606 248 M550 274 L606 274 M550 300 Q578 290 606 300 M550 248 Q560 274 550 300 M578 248 L578 300 M606 248 Q596 274 606 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.7"></path>
+    <text x="532" y="332" font-size="12" fill="currentColor" text-anchor="middle">直线变弯：桶形外鼓、枕形内凹</text>
+  </svg>
+  <figcaption><b>怎么读：</b>先看小标题再看形状：点变光晕是球差，亮暗交界出彩边是色差，边角亮点拖尾是彗差，点变十字是像散，中心清四角软是场曲，直线变弯是畸变。前四种都是边缘比中心差。</figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr><th scope="col">像差</th><th scope="col">一句成因</th><th scope="col">画面表现</th><th scope="col">怎么认</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>球差</strong></td><td>边缘与近轴光线不能会聚于一点</td><td>全开整幅发软，高光带光晕</td><td>最大光圈拍亮点，收小明显变实</td></tr>
+    <tr><td><strong>色差</strong>（轴向 / 垂轴）</td><td>各色折射率不同：轴向焦点不一，垂轴放大率不一</td><td>高反差边现紫边或绿边，垂轴边角更重</td><td>逆光拍树枝窗框，放大 100% 看交界</td></tr>
+    <tr><td><strong>彗差</strong></td><td>轴外点斜光束各环带成像高度不同</td><td>边角点光源拖出彗星状尾巴</td><td>点光源放四角拍，看是否拖尾</td></tr>
+    <tr><td><strong>像散</strong></td><td>轴外点两方向光线会聚位置不同</td><td>点拉成短线或十字，横竖清晰度不一</td><td>拍砖墙或星点，看边角是否拉长</td></tr>
+    <tr><td><strong>场曲</strong></td><td>清晰像面是曲面，传感器是平的</td><td>中心清晰时四角先失焦</td><td>正对报纸对焦中心，看四角</td></tr>
+    <tr><td><strong>畸变</strong>（桶形 / 枕形）</td><td>边缘放大率偏小成桶形、偏大成枕形</td><td>直线变弯：桶形外鼓、枕形内凹</td><td>拍门框地平线，看边线是否弯</td></tr>
+  </tbody>
+</table>
+
+<p>最容易混淆的是<strong>畸变</strong>与<strong>透视变形</strong>：两者都让线条看着不对，来源不同。畸变是<em>镜头</em>把直线画成弧线，中心往往仍直、越靠边越弯；透视是<em>距离</em>造成的近大远小，直线仍直、只是不再平行——仰拍高楼竖线会聚、广角贴近人脸鼻子变大都是透视。分辨法：把直线放在画面正中拍，弯是畸变，直但会聚是透视。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>仰拍一栋高楼时，楼的两条竖边向上会聚。这属于什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>镜头的桶形畸变，换一支镜头就会消失</li>
+      <li>镜头的枕形畸变，收小光圈就能改善</li>
+      <li><b>距离与角度决定的透视，不是镜头畸变</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>楼边依然直，只是离楼底近、离楼顶远，加上镜头上仰，成了会聚的透视。畸变把直线画成弧线，只随镜头和焦段变化；收小光圈既不改透视，对畸变也有限。</p>
+  </details>
+</aside>
+
+<h2>三、镜头为什么是一组镜片，暗角又从哪来</h2>
+
+<p>每种像差各有各的偏法，一片镜片救不了自己，真实镜头靠<strong>多片镜片互相抵消</strong>：</p>
+
+<ul>
+  <li><strong>正负搭配：</strong>会聚正透镜与发散负透镜按间距组合，色散与场曲被反向拉回；反射面多了要镀膜。</li>
+  <li><strong>非球面镜片：</strong>非球面曲面专校球差与彗差，用更少片数达到同样效果——手机镜头靠它塞进机身。</li>
+  <li><strong>低色散玻璃：</strong>掺特定成分（常叫 ED 镜片）缩小各色折射率差，专压色差，长焦与微距常见。</li>
+</ul>
+
+<p>手机和 Pocket 4 还有一招：<strong>镜头做小，剩下像差交给算法校正</strong>。桶形畸变、暗角、边缘色差与软化，能按镜头模型算回去（最后一讲讲这条管线）；但算法找不回边缘丢掉的分辨率，也改不了入瞳决定的光学虚化。</p>
+
+<p><strong>暗角</strong>（渐晕）有三个来源：<mark class="lc-pill">自然渐晕</mark>，斜射向边缘的光线走得更远更斜，照度按视场角余弦四次方下降；<mark class="lc-pill">光学渐晕</mark>，镜筒切掉部分边缘斜光束；<mark class="lc-pill">口径蚀</mark>，边角入瞳被切成猫眼，既让四角变暗，也让边角焦外光斑变猫眼。第 0007 讲说过光斑由光圈决定，边角还会被口径蚀改掉。</p>
+
+<h2>四、衍射：小孔另一头的光学下限</h2>
+
+<p>像差是镜片不够完美，衍射是孔开得太小。光穿过小孔会散开：即使镜头完美，点光源在传感器上也会形成一个中心亮、外有暗环的斑，叫<mark class="lc-pill">艾里斑</mark>，直径 <code>d ≈ 2.44·λ·N</code>。取 λ = 550 nm = 0.55 μm，得 <code>d ≈ 1.34·N</code>（单位 μm）。</p>
+
+<p>f 值 N = f ÷ D 与画幅、实际焦距无关：f 值相同，艾里斑物理直径就相同；f 值每收小一档（N 乘 1.4），d 也乘 1.4。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="l09-f2-title">
+    <title id="l09-f2-title">不同 f 值下艾里斑直径的条形图，并与两种假设像素尺寸对照</title>
+    <text x="320" y="22" font-size="14" fill="currentColor" font-weight="bold" text-anchor="middle">衍射：f 值越大，艾里斑越大（λ = 550 nm）</text>
+    <text x="62" y="44" font-size="12" fill="currentColor">d（μm）</text>
+    <line x1="60" y1="50" x2="60" y2="270" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="60" y1="270" x2="484" y2="270" stroke="currentColor" stroke-opacity="0.5"></line>
+
+    <rect x="82" y="246" width="36" height="24" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="100" y="239" font-size="12" fill="currentColor" text-anchor="middle">2.7</text>
+    <rect x="142" y="236" width="36" height="34" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="160" y="229" font-size="12" fill="currentColor" text-anchor="middle">3.8</text>
+    <rect x="202" y="221" width="36" height="49" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="220" y="214" font-size="12" fill="currentColor" text-anchor="middle">5.4</text>
+    <rect x="262" y="202" width="36" height="68" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="280" y="195" font-size="12" fill="currentColor" text-anchor="middle">7.5</text>
+    <rect x="322" y="174" width="36" height="96" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="340" y="167" font-size="12" fill="currentColor" text-anchor="middle">10.7</text>
+    <rect x="382" y="138" width="36" height="132" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="400" y="131" font-size="12" fill="currentColor" text-anchor="middle">14.7</text>
+    <rect x="442" y="77" width="36" height="193" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-opacity="0.7"></rect>
+    <text x="460" y="70" font-size="12" fill="currentColor" text-anchor="middle">21.5</text>
+
+    <line x1="60" y1="259" x2="484" y2="259" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="5 4"></line>
+    <line x1="60" y1="216" x2="484" y2="216" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="5 4"></line>
+    <text x="496" y="204" font-size="12" fill="currentColor">虚线：像素尺寸参照</text>
+    <line x1="496" y1="228" x2="520" y2="228" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"></line>
+    <text x="526" y="232" font-size="12" fill="currentColor">手机像素 1.2 μm</text>
+    <line x1="496" y1="252" x2="520" y2="252" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"></line>
+    <text x="526" y="256" font-size="12" fill="currentColor">全画幅 6 μm</text>
+
+    <text x="100" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/2</text>
+    <text x="160" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/2.8</text>
+    <text x="220" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/4</text>
+    <text x="280" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/5.6</text>
+    <text x="340" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/8</text>
+    <text x="400" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/11</text>
+    <text x="460" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/16</text>
+    <text x="320" y="322" font-size="12" fill="currentColor" text-anchor="middle">d ≈ 2.44·λ·N；λ = 550 nm 时 d ≈ 1.34·N μm</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴 f 值，柱高是艾里斑直径：f/2 为 2.7 μm，f/16 到 21.5 μm，每大一档高约 1.4 倍。虚线是像素参照：假设手机像素 1.2 μm，f/8 的艾里斑已是它的 9 倍宽；假设全画幅像素 6 μm，要到 f/11 后才明显超过一个像素。</figcaption>
+</figure>
+
+<p>把常用的 f 值算出来：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">f 值</th><th scope="col">艾里斑 d（μm）</th><th scope="col">是假设手机像素 1.2 μm 的几倍</th><th scope="col">是假设全画幅像素 6 μm 的几倍</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>f/2</td><td>2.7</td><td>约 2.3 倍</td><td>约 0.5 倍（不足一个像素）</td></tr>
+    <tr><td>f/2.8</td><td>3.8</td><td>约 3.2 倍</td><td>约 0.6 倍</td></tr>
+    <tr><td>f/4</td><td>5.4</td><td>约 4.5 倍</td><td>约 0.9 倍</td></tr>
+    <tr><td>f/5.6</td><td>7.5</td><td>约 6.3 倍</td><td>约 1.3 倍</td></tr>
+    <tr><td>f/8</td><td>10.7</td><td>约 8.9 倍</td><td>约 1.8 倍</td></tr>
+    <tr><td>f/11</td><td>14.7</td><td>约 12.3 倍</td><td>约2.5 倍</td></tr>
+    <tr><td>f/16</td><td>21.5</td><td>约 17.9 倍</td><td>约 3.6 倍</td></tr>
+  </tbody>
+</table>
+
+<p>两种像素是<strong>假设举例</strong>，不是厂商数据：iPhone Air 传感器尺寸官方未公布；2400 万像素全画幅（36×24 mm）约 6 μm 一像素，4800 万像素若排在 9.6×7.2 mm 约 1.2 μm。小底像素小，同样 f 值下艾里斑占更多像素，更早碰到衍射极限；但超过一个像素不等于糊成一片，只是对比度渐降。手机 f/1.6 的艾里斑约 2.1 μm，若四合一输出、等效像素约 2.4 μm，艾里斑还比它小——衍射不是手机的主要瓶颈。</p>
+
+<p>更多图解与实拍对比见 <a href="https://www.cambridgeincolour.com/tutorials/diffraction-photography.htm" target="_blank" rel="noopener">Cambridge in Colour：Diffraction in Photography</a>（英文）。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>把同一只全画幅镜头从 f/8 收到 f/16，以下哪项最符合本讲的结论？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>像差与衍射同时减轻，画面必然更清楚</li>
+      <li><b>像差减轻但衍射加重，清晰度不再提高</b></li>
+      <li>进光量减半导致噪点增多，细节必然丢失</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>按 d ≈ 1.34·N μm，f/8 约 10.7 μm、f/16 约 21.5 μm，衍射在加重；收小光圈挡掉边缘光线、像差减小，但过了最佳光圈总清晰度反而下降。进光减少影响亮度与噪点，不是发虚的直接原因。</p>
+  </details>
+</aside>
+
+<h2>五、最佳光圈：像差与衍射的折中</h2>
+
+<p>把第二、四节叠在一起就是最佳光圈：全开（N 小）时球差、彗差、像散、场曲都重，画面发软；收小光圈，像差减小，清晰度上升；再收，衍射主导，清晰度又掉。两条曲线交接处就是这只镜头综合最锐的 f 值。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="l09-f3-title">
+    <title id="l09-f3-title">最佳光圈示意图：像差限制曲线上升、衍射限制曲线下降，综合清晰度在中间形成峰值</title>
+    <defs>
+      <marker id="l09-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="320" y="22" font-size="14" fill="currentColor" font-weight="bold" text-anchor="middle">最佳光圈：像差与衍射的折中</text>
+    <text x="300" y="46" font-size="12" fill="currentColor" text-anchor="middle">最佳光圈：常见 f/5.6–f/8（视镜头而定）</text>
+    <line x1="380" y1="50" x2="398" y2="76" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.7" marker-end="url(#l09-arrow)"></line>
+    <text x="74" y="46" font-size="12" fill="currentColor">清晰度（相对）</text>
+    <line x1="70" y1="50" x2="70" y2="270" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="70" y1="270" x2="590" y2="270" stroke="currentColor" stroke-opacity="0.5"></line>
+
+    <polyline points="110,245 175,190 240,140 305,105 370,85 435,78 500,75 565,74" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.5" stroke-linejoin="round"></polyline>
+    <polyline points="110,75 175,77 240,80 305,86 370,96 435,112 500,140 565,185" fill="none" stroke="currentColor" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="6 4" stroke-linejoin="round"></polyline>
+    <polyline points="110,225 175,150 240,110 305,92 370,85 435,84 500,100 565,140" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"></polyline>
+    <line x1="402" y1="86" x2="402" y2="270" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="4 4"></line>
+    <circle cx="402" cy="84" r="5" fill="currentColor"></circle>
+
+    <text x="512" y="62" font-size="12" fill="currentColor" text-anchor="middle">像差限制</text>
+    <text x="524" y="206" font-size="12" fill="currentColor" text-anchor="middle">衍射限制</text>
+
+    <text x="110" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/1.4</text>
+    <text x="175" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/2</text>
+    <text x="240" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/2.8</text>
+    <text x="305" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/4</text>
+    <text x="370" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/5.6</text>
+    <text x="435" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/8</text>
+    <text x="500" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/11</text>
+    <text x="565" y="290" font-size="12" fill="currentColor" text-anchor="middle">f/16</text>
+    <text x="320" y="322" font-size="12" fill="currentColor" text-anchor="middle">横轴：f 值每格一档；纵轴：相对清晰度（示意）</text>
+  </svg>
+  <figcaption><b>怎么读：</b>粗实线是综合清晰度：左边被像差压着，右边被衍射压着，中间隆起的平台就是最佳光圈。两条细线一升一降，交点决定峰的位置；不同镜头交点不同，常见落在 f/5.6–f/8。</figcaption>
+</figure>
+
+<p>经验值：全画幅镜头最佳光圈常在 <strong>f/5.6–f/8</strong>，大光圈定焦可能提前到 f/4，套机镜头可能要到 f/8；原则是比最大光圈收两到三档。f/11 以后衍射渐难忽略，f/16、f/22 只留给风光前景、微距这类极限景深。</p>
+
+<p>手上的两台机用不上「拧光圈」：按 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple 的 iPhone Air 规格</a>与 <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI 的 Pocket 4 规格</a>，<strong>iPhone Air 固定 f/1.6，Pocket 4 固定 f/2.0</strong>，都收不了。f/1.6 的艾里斑约 2.1 μm、f/2.0 约 2.7 μm，都不大；主要矛盾是全开像差、小底噪声与锐化降噪。能改的是四件事：</p>
+
+<ul>
+  <li><strong>距离：</strong>走近让主体占满画面，背景自然更远，分离更明显。</li>
+  <li><strong>焦段（1×/2×）：</strong>iPhone Air 的 2× 是 1200 万像素裁切，只取中央，避开边角场曲、彗差与畸变；Pocket 4 的 2× 无损约 40 mm。原处切 2× 不改变景深、透视与最近对焦距离，要改得走动。</li>
+  <li><strong>光线角度：</strong>逆光高反差边缘最显紫边，侧一点或让亮部避开轮廓。</li>
+  <li><strong>主体放中央：</strong>像差在中心最小，人脸、logo、点光源别放四角。</li>
+</ul>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>关于 iPhone Air（f/1.6）与 Pocket 4（f/2.0）的衍射，哪个说法正确？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>两台机 N 都小，艾里斑只有 2 微米上下，衍射不是主要瓶颈</b></li>
+      <li>手机像素小，所以 f/1.6 全开时衍射已让画面严重发软</li>
+      <li>只要后期缩图到 1200 万，衍射造成的模糊就会消失</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>按 d ≈ 1.34·N μm，f/1.6 约 2.1 μm、f/2.0 约 2.7 μm，绝对值很小；两台机又都不能收小光圈，软硬更多由像差、降噪与锐化决定。缩图只能掩盖一部分，找不回丢掉的高频细节。</p>
+  </details>
+</aside>
+
+<h2>六、现场判读：五类现象各归谁</h2>
+
+<p>把这一讲压成现场排障表：先描述现象，再对照最可能的原因，最后用一行动作验证或规避。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">看到的现象</th><th scope="col">最可能的原因</th><th scope="col">怎么确认 / 现场怎么做</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>整张都软</strong>，没有一处真正清楚</td><td>对焦没对、手抖；收过小光圈才出现再考虑衍射</td><td>查对焦点与快门；切 2× 看是否变实</td></tr>
+    <tr><td><strong>中心锐、边缘和四角软</strong></td><td>场曲、像散、边缘像差</td><td>主体移到中央再拍对比；手机别把重要细节放四角</td></tr>
+    <tr><td><strong>高反差边缘有紫边 / 绿边</strong></td><td>色差（轴向或垂轴）</td><td>放大 100% 看亮暗交界；避开逆光高反差；轴向色差可收小光圈减轻</td></tr>
+    <tr><td><strong>边角的灯、星星拖尾</strong>或变椭圆</td><td>彗差、像散</td><td>点光源放回中央对比；夜空亮星放画面中部</td></tr>
+    <tr><td><strong>该直的线变弯</strong>（门框、地平线）</td><td>畸变（桶形 / 枕形），不是透视</td><td>放画面中央拍仍然弯就是畸变；透视会聚要站正举平</td></tr>
+  </tbody>
+</table>
+
+<p>再补一条常见的：<strong>四角发暗</strong>是暗角渐晕，先看边角焦外光斑是否变猫眼（口径蚀）；拍 JPEG 时手机算法通常已补过，存 DNG 可能保留更多原始暗角，交给后期决定。</p>
+
+<aside class="lc-card">
+  <p><b>实拍 + 纸笔练习：给画质问题点名（约 20 分钟）</b></p>
+  <ol>
+    <li><strong>纸笔（3 分钟）：</strong>用 d ≈ 1.34·N μm 算出 f/1.6、f/4、f/8、f/16 的艾里斑直径，按假设像素 1.2 与 6 μm 各算占几个像素。</li>
+    <li><strong>拍色差（5 分钟）：</strong>逆光拍树枝或窗框，两台机各用 1×、2× 拍一张，放大 100% 看紫边或绿边。</li>
+    <li><strong>拍边角（5 分钟）：</strong>正对砖墙或网格平面，两台机各拍一张、中心对焦，看哪里先软、直线有没有弯。</li>
+    <li><strong>拍点光源（7 分钟）：</strong>天黑后把远处路灯分别放在画面中央和四角，放大看四角光点是否拖尾或成猫眼。</li>
+  </ol>
+  <ul>
+    <li><strong>验收 1：</strong>能说出 f/8 的艾里斑约 10.7 μm，是假设手机像素的约 9 倍、全画幅的约 1.8 倍。</li>
+    <li><strong>验收 2：</strong>至少在一张照片里指出紫边或边缘发软的位置，并判断是色差、场曲还是畸变。</li>
+    <li><strong>验收 3：</strong>能说清「直线变弯是畸变，近大远小会聚是透视」，并指出照片里的证据。</li>
+  </ul>
+</aside>
+
+<p>这一讲画出了光学的边界：像差来自镜片不够完美，衍射来自孔收得太小。算法怎么补这些账、两台机的账本长什么样、何时穿帮，留给最后一讲。</p>
+
+<p>
+  下一讲：<a href="./0010-computational-photography-and-two-cameras.html">计算摄影：算法怎样补光学的账</a> ·
+  上一讲：<a href="./0008-close-up-optics-and-macro.html">第 0008 讲 · 近摄的光学</a>
+</p>
+<p>
+  速查：<a href="../reference/0001-optics-formulas.html">公式与算例</a> ·
+  <a href="../reference/0002-glossary.html">术语表</a> ·
+  <a href="../reference/0003-field-cheatsheet.html">现场速查</a>
+</p>

@@ -1,0 +1,224 @@
+<!-- lc-lesson v1 -->
+<h1>光圈：f 值是焦距除以入瞳</h1>
+<p class="lc-lede">f/2 不是「亮度 2 倍」，它是一个分数：实际焦距除以 2。把 f 值还原成焦距与孔径的比值，你才能算清手机镜头的真实口径为什么只有两三毫米，也才能明白：两台不能拧光圈的机器，景深只能靠距离、焦段和对焦位置去换。</p>
+
+<h2>一、f/2 是一个分数：N = f ÷ D</h2>
+
+<p>平时说「把光圈开到 f/2」，听起来像是在拨一个亮度旋钮，其实它先是一个几何比值。镜头里的光圈由几片叶片围出一个孔；这个孔经过镜头前组镜片的折射，从镜头正前方沿光轴看过去，会成一个看得见的圆孔像，摄影里叫<mark class="lc-pill">入瞳</mark>。把入瞳的直径记作 <code>D</code>，把镜头的实际焦距记作 <code>f</code>，那么标称的 f 值 <code>N</code> 就是：</p>
+
+<p><code>N = f ÷ D</code>，反过来 <code>D = f ÷ N</code>。</p>
+
+<dl>
+  <dt>入瞳（有效孔径）</dt>
+  <dd>光圈开口经过前方镜组所成的像，从镜头正面看过去的有效圆孔直径 <code>D</code>。它不是叶片之间的物理间距，也不是前镜片的直径；机身上标的 f 值一律按入瞳来算。</dd>
+</dl>
+
+<p>拿一支 50 mm 镜头举例：f/2 表示入瞳直径是 50 ÷ 2 = 25 mm；拧到 f/8，入瞳直径变成 50 ÷ 8 = 6.25 mm。所以「f/2」读作「f 除以二」，分母越大，孔越小。这个记法本身就是公式，只是把除号省掉了。</p>
+
+<p>现在把这两个数字套到两台示例机上。Pocket 4 的 1 英寸画幅常见尺寸是 13.2 × 8.8 mm，对角线约 15.9 mm，按全画幅对角线 43.27 mm 折算，系数约 2.7×；它等效 20 mm，所以实际焦距约为 <code>7.35 mm</code>，这是按 1 英寸画幅约 2.7× 折算的估算，不是厂商公布值。它的光圈固定 f/2.0，于是入瞳直径约 <code>7.35 ÷ 2.0 ≈ 3.7 mm</code>。iPhone Air 官方没有列实际焦距和传感器尺寸，我们按一个明确的假设来算：假设某手机主摄实际焦距 <code>4.5 mm</code>、光圈 f/1.6，则入瞳直径约 <code>4.5 ÷ 1.6 ≈ 2.8 mm</code>。</p>
+
+<p>这也解释了手机镜头为什么物理上这么小：短焦距再除以 f 值，孔径只剩两三毫米。背面那块黑色圆玻璃比 3 mm 大得多，那是前镜片与镜头圈的外观尺寸，不是入瞳。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 340" role="img" aria-labelledby="l04-f1-title">
+    <title id="l04-f1-title">f 值的定义：实际焦距 f 除以入瞳直径 D，入瞳是从镜头正面看到的光圈开口的像</title>
+    <text x="320" y="26" font-size="15" font-weight="bold" fill="currentColor" text-anchor="middle">f 值的定义：焦距 f 除以入瞳直径 D</text>
+    <text x="320" y="66" font-size="20" font-weight="bold" fill="currentColor" text-anchor="middle">N = f ÷ D</text>
+    <text x="320" y="94" font-size="12" fill="currentColor" text-anchor="middle">例：实际焦距 50 mm，f/2 时 D = 25 mm；收到 f/8 时 D = 6.25 mm</text>
+    <line x1="40" y1="180" x2="610" y2="180" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="5 5"></line>
+    <ellipse cx="230" cy="180" rx="13" ry="58" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"></ellipse>
+    <rect x="223" y="122" width="14" height="24" fill="currentColor" fill-opacity="0.4"></rect>
+    <rect x="223" y="214" width="14" height="24" fill="currentColor" fill-opacity="0.4"></rect>
+    <rect x="223" y="146" width="14" height="68" fill="currentColor" fill-opacity="0.15"></rect>
+    <line x1="272" y1="146" x2="272" y2="214" stroke="currentColor" stroke-width="1.5" marker-start="url(#l04-arrow)" marker-end="url(#l04-arrow)"></line>
+    <text x="286" y="174" font-size="13" fill="currentColor">D（入瞳直径）</text>
+    <text x="286" y="196" font-size="12" fill="currentColor" fill-opacity="0.7">从正面看进去的有效孔径</text>
+    <line x1="540" y1="112" x2="540" y2="248" stroke="currentColor" stroke-width="3"></line>
+    <text x="540" y="270" font-size="12" fill="currentColor" text-anchor="middle">传感器</text>
+    <text x="230" y="262" font-size="12" fill="currentColor" text-anchor="middle">镜头</text>
+    <line x1="230" y1="298" x2="540" y2="298" stroke="currentColor" stroke-width="1.5" marker-start="url(#l04-arrow)" marker-end="url(#l04-arrow)"></line>
+    <line x1="230" y1="290" x2="230" y2="306" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="540" y1="290" x2="540" y2="306" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="385" y="290" font-size="13" fill="currentColor" text-anchor="middle">焦距 f（物在远处时像距 ≈ f）</text>
+    <text x="385" y="328" font-size="12" fill="currentColor" text-anchor="middle" fill-opacity="0.7">f 值就是这一段长度是孔径的多少倍</text>
+    <defs>
+      <marker id="l04-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>先看上方公式：f 值不是一个绝对亮度，而是焦距与入瞳直径的比值。中间是示意光路，深色两块是光圈叶片，叶片中间的开口经过前组镜片后，从正面看到的等效孔径就是 D（右侧双箭头）。先算 D = f ÷ N，再用同一支 50 mm 镜头对比 f/2 与 f/8 的口径，就能明白为什么分母越大孔越小。</figcaption>
+</figure>
+
+<h2>二、档位序列：每一档进光减半</h2>
+
+<p>圆孔的面积和直径的平方成正比。要让进光面积减半，直径必须乘以 1/√2 ≈ 0.707；而 <code>N = f ÷ D</code>，直径缩小到 0.707 倍，f 值就放大到 √2 ≈ 1.414 倍。从 1 开始一档一档乘下去：1、1.4、2、2.8、4、5.6、8、11、16……这串看似古怪的数字，其实是「每档面积减半」算出来的。</p>
+
+<p>曝光密度与孔面积成正比，也就与 <code>1/N²</code> 成正比：相邻一档差一倍，两档差四倍，三档差八倍。下表把档位、相对孔径、相对进光和一间假想的「可收光圈」的 7.35 mm 镜头列在一起，方便你随时反查。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">f 值 N</th><th scope="col">相对孔径直径</th><th scope="col">相对进光（面积）</th><th scope="col">若 7.35 mm 镜头可收光圈（假设）</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>f/1</td><td>1</td><td>1（100%）</td><td>7.35 mm</td></tr>
+    <tr><td>f/1.4</td><td>0.71</td><td>1/2（50%）</td><td>5.2 mm</td></tr>
+    <tr><td>f/2</td><td>0.50</td><td>1/4（25%）</td><td>3.7 mm</td></tr>
+    <tr><td>f/2.8</td><td>0.35</td><td>1/8（12.5%）</td><td>2.6 mm</td></tr>
+    <tr><td>f/4</td><td>0.25</td><td>1/16（6.25%）</td><td>1.8 mm</td></tr>
+    <tr><td>f/5.6</td><td>0.18</td><td>1/32（3.1%）</td><td>1.3 mm</td></tr>
+    <tr><td>f/8</td><td>0.125</td><td>1/64（1.6%）</td><td>0.92 mm</td></tr>
+    <tr><td>f/11</td><td>0.089</td><td>1/128（0.8%）</td><td>0.67 mm</td></tr>
+    <tr><td>f/16</td><td>0.063</td><td>1/256（0.4%）</td><td>0.46 mm</td></tr>
+  </tbody>
+</table>
+
+<p class="lc-note">最后一列是举例：把 Pocket 4 的估算焦距 7.35 mm 代入 <code>D = f ÷ N</code>，说明「如果它能收光圈」口径会怎样变化；实际两台机都不能调光圈。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 290" role="img" aria-labelledby="l04-f2-title">
+    <title id="l04-f2-title">同一支镜头从 f/1.4 收到 f/8，圆孔直径每档乘 0.707，面积与进光量每档减半</title>
+    <text x="320" y="24" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">同一支镜头，每收一档：孔径直径 × 0.707，面积与进光减半</text>
+    <circle cx="61" cy="125" r="44" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></circle>
+    <circle cx="61" cy="125" r="44" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"></circle>
+    <text x="61" y="54" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">f/1.4</text>
+    <text x="61" y="194" font-size="12" fill="currentColor" text-anchor="middle">进光 100%</text>
+    <circle cx="163" cy="125" r="44" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></circle>
+    <circle cx="163" cy="125" r="31" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"></circle>
+    <text x="163" y="54" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">f/2</text>
+    <text x="163" y="194" font-size="12" fill="currentColor" text-anchor="middle">进光 50%</text>
+    <circle cx="265" cy="125" r="44" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></circle>
+    <circle cx="265" cy="125" r="22" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"></circle>
+    <text x="265" y="54" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">f/2.8</text>
+    <text x="265" y="194" font-size="12" fill="currentColor" text-anchor="middle">进光 25%</text>
+    <circle cx="367" cy="125" r="44" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></circle>
+    <circle cx="367" cy="125" r="15.6" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"></circle>
+    <text x="367" y="54" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">f/4</text>
+    <text x="367" y="194" font-size="12" fill="currentColor" text-anchor="middle">进光 12.5%</text>
+    <circle cx="469" cy="125" r="44" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></circle>
+    <circle cx="469" cy="125" r="11" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"></circle>
+    <text x="469" y="54" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">f/5.6</text>
+    <text x="469" y="194" font-size="12" fill="currentColor" text-anchor="middle">进光 6.25%</text>
+    <circle cx="571" cy="125" r="44" fill="none" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"></circle>
+    <circle cx="571" cy="125" r="8" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5"></circle>
+    <text x="571" y="54" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">f/8</text>
+    <text x="571" y="194" font-size="12" fill="currentColor" text-anchor="middle">进光 3.1%</text>
+    <text x="320" y="252" font-size="12" fill="currentColor" text-anchor="middle">相邻一档面积与曝光密度减半，直径乘 0.707；从 f/8 开到 f/2.8 进光变为 8 倍</text>
+    <text x="320" y="274" font-size="12" fill="currentColor" text-anchor="middle" fill-opacity="0.7">虚线圆是同一支镜头的最大孔径，实心圆才是每一档实际打开的孔</text>
+  </svg>
+  <figcaption><b>怎么读：</b>六个虚线圆一样大，代表同一支镜头的镜筒上限；里面逐渐缩小的实心圆才是每一档实际通光的孔。先看标签：f/1.4 → f/2，孔直径变成约 71%，面积和进光正好一半；再看 f/2 → f/2.8，同样再减半。记住「每档进光减半」，比死记 f 值序列有用得多。</figcaption>
+</figure>
+
+<h2>三、同一个 f 值，曝光密度为什么相同</h2>
+
+<p>一个自然的疑问：100 mm f/2 的入瞳是 50 mm，50 mm f/2 只有 25 mm，孔面积差 4 倍，为什么曝光一样？因为长焦多收 4 倍光的同时，也把像线性放大了 2 倍，成像面积变为 4 倍；同样的总光量摊到 4 倍面积上，单位面积的光强恰好相同。</p>
+
+<p>这就是 f 值要用「焦距 ÷ 孔径」的原因：它把放大作用除了进去。于是曝光只认 f 值、快门与 ISO：同场景、同快门同 ISO 下，f/2 的曝光密度是 f/2.8 的 2 倍，与焦距无关。iPhone Air 的 f/1.6 比 Pocket 4 的 f/2.0 密度高约三分之二档：<code>(2.0 ÷ 1.6)² ≈ 1.56</code>。</p>
+
+<p>但要区分「曝光密度」与「总进光量」：f 值相同只保证单位面积亮度相同，不保证整块传感器总进光相同，也不保证景深相同——还要看画幅、实际焦距与容许弥散圆。</p>
+
+<h2>四、算孔径用实际焦距，不用等效焦距</h2>
+
+<p>第 0002 讲讲过，等效焦距 <code>f_eq = f × k</code> 只回答「视角相当于全画幅多长」。f 值的定义里只有实际焦距；拿等效焦距算 <code>D = f_eq ÷ N</code>，等于多乘了 <code>k</code>。试算：用等效 26 mm 得 <code>26 ÷ 1.6 ≈ 16.3 mm</code>，比整颗手机镜头模组还粗，明显不对；用假设的实际 4.5 mm 得 <code>4.5 ÷ 1.6 ≈ 2.8 mm</code>，才符合常识。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">设备</th><th scope="col">画幅与等效焦距</th><th scope="col">实际焦距（估算 / 假设）</th><th scope="col">折算系数 k</th><th scope="col">f 值 N</th><th scope="col">入瞳 D</th><th scope="col">等效光圈 N_eq</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Osmo Pocket 4</td><td>1 英寸，等效 20 mm</td><td>≈7.35 mm（估算）</td><td>≈2.7</td><td>f/2.0</td><td>≈3.7 mm</td><td>≈f/5.4</td></tr>
+    <tr><td>手机主摄（假设）</td><td>官方未列，等效 26 mm</td><td>4.5 mm（假设）</td><td>未知（官方未列）</td><td>f/1.6</td><td>≈2.8 mm（假设）</td><td>未知（需真实画幅）</td></tr>
+  </tbody>
+</table>
+
+<p class="lc-note">表里实际焦距、折算系数与 D 都是估算或假设；手机那行的 4.5 mm 只是为了演示 <code>D = f ÷ N</code> 的假设算例，iPhone Air 的实际画幅与折算系数官方未公布，所以不替它换算 N_eq（换一个实际焦距，k 与 N_eq 都会变）。N_eq 只用于同视角同构图下比较景深，不改变实际曝光：f/2.0 的进光仍按 f/2.0 算。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="l04-f3-title">
+    <title id="l04-f3-title">三支镜头的入瞳直径对比：全画幅 50 mm f/2 约 25 mm，Pocket 4 约 3.7 mm，假设的手机主摄约 2.8 mm</title>
+    <text x="320" y="24" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">三支镜头的入瞳直径 D（按 f 值与实际焦距估算）</text>
+    <text x="24" y="64" font-size="13" fill="currentColor">全画幅 50 mm，f/2：D = 25 mm</text>
+    <rect x="24" y="74" width="560" height="26" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="24" y="130" font-size="13" fill="currentColor">Pocket 4（估算 f≈7.35 mm，f/2.0）：D ≈ 3.7 mm</text>
+    <rect x="24" y="140" width="82" height="26" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="24" y="196" font-size="13" fill="currentColor">手机主摄（假设 f=4.5 mm，f/1.6）：D ≈ 2.8 mm</text>
+    <rect x="24" y="206" width="63" height="26" rx="4" fill="currentColor" fill-opacity="0.22" stroke="currentColor"></rect>
+    <text x="320" y="262" font-size="12" fill="currentColor" text-anchor="middle">同样接近 f/2，入瞳直径却差近 7–9 倍：D 决定总进光与虚化潜力</text>
+    <text x="320" y="282" font-size="12" fill="currentColor" text-anchor="middle" fill-opacity="0.7">曝光密度看 N 不看 D；这里比较的是孔径本身</text>
+  </svg>
+  <figcaption><b>怎么读：</b>三条横条按同一比例画，长度直接代表入瞳直径。上面全画幅 50 mm f/2 的 25 mm 口径最长；中间 Pocket 4 的估算值 3.7 mm 只有它的约七分之一；下面假设的手机主摄 2.8 mm 更小。它告诉你两件事：小画幅的短焦距让物理孔径很小；而 f 值相近的镜头，实际口径可以差一个数量级，所以不能只凭 f/1.6、f/2.0 这两个数字判断虚化能力。</figcaption>
+</figure>
+
+<h2>五、光圈的三重作用，与两台固定光圈的机器</h2>
+
+<p>把前面收拢：光圈值牵动三件事。<strong>进光</strong>：N 越小，曝光密度越大，每差一档翻倍或减半。<strong>景深与虚化</strong>：孔径越大、f 值越小，清晰范围越薄、背景越容易化开，下一讲用弥散圆定量，第 0007 讲讲虚化量与散景。<strong>衍射</strong>：孔太小，光绕过边缘摊成艾里斑，直径约 <code>d ≈ 2.44·λ·N</code>；λ 取 550 nm 时，f/2 约 2.7 μm，f/16 约 21.5 μm，画面会发软，第 0009 讲细说。</p>
+
+<p>两台机都<strong>不可调光圈</strong>：iPhone Air 固定 f/1.6，Pocket 4 固定 f/2.0，永远工作在最大光圈。你没法用光圈换快门或 ISO，弱光时只能靠快门、ISO 与稳定（Pocket 4 有三轴云台）；也不会遇到收小光圈带来的衍射。</p>
+
+<p>光圈锁死，<strong>景深只能靠四件事换</strong>：<strong>拍摄距离</strong>，离主体越近越薄；<strong>焦段与裁切</strong>，切 2×（Pocket 4 无损变焦，Air 为 1200 万像素裁切）画面放大、模糊也放大；<strong>对焦位置</strong>，清楚范围围着你选的焦点展开，0006 讲超焦距就用它；<strong>主体与背景的距离</strong>，背景越远越容易虚化。想虚化，先把主体拉离背景、再靠近主体；想前后都清楚，就退后、用 1×、对中景。</p>
+
+<aside class="lc-card">
+  <p><b>纸笔练习：把 f 值还原成孔径（约 10 分钟）</b></p>
+  <ol>
+    <li>用 <code>D = f ÷ N</code> 算出四个孔径：50 mm 镜头 f/2；同一支镜头 f/8；Pocket 4 估算 f=7.35 mm、f/2.0；假设手机主摄 f=4.5 mm、f/1.6。</li>
+    <li>用第一步的结果，算 50 mm f/2 的入瞳是假设手机主摄入瞳的多少倍。</li>
+    <li>假设 Pocket 4 那支 7.35 mm 镜头能收光圈，从 f/2.0 收到 f/4 要收几档？此时 D 约多少、进光变成几分之几？</li>
+    <li>拿手机看一眼主摄：前镜片直径与刚才算的 2.8 mm 哪个大？写下为什么前镜片尺寸不能拿来算 f 值。</li>
+  </ol>
+  <ul>
+    <li><b>验收 1：</b>四个 D 正确（25 mm、6.25 mm、约 3.7 mm、约 2.8 mm）。</li>
+    <li><b>验收 2：</b>能算对 50 mm f/2 约为手机假设值的 8.9 倍，并说清 50 mm f/2 与 100 mm f/2 曝光密度相同的原因。</li>
+    <li><b>验收 3：</b>能说出收到 f/4 是两档、D≈1.8 mm、进光变为 1/4，并解释为什么不能用等效焦距算 D。</li>
+  </ul>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>一支实际焦距 50 mm 的镜头设在 f/2，它的入瞳直径是多少？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>约 12.5 mm，由 50 ÷ 4 得出</li>
+      <li><b>约 25 mm，由 50 ÷ 2 得出</b></li>
+      <li>约 100 mm，由 50 × 2 得出</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>f 值就是分数：N = f ÷ D，所以 D = f ÷ N = 50 ÷ 2 = 25 mm。f/8 才是 50 ÷ 8 = 6.25 mm；f 值越小孔越大，不是反过来。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>手机主摄标称等效焦距 26 mm、f/1.6。要估算实际入瞳直径，正确做法是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>用 26 ÷ 1.6 ≈ 16.3 mm，等效焦距可直接代入</li>
+      <li>用 26 × 1.6 ≈ 41.6 mm，再除以折算系数</li>
+      <li><b>先假定实际焦距约 4.5 mm，再算 4.5 ÷ 1.6 ≈ 2.8 mm</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>f 值定义里的 f 是实际焦距，不是等效焦距。等效 26 mm 已经把折算系数乘了进去，直接代入会得到一个 16 mm 的孔，比手机镜头还粗，显然荒谬。按假设的实际 4.5 mm 算，口径约 2.8 mm，才符合手机镜头只有几毫米的事实。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>Pocket 4 的等效光圈约为 f/5.4，这句话应该怎么理解？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>只用于同视角同构图下比较景深，实际曝光仍是 f/2.0</b></li>
+      <li>它的进光量只有实际 f/5.4 镜头水平，必须提高 ISO</li>
+      <li>它拍出的画面亮度和全画幅 f/5.4 完全一致，无法改变</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>等效光圈 N_eq = N × k，是给景深和虚化做的「同视角翻译」：Pocket 4 在 f/2.0 时的景深表现，大致相当于全画幅在 f/5.4、相同视角相同构图下。但它的进光密度仍按实际 f/2.0 计算，与 f/5.4 无关；实际曝光由 f/2.0、快门和 ISO 共同决定。</p>
+  </details>
+</aside>
+
+<p>这一讲把光圈还原成了一个比值。下一讲把同一个孔径放进成像光路：为什么焦点只有一个平面，弥散圆怎么算，以及为什么手机的景深天生就比大底相机深。</p>
+
+<p>
+  <a href="./0003-focus-and-image-distance.html">上一讲 · 对焦与像距</a> ·
+  <a href="./0005-depth-of-field-and-circle-of-confusion.html">下一讲 · 景深与弥散圆</a> ·
+  速查：<a href="../reference/0001-optics-formulas.html">公式与算例</a> ·
+  <a href="../reference/0002-glossary.html">术语表</a> ·
+  <a href="../reference/0003-field-cheatsheet.html">现场速查</a>
+</p>
+
+<p>延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/camera-exposure.htm" target="_blank" rel="noopener">Cambridge in Colour：Camera Exposure</a>；器材参数以 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a> 与 <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a> 为准，本讲实际焦距与入瞳均为估算或明确假设。</p>

@@ -1,0 +1,268 @@
+<!-- lc-lesson v1 -->
+<h1>超焦距与对焦决策：让前后都落在清楚范围里</h1>
+<p class="lc-lede">「对焦到无穷远」并不是风景照的标准答案：它会白白丢掉超焦距一半的前景。算出 H≈f²/(N·c)，你就知道该把焦点放在 2–3 米还是直接放在主体上，也能说出两台固定光圈机各自该点哪里。</p>
+
+<h2>一、超焦距：对焦到 H，后半程全收进来</h2>
+
+<p><a href="./0005-depth-of-field-and-circle-of-confusion.html">上一讲 0005</a> 已经推出超焦距：</p>
+
+<p><code>H ≈ f² ÷ (N·c) + f ≈ f² ÷ (N·c)</code></p>
+
+<p>它是对焦距离的临界值：对焦在 H 或更远，无穷远就刚好落在容许弥散圆内；焦点正好放在 H 上，清晰范围约从 <code>H/2</code> 一直到无穷远。反过来，按直觉把焦点对在无穷远，近界只能到 H——从相机到 H 这一整段前景都被排除。对焦从 ∞ 拉回 H，远界仍是 ∞，近界从 H 前移到 H/2，等于白赚了 H/2 的前景。</p>
+
+<p>拿 Pocket 4 估算值看：H≈2.5 m。对焦无穷远，清楚约 2.5 m 到 ∞，脚边 1–2 米的石头、花草都会发软；对焦 2.5 m，变成约 1.25 m 到 ∞，远山并没变糊；再对近到 1.25 m，只剩约 0.83–2.54 m，背景就丢了。超焦距不是「对得越远越保险」，而是让近景和远景同时进圈的折中点。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 300" role="img" aria-labelledby="l06-f1-title">
+    <title id="l06-f1-title">Pocket 4 估算 H≈2.46 m 时，对焦无穷远、对焦 H、对焦 1.25 m 三种情况下的清晰范围对比</title>
+    <text x="320" y="22" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">同一支 Pocket 4（H≈2.46 m），三种对焦位置的清晰范围</text>
+    <text x="40" y="58" font-size="12" fill="currentColor">① 对焦 ∞：清楚约 2.5 m 到 ∞，0–2.5 m 这段没用上</text>
+    <rect x="290" y="68" width="320" height="22" rx="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <line x1="600" y1="60" x2="600" y2="98" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="40" y="126" font-size="12" fill="currentColor">② 对焦 H≈2.5 m：清楚约 1.25 m 到 ∞（多赚 1.25 m 前景）</text>
+    <rect x="185" y="136" width="425" height="22" rx="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <line x1="290" y1="128" x2="290" y2="166" stroke="currentColor" stroke-width="2.5"></line>
+    <text x="40" y="194" font-size="12" fill="currentColor">③ 对焦 1.25 m：清楚约 0.83–2.54 m，远处全部出圈</text>
+    <rect x="150" y="204" width="143" height="22" rx="4" fill="currentColor" fill-opacity="0.2" stroke="currentColor"></rect>
+    <line x1="185" y1="196" x2="185" y2="234" stroke="currentColor" stroke-width="2.5"></line>
+    <line x1="80" y1="250" x2="580" y2="250" stroke="currentColor" stroke-opacity="0.5" marker-end="url(#l06-arrow)"></line>
+    <line x1="80" y1="242" x2="80" y2="258" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="80" y="272" font-size="12" fill="currentColor" text-anchor="middle">0</text>
+    <line x1="164" y1="242" x2="164" y2="258" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="164" y="272" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+    <line x1="248" y1="242" x2="248" y2="258" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="248" y="272" font-size="12" fill="currentColor" text-anchor="middle">2</text>
+    <line x1="332" y1="242" x2="332" y2="258" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="332" y="272" font-size="12" fill="currentColor" text-anchor="middle">3 m</text>
+    <line x1="416" y1="242" x2="416" y2="258" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="416" y="272" font-size="12" fill="currentColor" text-anchor="middle">4</text>
+    <line x1="500" y1="242" x2="500" y2="258" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="500" y="272" font-size="12" fill="currentColor" text-anchor="middle">5</text>
+    <text x="600" y="272" font-size="12" fill="currentColor" text-anchor="middle">∞</text>
+    <text x="320" y="292" font-size="12" fill="currentColor" text-anchor="middle" fill-opacity="0.75">估算：f≈7.35 mm，N=2.0，c≈0.011 mm；竖线为对焦位置</text>
+    <defs>
+      <marker id="l06-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>三条横条共用底部同一把 0–5 m 的尺，5 m 之后的 ∞ 区向右延伸，竖线是各自的对焦位置。① 对焦 ∞，横条从 2.5 m 才开始；② 对焦 H，横条左端推进到约 1.25 m，右端照样到 ∞；③ 对焦 1.25 m，横条缩成 0.83–2.54 m 一小段。对比①和②就明白：对焦 ∞ 白白丢了 1.25 m 的清楚前景。</figcaption>
+</figure>
+
+<h2>二、两台机的 H 估算：2–3 米就够</h2>
+
+<p>以下是举例估算，不是厂商实测。Pocket 4 按 1 英寸画幅折算焦距约 7.35 mm、N=2.0、c≈0.011 mm：<code>H ≈ 7.35² ÷ (2.0 × 0.011) + 7.35 ≈ 2.46 m</code>，记约 2.5 m，对焦 2.5 m 时约 1.25 m 到 ∞。手机主摄按假设 f=4.5 mm、N=1.6、c=0.004 mm：<code>H ≈ 20.25 ÷ (1.6 × 0.004) + 4.5 ≈ 3.17 m</code>，约 3.2 m，对焦 3.2 m 时约 1.6 m 到 ∞。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">设备</th><th scope="col">实际焦距（估算 / 假设）</th><th scope="col">N</th><th scope="col">c</th><th scope="col">超焦距 H</th><th scope="col">对焦到 H 时清晰范围</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>全画幅 50 mm f/2（参照）</td><td>50 mm</td><td>2</td><td>0.029 mm</td><td>≈43 m</td><td>约 21.5 m – ∞</td></tr>
+    <tr><td>Osmo Pocket 4（估算）</td><td>≈7.35 mm</td><td>2.0</td><td>≈0.011 mm</td><td>≈2.5 m</td><td>约 1.25 m – ∞</td></tr>
+    <tr><td>手机主摄（假设）</td><td>4.5 mm</td><td>1.6</td><td>0.004 mm</td><td>≈3.2 m</td><td>约 1.6 m – ∞</td></tr>
+  </tbody>
+</table>
+
+<p class="lc-note">以上均为按画幅折算与实际焦距假设计算的例子，不是厂商实测；iPhone Air 官方未列实际焦距与传感器尺寸，c 取经验值 0.004 mm。切 2× 时两台机都是裁切取样（Pocket 4 无损变焦、Air 1200 万像素裁切），最终画面放大一倍，相当于容许值减半，估算实用 H 约翻倍（Pocket 4 约 5 m、手机按假设约 6–7 m），以实际成片为准。</p>
+
+<p>为什么全画幅 50 mm 要 43 m？H 与 <code>f²</code> 成正比：50 mm 的平方是 7.35 mm 的 46 倍，即使全画幅 c 大 2.6 倍，H 仍高出十几倍。小底短实际焦距把超焦距压到几米之内，这就是它们日常容易拍出大景深的根源。</p>
+
+<h2>三、现场简化版与对焦曲线</h2>
+
+<p>不必背小数。记住「对到 H 附近」，再把相机对准画面里 2–3 米处的一件中景物体：</p>
+
+<ul>
+  <li><strong>Pocket 4：</strong>对约 2.5–3 m 中景，清晰范围约 1.3 m 到 ∞；对 2 m 时约 1.1–10.6 m——多数街头、室内场景已近似「全清楚」，但严格说远界是 10.6 m 而非无穷远。</li>
+  <li><strong>iPhone Air：</strong>点中景或远处的人。按假设对约 3 m 时清晰范围约 1.5 m 到几十米，接近 H≈3.2 m 时约 1.6 m 到 ∞。</li>
+</ul>
+
+<p>把 Pocket 4 对焦距离从 1 m 拉到 5 m，近界只从 0.71 m 升到 1.65 m；远界则在对焦接近 H 时急剧冲向 ∞，过了 H 之后一直保持 ∞。所以「多对远一点」在前段几乎不损失近景，而「对得不够远」会让远处大片失守。</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">Pocket 4 对焦到 u</th><th scope="col">近界 Dn</th><th scope="col">远界 Df</th><th scope="col">说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1.0 m</td><td>≈0.71 m</td><td>≈1.68 m</td><td>主体近，背景被排除</td></tr>
+    <tr><td>1.25 m</td><td>≈0.83 m</td><td>≈2.54 m</td><td>只适合中近景</td></tr>
+    <tr><td>2.0 m</td><td>≈1.10 m</td><td>≈10.6 m</td><td>街景近似全清楚，严格不到 ∞</td></tr>
+    <tr><td>2.5 m（≈H）</td><td>≈1.25 m</td><td>∞</td><td>标准超焦距配置</td></tr>
+    <tr><td>3.0 m</td><td>≈1.35 m</td><td>∞</td><td>近界只退 0.1 m，仍全清楚</td></tr>
+  </tbody>
+</table>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 310" role="img" aria-labelledby="l06-f2-title">
+    <title id="l06-f2-title">Pocket 4 估算下，清晰范围随对焦距离变化的曲线：近界缓慢上升，远界在超焦距 H 附近冲向无穷远</title>
+    <text x="320" y="22" font-size="14" font-weight="bold" fill="currentColor" text-anchor="middle">Pocket 4 估算：清晰范围随对焦距离怎么变</text>
+    <text x="370" y="40" font-size="12" fill="currentColor">远界 ≥5 m 或 ∞</text>
+    <line x1="70" y1="44" x2="610" y2="44" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="5 4"></line>
+    <text x="608" y="58" font-size="14" fill="currentColor" text-anchor="end">∞</text>
+    <polygon points="70,234.2 99.4,228.2 128.9,223 158.3,218.5 187.8,214.6 205.4,212.5 205.4,60 187.8,104.2 158.3,153.6 128.9,186 99.4,209 70,226.2" fill="currentColor" fill-opacity="0.12"></polygon>
+    <polygon points="205.4,212.5 246.7,208.1 287.9,204.3 301.2,203.2 364.4,198.6 482.2,192.1 600,187.3 600,44 210.5,44 205.4,60" fill="currentColor" fill-opacity="0.12"></polygon>
+    <polyline points="70,234.2 99.4,228.2 128.9,223 158.3,218.5 187.8,214.6 223.1,210.5 246.7,208.1 270.2,205.8 287.9,204.3 301.2,203.2 305.6,202.9 364.4,198.6 482.2,192.1 600,187.3" fill="none" stroke="currentColor" stroke-width="2"></polyline>
+    <polyline points="70,226.2 99.4,209 128.9,186 158.3,153.6 187.8,104.2 205.4,60 210.5,44 600,44" fill="none" stroke="currentColor" stroke-width="2"></polyline>
+    <line x1="70" y1="231" x2="600" y2="60" stroke="currentColor" stroke-opacity="0.45" stroke-dasharray="6 5"></line>
+    <text x="500" y="112" font-size="12" fill="currentColor" text-anchor="end" fill-opacity="0.8">对焦距离 u（d = u）</text>
+    <text x="450" y="180" font-size="12" fill="currentColor">近界 Dn</text>
+    <line x1="301.2" y1="44" x2="301.2" y2="250" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"></line>
+    <text x="307" y="221" font-size="12" fill="currentColor">近界 H/2≈1.23 m</text>
+    <text x="307" y="238" font-size="12" fill="currentColor">对焦 H≈2.46 m</text>
+    <line x1="70" y1="250" x2="610" y2="250" stroke="currentColor" stroke-width="1.5"></line>
+    <line x1="70" y1="44" x2="70" y2="255" stroke="currentColor" stroke-width="1.5"></line>
+    <text x="128.9" y="268" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+    <text x="246.7" y="268" font-size="12" fill="currentColor" text-anchor="middle">2</text>
+    <text x="364.4" y="268" font-size="12" fill="currentColor" text-anchor="middle">3</text>
+    <text x="482.2" y="268" font-size="12" fill="currentColor" text-anchor="middle">4</text>
+    <text x="600" y="268" font-size="12" fill="currentColor" text-anchor="middle">5 m</text>
+    <text x="320" y="292" font-size="12" fill="currentColor" text-anchor="middle">横轴：对焦距离 u；纵轴：到相机的清晰距离（0–5 m，5 m 以上并入顶部 ∞ 带）</text>
+    <text x="62" y="252" font-size="12" fill="currentColor" text-anchor="end">0</text>
+    <text x="62" y="214" font-size="12" fill="currentColor" text-anchor="end">1</text>
+    <text x="62" y="176" font-size="12" fill="currentColor" text-anchor="end">2</text>
+    <text x="62" y="138" font-size="12" fill="currentColor" text-anchor="end">3</text>
+    <text x="62" y="100" font-size="12" fill="currentColor" text-anchor="end">4</text>
+    <text x="62" y="64" font-size="12" fill="currentColor" text-anchor="end">5</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴是镜头对到多远（u），纵轴是清晰距离。缓升的下线是近界：u 从 1 m 到 5 m，它只从 0.71 m 升到 1.65 m；上方在 H≈2.46 m 处冲进顶部 ∞ 带的是远界；斜虚线是 d = u（焦点本身）；填色区域就是清晰范围。竖虚线标出 H：对焦到 H，近界落在 H/2，远界变 ∞。</figcaption>
+</figure>
+
+<h2>四、对焦决策流程：先问要不要都清楚</h2>
+
+<p>现场别先想公式，先问：<strong>这张要不要从最近前景到最远背景都清楚？</strong>要，就看最近的重要物体多远：在 1.5 m 外，就找 2–3 m 中景对上去；在 1.5 m 内，或背景本就该虚掉，就放弃超焦距直接对主体。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l06-f3-title">
+    <title id="l06-f3-title">现场对焦决策流程：要不要前后都清楚、最近物体多远、有没有 2 到 3 米中景，分别对应不同对焦动作</title>
+    <rect x="190" y="18" width="260" height="44" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="320" y="45" font-size="13" fill="currentColor" text-anchor="middle">要前景到远景都清楚吗？</text>
+    <polyline points="190,40 98,40 98,84" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></polyline>
+    <text x="140" y="32" font-size="12" fill="currentColor">否</text>
+    <rect x="16" y="84" width="164" height="56" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="98" y="108" font-size="12" fill="currentColor" text-anchor="middle">直接对主体对焦</text>
+    <text x="98" y="126" font-size="12" fill="currentColor" text-anchor="middle">让背景自然虚化</text>
+    <line x1="320" y1="62" x2="320" y2="92" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></line>
+    <text x="332" y="81" font-size="12" fill="currentColor">是</text>
+    <rect x="190" y="92" width="260" height="42" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="320" y="118" font-size="13" fill="currentColor" text-anchor="middle">最近重要物体在 1.5 m 内？</text>
+    <line x1="450" y1="113" x2="470" y2="113" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></line>
+    <text x="460" y="105" font-size="12" fill="currentColor">是</text>
+    <rect x="470" y="86" width="154" height="56" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="547" y="108" font-size="12" fill="currentColor" text-anchor="middle">放弃超焦距</text>
+    <text x="547" y="126" font-size="12" fill="currentColor" text-anchor="middle">靠近 / 退后 / 2×</text>
+    <line x1="320" y1="134" x2="320" y2="166" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></line>
+    <text x="332" y="154" font-size="12" fill="currentColor">否</text>
+    <rect x="190" y="166" width="260" height="42" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="320" y="192" font-size="13" fill="currentColor" text-anchor="middle">画面里有 2–3 m 的中景吗？</text>
+    <line x1="190" y1="187" x2="172" y2="187" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></line>
+    <text x="181" y="179" font-size="12" fill="currentColor" text-anchor="middle">否</text>
+    <rect x="16" y="160" width="154" height="56" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="93" y="182" font-size="12" fill="currentColor" text-anchor="middle">退后或切 1×</text>
+    <text x="93" y="200" font-size="12" fill="currentColor" text-anchor="middle">把前后收进范围</text>
+    <line x1="320" y1="208" x2="320" y2="240" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></line>
+    <text x="332" y="228" font-size="12" fill="currentColor">是</text>
+    <rect x="150" y="240" width="340" height="54" rx="8" fill="currentColor" fill-opacity="0.08" stroke="currentColor"></rect>
+    <text x="320" y="262" font-size="12" fill="currentColor" text-anchor="middle">Pocket 4：对 2.5–3 m 中景</text>
+    <text x="320" y="280" font-size="12" fill="currentColor" text-anchor="middle">iPhone Air：点中景或远处的人</text>
+    <line x1="320" y1="294" x2="320" y2="320" stroke="currentColor" stroke-width="1.5" marker-end="url(#l06-arrow2)"></line>
+    <rect x="180" y="320" width="280" height="34" rx="8" fill="currentColor" fill-opacity="0.16" stroke="currentColor"></rect>
+    <text x="320" y="342" font-size="13" fill="currentColor" text-anchor="middle">约 1.3–1.6 m 到 ∞ 都清楚</text>
+    <defs>
+      <marker id="l06-arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+  </svg>
+  <figcaption><b>怎么读：</b>从顶部问题往下走：不想前后都清楚就去左边对主体；想的话先看最近的重要物体是否在 1.5 m 内，在就放弃超焦距；不在再找 2–3 m 中景，没有（画面太近）就退后或 1×，有就对上去。每个终点都是现场的具体动作。</figcaption>
+</figure>
+
+<p>也有几种情况<strong>故意不用超焦距</strong>：<strong>人像特写</strong>，近距离对眼睛，焦点放中景反而让眼睛发软；<strong>近摄/微距</strong>，景深只有几毫米到几厘米，焦点必须精确落在主体表面（0008 细讲）；<strong>想虚化背景</strong>，直接对主体、靠距离和 2× 放大模糊（0007 讲虚化量）；<strong>低光</strong>，两台机光圈固定，景深不因暗光改变，但暗处对焦更易犹豫，把焦点放主体上比赌超焦距稳（可调光圈相机开大光圈会让 H 变远，需重算）。</p>
+
+<h2>五、四类场景的决策与一张风景</h2>
+
+<dl>
+  <dt>风景三层（近景石头、中景村路、远景雪山）</dt>
+  <dd>别对山尖，对中前景：Pocket 4 对约 2.5–3 m 中景，手机点约 3 m 处，让 1.3–1.6 m 外的近景到远山一起进圈。先看最近的重要前景；若离你不到 1.2 m，就退后几步或放弃它。</dd>
+  <dt>街拍预对焦 2–3 m</dt>
+  <dd>街头人物常在你前方 2–3 m 的行进线上。用 Pocket 4 1× 把焦点放在这个距离的地面或摊位上，或让 Air 点中景，人走进这条「甜蜜带」时按快门。站位与等待见 <a href="../../photography/lessons/0021-street-and-humanity.html">摄影 0021 · 街头与人文</a> 与 <a href="../../framing-eye/lessons/0010-street-and-moment.html">framing-eye 0010 · 街头与瞬间</a>。</dd>
+  <dt>合照</dt>
+  <dd>别挤在一米内拍大头：让大家退到 2.5–3 m 站一两排，Pocket 4 对到 2.5–3 m，前后排都落进 1.3 m 到 ∞；iPhone Air 退到约 3 m 点中间那个人。</dd>
+  <dt>主体近、背景远</dt>
+  <dd>主体在 1 m 内、背景在 10 m 外，最该放弃超焦距：直接对主体（眼睛或重要面），让远处自然虚化；想让背景更虚，让主体再离背景远一点。</dd>
+</dl>
+
+<figure class="lc-fig">
+  <picture>
+    <source type="image/webp" srcset="../assets/img/opt/adams-mt-williamson-640.webp 640w, ../assets/img/opt/adams-mt-williamson-1000.webp 1000w" sizes="(max-width: 720px) 100vw, 704px">
+    <img src="../assets/img/opt/adams-mt-williamson.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="黑白风景：近处田垄里有许多弯腰劳作的农场工人，中景是平坦田地与道路，远处是横跨画面上方的威廉森山雪峰">
+  </picture>
+  <figcaption><b>怎么读：</b>Ansel Adams《农场工人与威廉森山》，1943 年（Manzanar 期间拍摄，公有领域）。近处田垄里的工人、中景田地与道路、远处横跨画面的雪山同时清楚可读。它在教风景的大景深安排：把最近的重要前景和无穷远都放进清晰范围，而不是把焦点丢给最远的山。今天用 Pocket 4 对 2.5–3 m 中景或 Air 点中景，就能得到同类的层次安排；具体拍摄参数不据此推断。</figcaption>
+</figure>
+
+<p>对照估算：Pocket 4 对焦从 2.5 m 挪到 3 m，近界只从 1.25 m 退到 1.35 m，远界仍是 ∞——风景照对中景比对无穷远划算；拉到 5 m，近界升到 1.65 m，反而丢掉脚边石头。带到现场就是：<strong>先看最近的重要物体，再决定焦点放中景还是主体</strong>（0005 的公式可随时回查）。</p>
+
+<aside class="lc-card">
+  <p><b>实拍练习：超焦距三行对照（约 15 分钟，3–4 张）</b></p>
+  <ol>
+    <li>找有前景（1–1.5 m 的石头、台阶或草）、中景（约 3 m 的物体）和远景（建筑或山）的场景，用 Pocket 4 的 1×，全程不动机位。</li>
+    <li>拍 A：焦点放最远处（∞）；拍 B：焦点放约 2.5–3 m 中景；拍 C：焦点放约 1 m 前景。</li>
+    <li>放大回看，记录 A、B、C 的前景、中景、远景清不清楚，写下 B 的对焦距离。</li>
+    <li>换 iPhone Air 对约 3 m 中景拍一张，与 B 比较前景与远景。</li>
+  </ol>
+  <ul>
+    <li><b>验收 1：</b>A 前景软、远景清；B 前景到远景都清楚；C 远景软。</li>
+    <li><b>验收 2：</b>估出 B 焦点在约 2.5–3 m，并说出 A 浪费约 H/2（Pocket 4 约 1.25 m）前景。</li>
+    <li><b>验收 3：</b>能说出主体在 1 m 内且背景要虚化时，应放弃超焦距直接对主体。</li>
+  </ul>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>Pocket 4 估算 H≈2.5 m。把焦点从无穷远改到 2.5 m，清晰范围怎么变？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>近界从约 2.5 m 前移到约 1.25 m，远界仍是 ∞</b></li>
+      <li>近界仍是 2.5 m，远界从 ∞ 前移到约 5 m</li>
+      <li>近界与远界都前移一半，范围变为约 1.25–5 m</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>对焦在 H 时清晰范围约 H/2 到 ∞，所以近界从 H（2.5 m）前移到 H/2（1.25 m），远界仍是 ∞。把焦点从 ∞ 拉到 H 是净赚前景，不会让远山变糊。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>为什么把焦点对在无穷远会浪费超焦距的前半段？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>无穷远对焦会让镜片伸出，实际焦距变长，导致景深变浅</li>
+      <li><b>对焦 ∞ 时近界只能到 H；对焦 H 时近界能到 H/2，远界同样 ∞</b></li>
+      <li>无穷远其实无法对焦，相机会停在最近对焦距离，所以景深浅</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>对焦 ∞ 时远处刚好在容许值内，最近只能清楚到 H；把焦点拉回 H，无穷远仍刚好不超标，近界却可推进到 H/2。另两个选项把镜组移动或对焦极限说错了。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>主体在 0.8 m、背景在 20 m 外，想主体清楚、背景虚化。两台机不能调光圈，合理做法是？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>用超焦距对到 2.5–3 m，让前后都落在清晰范围里</li>
+      <li>退到 5 m 外再用 2×，把主体和背景一起压进清晰范围</li>
+      <li><b>放弃超焦距，直接对主体对焦，并让主体离背景尽量远</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>超焦距的目标是前后都清楚，与背景虚化相反。对主体对焦让主体落在弥散圆为零处，再让主体远离背景、必要时切 2×，背景弥散圆才会变大。退远再裁切只会让主体更小、背景更清楚。</p>
+  </details>
+</aside>
+
+<p>下一讲把同一套弥散圆算术用到背景：为什么虚不虚由入瞳直径 D 决定、散景为什么有光圈叶片的形状，以及 iPhone Air 人像模式如何用算法补这笔光学账。</p>
+
+<p>
+  <a href="./0005-depth-of-field-and-circle-of-confusion.html">上一讲 · 景深与弥散圆</a> ·
+  <a href="./0007-background-blur-and-bokeh.html">下一讲 · 背景虚化与散景</a> ·
+  速查：<a href="../reference/0001-optics-formulas.html">公式与算例</a> ·
+  <a href="../reference/0002-glossary.html">术语表</a> ·
+  <a href="../reference/0003-field-cheatsheet.html">现场速查</a>
+</p>
+
+<p>延伸阅读：<a href="https://www.cambridgeincolour.com/tutorials/depth-of-field.htm" target="_blank" rel="noopener">Cambridge in Colour：Depth of Field</a>（超焦距与景深限的图解）；器材参数以 <a href="https://support.apple.com/zh-cn/125092" target="_blank" rel="noopener">Apple iPhone Air 技术规格</a> 与 <a href="https://www.dji.com/cn/osmo-pocket-4/specs" target="_blank" rel="noopener">DJI Osmo Pocket 4 规格</a> 为准。</p>

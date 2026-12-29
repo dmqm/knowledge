@@ -1,0 +1,284 @@
+<!-- lc-lesson v1 -->
+<h1>成像：光怎样在传感器上排成一张倒像</h1>
+<p class="lc-lede">把相机忘掉一半，先只留一条光路：物体上的一点发出无数条光线，经过小孔或透镜，最后在传感器上重新落成一点。这一讲只用两条规则——光沿直线走，和薄透镜公式——把「像」这件事从零算到能用。</p>
+
+<h2>一、小孔成像：只靠直线，也能得到倒像</h2>
+
+<p>设想相机是一只密封的黑盒，正中间扎一个小孔，前面放一支点亮的蜡烛。烛焰顶端向四面八方发光，绝大多数被盒壁挡住，只有穿过小孔的一窄束能进到盒子里；底端也一样。两束光在孔口交叉后各走直线，于是<strong>顶端的像落到下方，底端的像落到上方</strong>，传感器上得到的是一张上下颠倒、左右也颠倒的像。这就是<mark class="lc-pill">小孔成像</mark>。</p>
+
+<p>像有多大，用相似三角形一步就能算。设物体高 h，物到孔的距离是 u，孔到成像面的距离是 v，则像高 <code>h′ / h = v / u</code>，放大率 <code>m = v / u</code>。物越远、像面越近，像越小。针孔相机不需要镜片，也没有「对焦」这个动作——只要孔足够小，远近的物体都各自落成一个小点。</p>
+
+<p>但小孔有两笔方向相反的账：</p>
+
+<ul>
+  <li><strong>孔开大一点</strong>：进光多，画面亮；但物体上一点会穿过整片孔口，在像面上摊成小圆斑，孔越大斑越大，画面越糊。</li>
+  <li><strong>孔收小一点</strong>：圆斑变小，画面变清楚；但进光随孔面积缩小，画面变暗，而且孔小到接近光波波长时，光会绕开孔边重新发糊（衍射，见第 9 讲）。</li>
+</ul>
+
+<p>亮度与清晰度被同一只孔绑在一起，这是小孔相机的死结：它能成像，却给不出又亮又清晰的画面。要跳出矛盾，得让一整片较大的镜片参与，把散开的光<strong>折回来</strong>。</p>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l01-f1-title">
+    <title id="l01-f1-title">左：小孔只放行穿过孔口的窄光束，物体顶端的光落到像面下方，得到倒像；右：凸透镜把平行光会聚到焦点</title>
+    <defs>
+      <marker id="l01-f1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <text x="156" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">小孔：直线穿过，上下颠倒</text>
+    <line x1="24" y1="140" x2="306" y2="140" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="5 5"></line>
+    <line x1="44" y1="140" x2="44" y2="84" stroke="currentColor" stroke-width="2" marker-end="url(#l01-f1-arrow)"></line>
+    <text x="44" y="72" text-anchor="middle" fill="currentColor" font-size="12">物</text>
+    <line x1="170" y1="46" x2="170" y2="137" stroke="currentColor" stroke-width="2"></line>
+    <line x1="170" y1="143" x2="170" y2="232" stroke="currentColor" stroke-width="2"></line>
+    <text x="170" y="38" text-anchor="middle" fill="currentColor" font-size="12">小孔</text>
+    <line x1="272" y1="62" x2="272" y2="234" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"></line>
+    <text x="272" y="50" text-anchor="middle" fill="currentColor" font-size="12">像面</text>
+    <line x1="44" y1="82" x2="170" y2="138.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.75"></line>
+    <line x1="170" y1="138.5" x2="272" y2="183.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.75"></line>
+    <line x1="44" y1="82" x2="170" y2="141.5" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.4"></line>
+    <line x1="170" y1="141.5" x2="272" y2="188.8" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.4"></line>
+    <line x1="44" y1="140" x2="272" y2="140" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.75"></line>
+    <line x1="272" y1="140" x2="272" y2="186" stroke="currentColor" stroke-width="2" marker-end="url(#l01-f1-arrow)"></line>
+    <text x="286" y="200" text-anchor="start" fill="currentColor" font-size="12">倒像</text>
+    <line x1="44" y1="246" x2="170" y2="246" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="170" y1="246" x2="272" y2="246" stroke="currentColor" stroke-opacity="0.5"></line>
+    <text x="106" y="262" text-anchor="middle" fill="currentColor" font-size="12">u（物距）</text>
+    <text x="222" y="262" text-anchor="middle" fill="currentColor" font-size="12">v（像距）</text>
+    <text x="488" y="24" text-anchor="middle" fill="currentColor" font-size="13" font-weight="bold">凸透镜：平行光会聚于焦点</text>
+    <line x1="338" y1="140" x2="628" y2="140" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="5 5"></line>
+    <path d="M450 54 Q466 140 450 226 Q434 140 450 54 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"></path>
+    <line x1="344" y1="110" x2="450" y2="110" stroke="currentColor" stroke-width="1.3"></line>
+    <line x1="450" y1="110" x2="530" y2="140" stroke="currentColor" stroke-width="1.3" marker-end="url(#l01-f1-arrow)"></line>
+    <line x1="344" y1="170" x2="450" y2="170" stroke="currentColor" stroke-width="1.3"></line>
+    <line x1="450" y1="170" x2="530" y2="140" stroke="currentColor" stroke-width="1.3" marker-end="url(#l01-f1-arrow)"></line>
+    <line x1="344" y1="140" x2="528" y2="140" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.85" marker-end="url(#l01-f1-arrow)"></line>
+    <circle cx="530" cy="140" r="4" fill="currentColor"></circle>
+    <text x="572" y="136" text-anchor="middle" fill="currentColor" font-size="12">F′（焦点）</text>
+    <line x1="450" y1="204" x2="530" y2="204" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="450" y1="198" x2="450" y2="210" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="530" y1="198" x2="530" y2="210" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="490" y="196" text-anchor="middle" fill="currentColor" font-size="12">f</text>
+    <text x="358" y="100" text-anchor="start" fill="currentColor" font-size="12">平行光</text>
+    <text x="450" y="250" text-anchor="middle" fill="currentColor" font-size="12">凸透镜</text>
+    <text x="488" y="282" text-anchor="middle" fill="currentColor" font-size="12">无限远的点，到达时已近似平行</text>
+  </svg>
+  <figcaption><b>怎么读：</b>左边小孔：物体顶端的光斜向下穿过小孔，落到像面下方，底端沿轴落在轴上，所以像倒立；孔口窄，像点才小。右边凸透镜：远处来的平行光被整片镜片折向焦点 F′，<b>焦距 f</b> 就是透镜到焦点的距离。透镜用更大的口径接光再收成一点，所以比小孔亮得多。</figcaption>
+</figure>
+
+<h2>二、凸透镜：物点经透镜重聚成像点</h2>
+
+<p>凸透镜（中间厚、边缘薄）有一条可计算的性质：<strong>平行于主光轴射来的光，经过透镜后会聚到轴上同一点</strong>，这一点叫焦点 F′；焦点到透镜中心的距离就是<mark class="lc-pill">焦距</mark> f。反过来，从焦点 F 发出的光穿出后变成平行光。无限远处一点发出的光到达镜头时已近似平行——所以「焦距」量的正是无限远物体成像时透镜到像面的距离。</p>
+
+<p>有限远的物点也难不倒透镜：它发出的光本来是散开的，透镜把每一束都往轴的方向折，只要物点离透镜足够远（u &gt; f），折回去的光就会在另一侧<strong>重新交于一点</strong>，这就是像点。每一点各自成一个像点，许多像点排出完整的像。物点跑到轴上方，像点就落到轴下方——倒像不是设计出来的，是直线必然交叉的结果。</p>
+
+<p>画光路时不必把无数条光线都画出来，从物点出发的三条特殊光线就够，它们最终一定交于同一个像点：</p>
+
+<ol>
+  <li><strong>平行于主光轴的光线</strong>：经过透镜后穿过另一侧焦点 F′。</li>
+  <li><strong>穿过透镜中心的光线</strong>：方向不变（薄透镜近似下，中心附近近似一块平板）。</li>
+  <li><strong>穿过近侧焦点 F 的光线</strong>：经过透镜后平行于主光轴射出。</li>
+</ol>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l01-f2-title">
+    <title id="l01-f2-title">物体在两倍焦距以外，三条特殊光线交于像点，在透镜另一侧形成倒立缩小的像</title>
+    <defs>
+      <marker id="l01-f2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <line x1="20" y1="200" x2="630" y2="200" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="5 5"></line>
+    <path d="M400 64 Q418 200 400 336 Q382 200 400 64 Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.5"></path>
+    <text x="400" y="354" text-anchor="middle" fill="currentColor" font-size="12">凸透镜</text>
+    <circle cx="320" cy="200" r="3.5" fill="currentColor"></circle>
+    <text x="320" y="222" text-anchor="middle" fill="currentColor" font-size="12">F</text>
+    <circle cx="480" cy="200" r="3.5" fill="currentColor"></circle>
+    <text x="480" y="222" text-anchor="middle" fill="currentColor" font-size="12">F′</text>
+    <line x1="160" y1="200" x2="160" y2="84" stroke="currentColor" stroke-width="2.5" marker-end="url(#l01-f2-arrow)"></line>
+    <text x="144" y="142" text-anchor="end" fill="currentColor" font-size="12">物 h</text>
+    <line x1="520" y1="200" x2="520" y2="256" stroke="currentColor" stroke-width="2.5" marker-end="url(#l01-f2-arrow)"></line>
+    <text x="536" y="248" text-anchor="start" fill="currentColor" font-size="12">像 h′</text>
+    <line x1="160" y1="80" x2="398" y2="80" stroke="currentColor" stroke-width="1.3"></line>
+    <line x1="400" y1="80" x2="520" y2="260" stroke="currentColor" stroke-width="1.3" marker-end="url(#l01-f2-arrow)"></line>
+    <line x1="160" y1="80" x2="520" y2="260" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.6"></line>
+    <line x1="160" y1="80" x2="398" y2="260" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.85"></line>
+    <line x1="400" y1="260" x2="520" y2="260" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.85" marker-end="url(#l01-f2-arrow)"></line>
+    <line x1="160" y1="54" x2="520" y2="54" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="160" y1="48" x2="160" y2="60" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="400" y1="48" x2="400" y2="60" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="520" y1="48" x2="520" y2="60" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="280" y="42" text-anchor="middle" fill="currentColor" font-size="12">u = 3f</text>
+    <text x="462" y="42" text-anchor="middle" fill="currentColor" font-size="12">v = 1.5f</text>
+  </svg>
+  <figcaption><b>怎么读：</b>从物顶端出发的三条线：平行于主光轴的过 F′，过透镜中心的不拐弯，过 F 的出射后平行于轴。它们交于右下方一点，就是物顶端的像点；物底端在轴上，像底端也在轴上。因为 u = 3f 大于 2f，像比物小、倒立，落在 v = 1.5f 处，像高正好是物高的一半。</figcaption>
+</figure>
+
+<p>三条线为什么交于一点？平行光那条的出射方向被 F′ 钉死，过中心那条是直线，两者只能相交一次；第三条用来验证。u、v、f 的关系就藏在这个交点里。</p>
+
+<h2>三、三个距离与一条公式</h2>
+
+<dl>
+  <dt>物距 <mark class="lc-pill">u</mark></dt>
+  <dd>物体到透镜的距离；薄透镜模型里从透镜中心（主平面）量起。</dd>
+  <dt>像距 <mark class="lc-pill">v</mark></dt>
+  <dd>透镜到成像面的距离；合焦时，成像面就是传感器。</dd>
+  <dt>焦距 <mark class="lc-pill">f</mark></dt>
+  <dd>无限远平行光的会聚点到透镜的距离，由镜头本身决定。</dd>
+</dl>
+
+<p>对薄透镜、近轴光线、光在空气中的情形，三个量满足<mark class="lc-pill">薄透镜公式</mark>：</p>
+
+<p><code>1/f = 1/u + 1/v</code></p>
+
+<p>把它移项改写成 <code>v = u·f / (u − f)</code>，趋势就一眼可见：u 从无穷远往回收，v 从 f 开始慢慢变大；u 越接近 f，分母越小，v 涨得越猛；u 小于 f 时像跑到物体同侧，不再是传感器能接到的实像。放大率则由相似三角形 <code>h′/h = v/u</code> 给出，再用公式消去 u，就得到常用的三种写法：</p>
+
+<p><code>m = v / u = f / (u − f) = (v − f) / f</code></p>
+
+<p>最后一项最实用：把 v 写成 f + Δv，立刻得到 <strong>Δv = m·f</strong>。像距比焦距多出来的那一小段，正好等于放大率乘焦距，把「像多大」和「镜片要挪多少」直接连了起来。另一个好记的锚点是 u = 2f：代入得 v = 2f、m = 1，物像等大，即 1:1 复制。</p>
+
+<h2>四、算例：50 mm 镜头，物体从无穷远走到 2f</h2>
+
+<p>拿一个 f = 50 mm 的镜头当标尺算一张表。物距用日常单位，像距用毫米；最后一列用一只 10 cm（100 mm）高的杯子做参照，方便体会像在传感器上占多大：</p>
+
+<table>
+  <thead>
+    <tr><th scope="col">物距 u</th><th scope="col">像距 v</th><th scope="col">镜片伸出量 Δv = v − f</th><th scope="col">放大率 m</th><th scope="col">10 cm 高物体的像高</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>无穷远</td><td>50.00 mm</td><td>0</td><td>≈0</td><td>趋近于 0</td></tr>
+    <tr><td>5 m</td><td>50.51 mm</td><td>0.51 mm</td><td>0.0101（约 1:99）</td><td>约 1.0 mm</td></tr>
+    <tr><td>1 m</td><td>52.63 mm</td><td>2.63 mm</td><td>0.0526（约 1:19）</td><td>约 5.3 mm</td></tr>
+    <tr><td>0.5 m</td><td>55.56 mm</td><td>5.56 mm</td><td>0.111（约 1:9）</td><td>约 11.1 mm</td></tr>
+    <tr><td>0.1 m（2f）</td><td>100.00 mm</td><td>50.00 mm</td><td>1.00（1:1）</td><td>100 mm</td></tr>
+  </tbody>
+</table>
+
+<p>把表读成三句话：</p>
+
+<ul>
+  <li><strong>远处几乎不动。</strong>从无穷远到 5 m，镜片只需要多伸出 0.5 mm；到 1 m 也只伸出 2.6 mm。拍风景、拍街景时对焦几乎没有存在感，原因就在这儿。</li>
+  <li><strong>近处行程陡增。</strong>从 1 m 到 0.5 m，物距只少了一半，镜片却要再多伸出近 3 mm；再走到 2f，伸出量飙到 50 mm。u 越靠近 f，v 越接近无穷大。</li>
+  <li><strong>伸长量由放大率决定。</strong>Δv = m·f：m = 0.0526 时多伸 2.63 mm，m = 0.111 时多伸 5.56 mm，与表中数字逐行对得上。</li>
+</ul>
+
+<figure class="lc-fig">
+  <svg viewBox="0 0 640 360" role="img" aria-labelledby="l01-f3-title">
+    <title id="l01-f3-title">f 等于 50 毫米时像距随物距变化的曲线，物距越远像距越贴近焦距 50 毫米</title>
+    <defs>
+      <marker id="l01-f3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="currentColor"></path>
+      </marker>
+    </defs>
+    <line x1="70" y1="60" x2="70" y2="300" stroke="currentColor" stroke-opacity="0.5"></line>
+    <line x1="70" y1="300" x2="612" y2="300" stroke="currentColor" stroke-opacity="0.5" marker-end="url(#l01-f3-arrow)"></line>
+    <text x="610" y="336" text-anchor="end" fill="currentColor" font-size="12">u（mm）</text>
+    <text x="52" y="52" text-anchor="start" fill="currentColor" font-size="12">v（mm）</text>
+    <line x1="96" y1="300" x2="96" y2="56" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="5 5"></line>
+    <text x="100" y="50" text-anchor="start" fill="currentColor" font-size="12">u = f = 50</text>
+    <line x1="70" y1="281.5" x2="604" y2="281.5" stroke="currentColor" stroke-opacity="0.4" stroke-dasharray="5 5"></line>
+    <text x="210" y="276" text-anchor="start" fill="currentColor" font-size="12">渐近线 v = f = 50</text>
+    <path d="M117.7 60 L122 96.9 L127.2 127.7 L132.4 149.7 L137.6 166.1 L142.8 179 L148 189.2 L161 207.7 L174 219.9 L200 235.4 L226 244.6 L252 250.8 L278 255.1 L304 258.5 L330 260.9 L382 264.6 L434 267.2 L486 269.1 L538 270.6 L590 271.8" fill="none" stroke="currentColor" stroke-width="2"></path>
+    <circle cx="122" cy="96.9" r="3.5" fill="currentColor"></circle>
+    <text x="132" y="88" text-anchor="start" fill="currentColor" font-size="12">u = 2f：v = 2f，m = 1</text>
+    <circle cx="330" cy="260.9" r="3.5" fill="currentColor"></circle>
+    <text x="330" y="248" text-anchor="middle" fill="currentColor" font-size="12">u = 0.5 m：v = 55.6</text>
+    <circle cx="590" cy="271.8" r="3.5" fill="currentColor"></circle>
+    <text x="586" y="258" text-anchor="end" fill="currentColor" font-size="12">u = 1 m：v = 52.6</text>
+    <line x1="70" y1="300" x2="70" y2="306" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="174" y1="300" x2="174" y2="306" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="278" y1="300" x2="278" y2="306" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="382" y1="300" x2="382" y2="306" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="486" y1="300" x2="486" y2="306" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="590" y1="300" x2="590" y2="306" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="70" y="322" text-anchor="middle" fill="currentColor" font-size="12">0</text>
+    <text x="174" y="322" text-anchor="middle" fill="currentColor" font-size="12">200</text>
+    <text x="278" y="322" text-anchor="middle" fill="currentColor" font-size="12">400</text>
+    <text x="382" y="322" text-anchor="middle" fill="currentColor" font-size="12">600</text>
+    <text x="486" y="322" text-anchor="middle" fill="currentColor" font-size="12">800</text>
+    <text x="590" y="322" text-anchor="middle" fill="currentColor" font-size="12">1000</text>
+    <line x1="64" y1="281.5" x2="70" y2="281.5" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="64" y1="264.6" x2="70" y2="264.6" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="64" y1="190.8" x2="70" y2="190.8" stroke="currentColor" stroke-opacity="0.6"></line>
+    <line x1="64" y1="96.9" x2="70" y2="96.9" stroke="currentColor" stroke-opacity="0.6"></line>
+    <text x="60" y="286" text-anchor="end" fill="currentColor" font-size="12">50</text>
+    <text x="60" y="269" text-anchor="end" fill="currentColor" font-size="12">60</text>
+    <text x="60" y="195" text-anchor="end" fill="currentColor" font-size="12">80</text>
+    <text x="60" y="101" text-anchor="end" fill="currentColor" font-size="12">100</text>
+  </svg>
+  <figcaption><b>怎么读：</b>横轴物距、纵轴像距，曲线来自 <code>v = u·f / (u − f)</code>（f = 50 mm）。两条虚线是渐近线：物距不能小于 f，像距也永远大于 f。曲线左陡右平，右边几乎贴着 50 mm——物距从 0.5 m 到 1 m，像距只从 55.6 mm 降到 52.6 mm。这就是「远处对焦行程小、近处行程大」的图像版。</figcaption>
+</figure>
+
+<aside class="lc-card">
+  <p><b>纸笔练习：排一张自己的对焦表（约 12 分钟）</b></p>
+  <p>不碰相机，按 f = 50 mm 重算并补三行：</p>
+  <ol>
+    <li>用 <code>v = u·f / (u − f)</code> 与 <code>m = v / u</code>，算出 u = 3 m、2 m、0.25 m 的像距与放大率，保留两位小数。</li>
+    <li>画一条横轴当主光轴，标出透镜与两侧焦点 F、F′，用三条特殊光线画出 u = 2f 的像。</li>
+    <li>检查 u = 0.25 m 那一行：像距是焦距的 1.25 倍吗？放大率是 1:4 吗？</li>
+  </ol>
+  <p><b>验收标准：</b>u = 3 m 得 v ≈ 50.85 mm、m ≈ 0.017（约 1:59）；u = 2 m 得 v ≈ 51.28 mm、m ≈ 0.026；u = 0.25 m 得 v = 62.50 mm、m = 0.25。三条光线交于同一点，u = 2f 时像与物等高、方向倒立。</p>
+</aside>
+
+<h2>五、模型边界与现场结论：对焦到底在动什么</h2>
+
+<p>先说模型的边界。上面的公式假设「薄透镜、近轴、空气、单色」，而真实镜头是一组镜片：有的把不同颜色的光收到一起，有的压住球差、畸变，有的让近处的光也好好成像。对焦时往往也不是整只镜头一起动，而是其中一组镜片在镜筒里前后移动；极近时镜组移动还可能让有效焦距略微变化。这些留到第 9 讲；判断视角、景深量级与镜组行程时，薄透镜模型已经够用。景深的定性三条可回看<a href="../../photography/lessons/0002-aperture-and-depth-of-field.html">摄影第 2 讲 · 光圈与景深</a>。</p>
+
+<p>那么公式里哪个量在变？在相机上通常是这样：</p>
+
+<ul>
+  <li><strong>焦距 f 是镜头的属性</strong>：两台示例机的镜头不能换，也不改实际焦距；2× 只是裁切画面（第 2 讲会算）。</li>
+  <li><strong>传感器固定在机身里</strong>：像必须落在传感器上，传感器不会前后搬去追像。</li>
+  <li><strong>物体一近，v 就变长</strong>：表里从 50 mm 涨到 55.6 mm、100 mm。为了把变长的像距接回传感器，镜组只能<strong>向前移动</strong>。</li>
+</ul>
+
+<p>所以<strong>对焦不是改变焦距，而是移动镜组改变像距 v</strong>。这能解释三个现象：手机贴得太近会永远对不上，因为镜组行程有尽头，v 需要的伸长量超出了它能走的范围（见第 3 讲）；焦距相同的镜头最近对焦距离可能不同，因为行程设计不同；远处对焦不费劲、近处要来回找，因为前 1 m 物距只花 2.6 mm 行程，最后几厘米却要花掉一大把。</p>
+
+<p>落回两台机：<strong>Osmo Pocket 4</strong> 官方标焦点范围 0.2 m 至无穷远，1 英寸画幅按约 2.7× 折算的实际焦距约 7.35 mm（估算）。代进公式，u = 0.2 m 时 v ≈ 7.63 mm，镜组只需多伸出约 0.28 mm（估算；实际镜头内对焦会改变有效焦距，只作量级参考）。<strong>iPhone Air</strong> 等效 26 mm，官方未公布实际焦距，只能确定它是实际焦距只有几毫米的广角镜头，同样物距下像距伸长量更小，几毫米厚的机身里也塞得下对焦机构；它的最近对焦距离更多取决于设计取舍，而不是公式上限。两台机的对焦差异，<a href="./0003-focus-and-image-distance.html">第 3 讲 · 对焦</a>展开。</p>
+
+<h2>六、收束与自测</h2>
+
+<p>这一讲只做了一件事：把「像」还原成光线的几何。小孔靠直线给出倒像，却逃不开亮度与清晰度的矛盾；凸透镜用会聚解开矛盾，代价是要用公式描述三个距离的关系。记住那条曲线：<strong>物越近，像越远；像越远，像越大；传感器不动，于是镜组只能向前走</strong>。下一讲把 u 推到无穷远，看 v = f 时画面能看到多宽；<a href="./0005-depth-of-field-and-circle-of-confusion.html">第 5 讲 · 景深与弥散圆</a>会回来用同一个模型回答「为什么离开像面就糊」。</p>
+
+<aside class="lc-card">
+  <p><b>随堂测 1：</b>把小孔相机的孔径开大一倍（其他都不变），画面会有什么变化？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>变暗，但像更清晰</li>
+      <li>变暗，但像更模糊</li>
+      <li><b>变亮，但像更模糊</b></li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>孔径变大，进光面积变大，画面变亮；但同时物体上一点穿过整片孔口，在像面上摊成的圆斑也变大，所以变糊。变清晰是孔收小的效果，而且孔太小还会被衍射重新糊掉。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 2：</b>用 f = 50 mm 的镜头拍 1 m 外的物体，像距和放大率最接近哪一组？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li><b>v ≈ 52.6 mm，m ≈ 0.053</b></li>
+      <li>v ≈ 50.5 mm，m ≈ 0.010</li>
+      <li>v ≈ 55.6 mm，m ≈ 0.111</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>u = 1000 mm，代入 1/v = 1/50 − 1/1000 = 19/1000，得 v ≈ 52.63 mm，m = 52.63/1000 ≈ 0.0526。第二组是 u = 5 m 的结果，第三组是 u = 0.5 m 的结果——记住表里远、中、近三行的顺序就不会选错。</p>
+  </details>
+</aside>
+
+<aside class="lc-card">
+  <p><b>随堂测 3：</b>相机把焦点从远处改到近处的物体上，镜头内部主要发生了什么？</p>
+  <details>
+    <summary>先自己回答，再展开</summary>
+    <ul>
+      <li>焦距 f 变小，像距 v 保持不变</li>
+      <li><b>像距 v 变长，镜组远离传感器移动</b></li>
+      <li>像距 v 变短，镜组靠近传感器移动</li>
+    </ul>
+    <p class="lc-note"><b>答案解析：</b>物越近，v = u·f / (u − f) 越大；传感器固定在机身里，只能让镜组向前（远离传感器）移动，把透镜到传感器的距离撑大。f 是镜头属性，对焦并不改变它；近摄时有效焦距的细小漂移不是主要机制。</p>
+  </details>
+</aside>
+
+<p>主源：<a href="https://www.cambridgeincolour.com/tutorials.htm" target="_blank" rel="noopener">Cambridge in Colour · 摄影教程总目录</a>；教材延伸：<a href="https://search.douban.com/book/subject_search?search_text=%E7%BE%8E%E5%9B%BD%E7%BA%BD%E7%BA%A6%E6%91%84%E5%BD%B1%E5%AD%A6%E9%99%A2%E6%91%84%E5%BD%B1%E6%95%99%E6%9D%90" target="_blank" rel="noopener">《美国纽约摄影学院摄影教材》</a>。本讲没有真实照片，全部图示为手写 SVG。</p>
+
+<p><a href="./0002-focal-length-and-angle-of-view.html">下一讲 · 焦距与视角</a> · <a href="./0003-focus-and-image-distance.html">第 3 讲 · 对焦与像距</a> · 速查：<a href="../reference/0001-optics-formulas.html">光学公式速查</a></p>
